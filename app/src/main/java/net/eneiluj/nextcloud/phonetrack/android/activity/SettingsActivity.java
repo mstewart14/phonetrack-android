@@ -121,7 +121,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         // disable SSO on Android versions where it crashes
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && Build.VERSION.SDK_INT <= Build.VERSION_CODES.N_MR1) {
-            use_sso_switch.setVisibility(View.GONE);
+            //use_sso_switch.setVisibility(View.GONE);
         }
 
         //ButterKnife.bind(this);

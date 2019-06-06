@@ -387,14 +387,14 @@ public class EditPhoneTrackLogjobFragment extends EditLogjobFragment {
         editDevicename.setSummary(logjob.getDeviceName());
 
         // Setup significant motion option, only show if device supports it
+        editUseSignificantMotion = (SwitchPreferenceCompat) this.findPreference("usesignificantmotion");
+        editUseSignificantMotionInterval = (SwitchPreferenceCompat) this.findPreference("significantmotioninterval");
+        editLocationRequestTimeout = (EditTextPreference) this.findPreference("significantmotiontimeout");
         if (deviceSupportsSignificantMotion()) {
-            editUseSignificantMotion = (SwitchPreferenceCompat) this.findPreference("usesignificantmotion");
-            editUseSignificantMotion.setChecked(logjob.useSignificantMotion());
 
-            editUseSignificantMotionInterval = (SwitchPreferenceCompat) this.findPreference("significantmotioninterval");
+            editUseSignificantMotion.setChecked(logjob.useSignificantMotion());
             editUseSignificantMotionInterval.setChecked(logjob.getMinTime() > 0);
 
-            editLocationRequestTimeout = (EditTextPreference) this.findPreference("significantmotiontimeout");
             String timeoutVal = String.valueOf(logjob.getLocationRequestTimeout());
             editLocationRequestTimeout.setText(timeoutVal);
             editLocationRequestTimeout.setSummary(timeoutVal);
@@ -402,6 +402,8 @@ public class EditPhoneTrackLogjobFragment extends EditLogjobFragment {
             updateEnabledPreferencesForSignificantMotion(logjob.useSignificantMotion());
         } else {
             Log.i(TAG, "Device doesn't support significant motion");
+            editUseSignificantMotion.setChecked(false);
+            editUseSignificantMotionInterval.setChecked(false);
             PreferenceCategory significantMotionCategory = (PreferenceCategory) this.findPreference("significantmotioncategory");
             significantMotionCategory.setVisible(false);
         }

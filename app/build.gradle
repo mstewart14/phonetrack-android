@@ -53,8 +53,7 @@ android {
 
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
-    // implementation project(':cert4android')
-    implementation 'com.github.bitfireAT:cert4android:7814052'
+    implementation project(':cert4android')
 
     implementation 'com.github.clans:fab:1.6.4'
     implementation "androidx.appcompat:appcompat:1.7.0"

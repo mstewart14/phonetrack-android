@@ -11,7 +11,6 @@ import android.content.Intent
 import android.content.ServiceConnection
 import android.os.IBinder
 import android.os.Looper
-import org.conscrypt.Conscrypt
 import java.io.Closeable
 import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
@@ -70,7 +69,8 @@ class CustomCertManager @JvmOverloads constructor(
 
     /** system-default trust store */
     private val systemTrustManager: X509TrustManager? =
-        if (trustSystemCerts) Conscrypt.getDefaultX509TrustManager() else null
+        // platform default trust manager: follows network_security_config.xml
+        if (trustSystemCerts) CertUtils.getTrustManager(null) else null
 
 
     init {

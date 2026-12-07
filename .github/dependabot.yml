@@ -20,9 +20,6 @@ updates:
       # the Gradle wrapper follows AGP: Gradle 9 needs AGP 9
       - dependency-name: "gradle-wrapper"
         update-types: ["version-update:semver-major"]
-      # SSO 1.1.0 breaks with gson newer than 2.11 (see app/build.gradle);
-      # raise it together with the SSO library update.
-      - dependency-name: "com.google.code.gson:gson"
 
   - package-ecosystem: github-actions
     directory: "/"

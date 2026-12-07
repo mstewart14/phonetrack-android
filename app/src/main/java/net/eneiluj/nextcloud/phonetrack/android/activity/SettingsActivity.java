@@ -498,7 +498,7 @@ public class SettingsActivity extends AppCompatActivity {
      * @return login data
      * @throws IllegalArgumentException when
      */
-    private LoginUrlInfo parseLoginDataUrl(String prefix, String dataString) throws IllegalArgumentException {
+    static LoginUrlInfo parseLoginDataUrl(String prefix, String dataString) throws IllegalArgumentException {
         if (dataString.length() < prefix.length()) {
             throw new IllegalArgumentException("Invalid login URL detected");
         }
@@ -666,7 +666,7 @@ public class SettingsActivity extends AppCompatActivity {
     /**
      * Data object holding the login url fields.
      */
-    public class LoginUrlInfo {
+    public static class LoginUrlInfo {
         String serverAddress;
         String username;
         String password;

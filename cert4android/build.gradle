@@ -1,11 +1,11 @@
 // Vendored copy of cert4android (https://github.com/bitfireAT/cert4android),
 // commit 7814052eaf3072ad2c8ed29606cc9f18c3b7921d (2022-05-27), GPL-3.0.
 // JitPack no longer serves a build of that commit, so it is built here instead.
-// Build file adapted for AGP 8 and later 9: namespace added, dokka and buildToolsVersion
-// dropped, Java/Kotlin target raised to 17 to match the app.
+// Build file adapted for AGP 8, then AGP 9: namespace added, dokka and buildToolsVersion
+// dropped, Java/Kotlin target raised to 17 to match the app, Kotlin and kapt
+// plugins removed (AGP 9 builds Kotlin itself).
 
 apply plugin: 'com.android.library'
-// AGP 9 compiles Kotlin itself (built-in Kotlin), so no Kotlin plugin is applied
 
 android {
     namespace = 'at.bitfire.cert4android'

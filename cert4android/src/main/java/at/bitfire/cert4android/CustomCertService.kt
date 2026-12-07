@@ -4,13 +4,17 @@
 
 package at.bitfire.cert4android
 
+import android.Manifest
 import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.widget.Toast
 import androidx.annotation.MainThread
 import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.FileInputStream
@@ -264,11 +268,20 @@ class CustomCertService: Service() {
                                 .setDeleteIntent(PendingIntent.getService(this@CustomCertService, id, rejectIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
                                 .build()
                         val nm = NotificationUtils.createChannels(this@CustomCertService)
-                        nm.notify(CertUtils.getTag(cert), Constants.NOTIFICATION_CERT_DECISION, notify)
+                        // Android 13+ silently drops notifications without POST_NOTIFICATIONS
+                        val canNotify = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+                                ContextCompat.checkSelfPermission(this@CustomCertService, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+                        if (canNotify)
+                            nm.notify(CertUtils.getTag(cert), Constants.NOTIFICATION_CERT_DECISION, notify)
 
                         if (foreground) {
                             decisionIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                             startActivity(decisionIntent)
+                        } else if (!canNotify) {
+                            // nobody could ever answer: reject now instead of leaving the check pending
+                            Constants.log.warning("Can't ask about the certificate: notifications not allowed; rejecting")
+                            pendingDecisions.remove(check)
+                            callback.reject()
                         }
 
                     } else {

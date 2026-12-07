@@ -1,0 +1,52 @@
+// Vendored copy of cert4android (https://github.com/bitfireAT/cert4android),
+// commit 7814052eaf3072ad2c8ed29606cc9f18c3b7921d (2022-05-27), GPL-3.0.
+// JitPack no longer serves a build of that commit, so it is built here instead.
+// Build file adapted for AGP 8: namespace added, dokka and buildToolsVersion
+// dropped, Java/Kotlin target raised to 17 to match the app.
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-kapt'
+
+android {
+    namespace 'at.bitfire.cert4android'
+    compileSdk 35
+
+    defaultConfig {
+        minSdkVersion 26
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        aidl true
+        dataBinding true
+    }
+    lint {
+        disable 'MissingTranslation', 'ExtraTranslation'
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+
+    implementation 'androidx.appcompat:appcompat:1.4.1'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.4.1'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.4.1'
+    implementation 'com.google.android.material:material:1.6.0'
+
+    androidTestImplementation 'androidx.test:runner:1.4.0'
+    androidTestImplementation 'androidx.test:rules:1.4.0'
+    androidTestImplementation 'com.squareup.okhttp3:mockwebserver:4.9.3'
+
+    testImplementation 'junit:junit:4.13.2'
+}

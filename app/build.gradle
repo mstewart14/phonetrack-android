@@ -2,6 +2,9 @@ apply plugin: 'com.android.application'
 
 android {
     compileSdk 35
+    buildFeatures {
+        buildConfig true
+    }
     // buildToolsVersion '29.0.3'
     defaultConfig {
         applicationId "net.eneiluj.nextcloud.phonetrack"
@@ -45,16 +48,25 @@ android {
         enabled = true
     }
     lint {
-        abortOnError false
-        disable 'MissingTranslation'
+        // Existing issues are recorded in lint-baseline.xml; anything new fails the
+        // build (see CONTRIBUTING.md, "Fork conventions").
+        baseline = file("lint-baseline.xml")
+        abortOnError true
+        checkDependencies true
+        // translations aren't maintained in this fork; Untranslatable only flags
+        // locale copies of translatable="false" strings
+        disable 'MissingTranslation', 'Untranslatable'
+    }
+    testOptions {
+        // JVM unit tests: android.* stubs return defaults instead of throwing
+        unitTests.returnDefaultValues = true
     }
     namespace 'net.eneiluj.nextcloud.phonetrack'
 }
 
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
-    // implementation project(':cert4android')
-    implementation 'com.github.bitfireAT:cert4android:7814052'
+    implementation project(':cert4android')
 
     implementation 'com.github.clans:fab:1.6.4'
     implementation "androidx.appcompat:appcompat:1.7.0"
@@ -65,6 +77,7 @@ dependencies {
     // needed for cert4android (conflict resolution)
     implementation "androidx.cardview:cardview:1.0.0"
     implementation fileTree(include: ['*.jar'], dir: 'libs')
+    testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'junit:junit:4.13.2'
     implementation 'org.osmdroid:osmdroid-android:6.1.18'
     implementation 'org.osmdroid:osmdroid-mapsforge:6.1.18'

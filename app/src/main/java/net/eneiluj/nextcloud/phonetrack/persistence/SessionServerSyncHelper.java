@@ -12,6 +12,7 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.net.NetworkRequest;
+import android.os.Looper;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.IBinder;
@@ -106,6 +107,7 @@ public class SessionServerSyncHelper {
             if (isSyncPossible()) {
                 scheduleSync(false);
                 Intent intent2 = new Intent(BROADCAST_NETWORK_AVAILABLE);
+                intent2.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent2);
             }
         }
@@ -133,7 +135,7 @@ public class SessionServerSyncHelper {
         new Thread() {
             @Override
             public void run() {
-                customCertManager = SupportUtil.getCertManager(appContext);
+                getCustomCertManager();
             }
         }.start();
 
@@ -191,6 +193,7 @@ public class SessionServerSyncHelper {
             if (isSyncPossible()) {
                 scheduleSync(false);
                 Intent intent2 = new Intent(BROADCAST_NETWORK_AVAILABLE);
+                intent2.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent2);
             }
         }
@@ -199,6 +202,7 @@ public class SessionServerSyncHelper {
         public void onLost(@NonNull Network network) {
             if (!isSyncPossible()) {
                 Intent intent2 = new Intent(BROADCAST_NETWORK_UNAVAILABLE);
+                intent2.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent2);
             }
         }
@@ -227,12 +231,20 @@ public class SessionServerSyncHelper {
         return networkConnected && isConfigured(appContext) && cert4androidReady;
     }
 
-    public CustomCertManager getCustomCertManager() {
+    /**
+     * Created once, on first use. The constructor binds to CustomCertService and can't run
+     * on the main thread: there this returns null until the background creation has finished.
+     */
+    public synchronized CustomCertManager getCustomCertManager() {
+        if (customCertManager == null && Looper.myLooper() != Looper.getMainLooper()) {
+            customCertManager = SupportUtil.getCertManager(appContext);
+        }
         return customCertManager;
     }
 
-    public void checkCertificate(byte[] cert, IOnCertificateDecision callback) throws RemoteException {
-        iCustomCertService.checkTrusted(cert, true, false, callback);
+    public void checkCertificate(byte[] cert, String host, IOnCertificateDecision callback) throws RemoteException {
+        // foreground=true: show the trust screen straight away, the user is waiting on the login page
+        iCustomCertService.checkTrusted(cert, host, true, true, callback);
     }
 
     /**
@@ -473,14 +485,17 @@ public class SessionServerSyncHelper {
                 else {
                     Log.e(TAG, "Error while retrieving sessions: "+errorString);
                 }
+                intent.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent);
                 if (status == LoginStatus.SSO_TOKEN_MISMATCH) {
                     Intent intent2 = new Intent(BROADCAST_SSO_TOKEN_MISMATCH);
+                    intent2.setPackage(appContext.getPackageName());
                     appContext.sendBroadcast(intent2);
                 }
             }
             else {
                 Intent intent = new Intent(BROADCAST_SESSIONS_SYNCED);
+                intent.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent);
             }
             syncActive = false;
@@ -964,7 +979,7 @@ public class SessionServerSyncHelper {
                 status = LoginStatus.OK;
                 SharedPreferences.Editor editor = preferences.edit();
                 if (avatar != null && !avatar.isEmpty()) {
-                    Log.d(TAG, "avatar from server is "+avatar);
+                    if (LoggerService.DEBUG) { Log.d(TAG, "avatar from server is "+avatar); }
                     editor.putString(appContext.getString(R.string.pref_key_avatar), avatar);
                 }
                 editor.apply();
@@ -992,6 +1007,7 @@ public class SessionServerSyncHelper {
             super.onPostExecute(status);
             if (status == LoginStatus.OK) {
                 Intent intent = new Intent(BROADCAST_AVATAR_UPDATED);
+                intent.setPackage(appContext.getPackageName());
                 appContext.sendBroadcast(intent);
             }
         }

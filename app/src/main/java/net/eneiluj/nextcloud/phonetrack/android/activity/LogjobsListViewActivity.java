@@ -130,8 +130,10 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
 
     private static final String TAG = LogjobsListViewActivity.class.getSimpleName();
 
-    public final static String PARAM_SMSINFO_FROM = "net.eneiluj.nextcloud.phonetrack.smsinfoFrom";
-    public final static String PARAM_SMSINFO_CONTENT = "net.eneiluj.nextcloud.phonetrack.smsinfoContent";
+    public final static String PARAM_SMSINFO_ID = "net.eneiluj.nextcloud.phonetrack.smsinfoId";
+    public final static String PREF_SMSINFO_ID = "smsinfoId";
+    public final static String PREF_SMSINFO_CONTENT = "smsinfoContent";
+    public final static String PREF_SMSINFO_FROM = "smsinfoFrom";
 
     public final static String CREDENTIALS_CHANGED = "net.eneiluj.nextcloud.phonetrack.CREDENTIALS_CHANGED";
     public static final String ADAPTER_KEY_ALL = "all";
@@ -254,8 +256,18 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
             startForegroundService(intent);
         }
 
-        String smsInfoContent = getIntent().getStringExtra(PARAM_SMSINFO_CONTENT);
-        String smsInfoFrom = getIntent().getStringExtra(PARAM_SMSINFO_FROM);
+        // only show the dialog for the id PhoneTrack itself stored when it sent the SMS
+        String smsInfoContent = null;
+        String smsInfoFrom = null;
+        String smsInfoId = getIntent().getStringExtra(PARAM_SMSINFO_ID);
+        if (smsInfoId != null) {
+            SharedPreferences smsPrefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+            if (smsInfoId.equals(smsPrefs.getString(PREF_SMSINFO_ID, null))) {
+                smsInfoContent = smsPrefs.getString(PREF_SMSINFO_CONTENT, null);
+                smsInfoFrom = smsPrefs.getString(PREF_SMSINFO_FROM, "");
+                smsPrefs.edit().remove(PREF_SMSINFO_ID).remove(PREF_SMSINFO_CONTENT).remove(PREF_SMSINFO_FROM).apply();
+            }
+        }
         if (smsInfoContent != null) {
             View dView = LayoutInflater.from(this).inflate(R.layout.items_sms_infodialog, null);
             TextView tv = dView.findViewById(R.id.smsInfoDialogTextMessage);
@@ -1692,7 +1704,7 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
         filter.addAction(SessionServerSyncHelper.BROADCAST_NETWORK_AVAILABLE);
         filter.addAction(SessionServerSyncHelper.BROADCAST_NETWORK_UNAVAILABLE);
         filter.addAction(SessionServerSyncHelper.BROADCAST_AVATAR_UPDATED);
-        registerReceiver(mBroadcastReceiver, filter, Context.RECEIVER_EXPORTED);
+        registerReceiver(mBroadcastReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
     }
 
     /**

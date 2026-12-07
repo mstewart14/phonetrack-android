@@ -8,6 +8,7 @@ import android.graphics.PorterDuff;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.net.http.SslCertificate;
 import android.net.http.SslError;
 import android.os.AsyncTask;
@@ -59,6 +60,7 @@ import net.eneiluj.nextcloud.phonetrack.util.ThemeUtils;
 
 import java.io.ByteArrayInputStream;
 import java.net.URLDecoder;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
@@ -376,7 +378,9 @@ public class SettingsActivity extends AppCompatActivity {
         headers.put("OCS-APIREQUEST", "true");
 
 
-        webView.loadUrl(normalizeUrlSuffix(field_url.getText().toString()) + "index.php/login/flow", headers);
+        final String loginBaseUrl = normalizeUrlSuffix(field_url.getText().toString());
+        final String expectedHost = Uri.parse(loginBaseUrl).getHost();
+        webView.loadUrl(loginBaseUrl + "index.php/login/flow", headers);
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -398,34 +402,50 @@ public class SettingsActivity extends AppCompatActivity {
 
             @Override
             public void onReceivedSslError(WebView view, final SslErrorHandler handler, SslError error) {
-                X509Certificate cert = getX509CertificateFromError(error);
+                // Only an untrusted (e.g. self-signed) certificate on the server being
+                // logged into can be accepted by the user. Wrong host name, expired or
+                // not-yet-valid certificates are always refused.
+                String errorHost = Uri.parse(error.getUrl()).getHost();
+                if (error.getPrimaryError() != SslError.SSL_UNTRUSTED
+                        || expectedHost == null
+                        || !expectedHost.equalsIgnoreCase(errorHost)) {
+                    Log.w("PhoneTrack", "Refusing certificate error " + error.getPrimaryError() + " for " + errorHost);
+                    handler.cancel();
+                    return;
+                }
 
+                X509Certificate cert = getX509CertificateFromError(error);
+                final AtomicBoolean answered = new AtomicBoolean(false);
                 try {
-                    final boolean[] accepted = new boolean[1];
+                    // asynchronous: the user decides on the trust screen, then the
+                    // callback answers the WebView (once, on the UI thread)
                     SessionServerSyncHelper.getInstance(PhoneTrackSQLiteOpenHelper.getInstance(getApplicationContext()))
-                            .checkCertificate(cert.getEncoded(), new IOnCertificateDecision.Stub() {
+                            .checkCertificate(cert.getEncoded(), expectedHost, new IOnCertificateDecision.Stub() {
                                 @Override
                                 public void accept() {
                                     Log.d("PhoneTrack", "cert accepted");
-                                    handler.proceed();
-                                    accepted[0] = true;
+                                    runOnUiThread(() -> {
+                                        if (answered.compareAndSet(false, true)) {
+                                            handler.proceed();
+                                        }
+                                    });
                                 }
 
                                 @Override
                                 public void reject() {
                                     Log.d("PhoneTrack", "cert rejected");
-                                    handler.cancel();
+                                    runOnUiThread(() -> {
+                                        if (answered.compareAndSet(false, true)) {
+                                            handler.cancel();
+                                        }
+                                    });
                                 }
                             });
-
-                    if (!accepted[0]) {
-                        // this should never happen, submit button is only enabled if url has been validated
-                        Log.e("PhoneTrack", "No response from certificate service");
-                        handler.cancel();
-                    }
                 } catch (Exception e) {
                     Log.e("PhoneTrack", "Cert could not be verified");
-                    handler.cancel();
+                    if (answered.compareAndSet(false, true)) {
+                        handler.cancel();
+                    }
                 }
             }
 
@@ -452,9 +472,17 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void parseAndLoginFromWebView(String dataString) {
         String prefix = "nc://login/";
-        LoginUrlInfo loginUrlInfo = parseLoginDataUrl(prefix, dataString);
+        LoginUrlInfo loginUrlInfo;
+        try {
+            loginUrlInfo = parseLoginDataUrl(prefix, dataString);
+        } catch (IllegalArgumentException e) {
+            Log.e("PhoneTrack", "Invalid login data from server: " + e.getMessage());
+            Toast.makeText(this, getString(R.string.error_invalid_login, e.getMessage()), Toast.LENGTH_LONG).show();
+            return;
+        }
 
-        if (loginUrlInfo != null) {
+        if (loginUrlInfo != null && loginUrlInfo.serverAddress != null
+                && loginUrlInfo.username != null && loginUrlInfo.password != null) {
             String url = normalizeUrlSuffix(loginUrlInfo.serverAddress);
 
             new LoginValidatorAsyncTask().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, url, loginUrlInfo.username,
@@ -470,7 +498,7 @@ public class SettingsActivity extends AppCompatActivity {
      * @return login data
      * @throws IllegalArgumentException when
      */
-    private LoginUrlInfo parseLoginDataUrl(String prefix, String dataString) throws IllegalArgumentException {
+    static LoginUrlInfo parseLoginDataUrl(String prefix, String dataString) throws IllegalArgumentException {
         if (dataString.length() < prefix.length()) {
             throw new IllegalArgumentException("Invalid login URL detected");
         }
@@ -638,7 +666,7 @@ public class SettingsActivity extends AppCompatActivity {
     /**
      * Data object holding the login url fields.
      */
-    public class LoginUrlInfo {
+    public static class LoginUrlInfo {
         String serverAddress;
         String username;
         String password;

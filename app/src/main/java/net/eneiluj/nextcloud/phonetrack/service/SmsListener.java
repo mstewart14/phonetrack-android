@@ -12,6 +12,7 @@ import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.provider.Telephony;
 import android.telephony.SmsManager;
 import android.telephony.SmsMessage;
 import android.util.Log;
@@ -42,6 +43,10 @@ public class SmsListener extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        // only the system may deliver SMS; the receiver is also protected by BROADCAST_SMS
+        if (!Telephony.Sms.Intents.SMS_RECEIVED_ACTION.equals(intent.getAction())) {
+            return;
+        }
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         Boolean listenToSms = prefs.getBoolean(context.getString(R.string.pref_key_sms), false);
         String keyword = prefs.getString(context.getString(R.string.pref_key_sms_keyword), "phonetrack");
@@ -63,9 +68,11 @@ public class SmsListener extends BroadcastReceiver {
                 }
 
                 String word0 = msgContent.split("\\s+")[0].trim().toLowerCase();
-                Log.d(TAG, "Received message: '" + msgContent + "'");
-                Log.d(TAG, "current keyword: '" + keyword + "'");
-                Log.d(TAG, "Received from: " + msg_from);
+                if (LoggerService.DEBUG) {
+                    Log.d(TAG, "Received message: '" + msgContent + "'");
+                    Log.d(TAG, "current keyword: '" + keyword + "'");
+                    Log.d(TAG, "Received from: " + msg_from);
+                }
                 if (word0.equals(keyword.trim().toLowerCase())) {
                     Log.d(TAG, "We received the keyword: "+keyword);
                     keywordReceived(msgContent, msg_from, context);
@@ -237,6 +244,7 @@ public class SmsListener extends BroadcastReceiver {
                     // update potential logjob list view
                     Intent broadcastIntent = new Intent(BROADCAST_LOCATION_UPDATED);
                     broadcastIntent.putExtra(LoggerService.BROADCAST_EXTRA_PARAM, lj.getId());
+                    broadcastIntent.setPackage(context.getPackageName());
                     context.sendBroadcast(broadcastIntent);
 
                     nbLogjobToggled++;
@@ -283,6 +291,7 @@ public class SmsListener extends BroadcastReceiver {
 
             // update potential logjob list view
             Intent broadcastIntent = new Intent(BROADCAST_LOGJOB_LIST_UPDATED);
+            broadcastIntent.setPackage(context.getPackageName());
             context.sendBroadcast(broadcastIntent);
 
             String sessionName = s.getName();

@@ -65,7 +65,7 @@ public class EditPhoneTrackLogjobActivity extends EditLogjobActivity {
         String url;
         if (Intent.ACTION_SEND.equals(intent.getAction()) && "text/plain".equals(intent.getType())) {
             url = intent.getStringExtra(Intent.EXTRA_TEXT);
-            if (!newLogjob.setAttrFromLoggingUrl(url)) {
+            if (url == null || !newLogjob.setAttrFromLoggingUrl(url)) {
                 showToast(getString(R.string.error_invalid_pt_url), Toast.LENGTH_LONG);
             }
         }

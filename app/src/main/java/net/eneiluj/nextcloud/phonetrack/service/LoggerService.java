@@ -36,6 +36,7 @@ import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
 import android.os.BatteryManager;
 import android.os.Build;
+import android.content.pm.ServiceInfo;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.HandlerThread;
@@ -49,6 +50,7 @@ import androidx.preference.PreferenceManager;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
+import androidx.core.app.ServiceCompat;
 import androidx.core.app.TaskStackBuilder;
 
 import java.util.HashMap;
@@ -120,7 +122,8 @@ public class LoggerService extends Service {
     private NotificationCompat.Builder mNotificationBuilder;
     private boolean useGps = true;
     private boolean useNet = true;
-    public static boolean DEBUG = true;
+    // verbose logging (URLs with tokens, positions, server answers) only in debug builds
+    public static final boolean DEBUG = net.eneiluj.nextcloud.phonetrack.BuildConfig.DEBUG;
 
     private Map<Long, LogjobWorker> mLogjobWorkers;
 
@@ -203,7 +206,10 @@ public class LoggerService extends Service {
 
         if (nbEnabled > 0) {
             final Notification notification = showNotification(NOTIFICATION_ID);
-            startForeground(NOTIFICATION_ID, notification);
+            if (!startLocationForeground(notification)) {
+                stopSelf();
+                return;
+            }
             updateNotificationContent();
 
             isRunning = true;
@@ -257,11 +263,35 @@ public class LoggerService extends Service {
             registerReceiver(airplaneModeChangeReceiver, filterAirplane);
         } else {
             final Notification notification = showNotification(NOTIFICATION_ID);
-            startForeground(NOTIFICATION_ID, notification);
+            startLocationForeground(notification);
             if (DEBUG) {
                 SystemLogger.d(TAG, "onCreate: stop because no logjob enabled");
             }
             stopSelf();
+        }
+    }
+
+    /**
+     * Put the service in the foreground as a location service.
+     *
+     * Continuous tracking must use the "location" foreground service type:
+     * "dataSync" is limited to 6 hours per day from Android 15 and cannot be
+     * started at boot. Android refuses a location foreground service when no
+     * location permission is granted (SecurityException) or when the app may
+     * not start one from the background (IllegalStateException); catch both so
+     * the app does not crash.
+     *
+     * @param notification Foreground notification
+     * @return True if the service is now in the foreground
+     */
+    private boolean startLocationForeground(Notification notification) {
+        try {
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);
+            return true;
+        } catch (SecurityException | IllegalStateException e) {
+            SystemLogger.e(TAG, "Could not start location foreground service: " + e);
+            return false;
         }
     }
 
@@ -763,6 +793,7 @@ public class LoggerService extends Service {
      */
     private void sendBroadcast(String broadcast) {
         Intent intent = new Intent(broadcast);
+        intent.setPackage(getPackageName());
         sendBroadcast(intent);
     }
 
@@ -773,6 +804,7 @@ public class LoggerService extends Service {
     private void sendBroadcast(String broadcast, long ljId) {
         Intent intent = new Intent(broadcast);
         intent.putExtra(LoggerService.BROADCAST_EXTRA_PARAM, ljId);
+        intent.setPackage(getPackageName());
         sendBroadcast(intent);
     }
 

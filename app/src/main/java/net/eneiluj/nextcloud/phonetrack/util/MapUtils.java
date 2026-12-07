@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat;
 import androidx.preference.PreferenceManager;
 
 import net.eneiluj.nextcloud.phonetrack.R;
+import net.eneiluj.nextcloud.phonetrack.service.LoggerService;
 import net.eneiluj.nextcloud.phonetrack.android.activity.MapActivity;
 import net.eneiluj.nextcloud.phonetrack.android.fragment.PreferencesFragment;
 
@@ -64,12 +65,12 @@ public class MapUtils {
         File[] externalStorageVolumes =
                 ContextCompat.getExternalFilesDirs(context, null);
         File primaryExternalStorage = externalStorageVolumes[0];
-        Log.e(TAG, "ACC2 "+primaryExternalStorage.getAbsolutePath()+" "+primaryExternalStorage.exists());
+        if (LoggerService.DEBUG) { Log.e(TAG, "ACC2 "+primaryExternalStorage.getAbsolutePath()+" "+primaryExternalStorage.exists()); }
         if (primaryExternalStorage.exists()) {
-            Log.e(TAG,"prima exists");
+            if (LoggerService.DEBUG) { Log.e(TAG,"prima exists"); }
             File f = new File(primaryExternalStorage.getAbsolutePath()+ File.separator);
             if (f.exists()) {
-                Log.e(TAG,"prima file exists");
+                if (LoggerService.DEBUG) { Log.e(TAG,"prima file exists"); }
                 maps.addAll(MapActivity.scan(f));
             }
         }
@@ -89,20 +90,35 @@ public class MapUtils {
         returnCursor.moveToFirst();
         String name = returnCursor.getString(nameIndex);
         Long size = returnCursor.getLong(sizeIndex);
+        returnCursor.close();
+
+        // The display name comes from whichever app provides the file: keep only the
+        // last path component so it can't point outside the map directory.
+        name = (name == null) ? "" : new File(name).getName();
+        if (name.isEmpty() || name.equals(".") || name.equals("..")) {
+            Log.e(TAG, "Refusing map file with invalid name");
+            Toast.makeText(context, context.getString(R.string.osmdroid_file_load_exception), Toast.LENGTH_LONG).show();
+            return false;
+        }
 
         // copy file in app data storage
         File[] externalStorageVolumes =
                 ContextCompat.getExternalFilesDirs(context, null);
         File primaryExternalStorage = externalStorageVolumes[0];
-        Log.e(TAG, "ACC2 "+primaryExternalStorage.getAbsolutePath()+" "+primaryExternalStorage.exists());
+        if (LoggerService.DEBUG) { Log.e(TAG, "ACC2 "+primaryExternalStorage.getAbsolutePath()+" "+primaryExternalStorage.exists()); }
         if (primaryExternalStorage.exists()) {
-            Log.e(TAG,"prima exists");
+            if (LoggerService.DEBUG) { Log.e(TAG,"prima exists"); }
             File f = new File(primaryExternalStorage.getAbsolutePath()+ File.separator);
             if (f.exists()) {
-                Log.e(TAG,"prima file exists ");
+                if (LoggerService.DEBUG) { Log.e(TAG,"prima file exists "); }
                 try {
-                    File fdest = new File(primaryExternalStorage.getAbsolutePath() + File.separator + name);
-                    Log.e(TAG, "path " + primaryExternalStorage.getAbsolutePath() + File.separator + name + " EXISTS " + fdest.exists());
+                    File fdest = new File(primaryExternalStorage, name);
+                    if (!fdest.getCanonicalFile().getParentFile().equals(primaryExternalStorage.getCanonicalFile())) {
+                        Log.e(TAG, "Refusing map file outside the map directory");
+                        Toast.makeText(context, context.getString(R.string.osmdroid_file_load_exception), Toast.LENGTH_LONG).show();
+                        return false;
+                    }
+                    if (LoggerService.DEBUG) { Log.e(TAG, "path " + primaryExternalStorage.getAbsolutePath() + File.separator + name + " EXISTS " + fdest.exists()); }
                     if (fdest.exists()) {
                         fdest.delete();
                     }
@@ -111,7 +127,7 @@ public class MapUtils {
                         return false;
                     }
                     boolean ok = fdest.createNewFile();
-                    Log.e(TAG, "prima can write " + fdest.canWrite() + " " + ok + " free space " + primaryExternalStorage.getFreeSpace());
+                    if (LoggerService.DEBUG) { Log.e(TAG, "prima can write " + fdest.canWrite() + " " + ok + " free space " + primaryExternalStorage.getFreeSpace()); }
 
                     // COPY
                     InputStream inputStream = context.getContentResolver().openInputStream(selectedfile);
@@ -127,10 +143,10 @@ public class MapUtils {
                         inputStream.close();
                     }
                     Toast.makeText(context, context.getString(R.string.osmdroid_file_load_success), Toast.LENGTH_LONG).show();
-                    Log.e(TAG, "AFTER file write ");
+                    if (LoggerService.DEBUG) { Log.e(TAG, "AFTER file write "); }
                     return true;
                 } catch (Exception e) {
-                    Log.e(TAG,"EXECPTIONNNN "+e);
+                    if (LoggerService.DEBUG) { Log.e(TAG,"EXECPTIONNNN "+e); }
                     Toast.makeText(context, context.getString(R.string.osmdroid_file_load_exception), Toast.LENGTH_LONG).show();
                     return false;
                 }

@@ -1,0 +1,10 @@
+// Used by CI only: writes gradle.lockfile files with the dependency versions
+// that end up in the app (runtime classpaths, not build tools or tests), so
+// osv-scanner can check them. Run with --init-script and --write-locks.
+allprojects {
+    configurations.configureEach {
+        if (name.endsWith('RuntimeClasspath') && !name.toLowerCase().contains('test')) {
+            resolutionStrategy.activateDependencyLocking()
+        }
+    }
+}

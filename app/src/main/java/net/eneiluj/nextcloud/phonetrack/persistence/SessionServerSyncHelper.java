@@ -12,6 +12,7 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.net.NetworkRequest;
+import android.os.Looper;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.IBinder;
@@ -134,7 +135,7 @@ public class SessionServerSyncHelper {
         new Thread() {
             @Override
             public void run() {
-                customCertManager = SupportUtil.getCertManager(appContext);
+                getCustomCertManager();
             }
         }.start();
 
@@ -230,7 +231,14 @@ public class SessionServerSyncHelper {
         return networkConnected && isConfigured(appContext) && cert4androidReady;
     }
 
-    public CustomCertManager getCustomCertManager() {
+    /**
+     * Created once, on first use. The constructor binds to CustomCertService and can't run
+     * on the main thread: there this returns null until the background creation has finished.
+     */
+    public synchronized CustomCertManager getCustomCertManager() {
+        if (customCertManager == null && Looper.myLooper() != Looper.getMainLooper()) {
+            customCertManager = SupportUtil.getCertManager(appContext);
+        }
         return customCertManager;
     }
 

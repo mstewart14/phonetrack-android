@@ -73,8 +73,6 @@ public class WebTrackService extends IntentService {
         if (LoggerService.DEBUG) { Log.d(TAG, "[websync create]"); }
 
         db = PhoneTrackSQLiteOpenHelper.getInstance(this);
-        CustomCertManager certManager = db.getPhonetrackServerSyncHelper().getCustomCertManager();
-        web = new WebTrackHelper(this, certManager);
     }
 
     /**
@@ -84,6 +82,13 @@ public class WebTrackService extends IntentService {
     @Override
     protected void onHandleIntent(Intent intent) {
         if (LoggerService.DEBUG) { Log.d(TAG, "[websync start]"); }
+
+        // created on the worker thread, so the certificate manager is guaranteed to exist
+        // (in onCreate() it could still be null right after the app started)
+        if (web == null) {
+            CustomCertManager certManager = db.getPhonetrackServerSyncHelper().getCustomCertManager();
+            web = new WebTrackHelper(this, certManager);
+        }
 
         long logjobId = intent.getLongExtra(LogjobsListViewActivity.UPDATED_LOGJOB_ID, 0);
 

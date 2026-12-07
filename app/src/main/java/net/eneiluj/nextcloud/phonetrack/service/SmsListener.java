@@ -12,6 +12,7 @@ import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.provider.Telephony;
 import android.telephony.SmsManager;
 import android.telephony.SmsMessage;
 import android.util.Log;
@@ -42,6 +43,10 @@ public class SmsListener extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        // only the system may deliver SMS; the receiver is also protected by BROADCAST_SMS
+        if (!Telephony.Sms.Intents.SMS_RECEIVED_ACTION.equals(intent.getAction())) {
+            return;
+        }
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         Boolean listenToSms = prefs.getBoolean(context.getString(R.string.pref_key_sms), false);
         String keyword = prefs.getString(context.getString(R.string.pref_key_sms_keyword), "phonetrack");

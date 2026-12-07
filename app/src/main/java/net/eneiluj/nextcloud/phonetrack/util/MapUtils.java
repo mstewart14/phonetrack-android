@@ -89,6 +89,16 @@ public class MapUtils {
         returnCursor.moveToFirst();
         String name = returnCursor.getString(nameIndex);
         Long size = returnCursor.getLong(sizeIndex);
+        returnCursor.close();
+
+        // The display name comes from whichever app provides the file: keep only the
+        // last path component so it can't point outside the map directory.
+        name = (name == null) ? "" : new File(name).getName();
+        if (name.isEmpty() || name.equals(".") || name.equals("..")) {
+            Log.e(TAG, "Refusing map file with invalid name");
+            Toast.makeText(context, context.getString(R.string.osmdroid_file_load_exception), Toast.LENGTH_LONG).show();
+            return false;
+        }
 
         // copy file in app data storage
         File[] externalStorageVolumes =
@@ -101,7 +111,12 @@ public class MapUtils {
             if (f.exists()) {
                 Log.e(TAG,"prima file exists ");
                 try {
-                    File fdest = new File(primaryExternalStorage.getAbsolutePath() + File.separator + name);
+                    File fdest = new File(primaryExternalStorage, name);
+                    if (!fdest.getCanonicalFile().getParentFile().equals(primaryExternalStorage.getCanonicalFile())) {
+                        Log.e(TAG, "Refusing map file outside the map directory");
+                        Toast.makeText(context, context.getString(R.string.osmdroid_file_load_exception), Toast.LENGTH_LONG).show();
+                        return false;
+                    }
                     Log.e(TAG, "path " + primaryExternalStorage.getAbsolutePath() + File.separator + name + " EXISTS " + fdest.exists());
                     if (fdest.exists()) {
                         fdest.delete();

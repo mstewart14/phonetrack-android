@@ -493,6 +493,13 @@ public class WebTrackHelper {
                     "Authorization",
                     "Basic " + Base64.encodeToString((login + ":" + password).getBytes(), Base64.NO_WRAP));
         }
+        // only a 2xx answer means the position arrived; anything else (including redirects,
+        // which are not followed) must be retried, not marked as synced
+        int responseCode = conn.getResponseCode();
+        if (responseCode < 200 || responseCode > 299) {
+            conn.disconnect();
+            throw new IOException(context.getString(R.string.e_http_code, responseCode));
+        }
         BufferedReader rd = new BufferedReader(new InputStreamReader(conn.getInputStream()));
         String line;
         while ((line = rd.readLine()) != null) {

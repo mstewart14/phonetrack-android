@@ -979,7 +979,7 @@ public class SessionServerSyncHelper {
                 status = LoginStatus.OK;
                 SharedPreferences.Editor editor = preferences.edit();
                 if (avatar != null && !avatar.isEmpty()) {
-                    Log.d(TAG, "avatar from server is "+avatar);
+                    if (LoggerService.DEBUG) { Log.d(TAG, "avatar from server is "+avatar); }
                     editor.putString(appContext.getString(R.string.pref_key_avatar), avatar);
                 }
                 editor.apply();

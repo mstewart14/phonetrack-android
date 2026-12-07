@@ -132,6 +132,10 @@ public class WebTrackHelper {
                     if (h1 != null && !h1.equalsIgnoreCase(h2)) {
                         throw new IOException(context.getString(R.string.e_illegal_redirect, responseCode));
                     }
+                    // never downgrade from https to http (credentials and positions would go out in clear)
+                    if ("https".equalsIgnoreCase(base.getProtocol()) && !"https".equalsIgnoreCase(url.getProtocol())) {
+                        throw new IOException(context.getString(R.string.e_illegal_redirect, responseCode));
+                    }
                     try {
                         //out.close();
                         connection.getInputStream().close();
@@ -246,6 +250,10 @@ public class WebTrackHelper {
                     if (h1 != null && !h1.equalsIgnoreCase(h2)) {
                         throw new IOException(context.getString(R.string.e_illegal_redirect, responseCode));
                     }
+                    // never downgrade from https to http (credentials and positions would go out in clear)
+                    if ("https".equalsIgnoreCase(base.getProtocol()) && !"https".equalsIgnoreCase(url.getProtocol())) {
+                        throw new IOException(context.getString(R.string.e_illegal_redirect, responseCode));
+                    }
                     try {
                         out.close();
                         connection.getInputStream().close();
@@ -345,6 +353,10 @@ public class WebTrackHelper {
                     String h1 = base.getHost();
                     String h2 = url.getHost();
                     if (h1 != null && !h1.equalsIgnoreCase(h2)) {
+                        throw new IOException(context.getString(R.string.e_illegal_redirect, responseCode));
+                    }
+                    // never downgrade from https to http (credentials and positions would go out in clear)
+                    if ("https".equalsIgnoreCase(base.getProtocol()) && !"https".equalsIgnoreCase(url.getProtocol())) {
                         throw new IOException(context.getString(R.string.e_illegal_redirect, responseCode));
                     }
                     try {

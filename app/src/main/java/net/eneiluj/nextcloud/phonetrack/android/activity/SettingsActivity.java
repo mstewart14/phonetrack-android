@@ -472,9 +472,17 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void parseAndLoginFromWebView(String dataString) {
         String prefix = "nc://login/";
-        LoginUrlInfo loginUrlInfo = parseLoginDataUrl(prefix, dataString);
+        LoginUrlInfo loginUrlInfo;
+        try {
+            loginUrlInfo = parseLoginDataUrl(prefix, dataString);
+        } catch (IllegalArgumentException e) {
+            Log.e("PhoneTrack", "Invalid login data from server: " + e.getMessage());
+            Toast.makeText(this, getString(R.string.error_invalid_login, e.getMessage()), Toast.LENGTH_LONG).show();
+            return;
+        }
 
-        if (loginUrlInfo != null) {
+        if (loginUrlInfo != null && loginUrlInfo.serverAddress != null
+                && loginUrlInfo.username != null && loginUrlInfo.password != null) {
             String url = normalizeUrlSuffix(loginUrlInfo.serverAddress);
 
             new LoginValidatorAsyncTask().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, url, loginUrlInfo.username,

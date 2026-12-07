@@ -52,6 +52,8 @@ class TrustCertificateActivity: AppCompatActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        // keep the displayed certificate and the one sendDecision() reads in step
+        setIntent(intent)
         model.processIntent(intent)
     }
 

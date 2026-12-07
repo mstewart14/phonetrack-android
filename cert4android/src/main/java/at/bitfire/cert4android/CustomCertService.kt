@@ -149,6 +149,12 @@ class CustomCertService: Service() {
         val nm = NotificationUtils.createChannels(this)
         nm.cancel(CertUtils.getTag(cert), Constants.NOTIFICATION_CERT_DECISION)
 
+        // only accept decisions for certificates we actually asked the user about
+        if (!pendingDecisions.containsKey(cert)) {
+            Constants.log.warning("Ignoring decision for a certificate that has no pending check")
+            return
+        }
+
         // put into trust store, if trusted
         if (trusted) {
             untrustedCerts.remove(cert)

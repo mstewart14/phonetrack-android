@@ -242,6 +242,7 @@ public class SmsListener extends BroadcastReceiver {
                     // update potential logjob list view
                     Intent broadcastIntent = new Intent(BROADCAST_LOCATION_UPDATED);
                     broadcastIntent.putExtra(LoggerService.BROADCAST_EXTRA_PARAM, lj.getId());
+                    broadcastIntent.setPackage(context.getPackageName());
                     context.sendBroadcast(broadcastIntent);
 
                     nbLogjobToggled++;
@@ -288,6 +289,7 @@ public class SmsListener extends BroadcastReceiver {
 
             // update potential logjob list view
             Intent broadcastIntent = new Intent(BROADCAST_LOGJOB_LIST_UPDATED);
+            broadcastIntent.setPackage(context.getPackageName());
             context.sendBroadcast(broadcastIntent);
 
             String sessionName = s.getName();

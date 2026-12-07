@@ -84,6 +84,9 @@ dependencies {
     implementation 'com.github.kizitonwose.colorpreference:support:1.0.6'
     implementation 'com.larswerkman:lobsterpicker:1.0.1'
     implementation 'com.github.nextcloud:Android-SingleSignOn:1.1.0'
-    implementation 'com.google.code.gson:gson:2.15.0'
+    // SSO 1.1.0 casts parsed reply headers to gson's internal LinkedTreeMap;
+    // newer gson returns LinkedHashMap there and every SSO request fails.
+    // Keep 2.11.0 until the SSO library is updated.
+    implementation 'com.google.code.gson:gson:2.11.0'
     // implementation 'com.codebutchery.android:gpx_lib:1.0.2'
 }

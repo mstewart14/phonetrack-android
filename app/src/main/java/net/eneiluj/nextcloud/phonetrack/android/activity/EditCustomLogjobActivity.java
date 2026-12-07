@@ -64,7 +64,7 @@ public class EditCustomLogjobActivity extends EditLogjobActivity {
         String url;
         if (Intent.ACTION_SEND.equals(intent.getAction()) && "text/plain".equals(intent.getType())) {
             url = intent.getStringExtra(Intent.EXTRA_TEXT);
-            if (!url.startsWith("http")) {
+            if (url == null || !url.startsWith("http")) {
                 showToast(getString(R.string.error_invalid_url), Toast.LENGTH_LONG);
             }
             else {

@@ -282,8 +282,15 @@ public class SmsLocationSendService extends IntentService {
     public void notifySmsWasSent(String smsContent, String notificationContent) {
         // intent of notification
         Intent ptIntent = new Intent(getApplicationContext(), LogjobsListViewActivity.class);
-        ptIntent.putExtra(LogjobsListViewActivity.PARAM_SMSINFO_CONTENT, smsContent);
-        ptIntent.putExtra(LogjobsListViewActivity.PARAM_SMSINFO_FROM, fromNotification);
+        // The dialog content stays inside the app; the intent only carries a random id,
+        // so other apps can't open the list screen with a dialog text of their choice.
+        String smsInfoId = java.util.UUID.randomUUID().toString();
+        androidx.preference.PreferenceManager.getDefaultSharedPreferences(getApplicationContext()).edit()
+                .putString(LogjobsListViewActivity.PREF_SMSINFO_ID, smsInfoId)
+                .putString(LogjobsListViewActivity.PREF_SMSINFO_CONTENT, smsContent)
+                .putString(LogjobsListViewActivity.PREF_SMSINFO_FROM, fromNotification)
+                .apply();
+        ptIntent.putExtra(LogjobsListViewActivity.PARAM_SMSINFO_ID, smsInfoId);
 
         createNotificationChannel();
 

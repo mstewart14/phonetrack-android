@@ -18,7 +18,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Lint (new issues fail, see app/lint-baseline.xml)
         run: ./gradlew --console=plain lintDevDebug
@@ -48,7 +48,7 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Resolve dependencies into lockfiles
         run: >

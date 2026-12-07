@@ -217,8 +217,8 @@ public class SmsLocationSendService extends IntentService {
             mTimeoutRunnable = null;
         }
 
-        Log.d("Location", "my location is " + loc.toString());
-        Log.d("Location", "send sms to " + from);
+        if (LoggerService.DEBUG) { Log.d("Location", "my location is " + loc.toString()); }
+        if (LoggerService.DEBUG) { Log.d("Location", "send sms to " + from); }
 
         double battery = getBatteryLevelOnce();
 
@@ -241,7 +241,7 @@ public class SmsLocationSendService extends IntentService {
         String smsContent2 = "\n* "+getString(R.string.sms_geo_link) + ":\ngeo:"+latStr+","+lonStr+"?z=14\n";
         String smsContent3 = "* " + getString(R.string.sms_osm_link) + ":\nhttps://www.openstreetmap.org/?mlat=" + latStr + "&mlon=" + lonStr;
         smsContent3 += "#map=14/" + latStr + "/" + lonStr;
-        Log.d("Location1", "SMS content '" + smsContent1 + "' length:" + smsContent1.length());
+        if (LoggerService.DEBUG) { Log.d("Location1", "SMS content '" + smsContent1 + "' length:" + smsContent1.length()); }
 
         if (ActivityCompat.checkSelfPermission(
                 this,
@@ -258,7 +258,7 @@ public class SmsLocationSendService extends IntentService {
             handler2.postDelayed(new Runnable() {
                 @Override
                 public void run() {
-                    Log.d("Location2", "SMS content 2 '" + smsContent2f + "' length:" + smsContent2f.length());
+                    if (LoggerService.DEBUG) { Log.d("Location2", "SMS content 2 '" + smsContent2f + "' length:" + smsContent2f.length()); }
                     smsManager.sendTextMessage(from, null, smsContent2f, null, null);
                 }
             }, 1000);
@@ -266,7 +266,7 @@ public class SmsLocationSendService extends IntentService {
             handler3.postDelayed(new Runnable() {
                 @Override
                 public void run() {
-                    Log.d("Location3", "SMS content 3 '" + smsContent3f + "' length:" + smsContent3f.length());
+                    if (LoggerService.DEBUG) { Log.d("Location3", "SMS content 3 '" + smsContent3f + "' length:" + smsContent3f.length()); }
                     smsManager.sendTextMessage(from, null, smsContent3f, null, null);
                     String notificationContent = getString(R.string.sms_position_notification, fromNotification);
                     notifySmsWasSent(smsContent1f + "\n" + smsContent2f + "\n" + smsContent3f, notificationContent);

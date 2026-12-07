@@ -122,7 +122,8 @@ public class LoggerService extends Service {
     private NotificationCompat.Builder mNotificationBuilder;
     private boolean useGps = true;
     private boolean useNet = true;
-    public static boolean DEBUG = true;
+    // verbose logging (URLs with tokens, positions, server answers) only in debug builds
+    public static final boolean DEBUG = net.eneiluj.nextcloud.phonetrack.BuildConfig.DEBUG;
 
     private Map<Long, LogjobWorker> mLogjobWorkers;
 

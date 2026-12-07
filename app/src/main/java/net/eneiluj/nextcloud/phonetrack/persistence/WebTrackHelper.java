@@ -103,7 +103,7 @@ public class WebTrackHelper {
 
                 if (params != null) {
                     byte[] paramData = params.toString().getBytes();
-                    Log.d(getClass().getSimpleName(), "Params: " + params);
+                    if (LoggerService.DEBUG) { Log.d(getClass().getSimpleName(), "Params: " + params); }
                     connection.setFixedLengthStreamingMode(paramData.length);
                     connection.setRequestProperty("Content-Type", application_json);
                     connection.setDoOutput(true);

@@ -2,6 +2,9 @@ apply plugin: 'com.android.application'
 
 android {
     compileSdk 35
+    buildFeatures {
+        buildConfig true
+    }
     // buildToolsVersion '29.0.3'
     defaultConfig {
         applicationId "net.eneiluj.nextcloud.phonetrack"

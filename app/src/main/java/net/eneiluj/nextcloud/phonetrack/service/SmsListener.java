@@ -68,9 +68,11 @@ public class SmsListener extends BroadcastReceiver {
                 }
 
                 String word0 = msgContent.split("\\s+")[0].trim().toLowerCase();
-                Log.d(TAG, "Received message: '" + msgContent + "'");
-                Log.d(TAG, "current keyword: '" + keyword + "'");
-                Log.d(TAG, "Received from: " + msg_from);
+                if (LoggerService.DEBUG) {
+                    Log.d(TAG, "Received message: '" + msgContent + "'");
+                    Log.d(TAG, "current keyword: '" + keyword + "'");
+                    Log.d(TAG, "Received from: " + msg_from);
+                }
                 if (word0.equals(keyword.trim().toLowerCase())) {
                     Log.d(TAG, "We received the keyword: "+keyword);
                     keywordReceived(msgContent, msg_from, context);

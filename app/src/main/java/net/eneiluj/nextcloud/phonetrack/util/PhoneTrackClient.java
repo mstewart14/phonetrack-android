@@ -17,6 +17,7 @@ import com.nextcloud.android.sso.api.Response;
 import com.nextcloud.android.sso.exceptions.TokenMismatchException;
 
 import net.eneiluj.nextcloud.phonetrack.model.DBSession;
+import net.eneiluj.nextcloud.phonetrack.service.LoggerService;
 import net.eneiluj.nextcloud.phonetrack.persistence.WebTrackHelper;
 
 import org.json.JSONException;
@@ -235,7 +236,6 @@ public class PhoneTrackClient {
         }
 
         try {
-            Log.d(getClass().getSimpleName(), "BEGGGGGGGGGGG ");
             Response response = nextcloudAPI.performNetworkRequestV2(nextcloudRequest);
             InputStream inputStream = response.getBody();
 
@@ -244,7 +244,7 @@ public class PhoneTrackClient {
             while ((line = rd.readLine()) != null) {
                 result.append(line);
             }
-            Log.d(getClass().getSimpleName(), "RESSSS " + result.toString());
+            if (LoggerService.DEBUG) { Log.d(getClass().getSimpleName(), "SSO response: " + result.toString()); }
             inputStream.close();
         } catch (TokenMismatchException e) {
             Log.d(getClass().getSimpleName(), "Mismatcho SSO server request error "+e.toString());
@@ -304,7 +304,7 @@ public class PhoneTrackClient {
         byte[] paramData = null;
         if (params != null) {
             paramData = params.toString().getBytes();
-            Log.d(getClass().getSimpleName(), "Params: " + params);
+            if (LoggerService.DEBUG) { Log.d(getClass().getSimpleName(), "Params: " + params); }
             con.setFixedLengthStreamingMode(paramData.length);
             con.setRequestProperty("Content-Type", application_json);
             con.setDoOutput(true);
@@ -407,7 +407,7 @@ public class PhoneTrackClient {
         byte[] paramData = null;
         if (params != null) {
             paramData = params.toString().getBytes();
-            Log.d(getClass().getSimpleName(), "Params: " + params);
+            if (LoggerService.DEBUG) { Log.d(getClass().getSimpleName(), "Params: " + params); }
             con.setFixedLengthStreamingMode(paramData.length);
             con.setRequestProperty("Content-Type", application_json);
             con.setDoOutput(true);

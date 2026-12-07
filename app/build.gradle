@@ -1,7 +1,7 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdk 35
+    compileSdk 36
     buildFeatures {
         buildConfig true
     }
@@ -69,21 +69,21 @@ dependencies {
     implementation project(':cert4android')
 
     implementation 'com.github.clans:fab:1.6.4'
-    implementation "androidx.appcompat:appcompat:1.7.0"
-    implementation 'androidx.core:core-ktx:1.15.0'
-    implementation "com.google.android.material:material:1.12.0"
+    implementation "androidx.appcompat:appcompat:1.8.0"
+    implementation 'androidx.core:core-ktx:1.18.0'
+    implementation "com.google.android.material:material:1.14.0"
     implementation "androidx.recyclerview:recyclerview:1.4.0"
-    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.2.0"
     // needed for cert4android (conflict resolution)
     implementation "androidx.cardview:cardview:1.0.0"
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'junit:junit:4.13.2'
-    implementation 'org.osmdroid:osmdroid-android:6.1.18'
-    implementation 'org.osmdroid:osmdroid-mapsforge:6.1.18'
+    implementation 'org.osmdroid:osmdroid-android:6.1.20'
+    implementation 'org.osmdroid:osmdroid-mapsforge:6.1.20'
     implementation 'com.github.kizitonwose.colorpreference:support:1.0.6'
     implementation 'com.larswerkman:lobsterpicker:1.0.1'
     implementation 'com.github.nextcloud:Android-SingleSignOn:1.1.0'
-    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'com.google.code.gson:gson:2.15.0'
     // implementation 'com.codebutchery.android:gpx_lib:1.0.2'
 }

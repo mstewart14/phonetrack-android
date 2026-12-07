@@ -420,7 +420,7 @@ public class SettingsActivity extends AppCompatActivity {
                     // asynchronous: the user decides on the trust screen, then the
                     // callback answers the WebView (once, on the UI thread)
                     SessionServerSyncHelper.getInstance(PhoneTrackSQLiteOpenHelper.getInstance(getApplicationContext()))
-                            .checkCertificate(cert.getEncoded(), new IOnCertificateDecision.Stub() {
+                            .checkCertificate(cert.getEncoded(), expectedHost, new IOnCertificateDecision.Stub() {
                                 @Override
                                 public void accept() {
                                     Log.d("PhoneTrack", "cert accepted");

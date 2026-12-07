@@ -26,6 +26,7 @@ class TrustCertificateActivity: AppCompatActivity() {
 
     companion object {
         const val EXTRA_CERTIFICATE = "certificate"
+        const val EXTRA_HOST = "host"
     }
 
     private lateinit var model: Model
@@ -61,7 +62,8 @@ class TrustCertificateActivity: AppCompatActivity() {
         val intent = Intent(this, CustomCertService::class.java)
         with(intent) {
             action = CustomCertService.CMD_CERTIFICATION_DECISION
-            putExtra(CustomCertService.EXTRA_CERTIFICATE, getIntent().getSerializableExtra(EXTRA_CERTIFICATE))
+            putExtra(CustomCertService.EXTRA_CERTIFICATE, getIntent().getByteArrayExtra(EXTRA_CERTIFICATE))
+            putExtra(CustomCertService.EXTRA_HOST, getIntent().getStringExtra(EXTRA_HOST))
             putExtra(CustomCertService.EXTRA_TRUSTED, trusted)
         }
         startService(intent)
@@ -74,6 +76,7 @@ class TrustCertificateActivity: AppCompatActivity() {
             val certFactory = CertificateFactory.getInstance("X.509")!!
         }
 
+        val host = MutableLiveData<String>()
         val issuedFor = MutableLiveData<String>()
         val issuedBy = MutableLiveData<String>()
 
@@ -86,6 +89,7 @@ class TrustCertificateActivity: AppCompatActivity() {
         val verifiedByUser = MutableLiveData<Boolean>()
 
         fun processIntent(intent: Intent?) {
+            host.postValue(intent?.getStringExtra(EXTRA_HOST) ?: "")
             intent?.getByteArrayExtra(EXTRA_CERTIFICATE)?.let { raw ->
                 thread {
                     val cert = certFactory.generateCertificate(ByteArrayInputStream(raw)) as? X509Certificate ?: return@thread

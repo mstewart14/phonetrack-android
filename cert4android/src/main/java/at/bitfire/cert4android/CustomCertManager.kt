@@ -19,6 +19,10 @@ import javax.net.ssl.HostnameVerifier
 import javax.net.ssl.SSLPeerUnverifiedException
 import javax.net.ssl.SSLSession
 import javax.net.ssl.X509TrustManager
+import javax.net.ssl.X509ExtendedTrustManager
+import javax.net.ssl.SSLEngine
+import javax.net.ssl.SSLSocket
+import java.net.Socket
 
 /**
  * TrustManager to handle custom certificates. Communicates with
@@ -48,7 +52,7 @@ class CustomCertManager @JvmOverloads constructor(
 
         @Volatile
         var appInForeground: Boolean = false
-): X509TrustManager, Closeable {
+): X509ExtendedTrustManager(), Closeable {
 
     companion object {
 
@@ -127,6 +131,21 @@ class CustomCertManager @JvmOverloads constructor(
         throw CertificateException("cert4android doesn't validate client certificates")
     }
 
+    override fun checkClientTrusted(chain: Array<X509Certificate>?, authType: String?, socket: Socket?) =
+        checkClientTrusted(chain, authType)
+
+    override fun checkClientTrusted(chain: Array<X509Certificate>?, authType: String?, engine: SSLEngine?) =
+        checkClientTrusted(chain, authType)
+
+    /** TLS stacks call these variants, which tell us which host we're talking to. */
+    @Throws(CertificateException::class)
+    override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String, socket: Socket?) =
+        checkServerTrusted(chain, authType, (socket as? SSLSocket)?.handshakeSession?.peerHost)
+
+    @Throws(CertificateException::class)
+    override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String, engine: SSLEngine?) =
+        checkServerTrusted(chain, authType, engine?.handshakeSession?.peerHost ?: engine?.peerHost)
+
     /**
      * Checks whether a certificate is trusted. If [systemTrustManager] is null (because
      * system certificates are not being trusted or available), the first certificate in the chain
@@ -139,7 +158,12 @@ class CustomCertManager @JvmOverloads constructor(
      * @throws CertificateException in case of an untrusted or questionable certificate
      */
     @Throws(CertificateException::class)
-    override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) {
+    override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) =
+        // no host known: only system-trusted certificates can pass
+        checkServerTrusted(chain, authType, null as String?)
+
+    @Throws(CertificateException::class)
+    private fun checkServerTrusted(chain: Array<X509Certificate>, authType: String, host: String?) {
         var trusted = false
 
         systemTrustManager?.let { trustManager ->
@@ -153,10 +177,12 @@ class CustomCertManager @JvmOverloads constructor(
 
         if (!trusted)
             // not trusted by system, let's check ourselves
-            checkCustomTrusted(chain[0])
+            checkCustomTrusted(chain[0], host)
     }
 
-    internal fun checkCustomTrusted(cert: X509Certificate) {
+    internal fun checkCustomTrusted(cert: X509Certificate, host: String?) {
+        if (host.isNullOrEmpty())
+            throw CertificateException("Host unknown, can't check custom certificate")
         val svc = service ?: throw CertificateException("Not bound to CustomCertService")
 
         val lock = Object()
@@ -178,7 +204,7 @@ class CustomCertManager @JvmOverloads constructor(
         }
 
         try {
-            svc.checkTrusted(cert.encoded, interactive, appInForeground, callback)
+            svc.checkTrusted(cert.encoded, host, interactive, appInForeground, callback)
             synchronized(lock) {
                 if (valid == null) {
                     Constants.log.fine("Waiting for reply from service")
@@ -229,7 +255,7 @@ class CustomCertManager @JvmOverloads constructor(
             try {
                 val cert = sslSession.peerCertificates
                 if (cert.isNotEmpty() && cert[0] is X509Certificate) {
-                    checkCustomTrusted(cert[0] as X509Certificate)
+                    checkCustomTrusted(cert[0] as X509Certificate, host)
                     Constants.log.fine("Certificate is in custom trust store, accepting")
                     return true
                 }

@@ -49,6 +49,19 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         style="@style/TextAppearance.MaterialComponents.Overline"
+                        android:text="@string/trust_certificate_server"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        style="@style/TextAppearance.MaterialComponents.Body1"
+                        android:text="@{model.host}"
+                        tools:text="cloud.example.com"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/TextAppearance.MaterialComponents.Overline"
                         android:text="@string/trust_certificate_issued_for"/>
                     <TextView
                         android:layout_width="match_parent"

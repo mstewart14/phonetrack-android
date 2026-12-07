@@ -18,4 +18,5 @@
     <string name="trust_certificate_reject">Reject</string>
     <string name="trust_certificate_reset_info">You can reset all custom certificates in the app settings.</string>
 
+    <string name="trust_certificate_server">Server (the certificate will only be trusted for this host)</string>
 </resources>

@@ -45,6 +45,11 @@ class CustomCertService: Service() {
 
         const val EXTRA_CERTIFICATE = "certificate"
         const val EXTRA_TRUSTED = "trusted"
+        const val EXTRA_HOST = "host"
+
+        /** key store alias: a certificate is only trusted for the host it was accepted for */
+        fun aliasFor(cert: X509Certificate, host: String) =
+            host.lowercase(java.util.Locale.ROOT) + "|" + CertUtils.fingerprint(cert, "SHA-256")
 
         const val KEYSTORE_DIR = "KeyStore"
         const val KEYSTORE_NAME = "KeyStore.bks"
@@ -61,9 +66,12 @@ class CustomCertService: Service() {
     private val trustedKeyStore = KeyStore.getInstance(KeyStore.getDefaultType())!!
     private var customTrustManager: X509TrustManager? = null
 
-    private var untrustedCerts = HashSet<X509Certificate>()
+    /** a certificate presented by a given host */
+    private data class CertForHost(val cert: X509Certificate, val host: String)
 
-    private val pendingDecisions = mutableMapOf<X509Certificate, MutableList<IOnCertificateDecision>>()
+    private var untrustedCerts = HashSet<CertForHost>()
+
+    private val pendingDecisions = mutableMapOf<CertForHost, MutableList<IOnCertificateDecision>>()
 
 
     override fun onCreate() {
@@ -93,9 +101,10 @@ class CustomCertService: Service() {
         Constants.log.info("CustomCertService destroyed")
     }
 
-    private fun inTrustStore(cert: X509Certificate) =
+    private fun inTrustStore(cert: X509Certificate, host: String) =
         try {
-            trustedKeyStore.getCertificateAlias(cert) != null
+            // entries stored by upstream cert4android (alias = MD5 only) aren't tied to a host and are ignored
+            trustedKeyStore.getCertificate(aliasFor(cert, host)) == cert
         } catch(e: KeyStoreException) {
             Constants.log.log(Level.WARNING, "Couldn't query custom key store", e)
             false
@@ -113,7 +122,8 @@ class CustomCertService: Service() {
                 val raw = intent.getByteArrayExtra(EXTRA_CERTIFICATE)
                 try {
                     val cert = certFactory.generateCertificate(ByteArrayInputStream(raw)) as X509Certificate
-                    onReceiveDecision(cert, intent.getBooleanExtra(EXTRA_TRUSTED, false))
+                    val host = intent.getStringExtra(EXTRA_HOST) ?: throw IllegalArgumentException("No host in decision")
+                    onReceiveDecision(CertForHost(cert, host), intent.getBooleanExtra(EXTRA_TRUSTED, false))
                 } catch (e: Exception) {
                     Constants.log.log(Level.SEVERE, "Couldn't process certificate", e)
                 }
@@ -133,48 +143,44 @@ class CustomCertService: Service() {
         return START_NOT_STICKY
     }
 
-    private fun onReceiveDecision(cert: X509Certificate, trusted: Boolean) {
+    private fun onReceiveDecision(check: CertForHost, trusted: Boolean) {
+        val cert = check.cert
+
         // remove notification
         val nm = NotificationUtils.createChannels(this)
         nm.cancel(CertUtils.getTag(cert), Constants.NOTIFICATION_CERT_DECISION)
 
         // only accept decisions for certificates we actually asked the user about
-        if (!pendingDecisions.containsKey(cert)) {
+        val callbacks = pendingDecisions.remove(check)
+        if (callbacks == null) {
             Constants.log.warning("Ignoring decision for a certificate that has no pending check")
             return
         }
 
         // put into trust store, if trusted
         if (trusted) {
-            untrustedCerts.remove(cert)
-
+            untrustedCerts.remove(check)
             try {
-                // This is the key which is used to store the certificate. If the CN is used,
-                // there can be only one certificate per CN (which is not always desired),
-                // so we use the MD5 fingerprint.
-                val certKey = CertUtils.fingerprint(cert, "MD5")
-                trustedKeyStore.setCertificateEntry(certKey, cert)
+                trustedKeyStore.setCertificateEntry(aliasFor(cert, check.host), cert)
                 saveKeyStore()
             } catch(e: KeyStoreException) {
                 Constants.log.log(Level.SEVERE, "Couldn't add certificate into key store", e)
             }
         } else {
-            untrustedCerts.add(cert)
+            untrustedCerts.add(check)
             Toast.makeText(this, R.string.service_rejected_temporarily, Toast.LENGTH_LONG).show()
         }
 
         // notify receivers which are waiting for a decision
-        pendingDecisions[cert]?.let { callbacks ->
-            Constants.log.fine("Notifying ${callbacks.size} certificate decision listener(s)")
-            callbacks.forEach {
-                if (trusted)
-                    it.accept()
-                else
-                    it.reject()
-            }
-            pendingDecisions -= cert
+        Constants.log.fine("Notifying ${callbacks.size} certificate decision listener(s)")
+        callbacks.forEach {
+            if (trusted)
+                it.accept()
+            else
+                it.reject()
         }
     }
+
 
     private fun saveKeyStore() {
         Constants.log.fine("Saving custom certificate key store to $keyStoreFile")
@@ -190,30 +196,41 @@ class CustomCertService: Service() {
 
     private val binder = object: ICustomCertService.Stub() {
 
-        override fun checkTrusted(raw: ByteArray, interactive: Boolean, foreground: Boolean, callback: IOnCertificateDecision) {
+        override fun checkTrusted(raw: ByteArray, host: String?, interactive: Boolean, foreground: Boolean, callback: IOnCertificateDecision) {
             val cert: X509Certificate? = try {
                 certFactory.generateCertificate(ByteArrayInputStream(raw)) as? X509Certificate
             } catch(e: Exception) {
                 Constants.log.log(Level.SEVERE, "Couldn't handle certificate", e)
                 null
             }
-            if (cert == null) {
+            if (cert == null || host.isNullOrEmpty()) {
+                // without a host name a custom certificate can't be checked
+                callback.reject()
+                return
+            }
+            val check = CertForHost(cert, host)
+
+            // an expired or not yet valid certificate is never accepted, even if the user accepted it before
+            try {
+                cert.checkValidity()
+            } catch (e: java.security.cert.CertificateException) {
+                Constants.log.warning("Custom certificate for $host is outside its validity period, rejecting")
                 callback.reject()
                 return
             }
 
             // if there's already a pending decision for this certificate, just add this callback
-            pendingDecisions[cert]?.let { callbacks ->
+            pendingDecisions[check]?.let { callbacks ->
                 callbacks += callback
                 return
             }
 
             when {
-                untrustedCerts.contains(cert) -> {
+                untrustedCerts.contains(check) -> {
                     Constants.log.fine("Certificate is cached as untrusted, rejecting")
                     callback.reject()
                 }
-                inTrustStore(cert) -> {
+                inTrustStore(cert, host) -> {
                     Constants.log.fine("Certificate is cached as trusted, accepting")
                     callback.accept()
                 }
@@ -222,24 +239,26 @@ class CustomCertService: Service() {
                         Constants.log.fine("Certificate not known and running in interactive mode, asking user")
 
                         // remember pending decision
-                        pendingDecisions[cert] = mutableListOf(callback)
+                        pendingDecisions[check] = mutableListOf(callback)
 
                         val decisionIntent = Intent(this@CustomCertService, TrustCertificateActivity::class.java)
                         decisionIntent.putExtra(TrustCertificateActivity.EXTRA_CERTIFICATE, raw)
+                        decisionIntent.putExtra(TrustCertificateActivity.EXTRA_HOST, host)
 
                         val rejectIntent = Intent(this@CustomCertService, CustomCertService::class.java)
                         with(rejectIntent) {
                             action = CMD_CERTIFICATION_DECISION
                             putExtra(EXTRA_CERTIFICATE, raw)
+                            putExtra(EXTRA_HOST, host)
                             putExtra(EXTRA_TRUSTED, false)
                         }
 
-                        val id = raw.contentHashCode()
+                        val id = 31 * raw.contentHashCode() + host.hashCode()
                         val notify = NotificationCompat.Builder(this@CustomCertService, NotificationUtils.CHANNEL_CERTIFICATES)
                                 .setSmallIcon(R.drawable.ic_lock_open_white)
                                 .setContentTitle(this@CustomCertService.getString(R.string.certificate_notification_connection_security))
                                 .setContentText(this@CustomCertService.getString(R.string.certificate_notification_user_interaction))
-                                .setSubText(cert.subjectDN.name)
+                                .setSubText(host)
                                 .setCategory(NotificationCompat.CATEGORY_SERVICE)
                                 .setContentIntent(PendingIntent.getActivity(this@CustomCertService, id, decisionIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
                                 .setDeleteIntent(PendingIntent.getService(this@CustomCertService, id, rejectIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
@@ -261,10 +280,13 @@ class CustomCertService: Service() {
         }
 
         override fun abortCheck(callback: IOnCertificateDecision) {
-            for ((cert, list) in pendingDecisions) {
+            // (removing entries while iterating the map directly threw ConcurrentModificationException)
+            val iter = pendingDecisions.entries.iterator()
+            while (iter.hasNext()) {
+                val list = iter.next().value
                 list.removeAll { it == callback }
                 if (list.isEmpty())
-                    pendingDecisions -= cert
+                    iter.remove()
             }
         }
 

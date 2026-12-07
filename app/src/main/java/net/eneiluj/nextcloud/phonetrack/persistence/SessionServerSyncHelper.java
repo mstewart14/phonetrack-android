@@ -234,9 +234,9 @@ public class SessionServerSyncHelper {
         return customCertManager;
     }
 
-    public void checkCertificate(byte[] cert, IOnCertificateDecision callback) throws RemoteException {
+    public void checkCertificate(byte[] cert, String host, IOnCertificateDecision callback) throws RemoteException {
         // foreground=true: show the trust screen straight away, the user is waiting on the login page
-        iCustomCertService.checkTrusted(cert, true, true, callback);
+        iCustomCertService.checkTrusted(cert, host, true, true, callback);
     }
 
     /**

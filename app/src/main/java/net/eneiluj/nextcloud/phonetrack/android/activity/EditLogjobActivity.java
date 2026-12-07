@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import android.util.Log;
@@ -26,6 +27,12 @@ public abstract class EditLogjobActivity extends AppCompatActivity implements Ed
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                close();
+            }
+        });
 
         if (savedInstanceState == null) {
             launchLogjobFragment();
@@ -76,10 +83,6 @@ public abstract class EditLogjobActivity extends AppCompatActivity implements Ed
      */
     protected abstract void launchNewLogjob();
 
-    @Override
-    public void onBackPressed() {
-        close();
-    }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {

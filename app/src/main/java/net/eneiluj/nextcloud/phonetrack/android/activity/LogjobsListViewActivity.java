@@ -25,6 +25,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
@@ -170,6 +171,7 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
     AppCompatImageButton menuButton;
     AppCompatImageView accountButton;
     MaterialCardView homeToolbar;
+    private OnBackPressedCallback closeSearchOnBack;
     AppBarLayout appBar;
 
 
@@ -235,6 +237,15 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
         accountButton = findViewById(R.id.launchAccountSwitcher);
         searchView = findViewById(R.id.search_view);
         homeToolbar = findViewById(R.id.home_toolbar);
+        // Back closes the search toolbar first; only enabled while it's showing,
+        // so otherwise the system handles Back (and its predictive animation)
+        closeSearchOnBack = new OnBackPressedCallback(toolbar.getVisibility() == VISIBLE) {
+            @Override
+            public void handleOnBackPressed() {
+                updateToolbars(true);
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, closeSearchOnBack);
         appBar = findViewById(R.id.appBar);
 
         db = PhoneTrackSQLiteOpenHelper.getInstance(this);
@@ -566,6 +577,9 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
 
     @SuppressLint("PrivateResource")
     private void updateToolbars(boolean disableSearch) {
+        if (closeSearchOnBack != null) {
+            closeSearchOnBack.setEnabled(!disableSearch);
+        }
         homeToolbar.setVisibility(disableSearch ? VISIBLE : GONE);
         toolbar.setVisibility(disableSearch ? GONE : VISIBLE);
         appBar.setStateListAnimator(
@@ -1580,14 +1594,6 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
         return selected;
     }
 
-    @Override
-    public void onBackPressed() {
-        if (toolbar.getVisibility() == VISIBLE) {
-            updateToolbars(true);
-        } else {
-            super.onBackPressed();
-        }
-    }
 
     private void synchronize() {
         if (LoggerService.DEBUG) { SystemLogger.d(TAG, "synchronize()"); }

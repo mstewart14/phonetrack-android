@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<issues format="6" by="lint 8.8.0" type="baseline" client="gradle" dependencies="true" name="AGP (8.8.0)" variant="all" version="8.8.0">
+<issues format="6" by="lint 9.5.3" type="baseline" client="gradle" dependencies="true" name="AGP (9.5.3)" variant="all" version="9.5.3">
 
     <issue
         id="MissingPermission"
@@ -14,35 +14,35 @@
 
     <issue
         id="MissingSuperCall"
-        message="Overriding method should call `super.onBackPressed`"
-        errorLine1="    public void onBackPressed() {"
-        errorLine2="                ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/EditLogjobActivity.java"
-            line="80"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="MissingSuperCall"
-        message="Overriding method should call `super.onBackPressed`"
-        errorLine1="    public void onBackPressed() {"
-        errorLine2="                ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/PreferencesActivity.java"
-            line="53"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="MissingSuperCall"
         message="Overriding method should call `super.onRequestPermissionsResult`"
         errorLine1="    public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults) {"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/PreferencesActivity.java"
-            line="59"
+            line="61"
             column="17"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="            credentials.edit().putString(SettingsActivity.SETTINGS_PASSWORD, old).commit();"
+        errorLine2="                                                                                  ~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/util/CredentialStore.java"
+            line="46"
+            column="83"/>
+    </issue>
+
+    <issue
+        id="ApplySharedPref"
+        message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
+        errorLine1="            defaults.edit().remove(SettingsActivity.SETTINGS_PASSWORD).commit();"
+        errorLine2="                                                                       ~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/util/CredentialStore.java"
+            line="47"
+            column="72"/>
     </issue>
 
     <issue
@@ -107,7 +107,7 @@
         errorLine2="                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1707"
+            line="1713"
             column="54"/>
     </issue>
 
@@ -136,11 +136,11 @@
     <issue
         id="OldTargetApi"
         message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details."
-        errorLine1="        targetSdkVersion 35"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~">
+        errorLine1="        targetSdk = 36"
+        errorLine2="        ~~~~~~~~~~~~~~">
         <location
             file="build.gradle"
-            line="12"
+            line="15"
             column="9"/>
     </issue>
 
@@ -189,6 +189,160 @@
     </issue>
 
     <issue
+        id="ThreadConstraint"
+        message="Call must be from `@WorkerThread`, but super method `Fragment.onCreate(…)` is allowing `@{Main,Ui}Thread`"
+        errorLine1="                logjob = db.getLogjob(id);"
+        errorLine2="                            ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
+            line="161"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Call must be from `@WorkerThread`, but super method `Fragment.onCreateView(…)` is allowing `@{Main,Ui}Thread`"
+        errorLine1="        sessionList = db.getSessions();"
+        errorLine2="                         ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
+            line="112"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Call must be from `@WorkerThread`, but super method `Fragment.onPrepareOptionsMenu(…)` is allowing `@{Main,Ui}Thread`"
+        errorLine1="        if (db.getSessionsNotShared().size() == 0) {"
+        errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
+            line="252"
+            column="16"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
+        errorLine1="            nvHolder.logjobSwipeable.setAlpha(1.0f);"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/model/ItemAdapter.java"
+            line="121"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
+        errorLine1="                nvHolder.nbSync.setText(nbTxt);"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/model/ItemAdapter.java"
+            line="175"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Condition must run from `@WorkerThread`, while branches must run from `@{Main,Ui}Thread`"
+        errorLine1="                if (db.getLocationNotSyncedCount() > 0) {"
+        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
+            line="620"
+            column="21"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
+        errorLine1="                } else if (item == itemMap) {"
+        errorLine2="                                            ^">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
+            line="879"
+            column="45"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
+        errorLine1="        refreshLists();"
+        errorLine2="        ~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
+            line="971"
+            column="9"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
+        errorLine1="            account.setText(accountString);"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
+            line="1193"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
+        errorLine1="    private void updateInfoDialogContent(View iView, long ljId, Context c) {"
+        errorLine2="                                                                           ^">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
+            line="1453"
+            column="76"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Call must be from `@WorkerThread`, but super method `Activity.onCreate(…)` is allowing `@{Main,Ui}Thread`"
+        errorLine1="        session = db.getSession(sessionid);"
+        errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
+            line="245"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
+        errorLine1="                updateDevicePositions(lj.getDeviceName(), basicLocs, null);"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
+            line="1058"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Branch must run from `@{Main,Ui}Thread`, incompatible with the other that must run from `@WorkerThread`"
+        errorLine1="        } else if (itemId == R.id.menu_toggle_logs) {"
+        errorLine2="               ^">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SyslogManagerActivity.java"
+            line="93"
+            column="16"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Statement must run from `@WorkerThread`, incompatible with earlier code that must run from `@{Main,Ui}Thread`"
+        errorLine1="    private void updateSyslogContent() {"
+        errorLine2="                                       ^">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SyslogManagerActivity.java"
+            line="201"
+            column="40"/>
+    </issue>
+
+    <issue
         id="WrongConstant"
         message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
         errorLine1="        inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
@@ -228,7 +382,7 @@
         errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="661"
+            line="675"
             column="60"/>
     </issue>
 
@@ -239,7 +393,7 @@
         errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="668"
+            line="682"
             column="60"/>
     </issue>
 
@@ -310,28 +464,6 @@
     </issue>
 
     <issue
-        id="WrongThread"
-        message="Method getSessions must be called from the worker thread, currently inferred thread is main thread"
-        errorLine1="        sessionList = db.getSessions();"
-        errorLine2="                      ~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
-            line="112"
-            column="23"/>
-    </issue>
-
-    <issue
-        id="WrongThread"
-        message="Method getSessionsNotShared must be called from the worker thread, currently inferred thread is main thread"
-        errorLine1="        if (db.getSessionsNotShared().size() == 0) {"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
-            line="252"
-            column="13"/>
-    </issue>
-
-    <issue
         id="CustomSplashScreen"
         message="The application should not provide its own launch screen"
         errorLine1="public class SplashscreenActivity extends AppCompatActivity {"
@@ -360,7 +492,7 @@
         errorLine2="                                                                                     ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/PreferencesActivity.java"
-            line="42"
+            line="49"
             column="86"/>
     </issue>
 
@@ -371,140 +503,8 @@
         errorLine2="                                                                                  ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SettingsActivity.java"
-            line="119"
+            line="120"
             column="83"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_delete:"
-        errorLine2="                 ~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="566"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_share:"
-        errorLine2="                 ~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="574"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_bike:"
-        errorLine2="                 ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="589"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_walk:"
-        errorLine2="                 ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="593"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_drive:"
-        errorLine2="                 ~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="597"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_battery:"
-        errorLine2="                 ~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="601"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_precision:"
-        errorLine2="                 ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="605"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_fromLogUrl:"
-        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
-            line="374"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_selectSession:"
-        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
-            line="382"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_share:"
-        errorLine2="                 ~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
-            line="385"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_import_map:"
-        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="190"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="NonConstantResourceId"
-        message="Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements"
-        errorLine1="            case R.id.menu_delete_map:"
-        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="198"
-            column="18"/>
     </issue>
 
     <issue
@@ -514,52 +514,30 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/AndroidManifest.xml"
-            line="47"
+            line="48"
             column="13"/>
     </issue>
 
     <issue
         id="GradleDependency"
-        message="A newer version of androidx.appcompat:appcompat than 1.4.1 is available: 1.8.0"
-        errorLine1="    implementation &apos;androidx.appcompat:appcompat:1.4.1&apos;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        message="A newer version of `compileSdk` than 36 is available: 37"
+        errorLine1="    compileSdk = 36"
+        errorLine2="    ~~~~~~~~~~~~~~~">
         <location
             file="build.gradle"
-            line="40"
-            column="20"/>
+            line="4"
+            column="5"/>
     </issue>
 
     <issue
         id="GradleDependency"
-        message="A newer version of androidx.lifecycle:lifecycle-livedata-ktx than 2.4.1 is available: 2.11.1"
-        errorLine1="    implementation &apos;androidx.lifecycle:lifecycle-livedata-ktx:2.4.1&apos;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        message="A newer version of `compileSdk` than 36 is available: 37"
+        errorLine1="    compileSdk = 36"
+        errorLine2="    ~~~~~~~~~~~~~~~">
         <location
             file="build.gradle"
-            line="43"
-            column="20"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of androidx.lifecycle:lifecycle-viewmodel-ktx than 2.4.1 is available: 2.11.1"
-        errorLine1="    implementation &apos;androidx.lifecycle:lifecycle-viewmodel-ktx:2.4.1&apos;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="44"
-            column="20"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of com.google.android.material:material than 1.6.0 is available: 1.14.0"
-        errorLine1="    implementation &apos;com.google.android.material:material:1.6.0&apos;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="45"
-            column="20"/>
+            line="12"
+            column="5"/>
     </issue>
 
     <issue
@@ -569,7 +547,7 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="build.gradle"
-            line="47"
+            line="40"
             column="31"/>
     </issue>
 
@@ -580,62 +558,51 @@
         errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="build.gradle"
-            line="48"
+            line="41"
             column="31"/>
     </issue>
 
     <issue
         id="GradleDependency"
-        message="A newer version of com.android.tools:desugar_jdk_libs than 2.1.4 is available: 2.1.5"
-        errorLine1="    coreLibraryDesugaring &apos;com.android.tools:desugar_jdk_libs:2.1.4&apos;"
-        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="64"
-            column="27"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of androidx.appcompat:appcompat than 1.7.0 is available: 1.8.0"
-        errorLine1="    implementation &quot;androidx.appcompat:appcompat:1.7.0&quot;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="68"
-            column="20"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.19.1"
-        errorLine1="    implementation &apos;androidx.core:core-ktx:1.15.0&apos;"
+        message="A newer version of androidx.core:core-ktx than 1.18.0 is available: 1.19.1"
+        errorLine1="    implementation &apos;androidx.core:core-ktx:1.18.0&apos;"
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="build.gradle"
-            line="69"
-            column="20"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of com.google.android.material:material than 1.12.0 is available: 1.14.0"
-        errorLine1="    implementation &quot;com.google.android.material:material:1.12.0&quot;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="70"
-            column="20"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of androidx.swiperefreshlayout:swiperefreshlayout than 1.1.0 is available: 1.2.0"
-        errorLine1="    implementation &quot;androidx.swiperefreshlayout:swiperefreshlayout:1.1.0&quot;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
             line="72"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="GradleDependency"
+        message="A newer version of com.github.nextcloud:Android-SingleSignOn than 1.1.0 is available: 1.3.5"
+        errorLine1="    implementation &apos;com.github.nextcloud:Android-SingleSignOn:1.1.0&apos;"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle"
+            line="85"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of com.squareup.okhttp3:mockwebserver than 4.9.3 is available: 5.5.1"
+        errorLine1="    androidTestImplementation &apos;com.squareup.okhttp3:mockwebserver:4.9.3&apos;"
+        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle"
+            line="42"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="NewerVersionAvailable"
+        message="A newer version of com.google.code.gson:gson than 2.11.0 is available: 2.15.0"
+        errorLine1="    implementation &apos;com.google.code.gson:gson:2.11.0&apos;"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="build.gradle"
+            line="89"
             column="20"/>
     </issue>
 
@@ -659,6 +626,39 @@
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
             line="1252"
             column="9"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.LOLLIPOP)` instead of `@TargetApi` to propagate the requirement to users of `ConnectionStateMonitor`"
+        errorLine1="    @TargetApi(Build.VERSION_CODES.LOLLIPOP)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
+            line="1000"
+            column="5"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.N)` instead of `@TargetApi` to propagate the requirement to users of `NewLogjobTileService`"
+        errorLine1="@TargetApi(Build.VERSION_CODES.N)"
+        errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/quicksettings/NewLogjobTileService.java"
+            line="14"
+            column="1"/>
+    </issue>
+
+    <issue
+        id="UseRequiresApi"
+        message="Use `@RequiresApi(Build.VERSION_CODES.LOLLIPOP)` instead of `@TargetApi` to propagate the requirement to users of `ConnectionStateMonitor`"
+        errorLine1="    @TargetApi(Build.VERSION_CODES.LOLLIPOP)"
+        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
+            line="169"
+            column="5"/>
     </issue>
 
     <issue
@@ -767,7 +767,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1492"
+            line="1506"
             column="35"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
@@ -783,7 +783,7 @@
         errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1502"
+            line="1516"
             column="38"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
@@ -799,7 +799,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1512"
+            line="1526"
             column="35"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
@@ -1150,7 +1150,7 @@
         id="Typos"
         message="&quot;Ok&quot; is usually capitalized as &quot;OK&quot;"
         errorLine1="  &lt;string name=&quot;simple_ok&quot;>Ok&lt;/string>"
-        errorLine2="                           ^">
+        errorLine2="                           ~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
             line="32"
@@ -1161,7 +1161,7 @@
         id="Typos"
         message="&quot;Ok&quot; is usually capitalized as &quot;OK&quot;"
         errorLine1="  &lt;string name=&quot;simple_ok&quot;>Ok&lt;/string>"
-        errorLine2="                           ^">
+        errorLine2="                           ~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
             line="32"
@@ -1172,7 +1172,7 @@
         id="Typos"
         message="&quot;Ok&quot; is usually capitalized as &quot;OK&quot;"
         errorLine1="    &lt;string name=&quot;simple_ok&quot;>Ok&lt;/string>"
-        errorLine2="                             ^">
+        errorLine2="                             ~~">
         <location
             file="src/main/res/values/strings.xml"
             line="33"
@@ -1590,7 +1590,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SettingsActivity.java"
-            line="371"
+            line="362"
             column="9"/>
     </issue>
 
@@ -1623,19 +1623,8 @@
         errorLine2="                                            ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SettingsActivity.java"
-            line="429"
+            line="420"
             column="45"/>
-    </issue>
-
-    <issue
-        id="DataExtractionRules"
-        message="The attribute `android:fullBackupContent` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher."
-        errorLine1="        android:fullBackupContent=&quot;true&quot;"
-        errorLine2="                                   ~~~~">
-        <location
-            file="src/main/AndroidManifest.xml"
-            line="37"
-            column="36"/>
     </issue>
 
     <issue
@@ -1678,7 +1667,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1650"
+            line="1656"
             column="13"/>
     </issue>
 
@@ -1751,12 +1740,12 @@
     <issue
         id="ObsoleteSdkInt"
         message="Unnecessary; `SDK_INT` is always >= 26"
-        errorLine1="                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
             line="581"
-            column="21"/>
+            column="17"/>
     </issue>
 
     <issue
@@ -1876,7 +1865,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="168"
+            line="169"
             column="5"/>
     </issue>
 
@@ -1959,7 +1948,7 @@
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="796"
+            line="810"
             column="19"/>
     </issue>
 
@@ -1970,7 +1959,7 @@
         errorLine2="                  ~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="333"
+            line="334"
             column="19"/>
     </issue>
 
@@ -1981,7 +1970,7 @@
         errorLine2="                  ~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="514"
+            line="515"
             column="19"/>
     </issue>
 
@@ -1992,7 +1981,7 @@
         errorLine2="                  ~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="688"
+            line="689"
             column="19"/>
     </issue>
 
@@ -2003,7 +1992,7 @@
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="782"
+            line="783"
             column="19"/>
     </issue>
 
@@ -2014,7 +2003,7 @@
         errorLine2="                  ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="870"
+            line="871"
             column="19"/>
     </issue>
 
@@ -2025,7 +2014,7 @@
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="937"
+            line="938"
             column="19"/>
     </issue>
 
@@ -2036,7 +2025,7 @@
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SettingsActivity.java"
-            line="577"
+            line="568"
             column="19"/>
     </issue>
 
@@ -2047,7 +2036,7 @@
         errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SettingsActivity.java"
-            line="609"
+            line="600"
             column="19"/>
     </issue>
 
@@ -2152,28 +2141,6 @@
 
     <issue
         id="VectorPath"
-        message="Very long vector path (1346 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
-        errorLine1="            android:pathData=&quot;M258.246,0.633C235.775,0.629 219.52,3.107 199.447,9.592 170.33,18.999 144.853,34.654 122.84,56.668 92.218,87.29 73.236,126.295 67.955,169.445c-1.949,15.926 -1.178,36.707 1.908,51.393 10.072,47.926 41.535,113.016 87.23,180.463 36.079,53.253 75.776,98.778 94.125,107.947 2.524,1.261 5.753,2.293 7.176,2.293 15.42,0 60.84,-50.154 104.447,-115.336 41.154,-61.515 70.636,-121.496 81.744,-166.301 3.905,-15.752 5.096,-25.084 5.076,-39.805C449.605,147.169 435.239,106.76 407.549,71.65 402.021,64.642 385.563,48.209 378.4,42.549 354.093,23.339 326.114,10.199 296.834,4.238 283.449,1.513 274.067,0.635 258.246,0.633ZM203.382,56.094h109.482c18.983,0 49.854,15.679 49.739,34.044L361.069,335.601c-0.115,18.383 -29.228,33.254 -48.238,33.254h-109.449,-0.035c-19.001,-0.018 -49.739,-14.126 -49.739,-32.491L153.608,90.138c0,-18.366 30.768,-34.044 49.774,-34.044zM234.679,76.361c-1.899,0 -3.45,1.331 -3.449,2.961 0,1.637 1.57,2.967 3.449,2.967h46.893c1.906,0 3.449,-1.33 3.449,-2.967 0,-1.63 -1.55,-2.961 -3.449,-2.961zM187.603,108.889c-2.846,0 -5.15,2.237 -5.15,4.996v196.311c0,2.749 2.305,4.98 5.15,4.98h141.047c2.852,0 5.148,-2.232 5.148,-4.98L333.798,113.885c0,-2.77 -2.296,-4.996 -5.148,-4.996zM258.14,326.26c-8.526,0 -15.393,6.997 -15.393,15.646 0,8.611 6.876,15.631 15.393,15.631 8.485,0 15.352,-7.009 15.352,-15.631 0,-8.66 -6.856,-15.646 -15.352,-15.646z&quot;"
-        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/dev/res/drawable/ic_launcher_foreground.xml"
-            line="10"
-            column="31"/>
-    </issue>
-
-    <issue
-        id="VectorPath"
-        message="Very long vector path (1346 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
-        errorLine1="        android:pathData=&quot;M258.246,0.633C235.775,0.629 219.52,3.107 199.447,9.592 170.33,18.999 144.853,34.654 122.84,56.668 92.218,87.29 73.236,126.295 67.955,169.445c-1.949,15.926 -1.178,36.707 1.908,51.393 10.072,47.926 41.535,113.016 87.23,180.463 36.079,53.253 75.776,98.778 94.125,107.947 2.524,1.261 5.753,2.293 7.176,2.293 15.42,0 60.84,-50.154 104.447,-115.336 41.154,-61.515 70.636,-121.496 81.744,-166.301 3.905,-15.752 5.096,-25.084 5.076,-39.805C449.605,147.169 435.239,106.76 407.549,71.65 402.021,64.642 385.563,48.209 378.4,42.549 354.093,23.339 326.114,10.199 296.834,4.238 283.449,1.513 274.067,0.635 258.246,0.633ZM203.382,56.094h109.482c18.983,0 49.854,15.679 49.739,34.044L361.069,335.601c-0.115,18.383 -29.228,33.254 -48.238,33.254h-109.449,-0.035c-19.001,-0.018 -49.739,-14.126 -49.739,-32.491L153.608,90.138c0,-18.366 30.768,-34.044 49.774,-34.044zM234.679,76.361c-1.899,0 -3.45,1.331 -3.449,2.961 0,1.637 1.57,2.967 3.449,2.967h46.893c1.906,0 3.449,-1.33 3.449,-2.967 0,-1.63 -1.55,-2.961 -3.449,-2.961zM187.603,108.889c-2.846,0 -5.15,2.237 -5.15,4.996v196.311c0,2.749 2.305,4.98 5.15,4.98h141.047c2.852,0 5.148,-2.232 5.148,-4.98L333.798,113.885c0,-2.77 -2.296,-4.996 -5.148,-4.996zM258.14,326.26c-8.526,0 -15.393,6.997 -15.393,15.646 0,8.611 6.876,15.631 15.393,15.631 8.485,0 15.352,-7.009 15.352,-15.631 0,-8.66 -6.856,-15.646 -15.352,-15.646z&quot;"
-        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/drawable/ic_launcher_foreground.xml"
-            line="11"
-            column="27"/>
-    </issue>
-
-    <issue
-        id="VectorPath"
         message="Very long vector path (4042 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
         errorLine1="        android:pathData=&quot;m330,672.841c-5.063,-2.355 -12.076,-9.708 -13.918,-14.595 -0.824,-2.185 -1.415,-14.776 -1.415,-30.131v-26.378l-11.374,-1.591c-23.844,-3.336 -49.09,-11.089 -72.626,-22.306 -15.511,-7.392 -16.977,-8.235 -34.366,-19.747 -20.091,-13.302 -41.119,-32.91 -59.579,-55.556 -3.678,-4.513 -16.056,-22.674 -20.098,-29.489 -15.238,-25.694 -28.812,-65.636 -32.059,-94.343l-0.888,-7.846 -26.839,-0.43c-31.593,-0.506 -34.677,-1.421 -41.839,-12.415 -3.625,-5.564 -4.333,-7.914 -4.333,-14.376 0,-13.992 6.343,-23.585 17.855,-27.004 4.782,-1.42 13.37,-1.969 30.814,-1.969h24.185l1.567,-11.667c3.678,-27.39 15.274,-61.743 29.483,-87.345 21.286,-38.353 63.974,-80.913 101.883,-101.577 25.501,-13.901 66.112,-27.373 89.213,-29.595l9,-0.866v-25.851c0,-28.06 0.82,-32.298 7.619,-39.397 4.711,-4.918 14.979,-8.176 23.261,-7.38 8.437,0.811 16.749,6.575 20.786,14.416 2.812,5.461 3,7.472 3,32.027L369.333,83.632l9,0.903c26.367,2.645 69.458,17.257 95,32.214 35.915,21.031 67.345,51.387 89.616,86.552 5.147,8.127 17.174,31.594 21.296,41.554 6.736,16.274 14.444,45.358 16.47,62.146l0.925,7.667 25.513,0.029c28.838,0.033 32.773,0.979 40.452,9.725 7.876,8.97 9.112,20.682 3.349,31.714 -3.005,5.753 -5.066,7.814 -10.819,10.819 -7.057,3.686 -7.286,3.712 -32.785,3.712h-25.678l-0.708,6.333c-2.244,20.085 -10.329,49.6 -18.889,68.957 -6.345,14.348 -21.296,39.9 -31.231,53.377 -12.528,16.994 -38.61,42.827 -54.519,54 -36.042,25.311 -73.949,40.711 -115.254,46.822l-11.595,1.715 -0.405,28.167c-0.391,27.251 -0.509,28.319 -3.618,32.852 -5.518,8.045 -11.257,11.031 -22,11.446 -6.01,0.233 -10.91,-0.312 -13.453,-1.494zM317.54,500.667c4.582,-8.305 10.835,-12.217 21.539,-13.475 8.509,-1 13.524,0.414 20.322,5.73 8.868,6.934 9.932,10.768 9.932,35.782 0,20.451 0.178,22.093 2.333,21.484 1.283,-0.363 5.033,-1.046 8.333,-1.518 3.3,-0.472 14.1,-3.251 24,-6.176 19.359,-5.719 36.795,-14.11 57.056,-27.457 15.259,-10.052 43.715,-38.431 53.85,-53.703 17.189,-25.901 28.931,-54.122 33.65,-80.872l1.683,-9.539 -22.785,-0.461c-26.335,-0.533 -28.808,-1.369 -36.322,-12.274 -3.93,-5.704 -4.464,-7.506 -4.464,-15.066 0,-8.943 1.987,-14.566 7.156,-20.248 6.046,-6.647 9.376,-7.437 33.589,-7.965l22.745,-0.496 -0.874,-6.206c-2.893,-20.548 -14.083,-51.538 -25.369,-70.257 -1.785,-2.961 -3.846,-6.394 -4.579,-7.629 -12.749,-21.468 -37.408,-46.607 -60.997,-62.185 -23.587,-15.577 -45.682,-24.749 -74.216,-30.806 -6.9,-1.465 -13.012,-2.663 -13.583,-2.663 -0.57,0 -1.225,10.696 -1.454,23.77 -0.397,22.584 -0.578,24.003 -3.631,28.454 -5.922,8.632 -11.154,11.11 -23.46,11.11 -12.362,0 -17.489,-2.45 -23.397,-11.179 -3.11,-4.595 -3.282,-5.93 -3.68,-28.492 -0.415,-23.547 -0.433,-23.668 -3.333,-23.053 -1.604,0.34 -7.716,1.588 -13.582,2.773 -76.773,15.513 -143.184,81.318 -159.404,157.95 -1.475,6.967 -2.973,14.017 -3.33,15.667l-0.649,3h21.006c20.18,0 21.286,0.142 28.127,3.603 8.948,4.527 13.547,11.734 14.505,22.73 0.578,6.623 0.146,8.659 -3.172,14.955 -3.125,5.929 -5.166,7.98 -10.947,11 -6.905,3.607 -7.708,3.712 -28.288,3.712 -11.65,0 -21.181,0.306 -21.181,0.681 0,1.755 5.55,24.985 7.936,33.218 3.415,11.783 9.721,26.937 14.779,35.516 2.174,3.686 3.952,7.009 3.952,7.383 0,3.185 20.847,30.292 31.687,41.201 19.865,19.993 31.074,28.124 57.826,41.948 15.195,7.852 45.237,17.481 59.154,18.96l4,0.425 0.667,-22.667c0.519,-17.653 1.155,-23.551 2.873,-26.667zM329.333,434.668c-24.02,-3.172 -48.669,-18.499 -63.256,-39.335 -12.659,-18.081 -17.855,-38.799 -15.497,-61.782 2.414,-23.525 11.66,-42.518 28.376,-58.293 22.709,-21.43 52.108,-29.799 82.587,-23.512 18.509,3.818 32.103,11.191 45.891,24.889 16.572,16.464 24.486,32.731 27.342,56.198 2.329,19.136 -2.23,40.394 -12.349,57.578 -6.346,10.778 -22.698,26.784 -33.58,32.869 -17.303,9.676 -39.827,13.986 -59.514,11.386zM358,402.183c27.997,-7.497 45.968,-31.026 45.968,-60.183 0,-11.914 -2.367,-20.576 -8.433,-30.86 -11.342,-19.229 -30.104,-29.806 -52.869,-29.806 -22.523,0 -41.269,10.418 -52.514,29.184 -7.258,12.113 -9.138,19.681 -8.577,34.532 0.414,10.96 1.117,14.342 4.575,21.997 7.611,16.849 22.891,30.285 39.613,34.834 8.925,2.428 23.78,2.568 32.236,0.303z&quot;"
         errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
@@ -2181,72 +2148,6 @@
             file="src/main/res/drawable/ic_my_position_foreground.xml"
             line="9"
             column="27"/>
-    </issue>
-
-    <issue
-        id="VectorPath"
-        message="Very long vector path (1346 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
-        errorLine1="        android:pathData=&quot;M258.246,0.633C235.775,0.629 219.52,3.107 199.447,9.592 170.33,18.999 144.853,34.654 122.84,56.668 92.218,87.29 73.236,126.295 67.955,169.445c-1.949,15.926 -1.178,36.707 1.908,51.393 10.072,47.926 41.535,113.016 87.23,180.463 36.079,53.253 75.776,98.778 94.125,107.947 2.524,1.261 5.753,2.293 7.176,2.293 15.42,0 60.84,-50.154 104.447,-115.336 41.154,-61.515 70.636,-121.496 81.744,-166.301 3.905,-15.752 5.096,-25.084 5.076,-39.805C449.605,147.169 435.239,106.76 407.549,71.65 402.021,64.642 385.563,48.209 378.4,42.549 354.093,23.339 326.114,10.199 296.834,4.238 283.449,1.513 274.067,0.635 258.246,0.633ZM203.382,56.094h109.482c18.983,0 49.854,15.679 49.739,34.044L361.069,335.601c-0.115,18.383 -29.228,33.254 -48.238,33.254h-109.449,-0.035c-19.001,-0.018 -49.739,-14.126 -49.739,-32.491L153.608,90.138c0,-18.366 30.768,-34.044 49.774,-34.044zM234.679,76.361c-1.899,0 -3.45,1.331 -3.449,2.961 0,1.637 1.57,2.967 3.449,2.967h46.893c1.906,0 3.449,-1.33 3.449,-2.967 0,-1.63 -1.55,-2.961 -3.449,-2.961zM187.603,108.889c-2.846,0 -5.15,2.237 -5.15,4.996v196.311c0,2.749 2.305,4.98 5.15,4.98h141.047c2.852,0 5.148,-2.232 5.148,-4.98L333.798,113.885c0,-2.77 -2.296,-4.996 -5.148,-4.996zM258.14,326.26c-8.526,0 -15.393,6.997 -15.393,15.646 0,8.611 6.876,15.631 15.393,15.631 8.485,0 15.352,-7.009 15.352,-15.631 0,-8.66 -6.856,-15.646 -15.352,-15.646z&quot;"
-        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/drawable/ic_notify_24dp.xml"
-            line="4"
-            column="27"/>
-    </issue>
-
-    <issue
-        id="VectorPath"
-        message="Very long vector path (1346 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
-        errorLine1="        android:pathData=&quot;M258.246,0.633C235.775,0.629 219.52,3.107 199.447,9.592 170.33,18.999 144.853,34.654 122.84,56.668 92.218,87.29 73.236,126.295 67.955,169.445c-1.949,15.926 -1.178,36.707 1.908,51.393 10.072,47.926 41.535,113.016 87.23,180.463 36.079,53.253 75.776,98.778 94.125,107.947 2.524,1.261 5.753,2.293 7.176,2.293 15.42,0 60.84,-50.154 104.447,-115.336 41.154,-61.515 70.636,-121.496 81.744,-166.301 3.905,-15.752 5.096,-25.084 5.076,-39.805C449.605,147.169 435.239,106.76 407.549,71.65 402.021,64.642 385.563,48.209 378.4,42.549 354.093,23.339 326.114,10.199 296.834,4.238 283.449,1.513 274.067,0.635 258.246,0.633ZM203.382,56.094h109.482c18.983,0 49.854,15.679 49.739,34.044L361.069,335.601c-0.115,18.383 -29.228,33.254 -48.238,33.254h-109.449,-0.035c-19.001,-0.018 -49.739,-14.126 -49.739,-32.491L153.608,90.138c0,-18.366 30.768,-34.044 49.774,-34.044zM234.679,76.361c-1.899,0 -3.45,1.331 -3.449,2.961 0,1.637 1.57,2.967 3.449,2.967h46.893c1.906,0 3.449,-1.33 3.449,-2.967 0,-1.63 -1.55,-2.961 -3.449,-2.961zM187.603,108.889c-2.846,0 -5.15,2.237 -5.15,4.996v196.311c0,2.749 2.305,4.98 5.15,4.98h141.047c2.852,0 5.148,-2.232 5.148,-4.98L333.798,113.885c0,-2.77 -2.296,-4.996 -5.148,-4.996zM258.14,326.26c-8.526,0 -15.393,6.997 -15.393,15.646 0,8.611 6.876,15.631 15.393,15.631 8.485,0 15.352,-7.009 15.352,-15.631 0,-8.66 -6.856,-15.646 -15.352,-15.646z&quot;"
-        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/drawable/ic_notify_grey_24dp.xml"
-            line="4"
-            column="27"/>
-    </issue>
-
-    <issue
-        id="VectorPath"
-        message="Very long vector path (1346 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
-        errorLine1="        android:pathData=&quot;M258.246,0.633C235.775,0.629 219.52,3.107 199.447,9.592 170.33,18.999 144.853,34.654 122.84,56.668 92.218,87.29 73.236,126.295 67.955,169.445c-1.949,15.926 -1.178,36.707 1.908,51.393 10.072,47.926 41.535,113.016 87.23,180.463 36.079,53.253 75.776,98.778 94.125,107.947 2.524,1.261 5.753,2.293 7.176,2.293 15.42,0 60.84,-50.154 104.447,-115.336 41.154,-61.515 70.636,-121.496 81.744,-166.301 3.905,-15.752 5.096,-25.084 5.076,-39.805C449.605,147.169 435.239,106.76 407.549,71.65 402.021,64.642 385.563,48.209 378.4,42.549 354.093,23.339 326.114,10.199 296.834,4.238 283.449,1.513 274.067,0.635 258.246,0.633ZM203.382,56.094h109.482c18.983,0 49.854,15.679 49.739,34.044L361.069,335.601c-0.115,18.383 -29.228,33.254 -48.238,33.254h-109.449,-0.035c-19.001,-0.018 -49.739,-14.126 -49.739,-32.491L153.608,90.138c0,-18.366 30.768,-34.044 49.774,-34.044zM234.679,76.361c-1.899,0 -3.45,1.331 -3.449,2.961 0,1.637 1.57,2.967 3.449,2.967h46.893c1.906,0 3.449,-1.33 3.449,-2.967 0,-1.63 -1.55,-2.961 -3.449,-2.961zM187.603,108.889c-2.846,0 -5.15,2.237 -5.15,4.996v196.311c0,2.749 2.305,4.98 5.15,4.98h141.047c2.852,0 5.148,-2.232 5.148,-4.98L333.798,113.885c0,-2.77 -2.296,-4.996 -5.148,-4.996zM258.14,326.26c-8.526,0 -15.393,6.997 -15.393,15.646 0,8.611 6.876,15.631 15.393,15.631 8.485,0 15.352,-7.009 15.352,-15.631 0,-8.66 -6.856,-15.646 -15.352,-15.646z&quot;"
-        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/drawable/ic_phonetrack_grey_24dp.xml"
-            line="4"
-            column="27"/>
-    </issue>
-
-    <issue
-        id="VectorPath"
-        message="Very long vector path (1343 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
-        errorLine1="        android:pathData=&quot;m257.874,96.349c-13.8,-0.002 -23.782,1.596 -36.109,5.777 -17.881,6.066 -33.526,16.161 -47.045,30.356 -18.805,19.746 -30.462,44.897 -33.705,72.722 -1.197,10.269 -0.723,23.67 1.172,33.139 6.185,30.904 25.507,72.876 53.569,116.367 22.156,34.339 46.535,63.695 57.803,69.607 1.55,0.813 3.533,1.479 4.407,1.479 9.47,0 37.362,-32.341 64.142,-74.372 25.273,-39.667 43.378,-78.344 50.199,-107.235 2.398,-10.157 3.129,-16.175 3.117,-25.667 -0.035,-27.683 -8.857,-53.739 -25.862,-76.379 -3.394,-4.519 -13.502,-15.115 -17.9,-18.765 -14.927,-12.387 -32.109,-20.86 -50.09,-24.704 -8.22,-1.757 -13.982,-2.323 -23.697,-2.325zM224.181,132.112h67.234c11.657,0 30.615,10.11 30.545,21.953l-0.942,158.281c-0.071,11.854 -17.949,21.443 -29.623,21.443h-67.213,-0.022c-11.668,-0.012 -30.545,-9.109 -30.545,-20.951v-158.773c0,-11.843 18.895,-21.953 30.567,-21.953zM243.401,145.181c-1.166,0 -2.118,0.858 -2.118,1.909 0,1.055 0.964,1.913 2.118,1.913h28.797c1.171,0 2.118,-0.858 2.118,-1.913 0,-1.051 -0.952,-1.909 -2.118,-1.909zM214.491,166.155c-1.747,0 -3.163,1.442 -3.163,3.222v126.586c0,1.773 1.415,3.212 3.163,3.212h86.617c1.752,0 3.162,-1.439 3.162,-3.212L304.27,169.377c0,-1.786 -1.41,-3.222 -3.162,-3.222zM257.808,306.322c-5.236,0 -9.453,4.512 -9.453,10.089 0,5.553 4.223,10.079 9.453,10.079 5.211,0 9.427,-4.52 9.427,-10.079 0,-5.584 -4.21,-10.089 -9.427,-10.089z&quot;"
-        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/drawable/ic_pt_error.xml"
-            line="4"
-            column="27"/>
-    </issue>
-
-    <issue
-        id="VectorPath"
-        message="Very long vector path (1346 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
-        errorLine1="        android:pathData=&quot;M258.246,0.633C235.775,0.629 219.52,3.107 199.447,9.592 170.33,18.999 144.853,34.654 122.84,56.668 92.218,87.29 73.236,126.295 67.955,169.445c-1.949,15.926 -1.178,36.707 1.908,51.393 10.072,47.926 41.535,113.016 87.23,180.463 36.079,53.253 75.776,98.778 94.125,107.947 2.524,1.261 5.753,2.293 7.176,2.293 15.42,0 60.84,-50.154 104.447,-115.336 41.154,-61.515 70.636,-121.496 81.744,-166.301 3.905,-15.752 5.096,-25.084 5.076,-39.805C449.605,147.169 435.239,106.76 407.549,71.65 402.021,64.642 385.563,48.209 378.4,42.549 354.093,23.339 326.114,10.199 296.834,4.238 283.449,1.513 274.067,0.635 258.246,0.633ZM203.382,56.094h109.482c18.983,0 49.854,15.679 49.739,34.044L361.069,335.601c-0.115,18.383 -29.228,33.254 -48.238,33.254h-109.449,-0.035c-19.001,-0.018 -49.739,-14.126 -49.739,-32.491L153.608,90.138c0,-18.366 30.768,-34.044 49.774,-34.044zM234.679,76.361c-1.899,0 -3.45,1.331 -3.449,2.961 0,1.637 1.57,2.967 3.449,2.967h46.893c1.906,0 3.449,-1.33 3.449,-2.967 0,-1.63 -1.55,-2.961 -3.449,-2.961zM187.603,108.889c-2.846,0 -5.15,2.237 -5.15,4.996v196.311c0,2.749 2.305,4.98 5.15,4.98h141.047c2.852,0 5.148,-2.232 5.148,-4.98L333.798,113.885c0,-2.77 -2.296,-4.996 -5.148,-4.996zM258.14,326.26c-8.526,0 -15.393,6.997 -15.393,15.646 0,8.611 6.876,15.631 15.393,15.631 8.485,0 15.352,-7.009 15.352,-15.631 0,-8.66 -6.856,-15.646 -15.352,-15.646z&quot;"
-        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/drawable/ic_quicksettings_new.xml"
-            line="4"
-            column="27"/>
-    </issue>
-
-    <issue
-        id="VectorPath"
-        message="Very long vector path (871 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector."
-        errorLine1="    &lt;path android:fillColor=&quot;#FF757575&quot; android:pathData=&quot;M19.43,12.98c0.04,-0.32 0.07,-0.64 0.07,-0.98s-0.03,-0.66 -0.07,-0.98l2.11,-1.65c0.19,-0.15 0.24,-0.42 0.12,-0.64l-2,-3.46c-0.12,-0.22 -0.39,-0.3 -0.61,-0.22l-2.49,1c-0.52,-0.4 -1.08,-0.73 -1.69,-0.98l-0.38,-2.65C14.46,2.18 14.25,2 14,2h-4c-0.25,0 -0.46,0.18 -0.49,0.42l-0.38,2.65c-0.61,0.25 -1.17,0.59 -1.69,0.98l-2.49,-1c-0.23,-0.09 -0.49,0 -0.61,0.22l-2,3.46c-0.13,0.22 -0.07,0.49 0.12,0.64l2.11,1.65c-0.04,0.32 -0.07,0.65 -0.07,0.98s0.03,0.66 0.07,0.98l-2.11,1.65c-0.19,0.15 -0.24,0.42 -0.12,0.64l2,3.46c0.12,0.22 0.39,0.3 0.61,0.22l2.49,-1c0.52,0.4 1.08,0.73 1.69,0.98l0.38,2.65c0.03,0.24 0.24,0.42 0.49,0.42h4c0.25,0 0.46,-0.18 0.49,-0.42l0.38,-2.65c0.61,-0.25 1.17,-0.59 1.69,-0.98l2.49,1c0.23,0.09 0.49,0 0.61,-0.22l2,-3.46c0.12,-0.22 0.07,-0.49 -0.12,-0.64l-2.11,-1.65zM12,15.5c-1.93,0 -3.5,-1.57 -3.5,-3.5s1.57,-3.5 3.5,-3.5 3.5,1.57 3.5,3.5 -1.57,3.5 -3.5,3.5z&quot;/>"
-        errorLine2="                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/drawable/ic_settings_grey600_24dp.xml"
-            line="4"
-            column="59"/>
     </issue>
 
     <issue
@@ -5926,7 +5827,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_alignParentRight`; already defining `layout_alignParentEnd` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_alignParentRight`; already defining `layout_alignParentEnd` with `targetSdkVersion` 36"
         errorLine1="            android:layout_alignParentRight=&quot;true&quot;"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -5937,7 +5838,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_alignParentRight`; already defining `layout_alignParentEnd` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_alignParentRight`; already defining `layout_alignParentEnd` with `targetSdkVersion` 36"
         errorLine1="            android:layout_alignParentRight=&quot;true&quot;"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -5959,7 +5860,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 36"
         errorLine1="            android:layout_alignLeft=&quot;@+id/ic_map_layers&quot;"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -5970,7 +5871,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 36"
         errorLine1="            android:layout_alignLeft=&quot;@+id/ic_center_map&quot;"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -5981,7 +5882,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 36"
         errorLine1="            android:layout_alignLeft=&quot;@+id/ic_center_map&quot;"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -5992,7 +5893,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 36"
         errorLine1="            android:layout_alignLeft=&quot;@+id/ic_center_map&quot;"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6003,7 +5904,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 36"
         errorLine1="            android:layout_alignLeft=&quot;@+id/ic_center_map&quot;"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6025,7 +5926,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_marginRight`; already defining `layout_marginEnd` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_marginRight`; already defining `layout_marginEnd` with `targetSdkVersion` 36"
         errorLine1="                                android:layout_marginRight=&quot;2dp&quot;"
         errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6058,7 +5959,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_marginRight`; already defining `layout_marginEnd` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_marginRight`; already defining `layout_marginEnd` with `targetSdkVersion` 36"
         errorLine1="        android:layout_marginRight=&quot;@dimen/button_padding&quot;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6069,7 +5970,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_alignParentLeft`; already defining `layout_alignParentStart` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_alignParentLeft`; already defining `layout_alignParentStart` with `targetSdkVersion` 36"
         errorLine1="                    android:layout_alignParentLeft=&quot;true&quot;"
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6091,7 +5992,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_marginLeft`; already defining `layout_marginStart` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_marginLeft`; already defining `layout_marginStart` with `targetSdkVersion` 36"
         errorLine1="            android:layout_marginLeft=&quot;12dp&quot;"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6113,7 +6014,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_marginRight`; already defining `layout_marginEnd` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_marginRight`; already defining `layout_marginEnd` with `targetSdkVersion` 36"
         errorLine1="            android:layout_marginRight=&quot;2dp&quot;"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6135,7 +6036,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_marginRight`; already defining `layout_marginEnd` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_marginRight`; already defining `layout_marginEnd` with `targetSdkVersion` 36"
         errorLine1="        android:layout_marginRight=&quot;48dp&quot;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6146,7 +6047,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_marginRight`; already defining `layout_marginEnd` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_marginRight`; already defining `layout_marginEnd` with `targetSdkVersion` 36"
         errorLine1="            android:layout_marginRight=&quot;2dp&quot;"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6157,7 +6058,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_alignParentRight`; already defining `layout_alignParentEnd` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_alignParentRight`; already defining `layout_alignParentEnd` with `targetSdkVersion` 36"
         errorLine1="        android:layout_alignParentRight=&quot;true&quot;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6168,7 +6069,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_alignParentLeft`; already defining `layout_alignParentStart` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_alignParentLeft`; already defining `layout_alignParentStart` with `targetSdkVersion` 36"
         errorLine1="        android:layout_alignParentLeft=&quot;true&quot;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6179,7 +6080,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `paddingLeft`; already defining `paddingStart` with `targetSdkVersion` 35"
+        message="Redundant attribute `paddingLeft`; already defining `paddingStart` with `targetSdkVersion` 36"
         errorLine1="        android:paddingLeft=&quot;56dp&quot;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6190,7 +6091,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `paddingRight`; already defining `paddingEnd` with `targetSdkVersion` 35"
+        message="Redundant attribute `paddingRight`; already defining `paddingEnd` with `targetSdkVersion` 36"
         errorLine1="        android:paddingRight=&quot;16dp&quot;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6201,7 +6102,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_alignParentRight`; already defining `layout_alignParentEnd` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_alignParentRight`; already defining `layout_alignParentEnd` with `targetSdkVersion` 36"
         errorLine1="        android:layout_alignParentRight=&quot;true&quot;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6212,7 +6113,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_toLeftOf`; already defining `layout_toStartOf` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_toLeftOf`; already defining `layout_toStartOf` with `targetSdkVersion` 36"
         errorLine1="        android:layout_toLeftOf=&quot;@id/navigationItemCount&quot;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
@@ -6223,7 +6124,7 @@
 
     <issue
         id="RtlHardcoded"
-        message="Redundant attribute `layout_marginLeft`; already defining `layout_marginStart` with `targetSdkVersion` 35"
+        message="Redundant attribute `layout_marginLeft`; already defining `layout_marginStart` with `targetSdkVersion` 36"
         errorLine1="        android:layout_marginLeft=&quot;44dp&quot;"
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location

@@ -48,8 +48,14 @@ android {
         enabled = true
     }
     lint {
-        abortOnError false
-        disable 'MissingTranslation'
+        // Existing issues are recorded in lint-baseline.xml; anything new fails the
+        // build (see CONTRIBUTING.md, "Fork conventions").
+        baseline = file("lint-baseline.xml")
+        abortOnError true
+        checkDependencies true
+        // translations aren't maintained in this fork; Untranslatable only flags
+        // locale copies of translatable="false" strings
+        disable 'MissingTranslation', 'Untranslatable'
     }
     namespace 'net.eneiluj.nextcloud.phonetrack'
 }

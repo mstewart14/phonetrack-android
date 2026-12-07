@@ -46,6 +46,7 @@ import at.bitfire.cert4android.CustomCertService;
 import at.bitfire.cert4android.ICustomCertService;
 import at.bitfire.cert4android.IOnCertificateDecision;
 
+import net.eneiluj.nextcloud.phonetrack.util.CredentialStore;
 import net.eneiluj.nextcloud.phonetrack.R;
 import net.eneiluj.nextcloud.phonetrack.android.activity.SettingsActivity;
 import net.eneiluj.nextcloud.phonetrack.model.BasicLocation;
@@ -641,7 +642,7 @@ public class SessionServerSyncHelper {
         } else {
             url = preferences.getString(SettingsActivity.SETTINGS_URL, SettingsActivity.DEFAULT_SETTINGS);
             String username = preferences.getString(SettingsActivity.SETTINGS_USERNAME, SettingsActivity.DEFAULT_SETTINGS);
-            password = preferences.getString(SettingsActivity.SETTINGS_PASSWORD, SettingsActivity.DEFAULT_SETTINGS);
+            password = CredentialStore.getPassword(appContext);
             return new PhoneTrackClient(url, username, password, null, appContext);
         }
     }

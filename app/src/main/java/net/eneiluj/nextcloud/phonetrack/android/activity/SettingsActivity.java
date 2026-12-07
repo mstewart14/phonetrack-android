@@ -49,6 +49,7 @@ import android.widget.Toast;
 
 import at.bitfire.cert4android.CustomCertManager;
 import at.bitfire.cert4android.IOnCertificateDecision;
+import net.eneiluj.nextcloud.phonetrack.util.CredentialStore;
 import net.eneiluj.nextcloud.phonetrack.R;
 import net.eneiluj.nextcloud.phonetrack.android.fragment.LoginDialogFragment;
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper;
@@ -171,7 +172,7 @@ public class SettingsActivity extends AppCompatActivity {
         }
         field_url.setText(preferences.getString(SETTINGS_URL, DEFAULT_SETTINGS));
         field_username.setText(preferences.getString(SETTINGS_USERNAME, DEFAULT_SETTINGS));
-        old_password = preferences.getString(SETTINGS_PASSWORD, DEFAULT_SETTINGS);
+        old_password = CredentialStore.getPassword(this);
 
         field_password.setOnEditorActionListener(new TextView.OnEditorActionListener() {
             @Override
@@ -634,7 +635,7 @@ public class SettingsActivity extends AppCompatActivity {
                 SharedPreferences.Editor editor = preferences.edit();
                 editor.putString(SETTINGS_URL, url);
                 editor.putString(SETTINGS_USERNAME, username);
-                editor.putString(SETTINGS_PASSWORD, password);
+                CredentialStore.setPassword(SettingsActivity.this, password);
                 editor.remove(SETTINGS_KEY_ETAG);
                 editor.remove(SETTINGS_KEY_LAST_MODIFIED);
                 editor.apply();

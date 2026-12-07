@@ -14,6 +14,9 @@ public class PhoneTrack extends Application {
     public void onCreate() {
         setAppTheme(getAppTheme(getApplicationContext()));
         super.onCreate();
+        // move a password left in the default preferences out of backups,
+        // even if it's never read again (e.g. when using the Nextcloud Files account)
+        CredentialStore.migrate(getApplicationContext());
         SystemLogger.getDb(getApplicationContext());
     }
 

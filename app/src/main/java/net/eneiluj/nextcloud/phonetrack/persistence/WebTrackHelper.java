@@ -466,16 +466,8 @@ public class WebTrackHelper {
      * @throws IOException Connection error
      */
     public void sendGETPositionToCustom(String urlStr, Map<String, String> params, @Nullable String login, @Nullable String password) throws IOException {
-        String urlWithValues = urlStr.replace("%LAT", params.get(PARAM_LAT))
-                .replace("%LON", params.get(PARAM_LON))
-                .replace("%TIMESTAMP", params.get(PARAM_TIME))
-                .replace("%ALT", params.get(PARAM_ALT))
-                .replace("%ACC", params.get(PARAM_ACCURACY))
-                .replace("%SPD", params.get(PARAM_SPEED))
-                .replace("%DIR", params.get(PARAM_BEARING))
-                .replace("%SAT", params.get(PARAM_SATELLITES))
-                .replace("%BATT", params.get(PARAM_BATTERY))
-                .replace("%UA", params.get(PARAM_USERAGENT));
+        // GET: values go straight into the URL, so URL-encode them
+        String urlWithValues = fillPlaceholders(urlStr, params, true);
 
         URL url = new URL(urlWithValues);
         // TODO do the GET request
@@ -540,16 +532,8 @@ public class WebTrackHelper {
             postJSON(new URL(urlStr), jsonParams, login, password);
         }
         else {
-            String urlWithValues = urlStr.replace("%LAT", params.get(PARAM_LAT))
-                    .replace("%LON", params.get(PARAM_LON))
-                    .replace("%TIMESTAMP", params.get(PARAM_TIME))
-                    .replace("%ALT", params.get(PARAM_ALT))
-                    .replace("%ACC", params.get(PARAM_ACCURACY))
-                    .replace("%SPD", params.get(PARAM_SPEED))
-                    .replace("%DIR", params.get(PARAM_BEARING))
-                    .replace("%SAT", params.get(PARAM_SATELLITES))
-                    .replace("%BATT", params.get(PARAM_BATTERY))
-                    .replace("%UA", params.get(PARAM_USERAGENT));
+            // POST: the query is split into form fields and encoded by postWithParams()
+            String urlWithValues = fillPlaceholders(urlStr, params, false);
 
             String[] urlSplit;
             String[] paramSplit;
@@ -585,6 +569,39 @@ public class WebTrackHelper {
 
     }
 
+    /**
+     * Replace %LAT, %LON, ... in a custom job URL with the position's values.
+     * Longer placeholders first, so that none is a prefix of another one already replaced.
+     */
+    static String fillPlaceholders(String urlStr, Map<String, String> params, boolean urlEncode) {
+        String[][] placeholders = {
+                {"%TIMESTAMP", PARAM_TIME}, {"%BATT", PARAM_BATTERY}, {"%LAT", PARAM_LAT},
+                {"%LON", PARAM_LON}, {"%ALT", PARAM_ALT}, {"%ACC", PARAM_ACCURACY},
+                {"%SPD", PARAM_SPEED}, {"%DIR", PARAM_BEARING}, {"%SAT", PARAM_SATELLITES},
+                {"%UA", PARAM_USERAGENT},
+        };
+        String result = urlStr;
+        for (String[] ph : placeholders) {
+            String value = params.get(ph[1]);
+            if (value == null) {
+                value = "";
+            }
+            if (urlEncode) {
+                value = encodeUrlComponent(value);
+            }
+            result = result.replace(ph[0], value);
+        }
+        return result;
+    }
+
+    static String encodeUrlComponent(String value) {
+        try {
+            return URLEncoder.encode(value, "UTF-8").replace("+", "%20");
+        } catch (Exception e) {
+            return value;
+        }
+    }
+
     public URL getUrlFromPhoneTrackLogjob(DBLogjob lj) throws MalformedURLException {
         String cleanDeviceName = lj.getDeviceName().replaceAll("/", "-");
         String encodedDeviceName = cleanDeviceName;
@@ -602,7 +619,8 @@ public class WebTrackHelper {
     public URL getUrlMultipleFromPhoneTrackLogjob(DBLogjob lj) throws MalformedURLException {
         return new URL(
                 lj.getUrl().replaceAll("/+$", "") +
-                        "/index.php/apps/phonetrack/logPostMultiple/" + lj.getToken() + "/" + lj.getDeviceName().replaceAll("/", "-")
+                        "/index.php/apps/phonetrack/logPostMultiple/" + lj.getToken() + "/"
+                        + encodeUrlComponent(lj.getDeviceName().replaceAll("/", "-"))
         );
     }
 }

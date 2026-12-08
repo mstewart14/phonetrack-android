@@ -245,14 +245,9 @@
   <string name="error_create_session_exists">Relácia už existuje</string>
   <string name="error_no_account_maps">Nebol nastavený žiadny účet, nie je možné odoslať pozíciu do Nextcloud Máp</string>
   <string name="error_token_mismatch">Prosím zopakujte prihlásenie Vášho SSO konta v nastaveniach</string>
-  <string name="e_illegal_redirect">Illegal redirect: %d</string>
-  <string name="e_auth_failure">Authorization failure: %d</string>
-  <string name="e_http_code">HTTP error code: %d</string>
-  <string name="e_server_response">Server response error</string>
   <string name="e_unknown_host">Unknown host: %s</string>
   <string name="e_bad_url">Bad URL: %s</string>
   <string name="e_connect">Connection error: %s</string>
-  <string name="malformed_post_url">Malformed POST URL</string>
   <string name="uploading_failed">Uploading failed:</string>
   <string name="uploading_started">Uploading started</string>
   <string name="error_sync">Zlyhalo načítanie relácie: %1$s</string>

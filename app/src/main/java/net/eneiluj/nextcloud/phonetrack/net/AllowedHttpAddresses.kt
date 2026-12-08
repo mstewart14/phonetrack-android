@@ -12,8 +12,8 @@ import java.net.URL
  * network without TLS. An https:// to http:// redirect is never followed (WebTrackHelper).
  *
  * Android's own cleartext block (network_security_config.xml) is fixed at build time and
- * can't follow a setting, so it stays off and this is checked for every connection in
- * SupportUtil.getHttpURLConnection().
+ * can't follow a setting, so it stays off and this is checked for every connection by the
+ * shared client ([Http]).
  */
 class AllowedHttpAddresses(private val prefs: SharedPreferences) {
 

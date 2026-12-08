@@ -19,18 +19,11 @@ import android.text.method.LinkMovementMethod;
 import android.util.Log;
 import android.widget.TextView;
 
-import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
 import java.net.URL;
 import java.text.DecimalFormat;
 import java.util.Locale;
 
-import javax.net.ssl.HttpsURLConnection;
 
-import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses;
-import net.eneiluj.nextcloud.phonetrack.net.CleartextNotAllowedException;
-import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager;
 import net.eneiluj.nextcloud.phonetrack.R;
 
 /**
@@ -65,38 +58,6 @@ public class SupportUtil {
     public static void setHtml(TextView view, int stringId, Object... formatArgs) {
         view.setText(SupportUtil.fromHtml(view.getResources().getString(stringId, formatArgs)));
         view.setMovementMethod(LinkMovementMethod.getInstance());
-    }
-
-    /**
-     * Create a new {@link HttpURLConnection} for strUrl.
-     * For https, the connection checks certificates with the given trust manager.
-     *
-     * @param trust
-     * @param strUrl
-     * @return HttpURLConnection with custom trust manager
-     * @throws MalformedURLException
-     * @throws IOException
-     */
-    public static HttpURLConnection getHttpURLConnection(PinningTrustManager trust, String strUrl) throws MalformedURLException, IOException {
-        URL url = new URL(strUrl);
-        // HTTPS only, unless the user allowed plain HTTP for this address
-        AllowedHttpAddresses allowedHttp = AllowedHttpAddresses.shared();
-        if (allowedHttp == null) {
-            if (!"https".equalsIgnoreCase(url.getProtocol())) {
-                throw new CleartextNotAllowedException(url.getHost());
-            }
-        } else {
-            allowedHttp.check(url);
-        }
-        HttpURLConnection httpCon = (HttpURLConnection) url.openConnection();
-        if (trust != null && httpCon instanceof HttpsURLConnection) {
-            trust.configure((HttpsURLConnection) httpCon);
-        }
-        return httpCon;
-    }
-
-    public static PinningTrustManager getTrustManager(Context ctx) {
-        return PinningTrustManager.get(ctx);
     }
 
     /**

@@ -7,9 +7,8 @@ import android.util.Log
 import android.view.ContextThemeWrapper
 import androidx.appcompat.app.AlertDialog
 import net.eneiluj.nextcloud.phonetrack.R
-import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
+import okhttp3.Request
 import java.io.IOException
-import java.net.HttpURLConnection
 import java.net.URL
 
 /**
@@ -49,15 +48,14 @@ object ConnectionTest {
         }
         Thread({
             val result: Any? = try {
-                val connection =
-                    if (http) root.openConnection() as HttpURLConnection // allowed by the caller
-                    else SupportUtil.getHttpURLConnection(PinningTrustManager.get(activity), root.toString())
-                connection.connectTimeout = 15_000
-                connection.readTimeout = 15_000
-                connection.instanceFollowRedirects = false
-                connection.responseCode // any answer means the connection (and certificate) works
-                connection.disconnect()
+                val client =
+                    if (http) Http.clientAllowingHttpTo(activity, root.toString()) // allowed by the caller
+                    else Http.client(activity)
+                // any answer means the connection (and certificate) works
+                client.newCall(Request.Builder().url(root.toString()).head().build()).execute().close()
                 null
+            } catch (e: ServerException) {
+                null // it answered (e.g. a redirect elsewhere) over a trusted connection
             } catch (e: IOException) {
                 UntrustedCertificateException.find(e) ?: e
             }

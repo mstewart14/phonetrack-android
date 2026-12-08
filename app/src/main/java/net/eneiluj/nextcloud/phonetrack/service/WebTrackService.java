@@ -86,7 +86,7 @@ public class WebTrackService extends IntentService {
         if (LoggerService.DEBUG) { Log.d(TAG, "[websync start]"); }
 
         if (web == null) {
-            web = new WebTrackHelper(this, PinningTrustManager.get(this));
+            web = new WebTrackHelper(this);
         }
 
         long logjobId = intent.getLongExtra(LogjobsListViewActivity.UPDATED_LOGJOB_ID, 0);

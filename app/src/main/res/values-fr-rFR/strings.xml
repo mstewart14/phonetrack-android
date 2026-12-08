@@ -245,14 +245,9 @@
   <string name="error_create_session_exists">La session existe déjà</string>
   <string name="error_no_account_maps">Aucun compte n\'est configuré, impossible d\'envoyer les positions vers Nextcloud Maps</string>
   <string name="error_token_mismatch">Veuillez ré-authentifier votre compte SSO dans les paramètres</string>
-  <string name="e_illegal_redirect">Illegal redirect: %d</string>
-  <string name="e_auth_failure">Authorization failure: %d</string>
-  <string name="e_http_code">HTTP error code: %d</string>
-  <string name="e_server_response">Server response error</string>
   <string name="e_unknown_host">Unknown host: %s</string>
   <string name="e_bad_url">Bad URL: %s</string>
   <string name="e_connect">Connection error: %s</string>
-  <string name="malformed_post_url">Malformed POST URL</string>
   <string name="uploading_failed">Uploading failed:</string>
   <string name="uploading_started">Uploading started</string>
   <string name="error_sync">Échec de la récupération des sessions : %1$s</string>

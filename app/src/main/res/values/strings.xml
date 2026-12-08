@@ -381,8 +381,6 @@
     <string name="cert_notification_changed">The certificate for %1$s has changed</string>
     <string name="cert_notification_not_valid">The certificate for %1$s isn\'t valid</string>
     <string name="cert_notification_text">Sending is paused. Tap to check the certificate.</string>
-    <string name="cert_check_trusted">The certificate for %1$s is trusted</string>
-    <string name="cert_check_failed">Couldn\'t reach the server: %1$s</string>
     <string name="http_notification_title">Sending to %1$s is paused</string>
     <string name="http_notification_text">Its address uses unencrypted HTTP. Change it to https://, or allow HTTP for that address in the job or account settings.</string>
     <string name="http_allow">Allow unencrypted connection (HTTP)</string>
@@ -396,5 +394,13 @@
     <string name="trusted_certs_remove">Stop trusting</string>
     <string name="trusted_certs_removed">PhoneTrack will ask about %1$s\'s certificate next time</string>
     <string name="trusted_certs_item">%1$s\nSHA-256 %2$s…\nTrusted on %3$s</string>
+    <plurals name="http_paused_banner">
+        <item quantity="one">Sending is paused for %1$s: its address uses unencrypted HTTP. Tap to change it to https:// or allow HTTP.</item>
+        <item quantity="other">Sending is paused for %2$d addresses that use unencrypted HTTP. Tap to fix the first one, %1$s.</item>
+    </plurals>
+    <string name="http_paused_account">your Nextcloud account</string>
+    <string name="test_connection">Test connection</string>
+    <string name="test_connection_ok">Connection to %1$s works</string>
+    <string name="test_connection_failed">Couldn\'t connect to %1$s: %2$s</string>
     <string name="error_certificate_untrusted">the server\'s certificate isn\'t trusted</string>
 </resources>

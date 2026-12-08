@@ -116,6 +116,12 @@
                         android:layout_height="wrap_content"
                         android:text="@string/http_allow"
                         android:visibility="gone" />
+                    <Button
+                        android:id="@+id/editTestConnection"
+                        style="?attr/borderlessButtonStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/test_connection" />
                 </com.google.android.material.textfield.TextInputLayout>
 
             </LinearLayout>

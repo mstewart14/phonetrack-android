@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity;
 
+import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses;
 import android.Manifest;
 import android.animation.AnimatorInflater;
 import android.annotation.SuppressLint;
@@ -172,6 +173,7 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
     AppCompatImageView accountButton;
     MaterialCardView homeToolbar;
     private OnBackPressedCallback closeSearchOnBack;
+    private TextView httpPausedBanner;
     AppBarLayout appBar;
 
 
@@ -224,6 +226,7 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
         drawerLayout = findViewById(R.id.drawerLayout);
         account = findViewById(R.id.account);
         swipeRefreshLayout = findViewById(R.id.swiperefreshlayout);
+        httpPausedBanner = findViewById(R.id.http_paused_banner);
         fabCreatePhoneTrack = findViewById(R.id.fab_create_phonetrack);
         fabCreateCustom = findViewById(R.id.fab_create_custom);
         fabCreateSession = findViewById(R.id.fab_create_session);
@@ -1067,6 +1070,7 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
         refreshLists(false);
     }
     private void refreshLists(final boolean scrollToTop) {
+        updateHttpPausedBanner();
         String subtitle;
         if (navigationSelection.favorite != null && navigationSelection.favorite) {
             subtitle = getString(R.string.app_name) + " - " + getString(R.string.label_enabled);
@@ -1257,18 +1261,58 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
                 mActionMode.finish();
             }
         } else {
-            DBLogjob logjob = (DBLogjob) adapter.getItem(position);
-            Intent intent;
-            if (logjob.getToken().isEmpty() && logjob.getDeviceName().isEmpty() && logjob.getUrl().isEmpty()) {
-                intent = new Intent(getApplicationContext(), EditMapsLogjobActivity.class);
-            } else if (logjob.getToken().isEmpty() && logjob.getDeviceName().isEmpty()) {
-                intent = new Intent(getApplicationContext(), EditCustomLogjobActivity.class);
-            } else {
-                intent = new Intent(getApplicationContext(), EditPhoneTrackLogjobActivity.class);
-            }
-            intent.putExtra(EditLogjobActivity.PARAM_LOGJOB_ID, logjob.getId());
-            startActivity(intent);
+            openLogjob((DBLogjob) adapter.getItem(position));
         }
+    }
+
+    private void openLogjob(DBLogjob logjob) {
+        Intent intent;
+        if (logjob.getToken().isEmpty() && logjob.getDeviceName().isEmpty() && logjob.getUrl().isEmpty()) {
+            intent = new Intent(getApplicationContext(), EditMapsLogjobActivity.class);
+        } else if (logjob.getToken().isEmpty() && logjob.getDeviceName().isEmpty()) {
+            intent = new Intent(getApplicationContext(), EditCustomLogjobActivity.class);
+        } else {
+            intent = new Intent(getApplicationContext(), EditPhoneTrackLogjobActivity.class);
+        }
+        intent.putExtra(EditLogjobActivity.PARAM_LOGJOB_ID, logjob.getId());
+        startActivity(intent);
+    }
+
+    /**
+     * HTTPS only: jobs (and the account) whose address uses plain HTTP that the user hasn't
+     * allowed can't send. Shows a banner above the list; tapping it opens the first one.
+     */
+    private void updateHttpPausedBanner() {
+        if (httpPausedBanner == null) {
+            return;
+        }
+        AllowedHttpAddresses allowed = AllowedHttpAddresses.get(this);
+        final List<DBLogjob> paused = new ArrayList<>();
+        for (DBLogjob lj : db.getLogjobs()) {
+            String url = lj.getUrl();
+            if (AllowedHttpAddresses.isHttp(url) && !allowed.isAllowed(url.trim())) {
+                paused.add(lj);
+            }
+        }
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
+        String accountUrl = prefs.getBoolean(SettingsActivity.SETTINGS_USE_SSO, false)
+                ? null : prefs.getString(SettingsActivity.SETTINGS_URL, null);
+        final boolean accountPaused = AllowedHttpAddresses.isHttp(accountUrl) && !allowed.isAllowed(accountUrl.trim());
+        int count = paused.size() + (accountPaused ? 1 : 0);
+        if (count == 0) {
+            httpPausedBanner.setVisibility(View.GONE);
+            return;
+        }
+        String first = accountPaused ? getString(R.string.http_paused_account) : paused.get(0).getTitle();
+        httpPausedBanner.setText(getResources().getQuantityString(R.plurals.http_paused_banner, count, first, count));
+        httpPausedBanner.setOnClickListener(v -> {
+            if (accountPaused) {
+                startActivity(new Intent(getApplicationContext(), SettingsActivity.class));
+            } else {
+                openLogjob(paused.get(0));
+            }
+        });
+        httpPausedBanner.setVisibility(View.VISIBLE);
     }
 
     @Override

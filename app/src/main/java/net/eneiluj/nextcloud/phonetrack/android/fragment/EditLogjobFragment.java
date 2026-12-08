@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.fragment;
 
+import net.eneiluj.nextcloud.phonetrack.net.ConnectionTest;
 import net.eneiluj.nextcloud.phonetrack.net.HttpOption;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -242,6 +243,9 @@ public abstract class EditLogjobFragment extends Fragment {
         editUrlHint = view.findViewById(R.id.input_layout_url);
         editAllowHttp = view.findViewById(R.id.editAllowHttp);
         HttpOption.bind(editAllowHttp, this::getURL);
+        // checks the server (and asks about its certificate) without sending anything
+        view.findViewById(R.id.editTestConnection).setOnClickListener(v ->
+                ConnectionTest.run(getActivity(), getURL(), editAllowHttp.isChecked(), null));
         editMindistanceHint = view.findViewById(R.id.input_layout_min_distance);
         editMinaccuracyHint = view.findViewById(R.id.input_layout_min_accuracy);
         editMinaccuracyHint = view.findViewById(R.id.input_layout_min_accuracy);

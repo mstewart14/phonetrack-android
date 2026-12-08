@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity;
 
+import net.eneiluj.nextcloud.phonetrack.android.ui.SystemBars;
 import android.annotation.SuppressLint;
 import android.Manifest;
 import android.content.Intent;
@@ -123,6 +124,7 @@ public class SettingsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         View view = LayoutInflater.from(this).inflate(R.layout.activity_settings, null);
         setContentView(view);
+        SystemBars.fit(this);
         Toolbar toolbar = view.findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
@@ -369,6 +371,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void webLogin() {
         setContentView(R.layout.activity_settings_webview);
+        SystemBars.fit(this);
         webView = findViewById(R.id.login_webview);
         webView.setVisibility(View.GONE);
 
@@ -547,6 +550,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         webView.setVisibility(View.INVISIBLE);
         setContentView(R.layout.activity_settings);
+        SystemBars.fit(this);
 
         setupListener();
 

@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity;
 
+import net.eneiluj.nextcloud.phonetrack.android.ui.SystemBars;
 import android.Manifest;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -131,6 +132,7 @@ public class SyslogManagerActivity extends AppCompatActivity {
         prefs = PreferenceManager.getDefaultSharedPreferences(this);
 
         setContentView(R.layout.activity_syslog);
+        SystemBars.fit(this);
 
         toolbar = findViewById(R.id.syslog_toolbar);
         textView = findViewById(R.id.syslog_text);

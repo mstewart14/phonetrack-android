@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity;
 
+import net.eneiluj.nextcloud.phonetrack.android.ui.SystemBars;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
@@ -41,6 +42,7 @@ public class AboutActivity extends AppCompatActivity {
 
         //setContentView(R.layout.activity_about);
         setContentView(view);
+        SystemBars.fit(this);
         Toolbar toolbar = view.findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         mViewPager = findViewById(R.id.pager);

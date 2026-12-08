@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity;
 
+import net.eneiluj.nextcloud.phonetrack.android.ui.SystemBars;
 import android.Manifest;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -42,12 +43,13 @@ public class PreferencesActivity extends AppCompatActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                NavUtils.navigateUpFromSameTask(PreferencesActivity.this);
+                goBack();
             }
         });
         setResult(RESULT_CANCELED);
         View view = LayoutInflater.from(this).inflate(R.layout.activity_preferences, null);
         setContentView(view);
+        SystemBars.fit(this);
         Toolbar toolbar = view.findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
@@ -56,6 +58,20 @@ public class PreferencesActivity extends AppCompatActivity {
                 .commit();
     }
 
+
+    /** Back (and the arrow): from a sub-screen to the main list, otherwise out of the settings. */
+    private void goBack() {
+        PreferencesFragment frag = (PreferencesFragment) getSupportFragmentManager().findFragmentByTag("preftag");
+        if (frag == null || !frag.backToMainScreen()) {
+            NavUtils.navigateUpFromSameTask(this);
+        }
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        goBack();
+        return true;
+    }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults) {

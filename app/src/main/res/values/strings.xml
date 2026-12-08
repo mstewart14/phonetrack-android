@@ -385,5 +385,12 @@
     <string name="cert_details">Subject: %1$s\nIssued by: %2$s\nValid from %3$s to %4$s\n\nSHA-256 fingerprint:\n%5$s</string>
     <string name="cert_previous">Previously trusted fingerprint:\n%1$s</string>
     <string name="cert_trust">Trust</string>
+    <string name="cert_channel">Server certificates</string>
+    <string name="cert_notification_unknown">Unknown certificate from %1$s</string>
+    <string name="cert_notification_changed">The certificate for %1$s has changed</string>
+    <string name="cert_notification_not_valid">The certificate for %1$s isn\'t valid</string>
+    <string name="cert_notification_text">Sending is paused. Tap to check the certificate.</string>
+    <string name="cert_check_trusted">The certificate for %1$s is trusted</string>
+    <string name="cert_check_failed">Couldn\'t reach the server: %1$s</string>
     <string name="error_certificate_untrusted">the server\'s certificate isn\'t trusted</string>
 </resources>

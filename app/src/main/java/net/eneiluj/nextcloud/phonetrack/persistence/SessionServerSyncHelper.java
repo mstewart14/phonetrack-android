@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import net.eneiluj.nextcloud.phonetrack.net.CertificateProblems;
 import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager;
 
 import net.eneiluj.nextcloud.phonetrack.util.CredentialStore;
@@ -204,6 +205,13 @@ public class SessionServerSyncHelper {
 
     public PinningTrustManager getTrustManager() {
         return customCertManager;
+    }
+
+    /** Notifies if a sync request failed because of the server's certificate. */
+    private void reportCertificateProblem(IOException e) {
+        String url = PreferenceManager.getDefaultSharedPreferences(appContext)
+                .getString(SettingsActivity.SETTINGS_URL, null);
+        CertificateProblems.report(appContext, e, url);
     }
 
     /**
@@ -408,6 +416,7 @@ public class SessionServerSyncHelper {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 Log.e(TAG, "Exception", e);
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;
@@ -545,6 +554,7 @@ public class SessionServerSyncHelper {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 Log.e(TAG, "Exception", e);
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;
@@ -690,6 +700,7 @@ public class SessionServerSyncHelper {
                             + "/index.php/apps/phonetrack/publicSessionWatch/" + sharetoken;
                 }
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 if (LoggerService.DEBUG) {
                     Log.e(TAG, "Exception", e);
                 }
@@ -774,6 +785,7 @@ public class SessionServerSyncHelper {
                     Log.i(TAG, "HERE ARE THE positions and colors "+locations.keySet().size());
                 }
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 if (LoggerService.DEBUG) {
                     Log.e(TAG, "Exception", e);
                 }
@@ -855,6 +867,7 @@ public class SessionServerSyncHelper {
                     Log.i(TAG, "HERE IS THE ID "+sessionId);
                 }
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 if (LoggerService.DEBUG) {
                     Log.e(TAG, "Exception", e);
                 }
@@ -946,6 +959,7 @@ public class SessionServerSyncHelper {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 Log.e(TAG, "Exception", e);
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;

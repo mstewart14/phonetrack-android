@@ -68,6 +68,12 @@
         </activity>
 
         <activity
+            android:name="net.eneiluj.nextcloud.phonetrack.net.CertificateCheckActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/AppTheme.Translucent" />
+        <activity
             android:name="net.eneiluj.nextcloud.phonetrack.android.activity.SettingsActivity"
             android:label="@string/settings_server_settings"
             android:parentActivityName="net.eneiluj.nextcloud.phonetrack.android.activity.PreferencesActivity"

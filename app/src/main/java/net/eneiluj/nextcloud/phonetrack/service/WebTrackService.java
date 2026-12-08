@@ -44,6 +44,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import net.eneiluj.nextcloud.phonetrack.net.CertificateProblems;
 import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager;
 
 /**
@@ -264,6 +265,8 @@ public class WebTrackService extends IntentService {
                     }
                 }
             } catch (IOException e) {
+                // an untrusted certificate: tell the user (sending stays paused for this job)
+                CertificateProblems.report(this, e, logjob.getUrl());
                 // handle web errors
                 if (LoggerService.DEBUG) {
                     Log.d(TAG, "[websync io exception: " + e + "]");

@@ -1,4 +1,5 @@
 apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.plugin.serialization'
 
 android {
     compileSdk = 37
@@ -72,10 +73,15 @@ dependencies {
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.2.0"
     implementation "androidx.cardview:cardview:1.0.0"
     implementation fileTree(include: ['*.jar'], dir: 'libs')
+    // server connections (already used by the Nextcloud sign-in library) and typed replies
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0'
     testImplementation 'junit:junit:4.13.2'
     // real TLS connections in the certificate tests: test server and test certificates
     testImplementation 'com.squareup.okhttp3:mockwebserver3:5.5.1'
     testImplementation 'com.squareup.okhttp3:okhttp-tls:5.5.1'
+    // android.jar's org.json is only a stub in JVM tests
+    testImplementation 'org.json:json:20260814'
     androidTestImplementation 'junit:junit:4.13.2'
     implementation 'org.osmdroid:osmdroid-android:6.1.20'
     implementation 'org.osmdroid:osmdroid-mapsforge:6.1.20'

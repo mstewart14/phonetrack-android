@@ -10,19 +10,6 @@ updates:
         patterns: ["androidx.*", "com.google.android.material:*"]
       build-tools:
         patterns: ["com.android.tools*", "org.jetbrains.kotlin*"]
-    ignore:
-      # Lint in AGP 8.x bundles Kotlin 2.2 and can't read newer Kotlin metadata;
-      # raise it together with the move to AGP 9.
-      - dependency-name: "org.jetbrains.kotlin*"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
-      - dependency-name: "com.android.tools.build:gradle"
-        update-types: ["version-update:semver-major"]
-      # the Gradle wrapper follows AGP: Gradle 9 needs AGP 9
-      - dependency-name: "gradle-wrapper"
-        update-types: ["version-update:semver-major"]
-      # SSO 1.1.0 breaks with gson newer than 2.11 (see app/build.gradle);
-      # raise it together with the SSO library update.
-      - dependency-name: "com.google.code.gson:gson"
 
   - package-ecosystem: github-actions
     directory: "/"

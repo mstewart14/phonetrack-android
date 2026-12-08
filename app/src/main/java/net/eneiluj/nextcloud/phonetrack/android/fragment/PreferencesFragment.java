@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.fragment;
 
+import androidx.annotation.NonNull;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
@@ -40,9 +41,8 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.Toast;
 
-import com.kizitonwose.colorpreferencecompat.ColorPreferenceCompat;
-import com.larswerkman.lobsterpicker.LobsterPicker;
-import com.larswerkman.lobsterpicker.sliders.LobsterShadeSlider;
+import net.eneiluj.nextcloud.phonetrack.android.ui.ColorPickerDialog;
+import net.eneiluj.nextcloud.phonetrack.android.ui.ColorPreference;
 
 import net.eneiluj.nextcloud.phonetrack.net.TrustedCertificatesScreen;
 import net.eneiluj.nextcloud.phonetrack.R;
@@ -67,7 +67,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-public class PreferencesFragment extends PreferenceFragmentCompat implements PreferenceFragmentCompat.OnPreferenceStartScreenCallback{
+public class PreferencesFragment extends PreferenceFragmentCompat {
 
     public final static String UPDATED_PROVIDERS = "net.eneiluj.nextcloud.phonetrack.UPDATED_PROVIDERS";
     public final static String UPDATED_PROVIDERS_VALUE = "net.eneiluj.nextcloud.phonetrack.UPDATED_PROVIDERS_VALUE";
@@ -80,18 +80,37 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
     private List<String> providersList;
     private ActionBar toolbar;
 
-    @Override
-    public Fragment getCallbackFragment() {
-        return this;
-    }
+    /** The main list, kept while a sub-screen is shown. */
+    @Nullable
+    private PreferenceScreen mainScreen;
 
+    /** Sub-screens (such as Manage certificates) open in place; Back returns to the main list. */
     @Override
-    public boolean onPreferenceStartScreen(PreferenceFragmentCompat caller, PreferenceScreen pref) {
+    public void onNavigateToScreen(@NonNull PreferenceScreen pref) {
         if (getString(R.string.pref_key_certs).equals(pref.getKey())) {
             TrustedCertificatesScreen.fill(pref); // may have changed since the settings opened
         }
-        caller.setPreferenceScreen(pref);
+        if (mainScreen == null) {
+            mainScreen = getPreferenceScreen();
+        }
+        setPreferenceScreen(pref);
+        setTitle(pref.getTitle());
+    }
+
+    /** Returns from a sub-screen to the main list; false if already there. */
+    public boolean backToMainScreen() {
+        if (mainScreen == null || getPreferenceScreen() == mainScreen) {
+            return false;
+        }
+        setPreferenceScreen(mainScreen);
+        setTitle(getString(R.string.action_settings));
         return true;
+    }
+
+    private void setTitle(@Nullable CharSequence title) {
+        if (getActivity() instanceof AppCompatActivity && ((AppCompatActivity) getActivity()).getSupportActionBar() != null) {
+            ((AppCompatActivity) getActivity()).getSupportActionBar().setTitle(title);
+        }
     }
 
     @Override
@@ -417,33 +436,13 @@ public class PreferencesFragment extends PreferenceFragmentCompat implements Pre
     }
 
     private void showColorDialog(final Preference preference) {
-        LayoutInflater inflater = getActivity().getLayoutInflater();
-        View colorView = inflater.inflate(R.layout.dialog_color, null);
-
-        int color = PreferenceManager.getDefaultSharedPreferences(getActivity())
-                .getInt(getString(R.string.pref_key_color), Color.BLUE);
-        final LobsterPicker lobsterPicker = colorView.findViewById(R.id.lobsterPicker);
-        LobsterShadeSlider shadeSlider = colorView.findViewById(R.id.shadeSlider);
-
-        lobsterPicker.addDecorator(shadeSlider);
-        lobsterPicker.setColorHistoryEnabled(true);
-        lobsterPicker.setHistory(color);
-        lobsterPicker.setColor(color);
-
-        new AlertDialog.Builder(getActivity())
-                .setView(colorView)
-                .setTitle(getString(R.string.settings_colorpicker_title))
-                .setPositiveButton(getString(R.string.simple_ok), new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialogInterface, int i) {
-                        ((ColorPreferenceCompat) preference).setValue(lobsterPicker.getColor());
-                        if (getActivity() != null) {
-                            getActivity().recreate();
-                        }
-                    }
-                })
-                .setNegativeButton(getString(R.string.simple_cancel), null)
-                .show();
+        ColorPreference colorPref = (ColorPreference) preference;
+        ColorPickerDialog.show(getActivity(), colorPref.getValue(), color -> {
+            colorPref.setValue(color);
+            if (getActivity() != null) {
+                getActivity().recreate();
+            }
+        });
     }
     public void disableSms() {
         final CheckBoxPreference smsPref = (CheckBoxPreference) findPreference(getString(R.string.pref_key_sms));

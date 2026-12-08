@@ -1,21 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- the colour picker (android/ui/ColorPickerDialog): swatches, then any #RRGGBB -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:layout_height="match_parent"
-    android:gravity="center_horizontal">
+    android:paddingStart="20dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="20dp">
 
-    <com.larswerkman.lobsterpicker.LobsterPicker
-        android:layout_marginTop="10dp"
-        android:id="@+id/lobsterPicker"
+    <GridLayout
+        android:id="@+id/color_grid"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:columnCount="4" />
 
-    <com.larswerkman.lobsterpicker.sliders.LobsterShadeSlider
-        android:layout_marginTop="5dp"
-        android:layout_marginBottom="5dp"
-        android:id="@+id/shadeSlider"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/color_hex_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="@string/color_hex_hint">
 
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/color_hex"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:digits="#0123456789abcdefABCDEF"
+            android:inputType="textNoSuggestions|textCapCharacters"
+            android:maxLength="7"
+            android:singleLine="true" />
+    </com.google.android.material.textfield.TextInputLayout>
 </LinearLayout>

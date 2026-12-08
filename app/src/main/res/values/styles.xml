@@ -15,6 +15,14 @@
 
     <style name="AppTheme" parent="BaseTheme" />
 
+    <!-- CertificateCheckActivity: only its dialog is visible -->
+    <style name="AppTheme.Translucent" parent="BaseTheme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
     <style name="appBarLayoutStyle" parent="@style/Widget.Design.AppBarLayout">
         <item name="android:paddingStart">@dimen/spacer_activity_sides</item>
         <item name="android:paddingEnd">@dimen/spacer_activity_sides</item>

@@ -64,6 +64,13 @@
         android:textColor="@color/fg_contrast"
         android:visibility="gone" />
 
+    <CheckBox
+        android:id="@+id/settings_allow_http"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/http_allow"
+        android:visibility="gone" />
+
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/settings_username_wrapper"
         android:layout_width="match_parent"

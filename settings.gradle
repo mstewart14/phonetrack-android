@@ -1,1 +1,1 @@
-include ':app', ':cert4android'
+include ':app'

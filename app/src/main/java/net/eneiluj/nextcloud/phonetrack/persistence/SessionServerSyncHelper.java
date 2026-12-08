@@ -1,10 +1,8 @@
 package net.eneiluj.nextcloud.phonetrack.persistence;
 
 import android.annotation.TargetApi;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.ConnectivityManager;
@@ -12,15 +10,14 @@ import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.net.NetworkRequest;
+import android.os.Handler;
 import android.os.Looper;
 import android.os.AsyncTask;
 import android.os.Build;
-import android.os.IBinder;
 
 import androidx.annotation.NonNull;
 import androidx.preference.PreferenceManager;
 
-import android.os.RemoteException;
 import android.util.Log;
 
 import com.google.gson.GsonBuilder;
@@ -41,10 +38,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import at.bitfire.cert4android.CustomCertManager;
-import at.bitfire.cert4android.CustomCertService;
-import at.bitfire.cert4android.ICustomCertService;
-import at.bitfire.cert4android.IOnCertificateDecision;
+import net.eneiluj.nextcloud.phonetrack.net.CertificateProblems;
+import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager;
 
 import net.eneiluj.nextcloud.phonetrack.util.CredentialStore;
 import net.eneiluj.nextcloud.phonetrack.R;
@@ -93,32 +88,11 @@ public class SessionServerSyncHelper {
     private final PhoneTrackSQLiteOpenHelper dbHelper;
     private final Context appContext;
 
-    private CustomCertManager customCertManager;
-    private ICustomCertService iCustomCertService;
+    private final PinningTrustManager customCertManager;
 
     // Track network connection changes using a BroadcastReceiver
     private boolean networkConnected = false;
 
-    private boolean cert4androidReady = false;
-    private final ServiceConnection certService = new ServiceConnection() {
-        @Override
-        public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-            iCustomCertService = ICustomCertService.Stub.asInterface(iBinder);
-            cert4androidReady = true;
-            if (isSyncPossible()) {
-                scheduleSync(false);
-                Intent intent2 = new Intent(BROADCAST_NETWORK_AVAILABLE);
-                intent2.setPackage(appContext.getPackageName());
-                appContext.sendBroadcast(intent2);
-            }
-        }
-
-        @Override
-        public void onServiceDisconnected(ComponentName componentName) {
-            cert4androidReady = false;
-            iCustomCertService = null;
-        }
-    };
 
     // current state of the synchronization
     private boolean syncActive = false;
@@ -133,28 +107,26 @@ public class SessionServerSyncHelper {
     private SessionServerSyncHelper(PhoneTrackSQLiteOpenHelper db) {
         this.dbHelper = db;
         this.appContext = db.getContext().getApplicationContext();
-        new Thread() {
-            @Override
-            public void run() {
-                getCustomCertManager();
-            }
-        }.start();
+        this.customCertManager = PinningTrustManager.get(appContext);
 
         // track network connectivity changes
         connectionMonitor = new ConnectionStateMonitor();
         connectionMonitor.enable(appContext);
         updateNetworkStatus();
-        // bind to certifciate service to block sync attempts if service is not ready
-        appContext.bindService(new Intent(appContext, CustomCertService.class), certService, Context.BIND_AUTO_CREATE);
+        // first sync once the app has started (this used to wait for cert4android's service)
+        new Handler(Looper.getMainLooper()).post(() -> {
+            if (isSyncPossible()) {
+                scheduleSync(false);
+                Intent intent2 = new Intent(BROADCAST_NETWORK_AVAILABLE);
+                intent2.setPackage(appContext.getPackageName());
+                appContext.sendBroadcast(intent2);
+            }
+        });
     }
 
     @Override
     protected void finalize() throws Throwable {
         connectionMonitor.disable(appContext);
-        appContext.unbindService(certService);
-        if (customCertManager != null) {
-            customCertManager.close();
-        }
         super.finalize();
     }
 
@@ -228,24 +200,18 @@ public class SessionServerSyncHelper {
      */
     public boolean isSyncPossible() {
         updateNetworkStatus();
-        //Log.d(TAG, networkConnected+ " " +isConfigured(appContext) +" "+ cert4androidReady);
-        return networkConnected && isConfigured(appContext) && cert4androidReady;
+        return networkConnected && isConfigured(appContext);
     }
 
-    /**
-     * Created once, on first use. The constructor binds to CustomCertService and can't run
-     * on the main thread: there this returns null until the background creation has finished.
-     */
-    public synchronized CustomCertManager getCustomCertManager() {
-        if (customCertManager == null && Looper.myLooper() != Looper.getMainLooper()) {
-            customCertManager = SupportUtil.getCertManager(appContext);
-        }
+    public PinningTrustManager getTrustManager() {
         return customCertManager;
     }
 
-    public void checkCertificate(byte[] cert, String host, IOnCertificateDecision callback) throws RemoteException {
-        // foreground=true: show the trust screen straight away, the user is waiting on the login page
-        iCustomCertService.checkTrusted(cert, host, true, true, callback);
+    /** Notifies if a sync request failed because of the server's certificate. */
+    private void reportCertificateProblem(IOException e) {
+        String url = PreferenceManager.getDefaultSharedPreferences(appContext)
+                .getString(SettingsActivity.SETTINGS_URL, null);
+        CertificateProblems.report(appContext, e, url);
     }
 
     /**
@@ -281,7 +247,7 @@ public class SessionServerSyncHelper {
      */
     public void scheduleSync(boolean onlyLocalChanges) {
         Log.d(TAG, "Sync requested (" + (onlyLocalChanges ? "onlyLocalChanges" : "full") + "; " + (syncActive ? "sync active" : "sync NOT active") + ") ...");
-        Log.d(TAG, "(network:" + networkConnected + "; conf:" + isConfigured(appContext) + "; cert4android:" + cert4androidReady + ")");
+        Log.d(TAG, "(network:" + networkConnected + "; conf:" + isConfigured(appContext) + ")");
         if (isSyncPossible() && (!syncActive || onlyLocalChanges)) {
             Log.d(TAG, "... starting now");
             SyncTask syncTask = new SyncTask(onlyLocalChanges);
@@ -450,6 +416,7 @@ public class SessionServerSyncHelper {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 Log.e(TAG, "Exception", e);
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;
@@ -587,6 +554,7 @@ public class SessionServerSyncHelper {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 Log.e(TAG, "Exception", e);
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;
@@ -732,6 +700,7 @@ public class SessionServerSyncHelper {
                             + "/index.php/apps/phonetrack/publicSessionWatch/" + sharetoken;
                 }
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 if (LoggerService.DEBUG) {
                     Log.e(TAG, "Exception", e);
                 }
@@ -816,6 +785,7 @@ public class SessionServerSyncHelper {
                     Log.i(TAG, "HERE ARE THE positions and colors "+locations.keySet().size());
                 }
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 if (LoggerService.DEBUG) {
                     Log.e(TAG, "Exception", e);
                 }
@@ -897,6 +867,7 @@ public class SessionServerSyncHelper {
                     Log.i(TAG, "HERE IS THE ID "+sessionId);
                 }
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 if (LoggerService.DEBUG) {
                     Log.e(TAG, "Exception", e);
                 }
@@ -988,6 +959,7 @@ public class SessionServerSyncHelper {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {
+                reportCertificateProblem(e);
                 Log.e(TAG, "Exception", e);
                 exceptions.add(e);
                 status = LoginStatus.CONNECTION_FAILED;

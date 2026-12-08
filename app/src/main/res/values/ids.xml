@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- view tag key: HttpOption keeps its checkbox listener here -->
+    <item name="tag_http_option" type="id" />
+</resources>

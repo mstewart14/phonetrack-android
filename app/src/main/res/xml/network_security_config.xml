@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
+    <!-- Cleartext stays permitted here because plain HTTP can be allowed per address
+         at runtime, which this file can't express. HTTPS is enforced in code for every
+         connection: SupportUtil.getHttpURLConnection() and net/AllowedHttpAddresses. -->
     <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />

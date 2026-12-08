@@ -197,12 +197,6 @@
     <string name="settings_color_summary">Color for action bars, map buttons etc...</string>
     <string name="settings_colorpicker_title">Choose color</string>
     <string name="settings_cert_category">Manage certificates</string>
-    <string name="settings_cert_trust_system">Trust system certificates</string>
-    <string name="settings_cert_trust_system_on">System and user-added CAs will be trusted (recommended)</string>
-    <string name="settings_cert_trust_system_off">System and user-added CAs won\'t be trusted</string>
-    <string name="settings_cert_reset">Reset (un)trusted certificates</string>
-    <string name="settings_cert_reset_summary">Resets trust of all custom certificates</string>
-    <string name="settings_cert_reset_toast">All custom certificates have been cleared</string>
     <string name="settings_network_category">Network</string>
     <string name="settings_logging_category">Logging</string>
     <string name="settings_sms_category">Sms</string>
@@ -270,8 +264,6 @@
     <string name="uploading_started" translatable="false">Uploading started</string>
 
     <!-- Certificates -->
-    <string name="certificate_notification_connection_security">PhoneTrack - Connection security</string>
-    <string name="trust_certificate_unknown_certificate_found">PhoneTrack has encountered an unknown certificate. Do you want to trust it?</string>
 
     <!-- Network -->
 
@@ -336,8 +328,6 @@
 
     <!-- Key / Values for preferences -->
     <string name="pref_key_certs" translatable="false">certificates</string>
-    <string name="pref_key_trust_system_certs" translatable="false">trustSystemCerts</string>
-    <string name="pref_key_reset_trust" translatable="false">resetTrust</string>
     <string name="pref_key_theme" translatable="false">darkTheme</string>
     <string name="pref_key_color" translatable="false">appColor</string>
     <string name="pref_key_sms" translatable="false">listenSMS</string>
@@ -374,4 +364,49 @@
         <item quantity="one">%d selected</item>
         <item quantity="other">%d selected</item>
     </plurals>
+
+    <!-- server certificates (net/CertificateDialog) -->
+    <string name="cert_title_unknown">Unknown certificate</string>
+    <string name="cert_title_changed">Certificate has changed</string>
+    <string name="cert_title_not_valid">Certificate not valid</string>
+    <string name="cert_intro_unknown">%1$s presented a certificate that isn\'t signed by an authority Android trusts. This is normal for a self-signed server. Only trust it if the fingerprint matches your server\'s.</string>
+    <string name="cert_intro_changed">%1$s presented a different certificate from the one you trusted before. This happens when a self-signed certificate is renewed, but it can also mean someone is intercepting the connection. Only trust it if the new fingerprint matches your server\'s.</string>
+    <string name="cert_intro_not_valid">%1$s presented a certificate that has expired or isn\'t valid yet. PhoneTrack doesn\'t accept it. Renew the certificate on the server, or check the phone\'s date and time.</string>
+    <string name="cert_details">Subject: %1$s\nIssued by: %2$s\nValid from %3$s to %4$s\n\nSHA-256 fingerprint:\n%5$s</string>
+    <string name="cert_previous">Previously trusted fingerprint:\n%1$s</string>
+    <string name="cert_trust">Trust</string>
+    <string name="cert_channel">Server certificates</string>
+    <string name="cert_notification_unknown">Unknown certificate from %1$s</string>
+    <string name="cert_notification_changed">The certificate for %1$s has changed</string>
+    <string name="cert_notification_not_valid">The certificate for %1$s isn\'t valid</string>
+    <string name="cert_notification_text">Sending is paused. Tap to check the certificate.</string>
+    <string name="http_notification_title">Sending to %1$s is paused</string>
+    <string name="http_notification_text">Its address uses unencrypted HTTP. Change it to https://, or allow HTTP for that address in the job or account settings.</string>
+    <string name="http_allow">Allow unencrypted connection (HTTP)</string>
+    <string name="http_allow_warning_title">Allow unencrypted HTTP?</string>
+    <string name="http_allow_warning">Without HTTPS, anyone on the same network or along the way can read your password and every position PhoneTrack sends, and can change what\'s sent.\n\nOnly allow this for a server you control on a network you trust. It applies to %1$s only.</string>
+    <string name="http_allow_confirm">Allow HTTP</string>
+    <string name="http_not_allowed">This address uses unencrypted HTTP. Use https://, or tick \"Allow unencrypted connection (HTTP)\".</string>
+    <string name="trusted_certs_empty">You haven\'t trusted any certificates. PhoneTrack asks when a server\'s certificate isn\'t trusted by Android.</string>
+    <string name="trusted_certs_remove">Stop trusting</string>
+    <string name="trusted_certs_removed">PhoneTrack will ask about %1$s\'s certificate next time</string>
+    <string name="trusted_certs_section">Trusted certificates</string>
+    <string name="http_allowed_section">Allowed unencrypted (HTTP) addresses</string>
+    <string name="http_allowed_empty">No addresses are allowed to use unencrypted HTTP.</string>
+    <string name="http_allowed_row">Positions and passwords sent to this address can be read on the network</string>
+    <string name="http_allowed_details">PhoneTrack sends to %1$s without encryption. Anyone on the network between your phone and the server can read or change what is sent, including positions and passwords.\n\nIf you stop allowing it, logging jobs using this address pause until you switch them to https:// or allow HTTP again in the job.</string>
+    <string name="http_allowed_remove">Stop allowing</string>
+    <string name="http_allowed_removed">Unencrypted HTTP to %1$s is no longer allowed</string>
+    <string name="trusted_certs_row">SHA-256 %1$s…, trusted %2$s</string>
+    <string name="trusted_certs_close">Close</string>
+    <string name="test_connection_title">Test connection</string>
+    <plurals name="http_paused_banner">
+        <item quantity="one">Sending is paused for %1$s: its address uses unencrypted HTTP. Tap to change it to https:// or allow HTTP.</item>
+        <item quantity="other">Sending is paused for %2$d addresses that use unencrypted HTTP. Tap to fix the first one, %1$s.</item>
+    </plurals>
+    <string name="http_paused_account">your Nextcloud account</string>
+    <string name="test_connection">Test connection</string>
+    <string name="test_connection_ok">Connection to %1$s works</string>
+    <string name="test_connection_failed">Couldn\'t connect to %1$s: %2$s</string>
+    <string name="error_certificate_untrusted">the server\'s certificate isn\'t trusted</string>
 </resources>

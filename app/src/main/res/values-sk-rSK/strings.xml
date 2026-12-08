@@ -193,12 +193,6 @@
   <string name="settings_color_summary">Farba pre lištu akcií, tlačidlá v mape atď...</string>
   <string name="settings_colorpicker_title">Vybrať farbu</string>
   <string name="settings_cert_category">Správa certifikátov</string>
-  <string name="settings_cert_trust_system">Dôverovať systémovým certifikátom</string>
-  <string name="settings_cert_trust_system_on">Systémové a užívateľom pridané CA budú dôveryhodné (odporúčané)</string>
-  <string name="settings_cert_trust_system_off">Systémové a užívateľom pridané CA nebudú dôveryhodné</string>
-  <string name="settings_cert_reset">Vynulovať (ne)dôveryhodné certifikáty</string>
-  <string name="settings_cert_reset_summary">Vymaže dôveru všetkých vlastných certifikátov</string>
-  <string name="settings_cert_reset_toast">Všetky vlastné certifikáty boli vymazané</string>
   <string name="settings_network_category">Sieť</string>
   <string name="settings_logging_category">Zaznamenávanie</string>
   <string name="settings_sms_category">SMS</string>
@@ -261,8 +255,6 @@
   <string name="malformed_post_url">Malformed POST URL</string>
   <string name="uploading_failed">Uploading failed:</string>
   <string name="uploading_started">Uploading started</string>
-  <string name="certificate_notification_connection_security">PhoneTrack - Bezpečnosť pripojenia</string>
-  <string name="trust_certificate_unknown_certificate_found">PhoneTrack načítal neznámy certifikát. Chcete mu dôverovať?</string>
   <string name="error_sync">Zlyhalo načítanie relácie: %1$s</string>
   <string name="error_invalid_login">Neplatný login: %1$s</string>
   <string name="error_json">je aplikácia PhoneTrack aktivovaná na serveri?</string>
@@ -312,8 +304,6 @@
   <string name="about_license_tab_title">Licencia</string>
   <string name="shortcut_create_long">Vytvoriť novú úlohu pre záznam</string>
   <string name="pref_key_certs">certificates</string>
-  <string name="pref_key_trust_system_certs">trustSystemCerts</string>
-  <string name="pref_key_reset_trust">resetTrust</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>

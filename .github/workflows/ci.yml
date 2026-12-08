@@ -53,7 +53,7 @@ jobs:
       - name: Resolve dependencies into lockfiles
         run: >
           ./gradlew --console=plain --init-script ci/dependency-locks.gradle
-          :app:dependencies :cert4android:dependencies --write-locks
+          :app:dependencies --write-locks
 
       - name: Check for known vulnerabilities (osv-scanner)
         run: >

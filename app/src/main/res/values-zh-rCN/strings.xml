@@ -193,12 +193,6 @@
   <string name="settings_color_summary">动作栏、地图按钮等的颜色</string>
   <string name="settings_colorpicker_title">选择颜色</string>
   <string name="settings_cert_category">管理证书</string>
-  <string name="settings_cert_trust_system">信任系统证书</string>
-  <string name="settings_cert_trust_system_on">系统及用户添加的证书颁发机构将被信任（推荐）</string>
-  <string name="settings_cert_trust_system_off">系统及用户添加的证书颁发机构将不被信任</string>
-  <string name="settings_cert_reset">重置（非）受信证书</string>
-  <string name="settings_cert_reset_summary">重置对所有自定义证书的信任</string>
-  <string name="settings_cert_reset_toast">已清除所有自定义证书</string>
   <string name="settings_network_category">网络</string>
   <string name="settings_logging_category">Logging</string>
   <string name="settings_sms_category">Sms</string>
@@ -261,8 +255,6 @@
   <string name="malformed_post_url">Malformed POST URL</string>
   <string name="uploading_failed">Uploading failed:</string>
   <string name="uploading_started">Uploading started</string>
-  <string name="certificate_notification_connection_security">连接安全性</string>
-  <string name="trust_certificate_unknown_certificate_found">cert4android 遇到了未知证书。你是否要信任该证书？</string>
   <string name="error_sync">Session retrieval failed: %1$s</string>
   <string name="error_invalid_login">Invalid login: %1$s</string>
   <string name="error_json">is the PhoneTrack app activated on the server?</string>
@@ -312,8 +304,6 @@
   <string name="about_license_tab_title">许可协议</string>
   <string name="shortcut_create_long">创建一个新的日志作业</string>
   <string name="pref_key_certs">certificates</string>
-  <string name="pref_key_trust_system_certs">trustSystemCerts</string>
-  <string name="pref_key_reset_trust">resetTrust</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>

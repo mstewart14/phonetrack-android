@@ -100,6 +100,17 @@
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- shown when sending is paused because an address uses plain HTTP (net/HttpOption) -->
+            <TextView
+                android:id="@+id/http_paused_banner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/bg_attention"
+                android:foreground="?attr/selectableItemBackground"
+                android:padding="12dp"
+                android:textColor="@color/fg_contrast"
+                android:visibility="gone" />
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:tools="http://schemas.android.com/tools"

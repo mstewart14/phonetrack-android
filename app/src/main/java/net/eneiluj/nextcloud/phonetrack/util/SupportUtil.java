@@ -23,16 +23,14 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.security.KeyManagementException;
-import java.security.NoSuchAlgorithmException;
 import java.text.DecimalFormat;
 import java.util.Locale;
 
 import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.TrustManager;
 
-import at.bitfire.cert4android.CustomCertManager;
+import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses;
+import net.eneiluj.nextcloud.phonetrack.net.CleartextNotAllowedException;
+import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager;
 import net.eneiluj.nextcloud.phonetrack.R;
 
 /**
@@ -71,40 +69,34 @@ public class SupportUtil {
 
     /**
      * Create a new {@link HttpURLConnection} for strUrl.
-     * If protocol equals https, then install CustomCertManager in {@link SSLContext}.
+     * For https, the connection checks certificates with the given trust manager.
      *
-     * @param ccm
+     * @param trust
      * @param strUrl
      * @return HttpURLConnection with custom trust manager
      * @throws MalformedURLException
      * @throws IOException
      */
-    public static HttpURLConnection getHttpURLConnection(CustomCertManager ccm, String strUrl) throws MalformedURLException, IOException {
+    public static HttpURLConnection getHttpURLConnection(PinningTrustManager trust, String strUrl) throws MalformedURLException, IOException {
         URL url = new URL(strUrl);
-        HttpURLConnection httpCon = (HttpURLConnection) url.openConnection();
-        if (ccm != null && url.getProtocol().equals("https")) {
-            HttpsURLConnection httpsCon = (HttpsURLConnection) httpCon;
-            httpsCon.setHostnameVerifier(ccm.hostnameVerifier(httpsCon.getHostnameVerifier()));
-            try {
-                SSLContext sslContext = SSLContext.getInstance("TLS");
-                sslContext.init(null, new TrustManager[]{ccm}, null);
-                httpsCon.setSSLSocketFactory(sslContext.getSocketFactory());
-            } catch (NoSuchAlgorithmException e) {
-                Log.e(SupportUtil.class.getSimpleName(), "Exception", e);
-                // ignore, use default TrustManager
-            } catch (KeyManagementException e) {
-                Log.e(SupportUtil.class.getSimpleName(), "Exception", e);
-                // ignore, use default TrustManager
+        // HTTPS only, unless the user allowed plain HTTP for this address
+        AllowedHttpAddresses allowedHttp = AllowedHttpAddresses.shared();
+        if (allowedHttp == null) {
+            if (!"https".equalsIgnoreCase(url.getProtocol())) {
+                throw new CleartextNotAllowedException(url.getHost());
             }
+        } else {
+            allowedHttp.check(url);
+        }
+        HttpURLConnection httpCon = (HttpURLConnection) url.openConnection();
+        if (trust != null && httpCon instanceof HttpsURLConnection) {
+            trust.configure((HttpsURLConnection) httpCon);
         }
         return httpCon;
     }
 
-    @WorkerThread
-    public static CustomCertManager getCertManager(Context ctx) {
-        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(ctx);
-        // (context, interactive, trustSystemCerts): the setting controls trustSystemCerts, prompts stay on
-        return new CustomCertManager(ctx, true, preferences.getBoolean(ctx.getString(R.string.pref_key_trust_system_certs), true));
+    public static PinningTrustManager getTrustManager(Context ctx) {
+        return PinningTrustManager.get(ctx);
     }
 
     /**

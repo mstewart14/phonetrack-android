@@ -193,12 +193,6 @@
   <string name="settings_color_summary">Barva lišt s akcemi, mapová tlačítka, atd…</string>
   <string name="settings_colorpicker_title">Vyberte barvu</string>
   <string name="settings_cert_category">Spravovat certifikáty</string>
-  <string name="settings_cert_trust_system">Důvěřovat certifikátům z oper. systému</string>
-  <string name="settings_cert_trust_system_on">Za důvěryhodné budou považovány certifikační autority, nacházející se v systému a přidané uživatelem (doporučeno)</string>
-  <string name="settings_cert_trust_system_off">Systémovým a uživatelem přidaným cert. autoritám nebude důvěřováno</string>
-  <string name="settings_cert_reset">Vrátit (ne)důvěřování certifikátům na výchozí hodnoty</string>
-  <string name="settings_cert_reset_summary">Vrátí důvěryhodnost všech uživatelsky určených certifikátů na výchozí hodnoty</string>
-  <string name="settings_cert_reset_toast">Všechny uživatelsky určené certifikáty byly vymazány</string>
   <string name="settings_network_category">Síť</string>
   <string name="settings_logging_category">Zaznamenávání</string>
   <string name="settings_sms_category">SMS</string>
@@ -261,8 +255,6 @@
   <string name="malformed_post_url">Malformed POST URL</string>
   <string name="uploading_failed">Uploading failed:</string>
   <string name="uploading_started">Uploading started</string>
-  <string name="certificate_notification_connection_security">PhoneTrack – zabezpečení spojení</string>
-  <string name="trust_certificate_unknown_certificate_found">PhoneTrack narazilo na neznámý certifikát. Chcete mu důvěřovat?</string>
   <string name="error_sync">Načítání relace se nezdařilo: %1$s</string>
   <string name="error_invalid_login">Neplatné přihlášení: %1$s</string>
   <string name="error_json">je na serveru aktivována aplikace PhoneTrack?</string>
@@ -312,8 +304,6 @@
   <string name="about_license_tab_title">Licence</string>
   <string name="shortcut_create_long">Vytvořit novou úlohu zaznamenávání</string>
   <string name="pref_key_certs">certificates</string>
-  <string name="pref_key_trust_system_certs">trustSystemCerts</string>
-  <string name="pref_key_reset_trust">resetTrust</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>

@@ -35,7 +35,7 @@ import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClient;
 import net.eneiluj.nextcloud.phonetrack.util.ServerResponse;
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil;
 
-import at.bitfire.cert4android.CustomCertManager;
+import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager;
 
 /**
  * Web server communication
@@ -64,14 +64,14 @@ public class WebTrackHelper {
     // Socket timeout in milliseconds
     static final int SOCKET_TIMEOUT = 30 * 1000;
 
-    private final CustomCertManager certManager;
+    private final PinningTrustManager certManager;
 
 
     /**
      * Constructor
      * @param ctx Context
      */
-    public WebTrackHelper(Context ctx, CustomCertManager certManager) {
+    public WebTrackHelper(Context ctx, PinningTrustManager certManager) {
         context = ctx;
         this.certManager = certManager;
 

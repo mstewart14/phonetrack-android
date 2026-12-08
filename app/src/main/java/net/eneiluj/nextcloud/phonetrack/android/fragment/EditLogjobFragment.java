@@ -1,5 +1,7 @@
 package net.eneiluj.nextcloud.phonetrack.android.fragment;
 
+import net.eneiluj.nextcloud.phonetrack.net.ConnectionTest;
+import net.eneiluj.nextcloud.phonetrack.net.HttpOption;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -111,6 +113,7 @@ public abstract class EditLogjobFragment extends Fragment {
     private ActionBar toolbar;
     protected EditText editTitle;
     protected EditText editURL;
+    protected CheckBox editAllowHttp;
     protected EditText editMintime;
     protected EditText editMindistance;
     protected EditText editMinaccuracy;
@@ -238,6 +241,11 @@ public abstract class EditLogjobFragment extends Fragment {
         editTitleLayout = view.findViewById(R.id.editTitleLayout);
         editTitleHint = view.findViewById(R.id.input_layout_title);
         editUrlHint = view.findViewById(R.id.input_layout_url);
+        editAllowHttp = view.findViewById(R.id.editAllowHttp);
+        HttpOption.bind(editAllowHttp, this::getURL);
+        // checks the server (and asks about its certificate) without sending anything
+        view.findViewById(R.id.editTestConnection).setOnClickListener(v ->
+                ConnectionTest.run(getActivity(), getURL(), editAllowHttp.isChecked(), null));
         editMindistanceHint = view.findViewById(R.id.input_layout_min_distance);
         editMinaccuracyHint = view.findViewById(R.id.input_layout_min_accuracy);
         editMinaccuracyHint = view.findViewById(R.id.input_layout_min_accuracy);
@@ -271,6 +279,12 @@ public abstract class EditLogjobFragment extends Fragment {
         fabOk.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                // HTTPS only, unless HTTP was allowed for this address (with a warning)
+                if (!HttpOption.isAcceptable(editAllowHttp, getURL())) {
+                    Toast.makeText(getActivity(), R.string.http_not_allowed, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                HttpOption.save(editAllowHttp, getURL());
                 saveLogjob(null);
                 listener.close();
             }
@@ -342,6 +356,7 @@ public abstract class EditLogjobFragment extends Fragment {
         editURL.addTextChangedListener(new TextWatcher() {
             public void afterTextChanged(Editable s) {
                 Log.d(TAG, "url change");
+                HttpOption.load(editAllowHttp, getURL());
                 showHideValidationButtons();
             }
 

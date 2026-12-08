@@ -193,12 +193,6 @@
   <string name="settings_color_summary">Color per barres d\'acció, botons del mapa, etc...</string>
   <string name="settings_colorpicker_title">Triar color</string>
   <string name="settings_cert_category">Gestionar certificats</string>
-  <string name="settings_cert_trust_system">Confiar en certificats del sistema</string>
-  <string name="settings_cert_trust_system_on">Es confiarà en les CAs del sistema i afegides per l\'usuari (recomenat)</string>
-  <string name="settings_cert_trust_system_off">No es confiarà en les CAs del sistema ni les afegides per l\'usuari</string>
-  <string name="settings_cert_reset">Reiniciar certificats en el que (no) es confia</string>
-  <string name="settings_cert_reset_summary">Reinicia confiança en tots els certificats personalitzats</string>
-  <string name="settings_cert_reset_toast">S\'han esborrat tots els certificats personalitzats</string>
   <string name="settings_network_category">Xarxa</string>
   <string name="settings_logging_category">Registre</string>
   <string name="settings_sms_category">Sms</string>
@@ -261,8 +255,6 @@
   <string name="malformed_post_url">Malformed POST URL</string>
   <string name="uploading_failed">Uploading failed:</string>
   <string name="uploading_started">Uploading started</string>
-  <string name="certificate_notification_connection_security">PhoneTrack - Seguretat de conexió</string>
-  <string name="trust_certificate_unknown_certificate_found">PhoneTrack ha trobat un certificat desconegut. Voleu confiar-hi?</string>
   <string name="error_sync">La recuperació de la sessió ha fallat: %1$s</string>
   <string name="error_invalid_login">Login no vàlid: %1$s</string>
   <string name="error_json">Està l\'app PhoneTrack activada al servidor?</string>
@@ -312,8 +304,6 @@
   <string name="about_license_tab_title">Llicència</string>
   <string name="shortcut_create_long">Crear un nou enregistrament</string>
   <string name="pref_key_certs">certificates</string>
-  <string name="pref_key_trust_system_certs">trustSystemCerts</string>
-  <string name="pref_key_reset_trust">resetTrust</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>

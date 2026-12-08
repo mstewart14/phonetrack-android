@@ -194,12 +194,6 @@
   <string name="settings_color_summary">Cor para barras de ação, botões de mapa etc...</string>
   <string name="settings_colorpicker_title">Escolher a cor</string>
   <string name="settings_cert_category">Gerenciar certificados</string>
-  <string name="settings_cert_trust_system">Certificados do sistema de confiança</string>
-  <string name="settings_cert_trust_system_on">Os CAs adicionados pelo sistema e o usuário serão confiáveis (recomendado)</string>
-  <string name="settings_cert_trust_system_off">Os CAs adicionados pelo sistema e o usuário não serão confiáveis</string>
-  <string name="settings_cert_reset">Redefinir certificados (não)confiáveis</string>
-  <string name="settings_cert_reset_summary">Redefine a confiança de todos os certificados personalizados</string>
-  <string name="settings_cert_reset_toast">Todos os certificados personalizados foram limpos</string>
   <string name="settings_network_category">Rede</string>
   <string name="settings_logging_category">Conectando</string>
   <string name="settings_sms_category">Sms</string>
@@ -262,8 +256,6 @@
   <string name="malformed_post_url">Malformed POST URL</string>
   <string name="uploading_failed">Uploading failed:</string>
   <string name="uploading_started">Uploading started</string>
-  <string name="certificate_notification_connection_security">Segurança da conexão</string>
-  <string name="trust_certificate_unknown_certificate_found">O cert4android encontrou um certificado desconhecido. Deseja torná-lo confiável?</string>
   <string name="error_sync">Session retrieval failed: %1$s</string>
   <string name="error_invalid_login">Invalid login: %1$s</string>
   <string name="error_json">is the PhoneTrack app activated on the server?</string>
@@ -313,8 +305,6 @@
   <string name="about_license_tab_title">Licença</string>
   <string name="shortcut_create_long">Criar um registro de trabalho</string>
   <string name="pref_key_certs">certificates</string>
-  <string name="pref_key_trust_system_certs">trustSystemCerts</string>
-  <string name="pref_key_reset_trust">resetTrust</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>

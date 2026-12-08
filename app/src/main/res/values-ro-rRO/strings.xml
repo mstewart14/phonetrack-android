@@ -193,12 +193,6 @@
   <string name="settings_color_summary">Culoare pentru barele de acțiune, butoane de hartă etc...</string>
   <string name="settings_colorpicker_title">Alegeți culoarea</string>
   <string name="settings_cert_category">Gestionare certificate</string>
-  <string name="settings_cert_trust_system">Certificate sistem de încredere</string>
-  <string name="settings_cert_trust_system_on">CA-uri adăugate de sistem sau de utilizator vor fi de încredere (recomandat)</string>
-  <string name="settings_cert_trust_system_off">CA-uri adăugate de sistem sau de utilizator NU vor fi de încredere</string>
-  <string name="settings_cert_reset">Resetare certificate de (ne)încredere</string>
-  <string name="settings_cert_reset_summary">Resetează încrederea în toate certificatele personalizate</string>
-  <string name="settings_cert_reset_toast">Toate certificatele personalizate au fost șterse</string>
   <string name="settings_network_category">Rețea</string>
   <string name="settings_logging_category">Înregistrare în Jurnal</string>
   <string name="settings_sms_category">SMS</string>
@@ -261,8 +255,6 @@
   <string name="malformed_post_url">Malformed POST URL</string>
   <string name="uploading_failed">Uploading failed:</string>
   <string name="uploading_started">Uploading started</string>
-  <string name="certificate_notification_connection_security">PhoneTrack - Securitatea conexiunii</string>
-  <string name="trust_certificate_unknown_certificate_found">PhoneTrack a întâlnit un certificat necunoscut. Vrei să ai încredere în el?</string>
   <string name="error_sync">Recuperarea sesiunii a eșuat: %1$s</string>
   <string name="error_invalid_login">Autentificare invalidă: %1$s</string>
   <string name="error_json">este activată aplicația PhoneTrack pe server?</string>
@@ -312,8 +304,6 @@
   <string name="about_license_tab_title">Licență</string>
   <string name="shortcut_create_long">Creaza o noua sarcina de loguri</string>
   <string name="pref_key_certs">certificates</string>
-  <string name="pref_key_trust_system_certs">trustSystemCerts</string>
-  <string name="pref_key_reset_trust">resetTrust</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>

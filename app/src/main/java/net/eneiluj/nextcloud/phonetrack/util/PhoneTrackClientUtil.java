@@ -15,7 +15,8 @@ import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.SocketTimeoutException;
 
-import at.bitfire.cert4android.CustomCertManager;
+import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager;
+import net.eneiluj.nextcloud.phonetrack.net.UntrustedCertificateException;
 import net.eneiluj.nextcloud.phonetrack.R;
 
 /**
@@ -31,7 +32,8 @@ public class PhoneTrackClientUtil {
         NO_NETWORK(R.string.error_no_network),
         JSON_FAILED(R.string.error_json),
         SERVER_FAILED(R.string.error_server),
-        SSO_TOKEN_MISMATCH(R.string.error_token_mismatch);
+        SSO_TOKEN_MISMATCH(R.string.error_token_mismatch),
+        CERTIFICATE_UNTRUSTED(R.string.error_certificate_untrusted);
 
         @StringRes
         public final int str;
@@ -79,7 +81,7 @@ public class PhoneTrackClientUtil {
      * @param password String
      * @return Username and Password are a valid Login-Combination for the given URL.
      */
-    public static LoginStatus isValidLogin(CustomCertManager ccm, String url, String username, String password) {
+    public static LoginStatus isValidLogin(PinningTrustManager ccm, String url, String username, String password) throws UntrustedCertificateException {
         try {
             String targetURL = url + "index.php/apps/files/";
             HttpURLConnection con = SupportUtil.getHttpURLConnection(ccm, targetURL);
@@ -112,6 +114,11 @@ public class PhoneTrackClientUtil {
             Log.e(PhoneTrackClientUtil.class.getSimpleName(), "Exception", e);
             return LoginStatus.CONNECTION_FAILED;
         } catch (IOException e) {
+            UntrustedCertificateException untrusted = UntrustedCertificateException.find(e);
+            if (untrusted != null) {
+                // the login screen shows the certificate and asks
+                throw untrusted;
+            }
             Log.e(PhoneTrackClientUtil.class.getSimpleName(), "Exception", e);
             return LoginStatus.CONNECTION_FAILED;
         }
@@ -123,7 +130,7 @@ public class PhoneTrackClientUtil {
      * @param url String URL to server
      * @return true if there is a installed instance, false if not
      */
-    public static boolean isValidURL(CustomCertManager ccm, String url) {
+    public static boolean isValidURL(PinningTrustManager ccm, String url) {
         StringBuilder result = new StringBuilder();
         try {
             HttpURLConnection con = SupportUtil.getHttpURLConnection(ccm, url + "status.php");

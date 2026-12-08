@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity;
 
+import net.eneiluj.nextcloud.phonetrack.android.ui.SystemBars;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
@@ -27,6 +28,7 @@ public abstract class EditLogjobActivity extends AppCompatActivity implements Ed
     @Override
     protected void onCreate(final Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        SystemBars.fit(this);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {

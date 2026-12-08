@@ -8,45 +8,83 @@ import android.view.ContextThemeWrapper
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
+import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroup
 import net.eneiluj.nextcloud.phonetrack.R
 import java.util.Date
 
 /**
- * Settings → Manage certificates: one row per certificate the user trusted (host, then
- * fingerprint and date). Tapping a row shows the details and lets the user stop trusting it.
+ * Settings → Manage certificates, in two sections: the certificates the user trusted (one
+ * row per host: fingerprint and date) and the addresses allowed to use unencrypted HTTP.
+ * Tapping a row shows the details and lets the user remove it.
  */
 object TrustedCertificatesScreen {
 
-    /** Replaces [screen]'s rows with the current trusted certificates. */
+    /** Replaces [screen]'s rows with the current trusted certificates and HTTP addresses. */
     @JvmStatic
     fun fill(screen: PreferenceGroup?) {
         if (screen == null) return
         val context = screen.context
         screen.removeAll()
+        val refill = Runnable { fill(screen) }
+
+        val certs = section(screen, R.string.trusted_certs_section)
         val pins = TrustedCertificates.get(context).all()
-        if (pins.isEmpty()) {
-            screen.addPreference(Preference(context).apply {
-                summary = context.getString(R.string.trusted_certs_empty)
-                isSelectable = false
-                isPersistent = false
-                isIconSpaceReserved = false
-            })
-            return
-        }
+        if (pins.isEmpty()) certs.addPreference(note(context, R.string.trusted_certs_empty))
         val dateFormat = DateFormat.getMediumDateFormat(context)
         for (pin in pins) {
-            screen.addPreference(Preference(context).apply {
-                title = pin.host
-                summary = context.getString(R.string.trusted_certs_row, pin.sha256.take(23), dateFormat.format(Date(pin.acceptedAt)))
-                isPersistent = false
-                isIconSpaceReserved = false
-                setOnPreferenceClickListener {
-                    activityOf(context)?.let { showDetails(it, pin) { fill(screen) } }
-                    true
-                }
+            certs.addPreference(row(context, pin.host,
+                context.getString(R.string.trusted_certs_row, pin.sha256.take(23), dateFormat.format(Date(pin.acceptedAt))),
+            ) { showDetails(it, pin, refill) })
+        }
+
+        val http = section(screen, R.string.http_allowed_section)
+        val addresses = AllowedHttpAddresses.get(context).addresses().sorted()
+        if (addresses.isEmpty()) http.addPreference(note(context, R.string.http_allowed_empty))
+        for (address in addresses) {
+            http.addPreference(row(context, address, context.getString(R.string.http_allowed_row)) {
+                showHttpDetails(it, address, refill)
             })
         }
+    }
+
+    private fun section(screen: PreferenceGroup, title: Int) =
+        PreferenceCategory(screen.context).apply {
+            setTitle(title)
+            isIconSpaceReserved = false
+            isPersistent = false
+        }.also { screen.addPreference(it) } // attach before adding rows
+
+    private fun note(context: Context, text: Int) = Preference(context).apply {
+        setSummary(text)
+        isSelectable = false
+        isPersistent = false
+        isIconSpaceReserved = false
+    }
+
+    private fun row(context: Context, title: String, summary: String, onTap: (Activity) -> Unit) =
+        Preference(context).apply {
+            this.title = title
+            this.summary = summary
+            isPersistent = false
+            isIconSpaceReserved = false
+            setOnPreferenceClickListener {
+                activityOf(context)?.let(onTap)
+                true
+            }
+        }
+
+    private fun showHttpDetails(activity: Activity, address: String, removed: Runnable) {
+        AlertDialog.Builder(ContextThemeWrapper(activity, R.style.AppThemeDialog))
+            .setTitle(address)
+            .setMessage(activity.getString(R.string.http_allowed_details, address))
+            .setPositiveButton(R.string.http_allowed_remove) { _, _ ->
+                AllowedHttpAddresses.get(activity).remove(address)
+                Toast.makeText(activity, activity.getString(R.string.http_allowed_removed, address), Toast.LENGTH_LONG).show()
+                removed.run()
+            }
+            .setNegativeButton(R.string.trusted_certs_close, null)
+            .show()
     }
 
     /** Preferences get a themed wrapper around the activity, not the activity itself. */

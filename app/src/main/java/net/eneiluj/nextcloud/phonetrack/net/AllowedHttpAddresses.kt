@@ -38,6 +38,11 @@ class AllowedHttpAddresses(private val prefs: SharedPreferences) {
 
     fun addresses(): Set<String> = prefs.getStringSet(KEY, emptySet()) ?: emptySet()
 
+    /** Stops allowing an address as listed by [addresses] ("host:port"). */
+    fun remove(address: String) {
+        prefs.edit(commit = true) { putStringSet(KEY, addresses() - address) }
+    }
+
     /** Throws if [url] is plain HTTP to an address that isn't allowed. */
     @Throws(CleartextNotAllowedException::class)
     fun check(url: URL) {

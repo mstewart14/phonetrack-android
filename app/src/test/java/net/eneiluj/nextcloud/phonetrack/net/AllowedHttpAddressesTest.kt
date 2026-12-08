@@ -63,4 +63,15 @@ class AllowedHttpAddressesTest {
         val inner = CleartextNotAllowedException("h")
         assertEquals(inner, CleartextNotAllowedException.find(RuntimeException(java.io.IOException(inner))))
     }
+
+    @Test
+    fun removeStopsAllowingOnlyThatAddress() {
+        allowed.set("http://nas.lan:8080/log", true)
+        allowed.set("http://printer.lan/", true)
+        assertEquals(setOf("nas.lan:8080", "printer.lan:80"), allowed.addresses())
+        allowed.remove("nas.lan:8080")
+        assertFalse(allowed.isAllowed("http://nas.lan:8080/log"))
+        assertTrue(allowed.isAllowed("http://printer.lan/"))
+        assertEquals(setOf("printer.lan:80"), allowed.addresses())
+    }
 }

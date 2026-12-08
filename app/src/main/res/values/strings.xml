@@ -390,6 +390,13 @@
     <string name="trusted_certs_empty">You haven\'t trusted any certificates. PhoneTrack asks when a server\'s certificate isn\'t trusted by Android.</string>
     <string name="trusted_certs_remove">Stop trusting</string>
     <string name="trusted_certs_removed">PhoneTrack will ask about %1$s\'s certificate next time</string>
+    <string name="trusted_certs_section">Trusted certificates</string>
+    <string name="http_allowed_section">Allowed unencrypted (HTTP) addresses</string>
+    <string name="http_allowed_empty">No addresses are allowed to use unencrypted HTTP.</string>
+    <string name="http_allowed_row">Positions and passwords sent to this address can be read on the network</string>
+    <string name="http_allowed_details">PhoneTrack sends to %1$s without encryption. Anyone on the network between your phone and the server can read or change what is sent, including positions and passwords.\n\nIf you stop allowing it, logging jobs using this address pause until you switch them to https:// or allow HTTP again in the job.</string>
+    <string name="http_allowed_remove">Stop allowing</string>
+    <string name="http_allowed_removed">Unencrypted HTTP to %1$s is no longer allowed</string>
     <string name="trusted_certs_row">SHA-256 %1$s…, trusted %2$s</string>
     <string name="trusted_certs_close">Close</string>
     <string name="test_connection_title">Test connection</string>

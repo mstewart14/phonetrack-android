@@ -50,7 +50,7 @@ class WebTrackHelperTest {
         val pins = TrustedCertificates(FakeSharedPreferences()).apply { trust("localhost", cert.certificate) }
         val system = HandshakeCertificates.Builder().addTrustedCertificate(ca.certificate).build().trustManager
         val client = Http.build(PinningTrustManager(system, pins), AllowedHttpAddresses(FakeSharedPreferences()), "x")
-        web = WebTrackHelper(client, "PhoneTrack/test", null)
+        web = WebTrackHelper(client, "PhoneTrack/test")
     }
 
     @After

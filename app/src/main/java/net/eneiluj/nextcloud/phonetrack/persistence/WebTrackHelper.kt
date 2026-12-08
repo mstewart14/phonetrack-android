@@ -6,16 +6,13 @@ import android.util.Log
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.intOrNull
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
 import net.eneiluj.nextcloud.phonetrack.net.Http
-import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager
 import net.eneiluj.nextcloud.phonetrack.net.ServerException
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClient
+import net.eneiluj.nextcloud.phonetrack.util.ServerReplies
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
 import okhttp3.Credentials
 import okhttp3.FormBody
@@ -40,14 +37,12 @@ import java.net.URLEncoder
 class WebTrackHelper(
     private val client: OkHttpClient,
     private val userAgent: String,
-    private val trust: PinningTrustManager?,
 ) {
 
     /** For the upload service. */
     constructor(context: Context) : this(
         Http.client(context),
         context.getString(R.string.app_name) + "/" + SupportUtil.getAppVersionName(context) + "; " + System.getProperty("http.agent"),
-        PinningTrustManager.get(context),
     )
 
     /** Sends [request] and returns the reply's body if the server answered [accept]. */
@@ -70,20 +65,14 @@ class WebTrackHelper(
 
     /** PhoneTrack answers {"done": 1, ...} when it stored the position(s). */
     private fun expectDone(reply: String) {
-        val done = try {
-            JSON.parseToJsonElement(reply).jsonObject["done"]?.jsonPrimitive?.intOrNull
-        } catch (e: Exception) {
-            if (LoggerService.DEBUG) Log.d(TAG, "[unreadable reply: $e]")
-            null
-        }
-        if (done != 1) throw ServerException.badReply()
+        if (!ServerReplies.isDone(reply)) throw ServerException.badReply()
     }
 
     @Throws(IOException::class)
     fun postPositionToMaps(client: PhoneTrackClient, params: Map<String, String>) {
         if (LoggerService.DEBUG) Log.d(TAG, "[postPositionToMaps]")
         val deviceId = try {
-            client.mapsAddPoint(trust, params).deviceId
+            client.mapsAddPoint(params)
         } catch (e: Exception) {
             if (LoggerService.DEBUG) Log.d(TAG, "[postPositionToMaps failed: $e]")
             if (e is IOException && e !is ServerException) throw e // connection and certificate problems
@@ -149,7 +138,6 @@ class WebTrackHelper(
     companion object {
         private const val TAG = "WebTrackHelper"
         private const val MALFORMED_POST_URL = "Malformed POST URL"
-        private val JSON = kotlinx.serialization.json.Json
         private val JSON_TYPE = "application/json".toMediaType()
         private val JSON_UTF8_TYPE = "application/json; charset=UTF-8".toMediaType()
 

@@ -51,7 +51,8 @@ import net.eneiluj.nextcloud.phonetrack.util.ICallback;
 import net.eneiluj.nextcloud.phonetrack.util.IGetLastPosCallback;
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClient;
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClientUtil.LoginStatus;
-import net.eneiluj.nextcloud.phonetrack.util.ServerResponse;
+import net.eneiluj.nextcloud.phonetrack.util.RemoteSession;
+import net.eneiluj.nextcloud.phonetrack.util.SessionPositions;
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil;
 
 /**
@@ -352,8 +353,12 @@ public class SessionServerSyncHelper {
             LoginStatus status;
             try {
                 Map<String, DBSession> localTokenToSession = dbHelper.getTokenMap();
-                ServerResponse.SessionsResponse response = client.getSessions(customCertManager, lastModified, lastETag);
-                List<DBSession> remoteSessions = response.getSessions(dbHelper);
+                PhoneTrackClient.Sessions response = client.getSessions(lastModified, lastETag);
+                String sessionUrl = accountUrl();
+                List<DBSession> remoteSessions = new ArrayList<>();
+                for (RemoteSession remote : response.getSessions()) {
+                    remoteSessions.add(remote.toDBSession(sessionUrl));
+                }
                 Set<String> remoteTokens = new HashSet<>();
                 // pull remote changes: update or create each remote session
                 for (DBSession remoteSession : remoteSessions) {
@@ -399,7 +404,7 @@ public class SessionServerSyncHelper {
 
                 // update ETag and Last-Modified in order to reduce size of next response
                 SharedPreferences.Editor editor = preferences.edit();
-                String etag = response.getETag();
+                String etag = response.getEtag();
                 if (etag != null && !etag.isEmpty()) {
                     editor.putString(SettingsActivity.SETTINGS_KEY_ETAG, etag);
                 } else {
@@ -412,7 +417,7 @@ public class SessionServerSyncHelper {
                     editor.remove(SettingsActivity.SETTINGS_KEY_LAST_MODIFIED);
                 }
                 editor.apply();
-            } catch (ServerResponse.NotModifiedException e) {
+            } catch (PhoneTrackClient.NotModifiedException e) {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {
@@ -527,8 +532,7 @@ public class SessionServerSyncHelper {
             LoginStatus status;
             try {
 
-                ServerResponse.CapabilitiesResponse response = client.getColor(customCertManager);
-                String color = response.getColor();
+                String color = client.getColor();
 
                 status = LoginStatus.OK;
 
@@ -550,7 +554,7 @@ public class SessionServerSyncHelper {
                 }
 
                 editor.apply();
-            } catch (ServerResponse.NotModifiedException e) {
+            } catch (PhoneTrackClient.NotModifiedException e) {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {
@@ -589,6 +593,14 @@ public class SessionServerSyncHelper {
             // TODO handle error in your app
         }
     };
+
+    /** The account's server address, which sessions are stored with. */
+    private String accountUrl() {
+        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(appContext.getApplicationContext());
+        return preferences.getBoolean(SettingsActivity.SETTINGS_USE_SSO, false)
+                ? preferences.getString(SettingsActivity.SETTINGS_SSO_URL, SettingsActivity.DEFAULT_SETTINGS)
+                : preferences.getString(SettingsActivity.SETTINGS_URL, SettingsActivity.DEFAULT_SETTINGS);
+    }
 
     private PhoneTrackClient createPhoneTrackClient() {
         SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(appContext.getApplicationContext());
@@ -681,8 +693,7 @@ public class SessionServerSyncHelper {
             LoginStatus status = LoginStatus.OK;
             String sharetoken;
             try {
-                ServerResponse.ShareDeviceResponse response = client.shareDevice(customCertManager, token, deviceName);
-                sharetoken = response.getPublicToken();
+                sharetoken = client.shareDevice(token, deviceName);
                 if (LoggerService.DEBUG) {
                     Log.i(TAG, "HERE IS THE TOKEN "+sharetoken);
                 }
@@ -778,9 +789,9 @@ public class SessionServerSyncHelper {
             LoginStatus status = LoginStatus.OK;
             locations = new HashMap<>();
             try {
-                ServerResponse.GetSessionPositionsResponse response = client.getSessionPositions(customCertManager, session, limit, lastTimestamp);
-                locations = response.getPositions(session);
-                colors = response.getColors(session);
+                SessionPositions response = client.getSessionPositions(session, limit, lastTimestamp);
+                locations = response.getLocations();
+                colors = response.getColors();
                 if (LoggerService.DEBUG) {
                     Log.i(TAG, "HERE ARE THE positions and colors "+locations.keySet().size());
                 }
@@ -861,8 +872,7 @@ public class SessionServerSyncHelper {
             if (LoggerService.DEBUG) { Log.i(TAG, "STARTING share device"); }
             LoginStatus status = LoginStatus.OK;
             try {
-                ServerResponse.CreateSessionResponse response = client.createSession(customCertManager, sessionName);
-                sessionId = response.getSessionId();
+                sessionId = client.createSession(sessionName);
                 if (LoggerService.DEBUG) {
                     Log.i(TAG, "HERE IS THE ID "+sessionId);
                 }
@@ -945,8 +955,7 @@ public class SessionServerSyncHelper {
             LoginStatus status;
             try {
 
-                ServerResponse.AvatarResponse response = client.getAvatar(customCertManager, null);
-                String avatar = response.getAvatarString();
+                String avatar = client.getAvatar(null);
 
                 status = LoginStatus.OK;
                 SharedPreferences.Editor editor = preferences.edit();
@@ -955,7 +964,7 @@ public class SessionServerSyncHelper {
                     editor.putString(appContext.getString(R.string.pref_key_avatar), avatar);
                 }
                 editor.apply();
-            } catch (ServerResponse.NotModifiedException e) {
+            } catch (PhoneTrackClient.NotModifiedException e) {
                 Log.d(TAG, "No changes, nothing to do.");
                 status = LoginStatus.OK;
             } catch (IOException e) {

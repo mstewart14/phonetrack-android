@@ -620,9 +620,8 @@ public class SettingsActivity extends AppCompatActivity {
             url = params[0];
             username = params[1];
             password = params[2];
-            PinningTrustManager trust = PinningTrustManager.get(getApplicationContext());
             try {
-                return PhoneTrackClientUtil.isValidLogin(trust, url, username, password);
+                return PhoneTrackClientUtil.isValidLogin(getApplicationContext(), url, username, password);
             } catch (UntrustedCertificateException e) {
                 untrusted = e;
                 return LoginStatus.CERTIFICATE_UNTRUSTED;

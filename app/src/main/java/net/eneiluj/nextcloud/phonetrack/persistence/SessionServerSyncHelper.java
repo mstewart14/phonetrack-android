@@ -89,7 +89,6 @@ public class SessionServerSyncHelper {
     private final PhoneTrackSQLiteOpenHelper dbHelper;
     private final Context appContext;
 
-    private final PinningTrustManager customCertManager;
 
     // Track network connection changes using a BroadcastReceiver
     private boolean networkConnected = false;
@@ -108,7 +107,6 @@ public class SessionServerSyncHelper {
     private SessionServerSyncHelper(PhoneTrackSQLiteOpenHelper db) {
         this.dbHelper = db;
         this.appContext = db.getContext().getApplicationContext();
-        this.customCertManager = PinningTrustManager.get(appContext);
 
         // track network connectivity changes
         connectionMonitor = new ConnectionStateMonitor();
@@ -202,10 +200,6 @@ public class SessionServerSyncHelper {
     public boolean isSyncPossible() {
         updateNetworkStatus();
         return networkConnected && isConfigured(appContext);
-    }
-
-    public PinningTrustManager getTrustManager() {
-        return customCertManager;
     }
 
     /** Notifies if a sync request failed because of the server's certificate. */

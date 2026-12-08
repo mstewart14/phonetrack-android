@@ -252,14 +252,9 @@
     <string name="error_token_mismatch">Please reauthenticate your SSO account in settings</string>
 
     <!-- Web errors -->
-    <string name="e_illegal_redirect" translatable="false">Illegal redirect: %d</string>
-    <string name="e_auth_failure" translatable="false">Authorization failure: %d</string>
-    <string name="e_http_code" translatable="false">HTTP error code: %d</string>
-    <string name="e_server_response" translatable="false">Server response error</string>
     <string name="e_unknown_host" translatable="false">Unknown host: %s</string>
     <string name="e_bad_url" translatable="false">Bad URL: %s</string>
     <string name="e_connect" translatable="false">Connection error: %s</string>
-    <string name="malformed_post_url" translatable="false">Malformed POST URL</string>
     <string name="uploading_failed" translatable="false">Uploading failed:</string>
     <string name="uploading_started" translatable="false">Uploading started</string>
 

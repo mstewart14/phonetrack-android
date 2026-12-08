@@ -19,10 +19,7 @@
             android:persistent="false"
             android:icon="@drawable/ic_https_grey_24dp"
             android:title="@string/settings_cert_category">
-            <Preference
-                android:key="@string/pref_key_reset_trust"
-                android:title="@string/settings_trusted_certs"
-                android:summary="@string/settings_trusted_certs_summary" />
+            <!-- one row per trusted certificate, filled in by net/TrustedCertificatesScreen -->
         </PreferenceScreen>
 
     </PreferenceCategory>

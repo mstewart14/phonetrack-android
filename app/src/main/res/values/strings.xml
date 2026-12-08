@@ -328,7 +328,6 @@
 
     <!-- Key / Values for preferences -->
     <string name="pref_key_certs" translatable="false">certificates</string>
-    <string name="pref_key_reset_trust" translatable="false">resetTrust</string>
     <string name="pref_key_theme" translatable="false">darkTheme</string>
     <string name="pref_key_color" translatable="false">appColor</string>
     <string name="pref_key_sms" translatable="false">listenSMS</string>
@@ -388,12 +387,12 @@
     <string name="http_allow_warning">Without HTTPS, anyone on the same network or along the way can read your password and every position PhoneTrack sends, and can change what\'s sent.\n\nOnly allow this for a server you control on a network you trust. It applies to %1$s only.</string>
     <string name="http_allow_confirm">Allow HTTP</string>
     <string name="http_not_allowed">This address uses unencrypted HTTP. Use https://, or tick \"Allow unencrypted connection (HTTP)\".</string>
-    <string name="settings_trusted_certs">Trusted certificates</string>
-    <string name="settings_trusted_certs_summary">Certificates you approved for servers that Android doesn\'t trust, such as self-signed ones</string>
     <string name="trusted_certs_empty">You haven\'t trusted any certificates. PhoneTrack asks when a server\'s certificate isn\'t trusted by Android.</string>
     <string name="trusted_certs_remove">Stop trusting</string>
     <string name="trusted_certs_removed">PhoneTrack will ask about %1$s\'s certificate next time</string>
-    <string name="trusted_certs_item">%1$s\nSHA-256 %2$s…\nTrusted on %3$s</string>
+    <string name="trusted_certs_row">SHA-256 %1$s…, trusted %2$s</string>
+    <string name="trusted_certs_close">Close</string>
+    <string name="test_connection_title">Test connection</string>
     <plurals name="http_paused_banner">
         <item quantity="one">Sending is paused for %1$s: its address uses unencrypted HTTP. Tap to change it to https:// or allow HTTP.</item>
         <item quantity="other">Sending is paused for %2$d addresses that use unencrypted HTTP. Tap to fix the first one, %1$s.</item>

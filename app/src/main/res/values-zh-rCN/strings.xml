@@ -304,7 +304,6 @@
   <string name="about_license_tab_title">许可协议</string>
   <string name="shortcut_create_long">创建一个新的日志作业</string>
   <string name="pref_key_certs">certificates</string>
-  <string name="pref_key_reset_trust">resetTrust</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>

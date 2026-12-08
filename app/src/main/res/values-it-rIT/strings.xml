@@ -305,7 +305,6 @@ href=\"https://materialdesignicons.com/\"&gt;Icone Material Design&lt;/a&gt; pro
   <string name="about_license_tab_title">Licenza</string>
   <string name="shortcut_create_long">Crea un nuovo log job</string>
   <string name="pref_key_certs">certificates</string>
-  <string name="pref_key_reset_trust">resetTrust</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>

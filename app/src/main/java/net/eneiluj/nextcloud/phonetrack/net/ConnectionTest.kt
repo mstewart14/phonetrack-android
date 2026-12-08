@@ -3,7 +3,9 @@ package net.eneiluj.nextcloud.phonetrack.net
 import android.app.Activity
 import android.os.Handler
 import android.os.Looper
-import android.widget.Toast
+import android.util.Log
+import android.view.ContextThemeWrapper
+import androidx.appcompat.app.AlertDialog
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
 import java.io.IOException
@@ -18,6 +20,7 @@ import java.net.URL
  * Used by the job editors' "Test connection" button and by [CertificateCheckActivity].
  */
 object ConnectionTest {
+    private const val TAG = "ConnectionTest"
 
     fun interface Done {
         /** On the UI thread. [ok]: the server answered and its certificate is trusted. */
@@ -65,17 +68,29 @@ object ConnectionTest {
                         if (trusted) run(activity, address, allowHttp, done) // connect again with the new pin
                         else done?.onDone(false)
                     }
-                    is Exception -> finish(
-                        activity, done, false,
-                        activity.getString(R.string.test_connection_failed, label, result.message ?: result.javaClass.simpleName),
-                    )
+                    is Exception -> {
+                        Log.w(TAG, "Test connection to $label failed", result)
+                        finish(
+                            activity, done, false,
+                            activity.getString(R.string.test_connection_failed, label, result.message ?: result.javaClass.simpleName),
+                        )
+                    }
                 }
             }
         }, "ConnectionTest").start()
     }
 
+    /** Shows the result in a dialog (a toast cuts long messages off); [done] runs when it's closed. */
     private fun finish(activity: Activity, done: Done?, ok: Boolean, message: String) {
-        Toast.makeText(activity.applicationContext, message, Toast.LENGTH_LONG).show()
-        done?.onDone(ok)
+        if (activity.isFinishing || activity.isDestroyed) {
+            done?.onDone(ok)
+            return
+        }
+        AlertDialog.Builder(ContextThemeWrapper(activity, R.style.AppThemeDialog))
+            .setTitle(R.string.test_connection_title)
+            .setMessage(message)
+            .setPositiveButton(android.R.string.ok, null)
+            .setOnDismissListener { done?.onDone(ok) }
+            .show()
     }
 }

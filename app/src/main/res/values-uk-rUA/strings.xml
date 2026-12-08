@@ -193,12 +193,6 @@
   <string name="settings_color_summary">Колір для активних панелей, кнопок мапи та інше...</string>
   <string name="settings_colorpicker_title">Обрати колір</string>
   <string name="settings_cert_category">Керування сертифікатами</string>
-  <string name="settings_cert_trust_system">Довірені системні сертифікати</string>
-  <string name="settings_cert_trust_system_on">Системі і додані користувачем Центри Авторизації (CA) будуть довіреними (рекомендовано)</string>
-  <string name="settings_cert_trust_system_off">Системі і додані користувачем Центри Авторизації (CA) не будуть довіреними</string>
-  <string name="settings_cert_reset">Скинути (не)довірені сертифікати</string>
-  <string name="settings_cert_reset_summary">Скинути довіру всіх користувацьких сертифікатів</string>
-  <string name="settings_cert_reset_toast">Всі користувацькі сертифікати очищено</string>
   <string name="settings_network_category">Мережа</string>
   <string name="settings_logging_category">Журналювання</string>
   <string name="settings_sms_category">SMS</string>
@@ -261,8 +255,6 @@
   <string name="malformed_post_url">Malformed POST URL</string>
   <string name="uploading_failed">Uploading failed:</string>
   <string name="uploading_started">Uploading started</string>
-  <string name="certificate_notification_connection_security">PhoneTrack - безпека підключення</string>
-  <string name="trust_certificate_unknown_certificate_found">У PhoneTrack з\'явився невідомий сертифікат. Ви хочете йому довіряти?</string>
   <string name="error_sync">Помилка отримання сесії: %1$s</string>
   <string name="error_invalid_login">Помилка входу: %1$s</string>
   <string name="error_json">чи додаток PhoneTrack активовано на сервері?</string>
@@ -312,7 +304,6 @@
   <string name="about_license_tab_title">Ліцензія</string>
   <string name="shortcut_create_long">Створити нове завдання журналювання</string>
   <string name="pref_key_certs">certificates</string>
-  <string name="pref_key_trust_system_certs">trustSystemCerts</string>
   <string name="pref_key_reset_trust">resetTrust</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>

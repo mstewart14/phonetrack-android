@@ -77,6 +77,9 @@ dependencies {
     implementation "androidx.cardview:cardview:1.0.0"
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     testImplementation 'junit:junit:4.13.2'
+    // real TLS connections in the certificate tests: test server and test certificates
+    testImplementation 'com.squareup.okhttp3:mockwebserver3:5.5.1'
+    testImplementation 'com.squareup.okhttp3:okhttp-tls:5.5.1'
     androidTestImplementation 'junit:junit:4.13.2'
     implementation 'org.osmdroid:osmdroid-android:6.1.20'
     implementation 'org.osmdroid:osmdroid-mapsforge:6.1.20'

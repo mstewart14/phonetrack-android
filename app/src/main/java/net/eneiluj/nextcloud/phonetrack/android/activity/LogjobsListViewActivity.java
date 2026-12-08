@@ -1,5 +1,8 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity;
 
+import android.content.res.ColorStateList;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+import net.eneiluj.nextcloud.phonetrack.android.ui.NewItemSheet;
 import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses;
 import android.Manifest;
 import android.animation.AnimatorInflater;
@@ -159,11 +162,7 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
     DrawerLayout drawerLayout;
     TextView account;
     SwipeRefreshLayout swipeRefreshLayout;
-    com.github.clans.fab.FloatingActionButton fabCreatePhoneTrack;
-    com.github.clans.fab.FloatingActionButton fabCreateCustom;
-    com.github.clans.fab.FloatingActionButton fabCreateSession;
-    com.github.clans.fab.FloatingActionButton fabCreateMaps;
-    com.github.clans.fab.FloatingActionMenu fabMenu;
+    ExtendedFloatingActionButton fabNew;
     RecyclerView listNavigationCategories;
     RecyclerView listNavigationMenu;
     RecyclerView listView;
@@ -227,11 +226,7 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
         account = findViewById(R.id.account);
         swipeRefreshLayout = findViewById(R.id.swiperefreshlayout);
         httpPausedBanner = findViewById(R.id.http_paused_banner);
-        fabCreatePhoneTrack = findViewById(R.id.fab_create_phonetrack);
-        fabCreateCustom = findViewById(R.id.fab_create_custom);
-        fabCreateSession = findViewById(R.id.fab_create_session);
-        fabCreateMaps = findViewById(R.id.fab_create_maps);
-        fabMenu = findViewById(R.id.floatingMenu);
+        fabNew = findViewById(R.id.fab_new);
         listNavigationCategories = findViewById(R.id.navigationList);
         listNavigationMenu = findViewById(R.id.navigationMenu);
         listView = findViewById(R.id.recycler_view);
@@ -547,9 +542,9 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
 
                 if (currentVisibility != oldVisibility) {
                     if (currentVisibility == VISIBLE) {
-                        fabMenu.setVisibility(View.INVISIBLE);
+                        fabNew.setVisibility(View.INVISIBLE);
                     } else {
-                        new Handler().postDelayed(() -> fabMenu.setVisibility(View.VISIBLE), 150);
+                        new Handler().postDelayed(() -> fabNew.setVisibility(View.VISIBLE), 150);
                     }
 
                     oldVisibility = currentVisibility;
@@ -635,116 +630,72 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
             swipeRefreshLayout.setEnabled(false);
         }
 
-        fabMenu.setOnMenuToggleListener(new com.github.clans.fab.FloatingActionMenu.OnMenuToggleListener() {
-            @Override
-            public void onMenuToggle(boolean opened) {
-                if (opened) {
-                    if (SessionServerSyncHelper.isConfigured(getApplicationContext())) {
-                        fabCreateSession.setVisibility(View.VISIBLE);
-                        fabCreateMaps.setVisibility(View.VISIBLE);
+        fabNew.setOnClickListener(view -> NewItemSheet.show(this,
+                SessionServerSyncHelper.isConfigured(getApplicationContext()),
+                new NewItemSheet.Actions() {
+                    @Override
+                    public void newPhoneTrackJob() {
+                        createLogjobLauncher.launch(new Intent(getApplicationContext(), EditPhoneTrackLogjobActivity.class));
                     }
-                    else {
-                        fabCreateSession.setVisibility(View.GONE);
-                        fabCreateMaps.setVisibility(View.GONE);
+
+                    @Override
+                    public void newSession() {
+                        showCreateSessionDialog();
                     }
-                } else {
 
-                }
-            }
-        });
-
-        fabCreateSession.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                fabMenu.close(true);
-                EditText sessionNameEdit = new EditText(view.getContext());
-                AlertDialog.Builder sessionBuilder = new AlertDialog.Builder(new ContextThemeWrapper(view.getContext(), R.style.AppThemeDialog));
-                sessionBuilder.setMessage(getString(R.string.dialog_msg_create_session));
-                sessionBuilder.setTitle(getString(R.string.dialog_title_create_session));
-
-                sessionBuilder.setView(sessionNameEdit);
-
-                sessionBuilder.setPositiveButton(getString(R.string.simple_ok), new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int whichButton) {
-                        String sessionName = sessionNameEdit.getText().toString();
-                        if (!sessionName.isEmpty()) {
-                            if (!db.getPhonetrackServerSyncHelper().createSession(sessionName, createSessionCallBack)) {
-                                showToast(getString(R.string.error_create_session_network), Toast.LENGTH_LONG);
-                            }
-                        }
-                        // restore keyboard auto hide behaviour
-                        InputMethodManager inputMethodManager = (InputMethodManager) sessionNameEdit.getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
-                        inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
+                    @Override
+                    public void newMapsJob() {
+                        createLogjobLauncher.launch(new Intent(getApplicationContext(), EditMapsLogjobActivity.class));
                     }
-                });
-                sessionBuilder.setNegativeButton(getString(R.string.simple_cancel), new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int whichButton) {
-                        // restore keyboard auto hide behaviour
-                        InputMethodManager inputMethodManager = (InputMethodManager) sessionNameEdit.getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
-                        inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
-                    }
-                });
-                AlertDialog sessionDialog = sessionBuilder.create();
-                sessionDialog.show();
-                sessionNameEdit.setSelectAllOnFocus(true);
-                sessionNameEdit.requestFocus();
-                // show keyboard
-                InputMethodManager inputMethodManager = (InputMethodManager) sessionNameEdit.getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
-                inputMethodManager.toggleSoftInput(InputMethodManager.SHOW_FORCED, 0);
-            }
-        });
 
-        fabCreateMaps.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent createIntent = new Intent(getApplicationContext(), EditMapsLogjobActivity.class);
-                //startActivityForResult(createIntent, create_logjob_cmd);
-                createLogjobLauncher.launch(createIntent);
-                fabMenu.close(false);
-            }
-        });
-        fabCreateCustom.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent createIntent = new Intent(getApplicationContext(), EditCustomLogjobActivity.class);
-                //startActivityForResult(createIntent, create_logjob_cmd);
-                createLogjobLauncher.launch(createIntent);
-                fabMenu.close(false);
-            }
-        });
-        fabCreatePhoneTrack.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent createIntent = new Intent(getApplicationContext(), EditPhoneTrackLogjobActivity.class);
-                //startActivityForResult(createIntent, create_logjob_cmd);
-                createLogjobLauncher.launch(createIntent);
-                fabMenu.close(false);
-            }
-        });
+                    @Override
+                    public void newCustomJob() {
+                        createLogjobLauncher.launch(new Intent(getApplicationContext(), EditCustomLogjobActivity.class));
+                    }
+                }));
 
         boolean darkTheme = PhoneTrack.getAppTheme(this);
-        // if dark theme and main color is black, make fab button lighter/gray
-        if (darkTheme && ThemeUtils.primaryColor(this) == Color.BLACK) {
-            fabMenu.setMenuButtonColorNormal(Color.DKGRAY);
-            fabCreateCustom.setColorNormal(Color.DKGRAY);
-            fabCreateSession.setColorNormal(Color.DKGRAY);
-            fabCreatePhoneTrack.setColorNormal(Color.DKGRAY);
-            fabCreateMaps.setColorNormal(Color.DKGRAY);
-        }
-        else {
-            fabMenu.setMenuButtonColorNormal(ThemeUtils.primaryColor(this));
-            fabCreateCustom.setColorNormal(ThemeUtils.primaryColor(this));
-            fabCreateSession.setColorNormal(ThemeUtils.primaryColor(this));
-            fabCreatePhoneTrack.setColorNormal(ThemeUtils.primaryColor(this));
-            fabCreateMaps.setColorNormal(ThemeUtils.primaryColor(this));
-        }
-        fabMenu.setMenuButtonColorPressed(ThemeUtils.primaryColor(this));
+        // if dark theme and main color is black, make the button lighter/gray
+        int fabColor = darkTheme && ThemeUtils.primaryColor(this) == Color.BLACK
+                ? Color.DKGRAY : ThemeUtils.primaryColor(this);
+        fabNew.setBackgroundTintList(ColorStateList.valueOf(fabColor));
+    }
 
-        fabCreateCustom.setColorPressed(ThemeUtils.primaryColor(this));
-        fabCreateSession.setColorPressed(ThemeUtils.primaryColor(this));
-        fabCreatePhoneTrack.setColorPressed(ThemeUtils.primaryColor(this));
-        fabCreateMaps.setColorPressed(ThemeUtils.primaryColor(this));
+    private void showCreateSessionDialog() {
+        EditText sessionNameEdit = new EditText(this);
+        AlertDialog.Builder sessionBuilder = new AlertDialog.Builder(new ContextThemeWrapper(this, R.style.AppThemeDialog));
+        sessionBuilder.setMessage(getString(R.string.dialog_msg_create_session));
+        sessionBuilder.setTitle(getString(R.string.dialog_title_create_session));
+
+        sessionBuilder.setView(sessionNameEdit);
+
+        sessionBuilder.setPositiveButton(getString(R.string.simple_ok), new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface dialog, int whichButton) {
+                String sessionName = sessionNameEdit.getText().toString();
+                if (!sessionName.isEmpty()) {
+                    if (!db.getPhonetrackServerSyncHelper().createSession(sessionName, createSessionCallBack)) {
+                        showToast(getString(R.string.error_create_session_network), Toast.LENGTH_LONG);
+                    }
+                }
+                // restore keyboard auto hide behaviour
+                InputMethodManager inputMethodManager = (InputMethodManager) sessionNameEdit.getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+                inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
+            }
+        });
+        sessionBuilder.setNegativeButton(getString(R.string.simple_cancel), new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface dialog, int whichButton) {
+                // restore keyboard auto hide behaviour
+                InputMethodManager inputMethodManager = (InputMethodManager) sessionNameEdit.getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+                inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
+            }
+        });
+        AlertDialog sessionDialog = sessionBuilder.create();
+        sessionDialog.show();
+        sessionNameEdit.setSelectAllOnFocus(true);
+        sessionNameEdit.requestFocus();
+        // show keyboard
+        InputMethodManager inputMethodManager = (InputMethodManager) sessionNameEdit.getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+        inputMethodManager.toggleSoftInput(InputMethodManager.SHOW_FORCED, 0);
     }
 
     private void setupNavigationList(final String selectedItem) {

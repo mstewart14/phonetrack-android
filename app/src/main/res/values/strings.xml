@@ -62,6 +62,11 @@
     <string name="menu_from_url">Use PhoneTrack logging link</string>
     <string name="menu_share">Share</string>
     <string name="session_not_found">Session not found</string>
+    <string name="fab_new">New</string>
+    <string name="new_session_summary">A place on your Nextcloud server where devices share their positions</string>
+    <string name="new_phonetrack_summary">Send this phone\'s positions to a PhoneTrack session</string>
+    <string name="new_maps_summary">Send this phone\'s positions to Nextcloud Maps</string>
+    <string name="new_custom_summary">Send this phone\'s positions to any address you choose</string>
     <string name="fab_create_session">Create a session</string>
     <string name="fab_create_phonetrack">New PhoneTrack log job</string>
     <string name="fab_create_custom">New Custom log job</string>

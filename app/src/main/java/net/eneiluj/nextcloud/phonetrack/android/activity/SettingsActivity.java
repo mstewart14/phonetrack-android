@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity;
 
+import android.annotation.SuppressLint;
 import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -47,8 +48,9 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import at.bitfire.cert4android.CustomCertManager;
-import at.bitfire.cert4android.IOnCertificateDecision;
+import net.eneiluj.nextcloud.phonetrack.net.CertificateDialog;
+import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager;
+import net.eneiluj.nextcloud.phonetrack.net.UntrustedCertificateException;
 import net.eneiluj.nextcloud.phonetrack.util.CredentialStore;
 import net.eneiluj.nextcloud.phonetrack.R;
 import net.eneiluj.nextcloud.phonetrack.android.fragment.LoginDialogFragment;
@@ -61,7 +63,6 @@ import net.eneiluj.nextcloud.phonetrack.util.ThemeUtils;
 
 import java.io.ByteArrayInputStream;
 import java.net.URLDecoder;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
@@ -391,6 +392,9 @@ public class SettingsActivity extends AppCompatActivity {
                 webView.setVisibility(View.VISIBLE);
             }
 
+            // proceeds only for SSL_UNTRUSTED on the login host, with a certificate pinned
+            // for that host or approved by the user in CertificateDialog just now
+            @SuppressLint("WebViewClientOnReceivedSslError")
             @Override
             public void onReceivedSslError(WebView view, final SslErrorHandler handler, SslError error) {
                 // Only an untrusted (e.g. self-signed) certificate on the server being
@@ -406,37 +410,22 @@ public class SettingsActivity extends AppCompatActivity {
                 }
 
                 X509Certificate cert = getX509CertificateFromError(error);
-                final AtomicBoolean answered = new AtomicBoolean(false);
+                if (cert == null) {
+                    handler.cancel();
+                    return;
+                }
                 try {
-                    // asynchronous: the user decides on the trust screen, then the
-                    // callback answers the WebView (once, on the UI thread)
-                    SessionServerSyncHelper.getInstance(PhoneTrackSQLiteOpenHelper.getInstance(getApplicationContext()))
-                            .checkCertificate(cert.getEncoded(), expectedHost, new IOnCertificateDecision.Stub() {
-                                @Override
-                                public void accept() {
-                                    Log.d("PhoneTrack", "cert accepted");
-                                    runOnUiThread(() -> {
-                                        if (answered.compareAndSet(false, true)) {
-                                            handler.proceed();
-                                        }
-                                    });
-                                }
-
-                                @Override
-                                public void reject() {
-                                    Log.d("PhoneTrack", "cert rejected");
-                                    runOnUiThread(() -> {
-                                        if (answered.compareAndSet(false, true)) {
-                                            handler.cancel();
-                                        }
-                                    });
-                                }
-                            });
-                } catch (Exception e) {
-                    Log.e("PhoneTrack", "Cert could not be verified");
-                    if (answered.compareAndSet(false, true)) {
-                        handler.cancel();
-                    }
+                    PinningTrustManager.get(getApplicationContext()).checkPinned(cert, expectedHost, null);
+                    handler.proceed();
+                } catch (UntrustedCertificateException untrusted) {
+                    // not approved for this host yet (or changed, or expired): show it and ask
+                    CertificateDialog.show(SettingsActivity.this, untrusted, trusted -> {
+                        if (trusted) {
+                            handler.proceed();
+                        } else {
+                            handler.cancel();
+                        }
+                    });
                 }
             }
 
@@ -575,7 +564,6 @@ public class SettingsActivity extends AppCompatActivity {
 
         @Override
         protected Boolean doInBackground(String... params) {
-            //CustomCertManager ccm = SessionServerSyncHelper.getInstance(PhoneTrackSQLiteOpenHelper.getInstance(getApplicationContext())).getCustomCertManager();
             //return PhoneTrackClientUtil.isValidURL(ccm, params[0]);
             Log.v("PLOP", "URL is "+params[0]);
             return (params[0] != null && !params[0].equals("") && isValidUrl(params[0]));
@@ -599,6 +587,7 @@ public class SettingsActivity extends AppCompatActivity {
      */
     private class LoginValidatorAsyncTask extends AsyncTask<String, Void, LoginStatus> {
         String url, username, password;
+        UntrustedCertificateException untrusted;
 
         @Override
         protected void onPreExecute() {
@@ -615,8 +604,13 @@ public class SettingsActivity extends AppCompatActivity {
             url = params[0];
             username = params[1];
             password = params[2];
-            CustomCertManager ccm = SessionServerSyncHelper.getInstance(PhoneTrackSQLiteOpenHelper.getInstance(getApplicationContext())).getCustomCertManager();
-            return PhoneTrackClientUtil.isValidLogin(ccm, url, username, password);
+            PinningTrustManager trust = PinningTrustManager.get(getApplicationContext());
+            try {
+                return PhoneTrackClientUtil.isValidLogin(trust, url, username, password);
+            } catch (UntrustedCertificateException e) {
+                untrusted = e;
+                return LoginStatus.CERTIFICATE_UNTRUSTED;
+            }
         }
 
         @Override
@@ -634,6 +628,16 @@ public class SettingsActivity extends AppCompatActivity {
                 data.putExtra(LogjobsListViewActivity.CREDENTIALS_CHANGED, CREDENTIALS_CHANGED);
                 setResult(RESULT_OK, data);
                 finish();
+            } else if (untrusted != null) {
+                // show the certificate; if it's trusted, try the login again
+                CertificateDialog.show(SettingsActivity.this, untrusted, trusted -> {
+                    if (trusted) {
+                        new LoginValidatorAsyncTask().execute(url, username, password);
+                    } else {
+                        btn_submit.setText(R.string.settings_submit);
+                        setInputsEnabled(true);
+                    }
+                });
             } else {
                 Log.e("PhoneTrack", "invalid login");
                 btn_submit.setText(R.string.settings_submit);

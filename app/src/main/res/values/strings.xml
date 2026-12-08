@@ -374,4 +374,16 @@
         <item quantity="one">%d selected</item>
         <item quantity="other">%d selected</item>
     </plurals>
+
+    <!-- server certificates (net/CertificateDialog) -->
+    <string name="cert_title_unknown">Unknown certificate</string>
+    <string name="cert_title_changed">Certificate has changed</string>
+    <string name="cert_title_not_valid">Certificate not valid</string>
+    <string name="cert_intro_unknown">%1$s presented a certificate that isn\'t signed by an authority Android trusts. This is normal for a self-signed server. Only trust it if the fingerprint matches your server\'s.</string>
+    <string name="cert_intro_changed">%1$s presented a different certificate from the one you trusted before. This happens when a self-signed certificate is renewed, but it can also mean someone is intercepting the connection. Only trust it if the new fingerprint matches your server\'s.</string>
+    <string name="cert_intro_not_valid">%1$s presented a certificate that has expired or isn\'t valid yet. PhoneTrack doesn\'t accept it. Renew the certificate on the server, or check the phone\'s date and time.</string>
+    <string name="cert_details">Subject: %1$s\nIssued by: %2$s\nValid from %3$s to %4$s\n\nSHA-256 fingerprint:\n%5$s</string>
+    <string name="cert_previous">Previously trusted fingerprint:\n%1$s</string>
+    <string name="cert_trust">Trust</string>
+    <string name="error_certificate_untrusted">the server\'s certificate isn\'t trusted</string>
 </resources>

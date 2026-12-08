@@ -38,7 +38,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import at.bitfire.cert4android.CustomCertManager;
+import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager;
 
 @WorkerThread
 public class PhoneTrackClient {
@@ -91,7 +91,7 @@ public class PhoneTrackClient {
         this.context = context;
     }
 
-    public ServerResponse.MapsAddPointResponse mapsAddPoint(CustomCertManager ccm, Map<String, String> params) throws JSONException, IOException, TokenMismatchException {
+    public ServerResponse.MapsAddPointResponse mapsAddPoint(PinningTrustManager ccm, Map<String, String> params) throws JSONException, IOException, TokenMismatchException {
         String target = "/index.php/apps/maps/api/1.0/devices";
         String userAgent = Build.MODEL
                 .replaceAll(" ", "")
@@ -121,7 +121,7 @@ public class PhoneTrackClient {
         }
     }
 
-    public ServerResponse.SessionsResponse getSessions(CustomCertManager ccm, long lastModified, String lastETag) throws JSONException, IOException, TokenMismatchException {
+    public ServerResponse.SessionsResponse getSessions(PinningTrustManager ccm, long lastModified, String lastETag) throws JSONException, IOException, TokenMismatchException {
         String target = "/index.php/apps/phonetrack/" + "api/getsessions";
         if (nextcloudAPI != null) {
             Log.d(getClass().getSimpleName(), "using SSO to get sessions");
@@ -133,7 +133,7 @@ public class PhoneTrackClient {
         }
     }
 
-    public ServerResponse.CapabilitiesResponse getColor(CustomCertManager ccm) throws JSONException, IOException, TokenMismatchException {
+    public ServerResponse.CapabilitiesResponse getColor(PinningTrustManager ccm) throws JSONException, IOException, TokenMismatchException {
         String target = "/ocs/v2.php/cloud/capabilities";
         if (nextcloudAPI != null) {
             Log.d(getClass().getSimpleName(), "using SSO to get color");
@@ -145,7 +145,7 @@ public class PhoneTrackClient {
         }
     }
 
-    public ServerResponse.AvatarResponse getAvatar(CustomCertManager ccm, @Nullable String otherUserName) throws JSONException, IOException, TokenMismatchException {
+    public ServerResponse.AvatarResponse getAvatar(PinningTrustManager ccm, @Nullable String otherUserName) throws JSONException, IOException, TokenMismatchException {
         String targetUserName = username;
         if (otherUserName != null) {
             targetUserName = otherUserName;
@@ -161,7 +161,7 @@ public class PhoneTrackClient {
         }
     }
 
-    public ServerResponse.ShareDeviceResponse shareDevice(CustomCertManager ccm, String token, String deviceName) throws JSONException, IOException, TokenMismatchException {
+    public ServerResponse.ShareDeviceResponse shareDevice(PinningTrustManager ccm, String token, String deviceName) throws JSONException, IOException, TokenMismatchException {
         String target = "/index.php/apps/phonetrack/" + "api/sharedevice/" + URLEncoder.encode(token, "utf-8") + "/" + URLEncoder.encode(deviceName, "utf-8");
         if (nextcloudAPI != null) {
             Log.d(getClass().getSimpleName(), "using SSO to get share device");
@@ -172,7 +172,7 @@ public class PhoneTrackClient {
         }
     }
 
-    public ServerResponse.CreateSessionResponse createSession(CustomCertManager ccm, String sessionName) throws JSONException, IOException, TokenMismatchException {
+    public ServerResponse.CreateSessionResponse createSession(PinningTrustManager ccm, String sessionName) throws JSONException, IOException, TokenMismatchException {
         String target = "/index.php/apps/phonetrack/" + "api/createsession/" + URLEncoder.encode(sessionName, "utf-8");
         if (nextcloudAPI != null) {
             Log.d(getClass().getSimpleName(), "using SSO to create session");
@@ -183,7 +183,7 @@ public class PhoneTrackClient {
         }
     }
 
-    public ServerResponse.GetSessionLastPositionsResponse getSessionLastPositions(CustomCertManager ccm, DBSession session) throws JSONException, IOException, TokenMismatchException {
+    public ServerResponse.GetSessionLastPositionsResponse getSessionLastPositions(PinningTrustManager ccm, DBSession session) throws JSONException, IOException, TokenMismatchException {
         String target = "/index.php/apps/phonetrack/" + "api/getuserlastpositions/" + URLEncoder.encode(session.getToken(), "utf-8");
         if (nextcloudAPI != null) {
             Log.d(getClass().getSimpleName(), "using SSO to get session last positions");
@@ -194,7 +194,7 @@ public class PhoneTrackClient {
         }
     }
 
-    public ServerResponse.GetSessionPositionsResponse getSessionPositions(CustomCertManager ccm, DBSession session,
+    public ServerResponse.GetSessionPositionsResponse getSessionPositions(PinningTrustManager ccm, DBSession session,
                                                                           @Nullable Long limit, @Nullable Long tsmin) throws JSONException, IOException, TokenMismatchException {
         String target = "/index.php/apps/phonetrack/" + "api/getuserpositions/" + URLEncoder.encode(session.getToken(), "utf-8");
         if (limit != null || tsmin != null) {
@@ -277,7 +277,7 @@ public class PhoneTrackClient {
      * @throws MalformedURLException
      * @throws IOException
      */
-    private ResponseData requestServer(CustomCertManager ccm, String target, String method, JSONObject params, String lastETag, boolean needLogin, boolean isOCSRequest)
+    private ResponseData requestServer(PinningTrustManager ccm, String target, String method, JSONObject params, String lastETag, boolean needLogin, boolean isOCSRequest)
             throws IOException {
         StringBuffer result = new StringBuffer();
         // setup connection
@@ -378,7 +378,7 @@ public class PhoneTrackClient {
         return new ResponseData(strBase64, "", 0);
     }
 
-    private ResponseData imageRequestServer(CustomCertManager ccm, String target,
+    private ResponseData imageRequestServer(PinningTrustManager ccm, String target,
                                                                        String method, JSONObject params, String lastETag, boolean needLogin, boolean isOCSRequest)
             throws IOException {
         StringBuffer result = new StringBuffer();

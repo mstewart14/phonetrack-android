@@ -1,6 +1,7 @@
 package net.eneiluj.nextcloud.phonetrack.net
 
 import android.annotation.SuppressLint
+import android.content.Context
 import java.net.Socket
 import java.security.KeyStore
 import java.security.cert.CertificateException
@@ -126,6 +127,16 @@ class PinningTrustManager(
     }
 
     companion object {
+        @Volatile
+        private var shared: PinningTrustManager? = null
+
+        /** The app's trust manager: system CAs plus the user's pins. */
+        @JvmStatic
+        fun get(context: Context): PinningTrustManager =
+            shared ?: synchronized(this) {
+                shared ?: PinningTrustManager(systemTrustManager(), TrustedCertificates.get(context)).also { shared = it }
+            }
+
         /** The platform's default trust manager (system CAs, following network_security_config.xml). */
         @JvmStatic
         fun systemTrustManager(keyStore: KeyStore? = null): X509TrustManager =

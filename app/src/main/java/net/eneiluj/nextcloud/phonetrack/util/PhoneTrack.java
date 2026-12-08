@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.util;
 
+import net.eneiluj.nextcloud.phonetrack.net.LegacyTrustStore;
 import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -17,6 +18,8 @@ public class PhoneTrack extends Application {
         // move a password left in the default preferences out of backups,
         // even if it's never read again (e.g. when using the Nextcloud Files account)
         CredentialStore.migrate(getApplicationContext());
+        // certificates accepted with cert4android move to the new per-host pins (once)
+        LegacyTrustStore.migrate(getApplicationContext());
         SystemLogger.getDb(getApplicationContext());
     }
 

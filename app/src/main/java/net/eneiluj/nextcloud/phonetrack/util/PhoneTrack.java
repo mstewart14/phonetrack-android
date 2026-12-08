@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.util;
 
+import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses;
 import net.eneiluj.nextcloud.phonetrack.net.LegacyTrustStore;
 import android.app.Application;
 import android.content.Context;
@@ -20,6 +21,8 @@ public class PhoneTrack extends Application {
         CredentialStore.migrate(getApplicationContext());
         // certificates accepted with cert4android move to the new per-host pins (once)
         LegacyTrustStore.migrate(getApplicationContext());
+        // HTTPS only: load the addresses allowed to use plain HTTP (see SupportUtil)
+        AllowedHttpAddresses.get(getApplicationContext());
         SystemLogger.getDb(getApplicationContext());
     }
 

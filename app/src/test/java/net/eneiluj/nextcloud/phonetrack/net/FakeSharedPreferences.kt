@@ -2,13 +2,14 @@ package net.eneiluj.nextcloud.phonetrack.net
 
 import android.content.SharedPreferences
 
-/** In-memory SharedPreferences for JVM tests (strings only, which is all the tests need). */
+/** In-memory SharedPreferences for JVM tests (strings and string sets, which is all the tests need). */
 class FakeSharedPreferences : SharedPreferences {
     private val values = LinkedHashMap<String, Any?>()
 
     override fun getAll(): Map<String, *> = HashMap(values)
     override fun getString(key: String, defValue: String?) = values[key] as? String ?: defValue
-    override fun getStringSet(key: String, defValues: Set<String>?) = defValues
+    @Suppress("UNCHECKED_CAST")
+    override fun getStringSet(key: String, defValues: Set<String>?) = values[key] as? Set<String> ?: defValues
     override fun getInt(key: String, defValue: Int) = defValue
     override fun getLong(key: String, defValue: Long) = defValue
     override fun getFloat(key: String, defValue: Float) = defValue

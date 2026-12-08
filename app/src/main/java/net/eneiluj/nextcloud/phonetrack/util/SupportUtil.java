@@ -28,6 +28,8 @@ import java.util.Locale;
 
 import javax.net.ssl.HttpsURLConnection;
 
+import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses;
+import net.eneiluj.nextcloud.phonetrack.net.CleartextNotAllowedException;
 import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager;
 import net.eneiluj.nextcloud.phonetrack.R;
 
@@ -77,6 +79,15 @@ public class SupportUtil {
      */
     public static HttpURLConnection getHttpURLConnection(PinningTrustManager trust, String strUrl) throws MalformedURLException, IOException {
         URL url = new URL(strUrl);
+        // HTTPS only, unless the user allowed plain HTTP for this address
+        AllowedHttpAddresses allowedHttp = AllowedHttpAddresses.shared();
+        if (allowedHttp == null) {
+            if (!"https".equalsIgnoreCase(url.getProtocol())) {
+                throw new CleartextNotAllowedException(url.getHost());
+            }
+        } else {
+            allowedHttp.check(url);
+        }
         HttpURLConnection httpCon = (HttpURLConnection) url.openConnection();
         if (trust != null && httpCon instanceof HttpsURLConnection) {
             trust.configure((HttpsURLConnection) httpCon);

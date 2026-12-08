@@ -46,9 +46,11 @@ import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.CheckBox;
 import android.widget.Toast;
 
 import net.eneiluj.nextcloud.phonetrack.net.CertificateDialog;
+import net.eneiluj.nextcloud.phonetrack.net.HttpOption;
 import net.eneiluj.nextcloud.phonetrack.net.PinningTrustManager;
 import net.eneiluj.nextcloud.phonetrack.net.UntrustedCertificateException;
 import net.eneiluj.nextcloud.phonetrack.util.CredentialStore;
@@ -106,6 +108,7 @@ public class SettingsActivity extends AppCompatActivity {
     TextInputLayout password_wrapper;
     Button btn_submit;
     View urlWarnHttp;
+    CheckBox allowHttp;
     private String old_password = "";
 
     private WebView webView;
@@ -132,6 +135,7 @@ public class SettingsActivity extends AppCompatActivity {
         password_wrapper = findViewById(R.id.settings_password_wrapper);
         btn_submit = findViewById(R.id.settings_submit);
         urlWarnHttp = findViewById(R.id.settings_url_warn_http);
+        allowHttp = findViewById(R.id.settings_allow_http);
 
         /*if (ContextCompat.checkSelfPermission(this, Manifest.permission.GET_ACCOUNTS)
                 != PackageManager.PERMISSION_GRANTED) {
@@ -172,6 +176,7 @@ public class SettingsActivity extends AppCompatActivity {
             use_sso_switch.getThumbDrawable().setColorFilter(ContextCompat.getColor(this, R.color.fg_default_high), PorterDuff.Mode.MULTIPLY);
         }
         field_url.setText(preferences.getString(SETTINGS_URL, DEFAULT_SETTINGS));
+        HttpOption.load(allowHttp, PhoneTrackClientUtil.formatURL(field_url.getText().toString().trim()));
         field_username.setText(preferences.getString(SETTINGS_USERNAME, DEFAULT_SETTINGS));
         old_password = CredentialStore.getPassword(this);
 
@@ -194,6 +199,8 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void setupListener() {
+        // the address field is filled in by now; this also sets the box from the saved choice
+        HttpOption.bind(allowHttp, () -> PhoneTrackClientUtil.formatURL(field_url.getText().toString().trim()));
 
         use_sso_switch.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -249,8 +256,10 @@ public class SettingsActivity extends AppCompatActivity {
 
                 if (PhoneTrackClientUtil.isHttp(url) && !preferences.getBoolean(SETTINGS_USE_SSO, false)) {
                     urlWarnHttp.setVisibility(View.VISIBLE);
+                    HttpOption.refresh(allowHttp, url);
                 } else {
                     urlWarnHttp.setVisibility(View.GONE);
+                    HttpOption.refresh(allowHttp, null);
                 }
                 new URLValidatorAsyncTask().execute(PhoneTrackClientUtil.formatURL(field_url.getText().toString()));
                 //handleSubmitButtonEnabled();
@@ -320,6 +329,13 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void login() {
+        // HTTPS only, unless HTTP was allowed for this address (with a warning)
+        String url = PhoneTrackClientUtil.formatURL(field_url.getText().toString().trim());
+        if (!HttpOption.isAcceptable(allowHttp, url)) {
+            Toast.makeText(this, R.string.http_not_allowed, Toast.LENGTH_LONG).show();
+            return;
+        }
+        HttpOption.save(allowHttp, url);
         if (useWebLogin) {
             webLogin();
         } else {

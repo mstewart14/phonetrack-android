@@ -392,5 +392,12 @@
     <string name="cert_notification_text">Sending is paused. Tap to check the certificate.</string>
     <string name="cert_check_trusted">The certificate for %1$s is trusted</string>
     <string name="cert_check_failed">Couldn\'t reach the server: %1$s</string>
+    <string name="http_notification_title">Sending to %1$s is paused</string>
+    <string name="http_notification_text">Its address uses unencrypted HTTP. Change it to https://, or allow HTTP for that address in the job or account settings.</string>
+    <string name="http_allow">Allow unencrypted connection (HTTP)</string>
+    <string name="http_allow_warning_title">Allow unencrypted HTTP?</string>
+    <string name="http_allow_warning">Without HTTPS, anyone on the same network or along the way can read your password and every position PhoneTrack sends, and can change what\'s sent.\n\nOnly allow this for a server you control on a network you trust. It applies to %1$s only.</string>
+    <string name="http_allow_confirm">Allow HTTP</string>
+    <string name="http_not_allowed">This address uses unencrypted HTTP. Use https://, or tick \"Allow unencrypted connection (HTTP)\".</string>
     <string name="error_certificate_untrusted">the server\'s certificate isn\'t trusted</string>
 </resources>

@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface SessionDao {
@@ -99,5 +100,7 @@ interface SyslogDao {
     @Insert fun insert(line: SyslogEntity): Long
     @Query("SELECT * FROM SYSLOG WHERE TIMESTAMP >= :min AND TIMESTAMP <= :max ORDER BY TIMESTAMP")
     fun between(min: Long, max: Long): List<SyslogEntity>
+    /** Every line, oldest first, emitted again whenever the table changes. */
+    @Query("SELECT * FROM SYSLOG ORDER BY ID") fun observeAll(): Flow<List<SyslogEntity>>
     @Query("DELETE FROM SYSLOG") fun deleteAll()
 }

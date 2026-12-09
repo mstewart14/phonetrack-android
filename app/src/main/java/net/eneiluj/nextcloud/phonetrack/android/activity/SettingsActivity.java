@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity;
 
+import net.eneiluj.nextcloud.phonetrack.util.BackgroundTask;
 import net.eneiluj.nextcloud.phonetrack.android.ui.SystemBars;
 import android.annotation.SuppressLint;
 import android.Manifest;
@@ -13,7 +14,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.net.http.SslCertificate;
 import android.net.http.SslError;
-import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import androidx.appcompat.app.ActionBar;
@@ -243,7 +243,7 @@ public class SettingsActivity extends AppCompatActivity {
         field_url.setOnFocusChangeListener(new View.OnFocusChangeListener() {
             @Override
             public void onFocusChange(View v, boolean hasFocus) {
-                new URLValidatorAsyncTask().execute(PhoneTrackClientUtil.formatURL(field_url.getText().toString()));
+                new URLValidatorTask().execute(PhoneTrackClientUtil.formatURL(field_url.getText().toString()));
             }
         });
 
@@ -263,7 +263,7 @@ public class SettingsActivity extends AppCompatActivity {
                     urlWarnHttp.setVisibility(View.GONE);
                     HttpOption.refresh(allowHttp, null);
                 }
-                new URLValidatorAsyncTask().execute(PhoneTrackClientUtil.formatURL(field_url.getText().toString()));
+                new URLValidatorTask().execute(PhoneTrackClientUtil.formatURL(field_url.getText().toString()));
                 //handleSubmitButtonEnabled();
             }
 
@@ -327,7 +327,7 @@ public class SettingsActivity extends AppCompatActivity {
 
         url = PhoneTrackClientUtil.formatURL(url);
 
-        new LoginValidatorAsyncTask().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, url, username, password);
+        new LoginValidatorTask().executeInParallel(url, username, password);
     }
 
     private void login() {
@@ -484,7 +484,7 @@ public class SettingsActivity extends AppCompatActivity {
                 && loginUrlInfo.username != null && loginUrlInfo.password != null) {
             String url = normalizeUrlSuffix(loginUrlInfo.serverAddress);
 
-            new LoginValidatorAsyncTask().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, url, loginUrlInfo.username,
+            new LoginValidatorTask().executeInParallel(url, loginUrlInfo.username,
                     loginUrlInfo.password);
         }
     }
@@ -560,7 +560,7 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void handleSubmitButtonEnabled() {
-        // drawable[2] is not null if url is valid, see URLValidatorAsyncTask::onPostExecute
+        // drawable[2] is not null if url is valid, see URLValidatorTask::onPostExecute
         if (field_url.getCompoundDrawables()[2] != null && (username_wrapper.getVisibility() == View.GONE ||
                 (username_wrapper.getVisibility() == View.VISIBLE && field_username.getText().length() > 0))) {
             btn_submit.setEnabled(true);
@@ -574,7 +574,7 @@ public class SettingsActivity extends AppCompatActivity {
     /**
      * Checks if the given URL returns a valid status code and sets the Check next to the URL-Input Field to visible.
      */
-    private class URLValidatorAsyncTask extends AsyncTask<String, Void, Boolean> {
+    private class URLValidatorTask extends BackgroundTask<String, Boolean> {
 
         @Override
         protected void onPreExecute() {
@@ -605,7 +605,7 @@ public class SettingsActivity extends AppCompatActivity {
     /**
      * If Log-In-Credentials are correct, save Credentials to Shared Preferences and finish First Run Wizard.
      */
-    private class LoginValidatorAsyncTask extends AsyncTask<String, Void, LoginStatus> {
+    private class LoginValidatorTask extends BackgroundTask<String, LoginStatus> {
         String url, username, password;
         UntrustedCertificateException untrusted;
 
@@ -651,7 +651,7 @@ public class SettingsActivity extends AppCompatActivity {
                 // show the certificate; if it's trusted, try the login again
                 CertificateDialog.show(SettingsActivity.this, untrusted, trusted -> {
                     if (trusted) {
-                        new LoginValidatorAsyncTask().execute(url, username, password);
+                        new LoginValidatorTask().execute(url, username, password);
                     } else {
                         btn_submit.setText(R.string.settings_submit);
                         setInputsEnabled(true);

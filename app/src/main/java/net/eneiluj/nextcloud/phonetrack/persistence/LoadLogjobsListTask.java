@@ -1,7 +1,7 @@
 package net.eneiluj.nextcloud.phonetrack.persistence;
 
+import net.eneiluj.nextcloud.phonetrack.util.BackgroundTask;
 import android.content.Context;
-import android.os.AsyncTask;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.WorkerThread;
@@ -22,7 +22,7 @@ import net.eneiluj.nextcloud.phonetrack.model.Category;
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob;
 import net.eneiluj.nextcloud.phonetrack.model.Item;
 
-public class LoadLogjobsListTask extends AsyncTask<Void, Void, List<Item>> {
+public class LoadLogjobsListTask extends BackgroundTask<Void, List<Item>> {
 
     private final Context context;
     private final LogjobsLoadedListener callback;

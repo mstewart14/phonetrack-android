@@ -12,6 +12,8 @@
     <string name="action_create_custom_share">Import custom logging URL</string>
     <string name="action_settings">Settings</string>
     <string name="action_syslog">Activity logs</string>
+    <string name="action_back">Back</string>
+    <string name="action_more_options">More options</string>
     <string name="setting_title">Title</string>
     <string name="setting_title_long">Log job title (only visible in the app)</string>
     <string name="mandatory">(mandatory)</string>

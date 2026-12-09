@@ -1,10 +1,20 @@
 package net.eneiluj.nextcloud.phonetrack.net
 
-import android.app.Activity
+import android.content.Context
 import android.text.format.DateFormat
-import android.view.ContextThemeWrapper
-import androidx.appcompat.app.AlertDialog
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import net.eneiluj.nextcloud.phonetrack.R
+import net.eneiluj.nextcloud.phonetrack.android.ui.compose.DialogHost
 import java.security.cert.X509Certificate
 
 /**
@@ -19,54 +29,55 @@ object CertificateDialog {
     }
 
     @JvmStatic
-    fun show(activity: Activity, problem: UntrustedCertificateException, decision: Decision) {
+    fun show(activity: ComponentActivity, problem: UntrustedCertificateException, decision: Decision) {
         if (activity.isFinishing || activity.isDestroyed) {
             decision.onDecision(false)
             return
         }
-        val cert = problem.certificate
-        val (title, intro) = when (problem.reason) {
-            UntrustedCertificateException.Reason.UNKNOWN -> R.string.cert_title_unknown to R.string.cert_intro_unknown
-            UntrustedCertificateException.Reason.CHANGED -> R.string.cert_title_changed to R.string.cert_intro_changed
-            UntrustedCertificateException.Reason.NOT_VALID_NOW -> R.string.cert_title_not_valid to R.string.cert_intro_not_valid
+        val message = message(activity, problem)
+        DialogHost.show(activity) { close ->
+            CertificatePrompt(
+                problem = problem,
+                message = message,
+                onTrust = {
+                    TrustedCertificates.get(activity).trust(problem.host, problem.certificate)
+                    close()
+                    decision.onDecision(true)
+                },
+                onRefuse = {
+                    close()
+                    decision.onDecision(false)
+                },
+            )
         }
-        val message = buildString {
-            append(activity.getString(intro, problem.host))
-            append("\n\n")
-            append(details(activity, cert))
-            problem.pinned?.takeIf { problem.reason == UntrustedCertificateException.Reason.CHANGED }?.let {
-                append("\n\n")
-                append(activity.getString(R.string.cert_previous, TrustedCertificates.sha256(it)))
-            }
-        }
-
-        var answered = false
-        fun answer(trusted: Boolean) {
-            if (!answered) {
-                answered = true
-                decision.onDecision(trusted)
-            }
-        }
-
-        val builder = AlertDialog.Builder(ContextThemeWrapper(activity, R.style.AppThemeDialog))
-            .setTitle(title)
-            .setMessage(message)
-            .setOnDismissListener { answer(false) }
-        if (problem.reason == UntrustedCertificateException.Reason.NOT_VALID_NOW) {
-            builder.setPositiveButton(android.R.string.ok) { _, _ -> answer(false) }
-        } else {
-            builder.setPositiveButton(R.string.cert_trust) { _, _ ->
-                TrustedCertificates.get(activity).trust(problem.host, cert)
-                answer(true)
-            }
-            builder.setNegativeButton(android.R.string.cancel) { _, _ -> answer(false) }
-        }
-        builder.show()
     }
 
-    private fun details(activity: Activity, cert: X509Certificate): String {
-        val dateFormat = DateFormat.getMediumDateFormat(activity)
-        return activity.getString(
+    /** The explanation, the certificate's details, and for a change the fingerprint trusted before. */
+    fun message(context: Context, problem: UntrustedCertificateException): String = buildString {
+        append(context.getString(intro(problem.reason), problem.host))
+        append("\n\n")
+        append(details(context, problem.certificate))
+        problem.pinned?.takeIf { problem.reason == UntrustedCertificateException.Reason.CHANGED }?.let {
+            append("\n\n")
+            append(context.getString(R.string.cert_previous, TrustedCertificates.sha256(it)))
+        }
+    }
+
+    fun title(reason: UntrustedCertificateException.Reason): Int = when (reason) {
+        UntrustedCertificateException.Reason.UNKNOWN -> R.string.cert_title_unknown
+        UntrustedCertificateException.Reason.CHANGED -> R.string.cert_title_changed
+        UntrustedCertificateException.Reason.NOT_VALID_NOW -> R.string.cert_title_not_valid
+    }
+
+    private fun intro(reason: UntrustedCertificateException.Reason): Int = when (reason) {
+        UntrustedCertificateException.Reason.UNKNOWN -> R.string.cert_intro_unknown
+        UntrustedCertificateException.Reason.CHANGED -> R.string.cert_intro_changed
+        UntrustedCertificateException.Reason.NOT_VALID_NOW -> R.string.cert_intro_not_valid
+    }
+
+    private fun details(context: Context, cert: X509Certificate): String {
+        val dateFormat = DateFormat.getMediumDateFormat(context)
+        return context.getString(
             R.string.cert_details,
             cert.subjectX500Principal.name,
             cert.issuerX500Principal.name,
@@ -75,4 +86,38 @@ object CertificateDialog {
             TrustedCertificates.sha256(cert),
         )
     }
+}
+
+/**
+ * The question itself. A certificate that isn't valid now can't be trusted, so it only gets OK.
+ * Dismissing (back, tapping outside) counts as refusing.
+ */
+@Composable
+fun CertificatePrompt(
+    problem: UntrustedCertificateException,
+    message: String,
+    onTrust: () -> Unit,
+    onRefuse: () -> Unit,
+) {
+    val canTrust = problem.reason != UntrustedCertificateException.Reason.NOT_VALID_NOW
+    AlertDialog(
+        onDismissRequest = onRefuse,
+        title = { Text(stringResource(CertificateDialog.title(problem.reason))) },
+        text = {
+            // the fingerprint is long: let it scroll, and be copied to compare
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                SelectionContainer { Text(message) }
+            }
+        },
+        confirmButton = {
+            if (canTrust) {
+                TextButton(onClick = onTrust) { Text(stringResource(R.string.cert_trust)) }
+            } else {
+                TextButton(onClick = onRefuse) { Text(stringResource(android.R.string.ok)) }
+            }
+        },
+        dismissButton = if (canTrust) {
+            { TextButton(onClick = onRefuse) { Text(stringResource(android.R.string.cancel)) } }
+        } else null,
+    )
 }

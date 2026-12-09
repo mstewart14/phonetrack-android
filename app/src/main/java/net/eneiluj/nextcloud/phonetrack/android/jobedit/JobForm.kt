@@ -17,7 +17,7 @@ enum class JobKind {
 enum class JobField { TITLE, URL, TOKEN, DEVICE_NAME, MIN_TIME, MIN_DISTANCE, MIN_ACCURACY, TIMEOUT }
 
 /** A ready-made set of logging values, from the editor's presets list or menu. */
-enum class Preset { BIKE, WALK, DRIVE, BATTERY, PRECISION }
+enum class Preset { BIKE, BIKE_LIGHT, WALK, WALK_LIGHT, DRIVE, DRIVE_LIGHT, BATTERY, PRECISION }
 
 /**
  * What the job editor shows, as plain values: numbers are kept as the text typed, so a
@@ -84,12 +84,24 @@ data class JobForm(
             sigMotionMixed = if (sigMotionSupported) false else sigMotionMixed,
             minDistance = "50", minTime = "60", minAccuracy = "50", keepGpsOn = false, timeout = "0",
         )
+        // the light versions sleep until the phone moves (where the sensor exists) and give
+        // up on a fix after the time-out, so a weak signal can't keep GPS and Wi-Fi scanning
+        Preset.BIKE_LIGHT -> light(sigMotionSupported, minDistance = "10", minTime = "30", minAccuracy = "30", timeout = "20")
+        Preset.WALK_LIGHT -> light(sigMotionSupported, minDistance = "5", minTime = "30", minAccuracy = "30", timeout = "20")
+        Preset.DRIVE_LIGHT -> light(sigMotionSupported, minDistance = "50", minTime = "60", minAccuracy = "50", timeout = "45")
         Preset.BATTERY -> copy(
             sigMotion = true, sigMotionInterval = true, sigMotionMixed = false,
             minDistance = "20", minTime = "300", minAccuracy = "100", keepGpsOn = false, timeout = "60",
         )
         Preset.PRECISION -> copy(sigMotion = false, minDistance = "1", minTime = "3", minAccuracy = "20", keepGpsOn = true, timeout = "0")
     }
+
+    private fun light(sigMotionSupported: Boolean, minDistance: String, minTime: String, minAccuracy: String, timeout: String) = copy(
+        sigMotion = sigMotionSupported,
+        sigMotionInterval = if (sigMotionSupported) true else sigMotionInterval,
+        sigMotionMixed = if (sigMotionSupported) false else sigMotionMixed,
+        minDistance = minDistance, minTime = minTime, minAccuracy = minAccuracy, keepGpsOn = false, timeout = timeout,
+    )
 
     /** The values stored for the job, as the old editors stored them. */
     fun saved(): Saved {

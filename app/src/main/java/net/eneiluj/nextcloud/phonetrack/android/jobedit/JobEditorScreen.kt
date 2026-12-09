@@ -223,8 +223,11 @@ fun JobEditorScreen(model: JobEditorViewModel, screenTitle: String, host: JobEdi
 
 private fun presets(sigMotionSupported: Boolean): List<Pair<Preset, Int>> = buildList {
     add(Preset.BIKE to R.string.menu_preset_bike)
+    add(Preset.BIKE_LIGHT to R.string.menu_preset_bike_light)
     add(Preset.WALK to R.string.menu_preset_walk)
+    add(Preset.WALK_LIGHT to R.string.menu_preset_walk_light)
     add(Preset.DRIVE to R.string.menu_preset_drive)
+    add(Preset.DRIVE_LIGHT to R.string.menu_preset_drive_light)
     add(Preset.PRECISION to R.string.menu_preset_precision)
     if (sigMotionSupported) add(Preset.BATTERY to R.string.menu_preset_battery)
 }

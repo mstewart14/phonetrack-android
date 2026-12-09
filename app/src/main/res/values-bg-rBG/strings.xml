@@ -159,9 +159,6 @@
   <string name="settings_server_settings">Профил</string>
   <string name="settings_url">Адрес на сървъра</string>
   <string name="settings_url_warn_http">ВНИМАНИЕ: „http“ е опасно. Моля, използвайте „https“.</string>
-  <string name="settings_username">Потребителско име</string>
-  <string name="settings_password">Парола</string>
-  <string name="settings_password_unchanged">Парола (не е променена)</string>
   <string name="settings_submit">Свързване</string>
   <string name="settings_submitting">Свързване с …</string>
   <string name="settings_theme_title">Тема</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">Върнете се към стария метод за вход</string>
-  <string name="fallback_weblogin_back">Назад</string>
   <string name="use_sso_toggle">Използвайте акаунта от приложението Nextcloud</string>
   <string name="center_map">Show my position</string>
   <string name="follow_me">Follow my position</string>

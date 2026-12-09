@@ -71,6 +71,14 @@ class AllowedHttpAddresses(private val prefs: SharedPreferences) {
         @JvmStatic
         fun isHttp(url: String?): Boolean = url?.trim()?.startsWith("http://", ignoreCase = true) == true
 
+        /** The address ("host:port", as listed by [addresses]) of an http:// [url], or null. */
+        @JvmStatic
+        fun addressOf(url: String?): String? = try {
+            url?.takeIf { isHttp(it) }?.let { key(URL(it.trim())) }
+        } catch (e: Exception) {
+            null
+        }
+
         private fun key(url: URL): String {
             val port = if (url.port == -1) url.defaultPort else url.port
             return TrustedCertificates.normalizeHost(url.host) + ":" + port

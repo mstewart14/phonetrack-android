@@ -19,6 +19,8 @@ import androidx.test.core.app.ApplicationProvider
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.activity.SyslogViewModel
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
+import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses
+import net.eneiluj.nextcloud.phonetrack.net.TrustedCertificates
 import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -132,17 +134,22 @@ class SettingsScreenTest {
 
     @Test
     fun certificatesScreenShowsEmptySections() {
+        // both lists are kept in memory, and other tests may have added to them
+        TrustedCertificates.get(context).all().forEach { TrustedCertificates.get(context).remove(it.host) }
+        AllowedHttpAddresses.get(context).addresses().toList().forEach { AllowedHttpAddresses.get(context).remove(it) }
         compose.setContent { PhoneTrackTheme { CertificatesScreen(onBack = {}) } }
         compose.onNodeWithText("Trusted certificates").assertIsDisplayed()
-        compose.onNodeWithText("No addresses are allowed to use unencrypted HTTP.").assertIsDisplayed()
+        compose.onNodeWithText("No addresses are allowed to use unencrypted HTTP.").performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun activityLogSwitchIsRemembered() {
+        SystemLogger.setEnabled(false) // the logger's state is shared by all tests
         val model = SyslogViewModel(ApplicationProvider.getApplicationContext<Application>())
         model.toggle()
-        repeat(50) {
-            if (prefs.getBoolean(key(R.string.pref_key_syslog_enabled), false)) return@repeat
+        // turning it on clears the old log on a background thread first
+        val until = System.currentTimeMillis() + 10_000
+        while (!prefs.getBoolean(key(R.string.pref_key_syslog_enabled), false) && System.currentTimeMillis() < until) {
             Thread.sleep(20)
             ShadowLooper.idleMainLooper()
         }

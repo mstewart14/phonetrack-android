@@ -159,9 +159,6 @@
   <string name="settings_server_settings">Account</string>
   <string name="settings_url">Server address</string>
   <string name="settings_url_warn_http">WARNING: \"http\" is unsafe. Please use \"https\".</string>
-  <string name="settings_username">Username</string>
-  <string name="settings_password">Password</string>
-  <string name="settings_password_unchanged">Password (not changed)</string>
   <string name="settings_submit">Connect</string>
   <string name="settings_submitting">Connecting …</string>
   <string name="settings_theme_title">Theme</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">Revert to old login method</string>
-  <string name="fallback_weblogin_back">Back</string>
   <string name="use_sso_toggle">Use account from Nextcloud Files app</string>
   <string name="center_map">Vis min position</string>
   <string name="follow_me">Fælg min position</string>

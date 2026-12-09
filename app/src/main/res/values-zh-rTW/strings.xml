@@ -159,9 +159,6 @@
   <string name="settings_server_settings">帳戶</string>
   <string name="settings_url">伺服器位址</string>
   <string name="settings_url_warn_http">WARNING: \"http\" is unsafe. Please use \"https\".</string>
-  <string name="settings_username">使用者名稱</string>
-  <string name="settings_password">密碼</string>
-  <string name="settings_password_unchanged">密碼(未變更)</string>
   <string name="settings_submit">連線</string>
   <string name="settings_submitting">連線中…</string>
   <string name="settings_theme_title">主題</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">轉換到舊的登入方法</string>
-  <string name="fallback_weblogin_back">返回</string>
   <string name="use_sso_toggle">Use account from Nextcloud Files app</string>
   <string name="center_map">Show my position</string>
   <string name="follow_me">Follow my position</string>

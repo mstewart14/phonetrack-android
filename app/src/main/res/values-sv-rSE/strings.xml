@@ -159,9 +159,6 @@
   <string name="settings_server_settings">Konto</string>
   <string name="settings_url">Serveradress</string>
   <string name="settings_url_warn_http">VARNING: \"http\" är osäkra. Använd \"https\".</string>
-  <string name="settings_username">Användarnamn</string>
-  <string name="settings_password">Lösenord</string>
-  <string name="settings_password_unchanged">Lösenordet har inte ändrats</string>
   <string name="settings_submit">Anslut</string>
   <string name="settings_submitting">Ansluter …</string>
   <string name="settings_theme_title">Tema</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">Återgå till gammal inloggningsmetod</string>
-  <string name="fallback_weblogin_back">Bakåt</string>
   <string name="use_sso_toggle">Använd konto från Nextcloud Files app</string>
   <string name="center_map">Visa min position</string>
   <string name="follow_me">Följ min position</string>

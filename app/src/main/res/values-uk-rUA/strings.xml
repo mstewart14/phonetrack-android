@@ -159,9 +159,6 @@
   <string name="settings_server_settings">Обліковий запис</string>
   <string name="settings_url">Адреса сервера</string>
   <string name="settings_url_warn_http">ПОПЕРЕДЖЕННЯ: \"http\" не є безпечним. Будь ласка, використовуйте \"https\".</string>
-  <string name="settings_username">Логін</string>
-  <string name="settings_password">Пароль</string>
-  <string name="settings_password_unchanged">Пароль (не змінений)</string>
   <string name="settings_submit">З’єднатись</string>
   <string name="settings_submitting">З\'єднання …</string>
   <string name="settings_theme_title">Тема</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">Повернутися до старого методу входу</string>
-  <string name="fallback_weblogin_back">Повернутися</string>
   <string name="use_sso_toggle">Використовувати обліковий запис з програми Nextcloud Files</string>
   <string name="center_map">Показати мою позицію</string>
   <string name="follow_me">Слідкувати за моєю позицією</string>

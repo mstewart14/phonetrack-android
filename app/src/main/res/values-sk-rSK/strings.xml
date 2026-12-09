@@ -159,9 +159,6 @@
   <string name="settings_server_settings">Účet</string>
   <string name="settings_url">Adresa servera</string>
   <string name="settings_url_warn_http">VAROVANIE: Protokol \"http\" je nebezpečný. Použite prosím \"https\".</string>
-  <string name="settings_username">Užívateľské meno</string>
-  <string name="settings_password">Heslo</string>
-  <string name="settings_password_unchanged">Heslo (nebolo zmenené)</string>
   <string name="settings_submit">Prepojiť</string>
   <string name="settings_submitting">Pripájanie …</string>
   <string name="settings_theme_title">Téma</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">Vrátiť na starú metódu prihlasovania</string>
-  <string name="fallback_weblogin_back">Späť</string>
   <string name="use_sso_toggle">Použiť účet z aplikácie Nextcloud</string>
   <string name="center_map">Zobraziť moju polohu</string>
   <string name="follow_me">Sledovať moju polohu</string>

@@ -159,9 +159,6 @@
   <string name="settings_server_settings">Konto</string>
   <string name="settings_url">Adres serwera</string>
   <string name="settings_url_warn_http">OSTRZEŻENIE: \"http\" jest niebezpieczne. Proszę użyć \"https\".</string>
-  <string name="settings_username">Nazwa użytkownika</string>
-  <string name="settings_password">Hasło</string>
-  <string name="settings_password_unchanged">Hasło (nie zostało zmienione)</string>
   <string name="settings_submit">Połącz</string>
   <string name="settings_submitting">Łączenie …</string>
   <string name="settings_theme_title">Motyw</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">Przywróć starą metodę logowania</string>
-  <string name="fallback_weblogin_back">Wstecz</string>
   <string name="use_sso_toggle">Użyj konta z aplikacji Nextcloud Files</string>
   <string name="center_map">Pokaż moją pozycję</string>
   <string name="follow_me">Śledź moją pozycję</string>

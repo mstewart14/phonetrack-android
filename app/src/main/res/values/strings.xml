@@ -12,6 +12,8 @@
     <string name="action_create_custom_share">Import custom logging URL</string>
     <string name="action_settings">Settings</string>
     <string name="action_syslog">Activity logs</string>
+    <string name="action_back">Back</string>
+    <string name="action_more_options">More options</string>
     <string name="setting_title">Title</string>
     <string name="setting_title_long">Log job title (only visible in the app)</string>
     <string name="mandatory">(mandatory)</string>
@@ -162,6 +164,7 @@
     <string name="export_gpx_menu_title">Export to GPX</string>
     <string name="file_saved_success">Logjob exported in %s</string>
     <string name="syslog_saved_success">Activity log exported in %s</string>
+    <string name="syslog_off_hint">Activity logs are off. Turn them on with “Enable activity logs” in the ⋮ menu.</string>
     <string name="delete_logjob_menu_title">Delete logjob</string>
     <string name="action_sorting_method">Sorting method</string>
     <string name="manage_accounts">Manage accounts</string>

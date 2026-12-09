@@ -1,11 +1,14 @@
 package net.eneiluj.nextcloud.phonetrack.net
 
-import android.app.Activity
+import androidx.activity.ComponentActivity
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import android.view.ContextThemeWrapper
-import androidx.appcompat.app.AlertDialog
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.res.stringResource
+import net.eneiluj.nextcloud.phonetrack.android.ui.compose.DialogHost
 import net.eneiluj.nextcloud.phonetrack.R
 import okhttp3.Request
 import java.io.IOException
@@ -31,7 +34,7 @@ object ConnectionTest {
      *   checkbox, which may not have been saved yet.
      */
     @JvmStatic
-    fun run(activity: Activity, address: String?, allowHttp: Boolean, done: Done?) {
+    fun run(activity: ComponentActivity, address: String?, allowHttp: Boolean, done: Done?) {
         val main = Handler(Looper.getMainLooper())
         val url = try {
             URL(address?.trim())
@@ -79,16 +82,22 @@ object ConnectionTest {
     }
 
     /** Shows the result in a dialog (a toast cuts long messages off); [done] runs when it's closed. */
-    private fun finish(activity: Activity, done: Done?, ok: Boolean, message: String) {
+    private fun finish(activity: ComponentActivity, done: Done?, ok: Boolean, message: String) {
         if (activity.isFinishing || activity.isDestroyed) {
             done?.onDone(ok)
             return
         }
-        AlertDialog.Builder(ContextThemeWrapper(activity, R.style.AppThemeDialog))
-            .setTitle(R.string.test_connection_title)
-            .setMessage(message)
-            .setPositiveButton(android.R.string.ok, null)
-            .setOnDismissListener { done?.onDone(ok) }
-            .show()
+        DialogHost.show(activity) { close ->
+            val dismiss: () -> Unit = {
+                close()
+                done?.onDone(ok)
+            }
+            AlertDialog(
+                onDismissRequest = dismiss,
+                title = { Text(stringResource(R.string.test_connection_title)) },
+                text = { Text(message) },
+                confirmButton = { TextButton(onClick = dismiss) { Text(stringResource(android.R.string.ok)) } },
+            )
+        }
     }
 }

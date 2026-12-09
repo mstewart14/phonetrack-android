@@ -1,7 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.persistence;
 
 import android.content.Context;
-import android.content.Intent;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -14,7 +13,6 @@ import java.util.List;
 import java.util.Map;
 
 import net.eneiluj.nextcloud.phonetrack.R;
-import net.eneiluj.nextcloud.phonetrack.android.activity.SyslogManagerActivity;
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob;
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjobLocation;
 import net.eneiluj.nextcloud.phonetrack.model.DBSession;
@@ -61,6 +59,11 @@ public class PhoneTrackSQLiteOpenHelper {
             instance = new PhoneTrackSQLiteOpenHelper(app, PhoneTrackDatabase.Companion.build(app, PhoneTrackDatabase.NAME));
         }
         return instance;
+    }
+
+    /** The Room database itself, for screens that observe queries (Flow) or run them off the main thread. */
+    public PhoneTrackDatabase getDatabase() {
+        return db;
     }
 
     /** For tests: a helper over the given database. */
@@ -443,12 +446,8 @@ public class PhoneTrackSQLiteOpenHelper {
     // ---- system log
 
     public long addSyslog(String level, String tag, String message) {
+        // the Activity log screen observes the table (SyslogDao.observeAll), so no broadcast
         long timestamp = System.currentTimeMillis() / 1000;
-        Intent intent = new Intent(SyslogManagerActivity.BROADCAST_NEW_SYSLOG);
-        intent.putExtra(SyslogManagerActivity.BROADCAST_MESSAGE, message);
-        intent.putExtra(SyslogManagerActivity.BROADCAST_TIMESTAMP, timestamp);
-        intent.setPackage(context.getPackageName());
-        context.sendBroadcast(intent);
         return db.syslog().insert(new SyslogEntity(0, tag, message, level, timestamp));
     }
 

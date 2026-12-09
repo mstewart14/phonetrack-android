@@ -241,10 +241,8 @@
     <string name="sessions_sync_success">Sessions synchronized</string>
     <string name="pref_autostart_title">Auto start</string>
     <string name="pref_autostart_summary">Logging will start on system boot</string>
-    <string name="pref_autostart_default" translatable="false">false</string>
     <string name="pref_shownbsynced_title">Show number of synced points</string>
     <string name="pref_shownbsynced_summary">synced = sent to the server</string>
-    <string name="pref_shownbsynced_default" translatable="false">false</string>
     <string name="share_dev_title">Share public PhoneTrack URL</string>
     <string name="menu_share_dev_title">Share public PhoneTrack URL</string>
     <string name="error_share_dev_same_url">Nextcloud address must be the same as in Account settings to be able to share</string>
@@ -327,7 +325,6 @@
     <string name="shortcut_create_long">Create a new log job</string>
 
     <!-- Key / Values for preferences -->
-    <string name="pref_key_certs" translatable="false">certificates</string>
     <string name="pref_key_theme" translatable="false">darkTheme</string>
     <string name="pref_key_color" translatable="false">appColor</string>
     <string name="pref_key_sms" translatable="false">listenSMS</string>
@@ -340,16 +337,13 @@
     <string name="pref_value_theme_light">Light</string>
     <string name="pref_value_theme_dark">Dark</string>
     <string name="pref_key_group_sync" translatable="false">groupSync</string>
-    <string name="pref_key_osmdroid_load" translatable="false">loadOsmdroidPath</string>
     <string name="pref_key_osmdroid_path" translatable="false">osmdroidPath</string>
-    <string name="pref_key_osmdroid_delete" translatable="false">osmdroidDelete</string>
-    <string name="pref_key_open_syslog" translatable="false">openSyslogManager</string>
+    <string name="pref_key_syslog_enabled" translatable="false">syslogEnabled</string>
     <string name="pref_key_providers" translatable="false">locationProviders</string>
     <string name="pref_key_notification_importance" translatable="false">notificationImportance</string>
     <string name="pref_key_reset_stats" translatable="false">resetStats</string>
     <string name="pref_key_power_saving_awareness" translatable="false">powerSavingAware</string>
     <string name="pref_key_offline_mode_awareness" translatable="false">offlineModeAware</string>
-    <string name="pref_value_providers" translatable="false">1</string>
     <string name="fallback_weblogin_text">Revert to old login method</string>
     <string name="fallback_weblogin_back">Back</string>
     <string name="use_sso_toggle">Use account from Nextcloud Files app</string>

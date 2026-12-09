@@ -2,6 +2,7 @@ package net.eneiluj.nextcloud.phonetrack.util;
 
 import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses;
 import net.eneiluj.nextcloud.phonetrack.net.LegacyTrustStore;
+import net.eneiluj.nextcloud.phonetrack.R;
 import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -16,6 +17,9 @@ public class PhoneTrack extends Application {
     public void onCreate() {
         setAppTheme(getAppTheme(getApplicationContext()));
         super.onCreate();
+        // the activity log stays on (or off) across restarts
+        SystemLogger.setEnabled(PreferenceManager.getDefaultSharedPreferences(this)
+                .getBoolean(getString(R.string.pref_key_syslog_enabled), false));
         // move a password left in the default preferences out of backups,
         // even if it's never read again (e.g. when using the Nextcloud Files account)
         CredentialStore.migrate(getApplicationContext());

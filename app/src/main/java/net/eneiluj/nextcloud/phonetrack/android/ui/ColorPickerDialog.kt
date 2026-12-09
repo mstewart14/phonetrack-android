@@ -1,28 +1,43 @@
 package net.eneiluj.nextcloud.phonetrack.android.ui
 
-import android.app.Activity
-import android.content.res.ColorStateList
-import android.graphics.Color
-import android.text.Editable
-import android.text.TextWatcher
-import android.view.View
-import android.widget.GridLayout
-import androidx.appcompat.app.AlertDialog
-import androidx.core.content.ContextCompat
-import com.google.android.material.textfield.TextInputEditText
-import com.google.android.material.textfield.TextInputLayout
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import net.eneiluj.nextcloud.phonetrack.R
 
-/**
- * Picks a colour: a tap on one of the swatches, or any colour typed as #RRGGBB. The chosen
- * colour has a ring and is shown beside the code; the current one is added as a swatch if it
- * isn't one of them.
- */
+/** The colour picker's swatches and colour codes. */
 object ColorPickerDialog {
-
-    fun interface Picked {
-        fun onPicked(color: Int)
-    }
 
     /** Material colours (500), plus the app's own blue, black and grey. */
     @JvmField
@@ -46,72 +61,70 @@ object ColorPickerDialog {
         if (hex.length != 6 || !hex.all { it.isDigit() || it.lowercaseChar() in 'a'..'f' }) return null
         return (0xFF000000 or hex.toLong(16)).toInt()
     }
+}
 
-    @JvmStatic
-    fun show(activity: Activity, current: Int, picked: Picked) {
-        val view = activity.layoutInflater.inflate(R.layout.dialog_color, null)
-        val grid = view.findViewById<GridLayout>(R.id.color_grid)
-        val hexLayout = view.findViewById<TextInputLayout>(R.id.color_hex_layout)
-        val hex = view.findViewById<TextInputEditText>(R.id.color_hex)
-        val size = (52 * activity.resources.displayMetrics.density).toInt() // a 38dp colour and room for the ring
-        val margin = (2 * activity.resources.displayMetrics.density).toInt()
-        val opaqueCurrent = current or 0xFF000000.toInt()
-        val colors = if (opaqueCurrent in SWATCHES) SWATCHES else SWATCHES + opaqueCurrent
-        val swatches = ArrayList<View>()
+/**
+ * Picks a colour: a tap on one of the swatches, or any colour typed as #RRGGBB. The chosen
+ * colour has a ring and is shown beside the code; the current one is added as a swatch if it
+ * isn't one of them.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ColorPicker(current: Int, onDismiss: () -> Unit, onPicked: (Int) -> Unit) {
+    val opaqueCurrent = current or 0xFF000000.toInt()
+    val swatches = ColorPickerDialog.SWATCHES.let { if (opaqueCurrent in it) it else it + opaqueCurrent }
+    var chosen by rememberSaveable { mutableIntStateOf(opaqueCurrent) }
+    var hex by rememberSaveable { mutableStateOf(ColorPickerDialog.toHex(opaqueCurrent)) }
+    val typed = ColorPickerDialog.parseHex(hex)
 
-        var chosen = opaqueCurrent
-        fun select(color: Int, fromHex: Boolean) {
-            chosen = color
-            for (swatch in swatches) {
-                val isIt = swatch.tag == color
-                swatch.isSelected = isIt
-                swatch.foreground = if (isIt) ContextCompat.getDrawable(activity, R.drawable.color_swatch_selected) else null
-            }
-            if (!fromHex) hex.setText(toHex(color))
-            hexLayout.error = null
-            hexLayout.setStartIconTintList(ColorStateList.valueOf(color))
-        }
-
-        for (color in colors) {
-            val swatch = View(activity).apply {
-                tag = color
-                setBackgroundResource(R.drawable.color_swatch_inset)
-                backgroundTintList = ColorStateList.valueOf(color)
-                contentDescription = toHex(color)
-                setOnClickListener { select(color, false) }
-            }
-            grid.addView(swatch, GridLayout.LayoutParams().apply {
-                width = size; height = size
-                setMargins(margin, margin, margin, margin)
-            })
-            swatches += swatch
-        }
-        hexLayout.setStartIconDrawable(R.drawable.color_swatch)
-
-        val dialog = AlertDialog.Builder(activity)
-            .setTitle(R.string.settings_colorpicker_title)
-            .setView(view)
-            .setPositiveButton(R.string.simple_ok) { _, _ -> picked.onPicked(chosen) }
-            .setNegativeButton(R.string.simple_cancel, null)
-            .create()
-
-        hex.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: Editable?) {
-                val color = parseHex(s.toString())
-                dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.apply {
-                    isEnabled = color != null
-                    alpha = if (isEnabled) 1f else 0.38f // the dialog's button colour has no disabled shade
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_colorpicker_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    for (color in swatches) {
+                        val selected = color == chosen
+                        Box(
+                            Modifier
+                                .padding(2.dp)
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .then(if (selected) Modifier.border(3.dp, MaterialTheme.colorScheme.onSurface, CircleShape) else Modifier)
+                                .selectable(selected = selected, role = Role.RadioButton) {
+                                    chosen = color
+                                    hex = ColorPickerDialog.toHex(color)
+                                }
+                                .semantics { contentDescription = ColorPickerDialog.toHex(color) },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Box(Modifier.size(38.dp).clip(CircleShape).background(Color(color)))
+                        }
+                    }
                 }
-                if (color == null) {
-                    hexLayout.error = activity.getString(R.string.color_hex_invalid)
-                } else if (color != chosen) {
-                    select(color, true)
-                }
+                OutlinedTextField(
+                    value = hex,
+                    onValueChange = {
+                        hex = it
+                        ColorPickerDialog.parseHex(it)?.let { color -> chosen = color }
+                    },
+                    singleLine = true,
+                    label = { Text(stringResource(R.string.color_hex_hint)) },
+                    leadingIcon = { Box(Modifier.size(24.dp).clip(CircleShape).background(Color(chosen))) },
+                    isError = typed == null,
+                    supportingText = if (typed == null) { { Text(stringResource(R.string.color_hex_invalid)) } } else null,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 12.dp),
+                )
             }
-        })
-        select(opaqueCurrent, false)
-        dialog.show()
-    }
+        },
+        confirmButton = {
+            TextButton(onClick = { onPicked(chosen) }, enabled = typed != null) { Text(stringResource(R.string.simple_ok)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.simple_cancel)) } },
+    )
 }

@@ -49,11 +49,6 @@
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="Preferences" parent="AppTheme">
-        <item name="android:textColor">@color/fg_default</item>
-        <item name="android:textColorSecondary">@color/fg_default_low</item>
-    </style>
-
     <style name="SplashTheme" parent="AppTheme">
         <item name="android:windowBackground">@drawable/splashscreen</item>
     </style>

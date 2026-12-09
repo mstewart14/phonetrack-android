@@ -94,7 +94,6 @@
             android:label="@string/action_settings"
             android:parentActivityName="net.eneiluj.nextcloud.phonetrack.android.activity.LogjobsListViewActivity"
             android:windowSoftInputMode="stateHidden"
-            android:theme="@style/Preferences"
             android:launchMode="standard"
             />
 

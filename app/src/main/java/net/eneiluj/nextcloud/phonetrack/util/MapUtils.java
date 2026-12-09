@@ -16,7 +16,6 @@ import androidx.preference.PreferenceManager;
 import net.eneiluj.nextcloud.phonetrack.R;
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService;
 import net.eneiluj.nextcloud.phonetrack.android.activity.MapActivity;
-import net.eneiluj.nextcloud.phonetrack.android.fragment.PreferencesFragment;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -28,7 +27,7 @@ import java.util.Set;
 
 public class MapUtils {
 
-    private static final String TAG = PreferencesFragment.class.getSimpleName();
+    private static final String TAG = MapUtils.class.getSimpleName();
 
     public static void showDeleteMapFileDialog(Context context) {
         android.app.AlertDialog.Builder selectBuilder = new android.app.AlertDialog.Builder(new ContextThemeWrapper(context, R.style.AppThemeDialog));

@@ -1,0 +1,351 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 20,
+    "identityHash": "96663ba1454daaa5c8535c58aea73ed3",
+    "entities": [
+      {
+        "tableName": "SESSIONS",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ID` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `NAME` TEXT, `NEXTURL` TEXT, `PUBLICTOKEN` TEXT, `ISFROMSHARE` INTEGER NOT NULL, `ISPUBLIC` INTEGER NOT NULL, `TOKEN` TEXT)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "ID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "NAME",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nextUrl",
+            "columnName": "NEXTURL",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "publicToken",
+            "columnName": "PUBLICTOKEN",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isFromShare",
+            "columnName": "ISFROMSHARE",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isPublic",
+            "columnName": "ISPUBLIC",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "token",
+            "columnName": "TOKEN",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "ID"
+          ]
+        }
+      },
+      {
+        "tableName": "LOGJOBS",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ID` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `TITLE` TEXT, `URL` TEXT, `DEVICENAME` TEXT, `MINTIME` INTEGER NOT NULL, `MINDISTANCE` INTEGER NOT NULL, `MINACCURACY` INTEGER NOT NULL, `KEEPGPSON` INTEGER NOT NULL, `POST` INTEGER NOT NULL, `JSON` INTEGER NOT NULL, `ENABLED` INTEGER NOT NULL, `NBSYNC` INTEGER NOT NULL, `LASTSYNC` INTEGER NOT NULL, `LASTLOC` INTEGER NOT NULL, `LASTACTIVATIONSYSTEM` INTEGER NOT NULL, `LASTACTIVATIONGPS` INTEGER NOT NULL, `LASTSYNCERRTIME` INTEGER NOT NULL, `LASTSYNCERR` TEXT, `TOKEN` TEXT, `LOGIN` TEXT, `PASSWORD` TEXT, `USESIGMOTION` INTEGER NOT NULL, `USESIGMOTIONMIXED` INTEGER NOT NULL, `LOCTIMEOUT` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "ID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "TITLE",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "url",
+            "columnName": "URL",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deviceName",
+            "columnName": "DEVICENAME",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "minTime",
+            "columnName": "MINTIME",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "minDistance",
+            "columnName": "MINDISTANCE",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "minAccuracy",
+            "columnName": "MINACCURACY",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "keepGpsOn",
+            "columnName": "KEEPGPSON",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "post",
+            "columnName": "POST",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "json",
+            "columnName": "JSON",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enabled",
+            "columnName": "ENABLED",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nbSync",
+            "columnName": "NBSYNC",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastSync",
+            "columnName": "LASTSYNC",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastLoc",
+            "columnName": "LASTLOC",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastActivationSystem",
+            "columnName": "LASTACTIVATIONSYSTEM",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastActivationGps",
+            "columnName": "LASTACTIVATIONGPS",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastSyncErrorTime",
+            "columnName": "LASTSYNCERRTIME",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastSyncError",
+            "columnName": "LASTSYNCERR",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "token",
+            "columnName": "TOKEN",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "login",
+            "columnName": "LOGIN",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "password",
+            "columnName": "PASSWORD",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "useSignificantMotion",
+            "columnName": "USESIGMOTION",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "useSignificantMotionMixed",
+            "columnName": "USESIGMOTIONMIXED",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "locationTimeout",
+            "columnName": "LOCTIMEOUT",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "ID"
+          ]
+        }
+      },
+      {
+        "tableName": "LOCATIONS",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ID` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `LOGJOBID` INTEGER NOT NULL, `LAT` REAL NOT NULL, `LON` REAL NOT NULL, `TIME` INTEGER NOT NULL, `BEARING` REAL, `ALTITUDE` REAL, `SPEED` REAL, `ACCURACY` REAL, `SATELLITES` INTEGER, `USERAGENT` TEXT, `SYNCED` INTEGER NOT NULL, `CURRENTRUN` INTEGER NOT NULL, `BATTERY` REAL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "ID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "logjobId",
+            "columnName": "LOGJOBID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lat",
+            "columnName": "LAT",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lon",
+            "columnName": "LON",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "time",
+            "columnName": "TIME",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bearing",
+            "columnName": "BEARING",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "altitude",
+            "columnName": "ALTITUDE",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "speed",
+            "columnName": "SPEED",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "accuracy",
+            "columnName": "ACCURACY",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "satellites",
+            "columnName": "SATELLITES",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "userAgent",
+            "columnName": "USERAGENT",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "synced",
+            "columnName": "SYNCED",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentRun",
+            "columnName": "CURRENTRUN",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "battery",
+            "columnName": "BATTERY",
+            "affinity": "REAL"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "ID"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_LOCATIONS_LOGJOBID",
+            "unique": false,
+            "columnNames": [
+              "LOGJOBID"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_LOCATIONS_LOGJOBID` ON `${TABLE_NAME}` (`LOGJOBID`)"
+          }
+        ]
+      },
+      {
+        "tableName": "SYSLOG",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`ID` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `TAG` TEXT, `MESSAGE` TEXT, `LEVEL` TEXT, `TIMESTAMP` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "ID",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tag",
+            "columnName": "TAG",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "message",
+            "columnName": "MESSAGE",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "level",
+            "columnName": "LEVEL",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "timestamp",
+            "columnName": "TIMESTAMP",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "ID"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '96663ba1454daaa5c8535c58aea73ed3')"
+    ]
+  }
+}

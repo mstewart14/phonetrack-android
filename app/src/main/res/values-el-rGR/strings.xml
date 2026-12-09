@@ -23,7 +23,6 @@
   <string name="setting_url">Διεύθυνση προορισμού</string>
   <string name="setting_url_long">Η διεύθυνση προορισμού που θα ζητηθεί με τιμή αντικατάστασης</string>
   <string name="setting_post_title">Χρήση μεθόδου POST</string>
-  <string name="setting_post_summary">αντί για τη μέθοδο GET. Οι παράμετροι GET θα μετατραπούν σε POST.</string>
   <string name="action_search">Αναζήτηση</string>
   <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Ακύρωση</string>
@@ -46,7 +45,6 @@
   <string name="action_map_last_min">Ορισμός χρονικού φίλτρου</string>
   <string name="action_pin_to_homescreen">Καρφίτσωμα χάρτη στην αρχική οθόνη</string>
   <string name="menu_delete">Διαγραφή</string>
-  <string name="menu_save">Αποθήκευση</string>
   <string name="menu_preset_bike">Προφίλ ποδηλάτου</string>
   <string name="menu_preset_walk">Προφίλ περπατήματος</string>
   <string name="menu_preset_drive">Προφίλ οδήγησης</string>
@@ -59,14 +57,12 @@
   <string name="setting_set_preset_summary">Επιλέξτε ένα προρυθμισμένο προφίλ που ταιριάζει στην δραστηριότητα σας.</string>
   <string name="menu_select_session">Χρήση συνεδρίας PhoneTrack</string>
   <string name="menu_from_url">Χρήση συνδέσμου καταγραφής PhoneTrack</string>
-  <string name="menu_share">Κοινοποίηση</string>
   <string name="session_not_found">Session not found</string>
   <string name="fab_create_session">Δημιουργία συνεδρίας</string>
   <string name="fab_create_phonetrack">Νέα εργασία καταγραφής PhoneTrack</string>
   <string name="fab_create_custom">Νέα προσαρμοσμένη εργασία καταγραφής</string>
   <string name="fab_create_maps">Νέα εργασία καταγραφής στο Nextcloud Maps</string>
   <string name="setting_json_title">Αποστολή JSON payload αντί ζευγαριών key/value (συμβατό με OpenHab)</string>
-  <string name="setting_json_summary">Αποστολή JSON payload</string>
   <string name="setting_password">Κωδικός HTTP</string>
   <string name="setting_password_long">Κωδικός για βασική πιστοποίηση HTTP (προαιρετικό)</string>
   <string name="setting_login">Σύνδεση HTTP</string>
@@ -237,7 +233,6 @@
   <string name="share_dev_title">Κοινοποίηση δημόσιας διεύθυνσης URL του PhoneTrack</string>
   <string name="menu_share_dev_title">Κοινοποίηση δημόσιας διεύθυνσης URL του PhoneTrack</string>
   <string name="error_share_dev_same_url">Η διεύθυνση Nextcloud πρέπει να είναι η ίδια όπως στις ρυθμίσεις λογαριασμού για να μπορεί να κοινοποιηθεί</string>
-  <string name="error_share_dev_configured">Οι ρυθμίσεις λογαριασμού πρέπει να ρυθμιστούν</string>
   <string name="error_share_dev_network">Αποτυχία κοινοποίησης συσκευής\nΔίκτυο μη διαθέσιμο</string>
   <string name="error_create_session_network">Αποτυχία δημιουργίας συνεδρίας\nΔίκτυο μη διαθέσιμο</string>
   <string name="error_share_dev_helper">Σφάλμα κατά την κοινοποίηση της συσκευής : %s</string>

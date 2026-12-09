@@ -23,7 +23,6 @@
   <string name="setting_url">Адреса призначення</string>
   <string name="setting_url_long">Адреса призначення буде запитана при заміні значення</string>
   <string name="setting_post_title">Використовувати метод POST</string>
-  <string name="setting_post_summary">замість методів GET. Параметри GET будуть конвертовані в POST.</string>
   <string name="action_search">Пошук</string>
   <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Скасувати</string>
@@ -46,7 +45,6 @@
   <string name="action_map_last_min">Встановити фільтр часу</string>
   <string name="action_pin_to_homescreen">Закріпити мапу на початковому екрані</string>
   <string name="menu_delete">Видалити</string>
-  <string name="menu_save">Зберегти</string>
   <string name="menu_preset_bike">Велосипед</string>
   <string name="menu_preset_walk">Прогулянка</string>
   <string name="menu_preset_drive">Поїздка</string>
@@ -59,14 +57,12 @@
   <string name="setting_set_preset_summary">Виберіть попередньо налаштований профіль, який відповідає вашій активності.</string>
   <string name="menu_select_session">Використовувати сесію PhoneTrack</string>
   <string name="menu_from_url">Використовувати посилання на завдання журналювання PhoneTrack</string>
-  <string name="menu_share">Поширити</string>
   <string name="session_not_found">Session not found</string>
   <string name="fab_create_session">Створити сесію</string>
   <string name="fab_create_phonetrack">Створити завдання журналювання PhoneTrack</string>
   <string name="fab_create_custom">Створити користувацьке завдання журналювання</string>
   <string name="fab_create_maps">Створити нове завдання журналювання у Nextcloud Maps</string>
   <string name="setting_json_title">Відправляти у форматі JSON замість пар ключ/значення (сумісне з OpenHab)</string>
-  <string name="setting_json_summary">Відправляти у форматі JSON</string>
   <string name="setting_password">HTTP-пароль</string>
   <string name="setting_password_long">Пароль для базової HTTP-аутентифікації (необов\'язково)</string>
   <string name="setting_login">Логін HTTP</string>
@@ -237,7 +233,6 @@
   <string name="share_dev_title">Поділитися публічною URL-адресою PhoneTrack</string>
   <string name="menu_share_dev_title">Поділитися публічною URL-адресою PhoneTrack</string>
   <string name="error_share_dev_same_url">Адреса Nextcloud повинна збігатися з налаштуваннями облікового запису, щоб мати можливість поширити</string>
-  <string name="error_share_dev_configured">Параметри облікового запису повинні бути налаштовані</string>
   <string name="error_share_dev_network">Неможливо поширити пристрій\nМережа недоступна</string>
   <string name="error_create_session_network">Не вдалося створити сеанс\nМережа недоступна</string>
   <string name="error_share_dev_helper">Помилка поширення пристрою: %s</string>

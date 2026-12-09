@@ -23,7 +23,6 @@
   <string name="setting_url">目标地址</string>
   <string name="setting_url_long">需要替换值的目标地址</string>
   <string name="setting_post_title">使用 POST 方法</string>
-  <string name="setting_post_summary">instead of GET method. GET parameters will be converted to POST.</string>
   <string name="action_search">搜索</string>
   <string name="example_hostname">example.org</string>
   <string name="simple_cancel">取消</string>
@@ -46,7 +45,6 @@
   <string name="action_map_last_min">设置时间筛选器</string>
   <string name="action_pin_to_homescreen">固定地图到主屏幕</string>
   <string name="menu_delete">删除</string>
-  <string name="menu_save">保存</string>
   <string name="menu_preset_bike">骑车配置文件</string>
   <string name="menu_preset_walk">行走配置文件</string>
   <string name="menu_preset_drive">驾驶配置文件</string>
@@ -59,14 +57,12 @@
   <string name="setting_set_preset_summary">Choose a preconfigured profile that fits your activity.</string>
   <string name="menu_select_session">使用 PhoneTrack 会话</string>
   <string name="menu_from_url">使用 PhoneTrack 日志链接</string>
-  <string name="menu_share">分享</string>
   <string name="session_not_found">Session not found</string>
   <string name="fab_create_session">创建会话</string>
   <string name="fab_create_phonetrack">新建 PhoneTrack 日志作业</string>
   <string name="fab_create_custom">新建自定义日志作业</string>
   <string name="fab_create_maps">新 Nextcloud Maps 日志作业</string>
   <string name="setting_json_title">Send JSON payload instead of key/value pairs (OpenHab compatible)</string>
-  <string name="setting_json_summary">Send JSON payload</string>
   <string name="setting_password">HTTP 密码</string>
   <string name="setting_password_long">基本HTTP身份验证密码(可选)</string>
   <string name="setting_login">HTTP登录</string>
@@ -237,7 +233,6 @@
   <string name="share_dev_title">分享公共 PhoneTrack 链接</string>
   <string name="menu_share_dev_title">分享公共 PhoneTrack 链接</string>
   <string name="error_share_dev_same_url">Nextcloud地址必须与帐户设置相同才能分享</string>
-  <string name="error_share_dev_configured">Account settings must be configured</string>
   <string name="error_share_dev_network">Failed to share device\nNetwork unavailable</string>
   <string name="error_create_session_network">Failed to create session\nNetwork unavailable</string>
   <string name="error_share_dev_helper">Error when sharing device : %s</string>

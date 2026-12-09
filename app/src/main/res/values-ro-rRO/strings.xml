@@ -23,7 +23,6 @@
   <string name="setting_url">Adresa destinației</string>
   <string name="setting_url_long">Adresa destinatiei ceruta cu valoare inlocuita</string>
   <string name="setting_post_title">Utilizați metoda POST</string>
-  <string name="setting_post_summary">in loc de metoda GET. Parametrii GET vor fi convertiti in POST.</string>
   <string name="action_search">Caută</string>
   <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Anulează</string>
@@ -46,7 +45,6 @@
   <string name="action_map_last_min">Setați filtrul de timp</string>
   <string name="action_pin_to_homescreen">Fixeaza harta in ecranul principal</string>
   <string name="menu_delete">Şterge</string>
-  <string name="menu_save">Salvează</string>
   <string name="menu_preset_bike">Profil bicicletă</string>
   <string name="menu_preset_walk">Profil plimbare</string>
   <string name="menu_preset_drive">Profil șofer</string>
@@ -59,14 +57,12 @@
   <string name="setting_set_preset_summary">Alege un profil preconfigurat care se potrivește cu activitatea ta.</string>
   <string name="menu_select_session">Foloseste sesiune PhoneTrack</string>
   <string name="menu_from_url">Foloseste link-ul de log-are PhoneTrack</string>
-  <string name="menu_share">Partajeaza</string>
   <string name="session_not_found">Session not found</string>
   <string name="fab_create_session">Creaza o sesiune</string>
   <string name="fab_create_phonetrack">O noua sarcina de log-uri PhoneTrack</string>
   <string name="fab_create_custom">Noua sarcina de log-uri customizate</string>
   <string name="fab_create_maps">Noua sarcina de log Harti Nextcloud</string>
   <string name="setting_json_title">Trimite JSON payload în locul perechilor cheie/valoare (compatibile cu OpenHab)</string>
-  <string name="setting_json_summary">Trimite JSON payload</string>
   <string name="setting_password">Parola HTTP</string>
   <string name="setting_password_long">Parola pentru autentificarea HTTP de bază (opțional)</string>
   <string name="setting_login">Autentificare HTTP</string>
@@ -237,7 +233,6 @@
   <string name="share_dev_title">Distribuie URL-ul public PhoneTrack</string>
   <string name="menu_share_dev_title">Distribuie URL-ul public PhoneTrack</string>
   <string name="error_share_dev_same_url">Adresa Nextcloud trebuie să fie aceeași ca în setările contului pentru a putea partaja</string>
-  <string name="error_share_dev_configured">Setările contului trebuie să fie configurate</string>
   <string name="error_share_dev_network">Imposibil de partajat dispozitivul\nRețea indisponibilă</string>
   <string name="error_create_session_network">Nu s-a reușit crearea sesiunii\nRețea indisponibilă</string>
   <string name="error_share_dev_helper">Eroare la partajarea dispozitivului : %s</string>

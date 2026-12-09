@@ -23,7 +23,6 @@
   <string name="setting_url">目標網址</string>
   <string name="setting_url_long">Target address to be requested with value replacement</string>
   <string name="setting_post_title">使用 POST 方法</string>
-  <string name="setting_post_summary">取代GET方法。GET參數需轉換成POST。</string>
   <string name="action_search">搜尋</string>
   <string name="example_hostname">example.org</string>
   <string name="simple_cancel">取消</string>
@@ -46,7 +45,6 @@
   <string name="action_map_last_min">Set time filter</string>
   <string name="action_pin_to_homescreen">新增地圖至主螢幕</string>
   <string name="menu_delete">刪除</string>
-  <string name="menu_save">儲存</string>
   <string name="menu_preset_bike">Bike profile</string>
   <string name="menu_preset_walk">Walk profile</string>
   <string name="menu_preset_drive">Drive profile</string>
@@ -59,14 +57,12 @@
   <string name="setting_set_preset_summary">Choose a preconfigured profile that fits your activity.</string>
   <string name="menu_select_session">使用追蹤手機的軌跡記錄</string>
   <string name="menu_from_url">使用手機追蹤記錄連結</string>
-  <string name="menu_share">分享</string>
   <string name="session_not_found">Session not found</string>
   <string name="fab_create_session">建立軌跡記錄</string>
   <string name="fab_create_phonetrack">新增手機追蹤的追蹤記錄</string>
   <string name="fab_create_custom">新增自定的追蹤記錄</string>
   <string name="fab_create_maps">新增Nextcloud地圖的追蹤記錄</string>
   <string name="setting_json_title">Send JSON payload instead of key/value pairs (OpenHab compatible)</string>
-  <string name="setting_json_summary">Send JSON payload</string>
   <string name="setting_password">HTTP password</string>
   <string name="setting_password_long">Password for basic HTTP authentication (optional)</string>
   <string name="setting_login">HTTP login</string>
@@ -237,7 +233,6 @@
   <string name="share_dev_title">Share public PhoneTrack URL</string>
   <string name="menu_share_dev_title">Share public PhoneTrack URL</string>
   <string name="error_share_dev_same_url">Nextcloud address must be the same as in Account settings to be able to share</string>
-  <string name="error_share_dev_configured">Account settings must be configured</string>
   <string name="error_share_dev_network">Failed to share device\nNetwork unavailable</string>
   <string name="error_create_session_network">無法建立軌跡記錄\n無網路</string>
   <string name="error_share_dev_helper">Error when sharing device : %s</string>

@@ -159,9 +159,6 @@
   <string name="settings_server_settings">Compte</string>
   <string name="settings_url">Adreça del servidor</string>
   <string name="settings_url_warn_http">ATENCIÓ: \"http\" no és segur. Si us plau, feu servir \"https\".</string>
-  <string name="settings_username">Nom d\'usuari</string>
-  <string name="settings_password">Constrassenya</string>
-  <string name="settings_password_unchanged">Contrassenya (no cambiada)</string>
   <string name="settings_submit">Conectar</string>
   <string name="settings_submitting">Conectant …</string>
   <string name="settings_theme_title">Estil</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">Retornar a l\'anterior mètode d\'accés</string>
-  <string name="fallback_weblogin_back">Enrera</string>
   <string name="use_sso_toggle">Fer servir un compte d\'aplicacions d\'arxius Nextcloud</string>
   <string name="center_map">Show my position</string>
   <string name="follow_me">Follow my position</string>

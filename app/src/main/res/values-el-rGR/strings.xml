@@ -159,9 +159,6 @@
   <string name="settings_server_settings">Λογαριασμός</string>
   <string name="settings_url">Διεύθυνση διακομιστή</string>
   <string name="settings_url_warn_http">ΠΡΟΣΟΧΗ: Το \"http\" δεν είναι ασφαλές. Παρακαλώ χρησιμοποιήστε το \"https\".</string>
-  <string name="settings_username">Όνομα Χρήστη</string>
-  <string name="settings_password">Κωδικός πρόσβασης</string>
-  <string name="settings_password_unchanged">Κωδικός πρόσβασης (δεν άλλαξε)</string>
   <string name="settings_submit">Σύνδεση</string>
   <string name="settings_submitting">Συνδέεται …</string>
   <string name="settings_theme_title">Θέμα</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">Επιστροφή σε παλιά μέθοδο σύνδεσης</string>
-  <string name="fallback_weblogin_back">Πίσω</string>
   <string name="use_sso_toggle">Χρήση λογαριασμού από την εφαρμογή Nextcloud Files</string>
   <string name="center_map">Εμφάνιση της θέσης μου</string>
   <string name="follow_me">Παρακολούθηση της θέσης μου</string>

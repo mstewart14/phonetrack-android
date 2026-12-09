@@ -159,9 +159,6 @@
   <string name="settings_server_settings">账户</string>
   <string name="settings_url">Server address</string>
   <string name="settings_url_warn_http">警告：“http” 不安全。请使用 “https”。</string>
-  <string name="settings_username">用户名</string>
-  <string name="settings_password">密码</string>
-  <string name="settings_password_unchanged">Password (not changed)</string>
   <string name="settings_submit">连接</string>
   <string name="settings_submitting">正在连接至 …</string>
   <string name="settings_theme_title">主题</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">恢复到旧的登录方法</string>
-  <string name="fallback_weblogin_back">返回</string>
   <string name="use_sso_toggle">使用Nextcloud应用程序的帐户</string>
   <string name="center_map">显示我的位置</string>
   <string name="follow_me">跟随我的位置</string>

@@ -100,7 +100,7 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- shown when sending is paused because an address uses plain HTTP (net/HttpOption) -->
+            <!-- shown when sending is paused because an address uses plain HTTP -->
             <TextView
                 android:id="@+id/http_paused_banner"
                 android:layout_width="match_parent"

@@ -159,9 +159,6 @@
   <string name="settings_server_settings">Учетная запись</string>
   <string name="settings_url">Адрес сервера</string>
   <string name="settings_url_warn_http">Предупреждение: Для безопасности вместо протокола «http» используйте «https».</string>
-  <string name="settings_username">Имя пользователя</string>
-  <string name="settings_password">Пароль</string>
-  <string name="settings_password_unchanged">Пароль (не изменен)</string>
   <string name="settings_submit">Подключится</string>
   <string name="settings_submitting">Подключение …</string>
   <string name="settings_theme_title">Тема</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">Вернуться к старому методу авторизации</string>
-  <string name="fallback_weblogin_back">Назад</string>
   <string name="use_sso_toggle">Использовать учетную запись Nextcloud</string>
   <string name="center_map">Показать мою позицию</string>
   <string name="follow_me">Следовать за мной</string>

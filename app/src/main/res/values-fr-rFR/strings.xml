@@ -159,9 +159,6 @@
   <string name="settings_server_settings">Compte</string>
   <string name="settings_url">Adresse du serveur</string>
   <string name="settings_url_warn_http">ATTENTION: \"http\" n\'est pas sur. Utilisez \"https\" svp.</string>
-  <string name="settings_username">Nom d\'utilisateur</string>
-  <string name="settings_password">Mot de passe</string>
-  <string name="settings_password_unchanged">Mot de passe (inchangé)</string>
   <string name="settings_submit">Connexion</string>
   <string name="settings_submitting">Connexion en cours …</string>
   <string name="settings_theme_title">Thème</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">Revenir à l\'ancienne méthode d\'authentification</string>
-  <string name="fallback_weblogin_back">Précédent</string>
   <string name="use_sso_toggle">Utiliser un compte de l\'appli Nextcloud Files</string>
   <string name="center_map">Afficher ma position</string>
   <string name="follow_me">Suivre ma position</string>

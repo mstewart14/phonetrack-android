@@ -159,9 +159,6 @@
   <string name="settings_server_settings">Account</string>
   <string name="settings_url">Serveradres</string>
   <string name="settings_url_warn_http">Waarschuwing: \"http\" onveilig is. Gelieve \'https\' gebruiken.</string>
-  <string name="settings_username">Gebruikersnaam</string>
-  <string name="settings_password">Wachtwoord</string>
-  <string name="settings_password_unchanged">Wachtwoord (niet gewijzigd)</string>
   <string name="settings_submit">Verbinden</string>
   <string name="settings_submitting">Verbinding maken …</string>
   <string name="settings_theme_title">Thema</string>
@@ -309,8 +306,6 @@
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="fallback_weblogin_text">Terug naar oude login methode</string>
-  <string name="fallback_weblogin_back">Vorige</string>
   <string name="use_sso_toggle">Gebruik account van Nextcloud Bestanden app</string>
   <string name="center_map">Toon mijn positie</string>
   <string name="follow_me">Volg mijn positie</string>

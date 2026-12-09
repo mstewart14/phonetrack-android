@@ -51,6 +51,9 @@
     <string name="menu_preset_bike">Bike profile</string>
     <string name="menu_preset_walk">Walk profile</string>
     <string name="menu_preset_drive">Drive profile</string>
+    <string name="menu_preset_bike_light">Bike profile, light on battery</string>
+    <string name="menu_preset_walk_light">Walk profile, light on battery</string>
+    <string name="menu_preset_drive_light">Drive profile, light on battery</string>
     <string name="menu_preset_precision">Max precision profile</string>
     <string name="menu_preset_battery">Battery saving profile</string>
     <string name="preset_hint_title">Logjob settings presets</string>

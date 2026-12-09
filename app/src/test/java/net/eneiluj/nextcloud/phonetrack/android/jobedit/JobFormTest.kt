@@ -92,6 +92,30 @@ class JobFormTest {
     }
 
     @Test
+    fun lightPresetsSleepUntilMovedAndTimeOut() {
+        for (preset in listOf(Preset.BIKE_LIGHT, Preset.WALK_LIGHT, Preset.DRIVE_LIGHT)) {
+            val withSensor = phonetrack.withPreset(preset, sigMotionSupported = true)
+            assertTrue(withSensor.sigMotion)
+            assertTrue(withSensor.sigMotionInterval)
+            assertFalse(withSensor.sigMotionMixed)
+            assertFalse(withSensor.keepGpsOn)
+            assertTrue(withSensor.timeout.toInt() > 0)
+            assertTrue(withSensor.isValid)
+            // without the sensor, the time-out still caps each fix
+            val without = phonetrack.withPreset(preset, sigMotionSupported = false)
+            assertFalse(without.sigMotion)
+            assertEquals(withSensor.timeout, without.timeout)
+            assertTrue(without.isValid)
+        }
+        val walk = phonetrack.withPreset(Preset.WALK_LIGHT, sigMotionSupported = true)
+        assertEquals(listOf("30", "5", "30", "20"), listOf(walk.minTime, walk.minDistance, walk.minAccuracy, walk.timeout))
+        // the original presets are unchanged
+        val oldWalk = phonetrack.withPreset(Preset.WALK, sigMotionSupported = true)
+        assertEquals(listOf("10", "3", "20", "0"), listOf(oldWalk.minTime, oldWalk.minDistance, oldWalk.minAccuracy, oldWalk.timeout))
+        assertFalse(oldWalk.sigMotion)
+    }
+
+    @Test
     fun formRoundTripsAJobUnchanged() {
         val job = DBLogjob(
             7, "Log", "https://cloud.example.org", "tok", "phone", 0, 20, 100, false,

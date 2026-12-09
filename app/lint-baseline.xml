@@ -2,24 +2,13 @@
 <issues format="6" by="lint 9.5.3" type="baseline" client="gradle" dependencies="true" name="AGP (9.5.3)" variant="all" version="9.5.3">
 
     <issue
-        id="MissingPermission"
-        message="Call requires permission which may be rejected by user: code should explicitly check to see if permission is available (with `checkPermission`) or explicitly handle a potential `SecurityException`"
-        errorLine1="        notificationManager.notify(NOTIFICATION_ID, builder.build());"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsLocationSendService.java"
-            line="310"
-            column="9"/>
-    </issue>
-
-    <issue
         id="MissingSuperCall"
         message="Overriding method should call `super.onRequestPermissionsResult`"
         errorLine1="    public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults) {"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/PreferencesActivity.java"
-            line="61"
+            line="77"
             column="17"/>
     </issue>
 
@@ -59,34 +48,12 @@
     <issue
         id="DefaultLocale"
         message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="                String word0 = msgContent.split(&quot;\\s+&quot;)[0].trim().toLowerCase();"
-        errorLine2="                                                                  ~~~~~~~~~~~">
+        errorLine1="            String word1 = args[0].toLowerCase();"
+        errorLine2="                                   ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="70"
-            column="67"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="                if (word0.equals(keyword.trim().toLowerCase())) {"
-        errorLine2="                                                ~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="76"
-            column="49"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="            String word1 = words[1].toLowerCase();"
-        errorLine2="                                    ~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="89"
-            column="37"/>
+            line="108"
+            column="36"/>
     </issue>
 
     <issue
@@ -96,7 +63,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="290"
+            line="276"
             column="21"/>
     </issue>
 
@@ -107,7 +74,7 @@
         errorLine2="                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1713"
+            line="1707"
             column="54"/>
     </issue>
 
@@ -129,7 +96,7 @@
         errorLine2="                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SyslogManagerActivity.java"
-            line="320"
+            line="322"
             column="54"/>
     </issue>
 
@@ -145,24 +112,13 @@
     </issue>
 
     <issue
-        id="Range"
-        message="Value must be ≥ 0 but `getColumnIndex` can be -1"
-        errorLine1="                name = contactLookup.getString(contactLookup.getColumnIndex(ContactsContract.Data.DISPLAY_NAME));"
-        errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsLocationSendService.java"
-            line="355"
-            column="48"/>
-    </issue>
-
-    <issue
         id="ScheduleExactAlarm"
         message="When scheduling exact alarms, apps should explicitly call `AlarmManager#canScheduleExactAlarms` or handle `SecurityException`s"
         errorLine1="                alarmManager.setExactAndAllowWhileIdle("
         errorLine2="                ^">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="1226"
+            line="1170"
             column="17"/>
     </issue>
 
@@ -173,7 +129,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="1453"
+            line="1397"
             column="17"/>
     </issue>
 
@@ -186,17 +142,6 @@
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/quicksettings/NewLogjobTileService.java"
             line="36"
             column="42"/>
-    </issue>
-
-    <issue
-        id="ThreadConstraint"
-        message="Call must be from `@WorkerThread`, but super method `Fragment.onCreate(…)` is allowing `@{Main,Ui}Thread`"
-        errorLine1="                logjob = db.getLogjob(id);"
-        errorLine2="                            ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="161"
-            column="29"/>
     </issue>
 
     <issue
@@ -223,24 +168,13 @@
 
     <issue
         id="ThreadConstraint"
-        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
-        errorLine1="            nvHolder.logjobSwipeable.setAlpha(1.0f);"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        message="Statement must run from `@WorkerThread`, incompatible with earlier code that must run from `@{Main,Ui}Thread`"
+        errorLine1="        } else {"
+        errorLine2="               ^">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/model/ItemAdapter.java"
-            line="121"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ThreadConstraint"
-        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
-        errorLine1="                nvHolder.nbSync.setText(nbTxt);"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/model/ItemAdapter.java"
-            line="175"
-            column="17"/>
+            line="117"
+            column="16"/>
     </issue>
 
     <issue
@@ -250,7 +184,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="620"
+            line="618"
             column="21"/>
     </issue>
 
@@ -261,19 +195,8 @@
         errorLine2="                                            ^">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="879"
+            line="832"
             column="45"/>
-    </issue>
-
-    <issue
-        id="ThreadConstraint"
-        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
-        errorLine1="        refreshLists();"
-        errorLine2="        ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="971"
-            column="9"/>
     </issue>
 
     <issue
@@ -283,8 +206,19 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1193"
+            line="1147"
             column="13"/>
+    </issue>
+
+    <issue
+        id="ThreadConstraint"
+        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
+        errorLine1="        if (count == 0) {"
+        errorLine2="        ^">
+        <location
+            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
+            line="1252"
+            column="9"/>
     </issue>
 
     <issue
@@ -294,29 +228,18 @@
         errorLine2="                                                                           ^">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1453"
+            line="1447"
             column="76"/>
     </issue>
 
     <issue
         id="ThreadConstraint"
-        message="Call must be from `@WorkerThread`, but super method `Activity.onCreate(…)` is allowing `@{Main,Ui}Thread`"
-        errorLine1="        session = db.getSession(sessionid);"
-        errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~">
+        message="Condition must run from `@WorkerThread`, while branches must run from `@{Main,Ui}Thread`"
+        errorLine1="            if (lj.isPhonetrack()"
+        errorLine2="                ^">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="245"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="ThreadConstraint"
-        message="Statement must run from `@{Main,Ui}Thread`, incompatible with earlier code that must run from `@WorkerThread`"
-        errorLine1="                updateDevicePositions(lj.getDeviceName(), basicLocs, null);"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="1058"
+            line="1052"
             column="17"/>
     </issue>
 
@@ -327,19 +250,8 @@
         errorLine2="               ^">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SyslogManagerActivity.java"
-            line="93"
+            line="94"
             column="16"/>
-    </issue>
-
-    <issue
-        id="ThreadConstraint"
-        message="Statement must run from `@WorkerThread`, incompatible with earlier code that must run from `@{Main,Ui}Thread`"
-        errorLine1="    private void updateSyslogContent() {"
-        errorLine2="                                       ^">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SyslogManagerActivity.java"
-            line="201"
-            column="40"/>
     </issue>
 
     <issue
@@ -349,7 +261,7 @@
         errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="700"
+            line="715"
             column="44"/>
     </issue>
 
@@ -378,23 +290,23 @@
     <issue
         id="WrongConstant"
         message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
-        errorLine1="                        inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
-        errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
+        errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="675"
-            column="60"/>
+            line="681"
+            column="52"/>
     </issue>
 
     <issue
         id="WrongConstant"
         message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
-        errorLine1="                        inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
-        errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        errorLine1="                inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
+        errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="682"
-            column="60"/>
+            line="688"
+            column="52"/>
     </issue>
 
     <issue
@@ -481,7 +393,7 @@
         errorLine2="                                                                               ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/AboutActivity.java"
-            line="40"
+            line="41"
             column="80"/>
     </issue>
 
@@ -492,7 +404,7 @@
         errorLine2="                                                                                     ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/PreferencesActivity.java"
-            line="49"
+            line="50"
             column="86"/>
     </issue>
 
@@ -503,7 +415,7 @@
         errorLine2="                                                                                  ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SettingsActivity.java"
-            line="120"
+            line="125"
             column="83"/>
     </issue>
 
@@ -519,105 +431,6 @@
     </issue>
 
     <issue
-        id="GradleDependency"
-        message="A newer version of `compileSdk` than 36 is available: 37"
-        errorLine1="    compileSdk = 36"
-        errorLine2="    ~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="4"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of `compileSdk` than 36 is available: 37"
-        errorLine1="    compileSdk = 36"
-        errorLine2="    ~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="12"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of androidx.test:runner than 1.4.0 is available: 1.7.0"
-        errorLine1="    androidTestImplementation &apos;androidx.test:runner:1.4.0&apos;"
-        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="40"
-            column="31"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of androidx.test:rules than 1.4.0 is available: 1.7.0"
-        errorLine1="    androidTestImplementation &apos;androidx.test:rules:1.4.0&apos;"
-        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="41"
-            column="31"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of androidx.core:core-ktx than 1.18.0 is available: 1.19.1"
-        errorLine1="    implementation &apos;androidx.core:core-ktx:1.18.0&apos;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="72"
-            column="20"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        message="A newer version of com.github.nextcloud:Android-SingleSignOn than 1.1.0 is available: 1.3.5"
-        errorLine1="    implementation &apos;com.github.nextcloud:Android-SingleSignOn:1.1.0&apos;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="85"
-            column="20"/>
-    </issue>
-
-    <issue
-        id="NewerVersionAvailable"
-        message="A newer version of com.squareup.okhttp3:mockwebserver than 4.9.3 is available: 5.5.1"
-        errorLine1="    androidTestImplementation &apos;com.squareup.okhttp3:mockwebserver:4.9.3&apos;"
-        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="42"
-            column="31"/>
-    </issue>
-
-    <issue
-        id="NewerVersionAvailable"
-        message="A newer version of com.google.code.gson:gson than 2.11.0 is available: 2.15.0"
-        errorLine1="    implementation &apos;com.google.code.gson:gson:2.11.0&apos;"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="build.gradle"
-            line="89"
-            column="20"/>
-    </issue>
-
-    <issue
-        id="RestrictedApi"
-        message="PreferenceFragmentCompat.getCallbackFragment can only be called from within the same library group (referenced groupId=`androidx.preference` from groupId=`phonetrack-android`)"
-        errorLine1="    public Fragment getCallbackFragment() {"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/PreferencesFragment.java"
-            line="84"
-            column="21"/>
-    </issue>
-
-    <issue
         id="DiscouragedApi"
         message="Use of `scheduleAtFixedRate` is strongly discouraged because it can lead to unexpected behavior when Android processes become cached (tasks may unexpectedly execute hundreds or thousands of times in quick succession when a process changes from cached to uncached); prefer using `schedule`"
         errorLine1="        timer.scheduleAtFixedRate(timerTask, 0, currentFreq*1000);"
@@ -626,17 +439,6 @@
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
             line="1252"
             column="9"/>
-    </issue>
-
-    <issue
-        id="UseRequiresApi"
-        message="Use `@RequiresApi(Build.VERSION_CODES.LOLLIPOP)` instead of `@TargetApi` to propagate the requirement to users of `ConnectionStateMonitor`"
-        errorLine1="    @TargetApi(Build.VERSION_CODES.LOLLIPOP)"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="1000"
-            column="5"/>
     </issue>
 
     <issue
@@ -657,7 +459,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="169"
+            line="140"
             column="5"/>
     </issue>
 
@@ -767,7 +569,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1506"
+            line="1500"
             column="35"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
@@ -783,7 +585,7 @@
         errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1516"
+            line="1510"
             column="38"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
@@ -799,7 +601,7 @@
         errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1526"
+            line="1520"
             column="35"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
@@ -815,7 +617,7 @@
         errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="261"
+            line="268"
             column="30"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
@@ -831,7 +633,7 @@
         errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="264"
+            line="271"
             column="30"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
@@ -847,7 +649,7 @@
         errorLine2="                                                                            ~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="305"
+            line="312"
             column="77"/>
         <location
             file="src/main/res/values-bg-rBG/strings.xml"
@@ -863,7 +665,7 @@
         errorLine2="                                                                            ~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="305"
+            line="312"
             column="77"/>
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
@@ -879,7 +681,7 @@
         errorLine2="                                                                            ~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="305"
+            line="312"
             column="77"/>
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
@@ -895,7 +697,7 @@
         errorLine2="                                                                            ~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="305"
+            line="312"
             column="77"/>
         <location
             file="src/main/res/values-zh-rCN/strings.xml"
@@ -911,7 +713,7 @@
         errorLine2="                                                                            ~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="305"
+            line="312"
             column="77"/>
         <location
             file="src/main/res/values-zh-rTW/strings.xml"
@@ -927,7 +729,7 @@
         errorLine2="                                                                                     ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="305"
+            line="312"
             column="86"/>
         <location
             file="src/main/res/values-bg-rBG/strings.xml"
@@ -943,7 +745,7 @@
         errorLine2="                                                                                     ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="305"
+            line="312"
             column="86"/>
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
@@ -959,7 +761,7 @@
         errorLine2="                                                                                     ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="305"
+            line="312"
             column="86"/>
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
@@ -975,7 +777,7 @@
         errorLine2="                                                                                     ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="305"
+            line="312"
             column="86"/>
         <location
             file="src/main/res/values-zh-rCN/strings.xml"
@@ -991,7 +793,7 @@
         errorLine2="                                                                                     ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="305"
+            line="312"
             column="86"/>
         <location
             file="src/main/res/values-zh-rTW/strings.xml"
@@ -1011,7 +813,7 @@
             column="45"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="144"
+            line="149"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -1027,7 +829,7 @@
             column="45"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="144"
+            line="149"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -1043,7 +845,7 @@
             column="46"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="144"
+            line="149"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -1059,7 +861,7 @@
             column="41"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="144"
+            line="149"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -1075,7 +877,7 @@
             column="45"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="144"
+            line="149"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -1087,7 +889,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-ca-rES/strings.xml"
-            line="347"
+            line="332"
             column="3"/>
     </issue>
 
@@ -1098,7 +900,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-es-rES/strings.xml"
-            line="347"
+            line="332"
             column="3"/>
     </issue>
 
@@ -1109,7 +911,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-fr-rFR/strings.xml"
-            line="347"
+            line="332"
             column="3"/>
     </issue>
 
@@ -1120,7 +922,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-pt-rPT/strings.xml"
-            line="347"
+            line="332"
             column="3"/>
     </issue>
 
@@ -1131,7 +933,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-it-rIT/strings.xml"
-            line="348"
+            line="333"
             column="3"/>
     </issue>
 
@@ -1142,7 +944,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="348"
+            line="333"
             column="3"/>
     </issue>
 
@@ -1230,7 +1032,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="99"
+            line="104"
             column="5"/>
     </issue>
 
@@ -1241,7 +1043,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="100"
+            line="105"
             column="5"/>
     </issue>
 
@@ -1274,7 +1076,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="107"
+            line="112"
             column="5"/>
     </issue>
 
@@ -1297,6 +1099,94 @@
         <location
             file="src/main/res/values-en-rUS/strings.xml"
             line="139"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjobs_started&quot;>%d logjobs have been started&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rGB/strings.xml"
+            line="141"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjobs_started&quot;>%d logjobs have been started&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rUS/strings.xml"
+            line="141"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjobs_stopped&quot;>%d logjobs have been stopped&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rGB/strings.xml"
+            line="142"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjobs_stopped&quot;>%d logjobs have been stopped&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rUS/strings.xml"
+            line="142"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjob_created&quot;>A logjob with %d seconds frequency has been created in session %s&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rGB/strings.xml"
+            line="143"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjob_created&quot;>A logjob with %d seconds frequency has been created in session %s&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rUS/strings.xml"
+            line="143"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_failure_timeout_sms&quot;>PhoneTrack failed to get position after %d seconds&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rGB/strings.xml"
+            line="145"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_failure_timeout_sms&quot;>PhoneTrack failed to get position after %d seconds&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rUS/strings.xml"
+            line="145"
             column="3"/>
     </issue>
 
@@ -1307,51 +1197,29 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="140"
+            line="145"
             column="5"/>
     </issue>
 
     <issue
         id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjobs_started&quot;>%d logjobs have been started&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        message="Formatting %d followed by words (&quot;sec&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_failure_timeout_notification&quot;>%1$d sec timeout reached, an error SMS has been sent to %2$s&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="141"
+            line="146"
             column="3"/>
     </issue>
 
     <issue
         id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjobs_started&quot;>%d logjobs have been started&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        message="Formatting %d followed by words (&quot;sec&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_failure_timeout_notification&quot;>%1$d sec timeout reached, an error SMS has been sent to %2$s&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="141"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjobs_stopped&quot;>%d logjobs have been stopped&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rGB/strings.xml"
-            line="142"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjobs_stopped&quot;>%d logjobs have been stopped&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rUS/strings.xml"
-            line="142"
+            line="146"
             column="3"/>
     </issue>
 
@@ -1362,7 +1230,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="142"
+            line="147"
             column="5"/>
     </issue>
 
@@ -1373,30 +1241,8 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="143"
+            line="148"
             column="5"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjob_created&quot;>A logjob with %d seconds frequency has been created in session %s&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rGB/strings.xml"
-            line="143"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjob_created&quot;>A logjob with %d seconds frequency has been created in session %s&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rUS/strings.xml"
-            line="143"
-            column="3"/>
     </issue>
 
     <issue
@@ -1406,52 +1252,8 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="144"
+            line="149"
             column="5"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_failure_timeout_sms&quot;>PhoneTrack failed to get position after %d seconds&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rGB/strings.xml"
-            line="145"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_failure_timeout_sms&quot;>PhoneTrack failed to get position after %d seconds&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rUS/strings.xml"
-            line="145"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;sec&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_failure_timeout_notification&quot;>%1$d sec timeout reached, an error SMS has been sent to %2$s&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rGB/strings.xml"
-            line="146"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;sec&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_failure_timeout_notification&quot;>%1$d sec timeout reached, an error SMS has been sent to %2$s&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rUS/strings.xml"
-            line="146"
-            column="3"/>
     </issue>
 
     <issue
@@ -1461,7 +1263,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="146"
+            line="151"
             column="5"/>
     </issue>
 
@@ -1472,7 +1274,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="147"
+            line="152"
             column="5"/>
     </issue>
 
@@ -1487,7 +1289,7 @@
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="105"
+            line="110"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -1503,7 +1305,7 @@
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="106"
+            line="111"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -1519,7 +1321,7 @@
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="107"
+            line="112"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -1535,7 +1337,7 @@
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="142"
+            line="147"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -1551,7 +1353,7 @@
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="143"
+            line="148"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -1563,11 +1365,11 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ro-rRO/strings.xml"
-            line="212"
+            line="206"
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="216"
+            line="217"
             column="5"
             message="Conflicting number of arguments (0) here"/>
     </issue>
@@ -1579,7 +1381,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-iw-rIL/strings.xml"
-            line="347"
+            line="332"
             column="3"/>
     </issue>
 
@@ -1590,7 +1392,7 @@
         errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SettingsActivity.java"
-            line="362"
+            line="382"
             column="9"/>
     </issue>
 
@@ -1612,18 +1414,7 @@
         errorLine2="                                            ~~~~">
         <location
             file="src/main/res/xml/network_security_config.xml"
-            line="3"
-            column="45"/>
-    </issue>
-
-    <issue
-        id="WebViewClientOnReceivedSslError"
-        message="Permitting connections with SSL-related errors could allow eavesdroppers to intercept data sent by your app, which impacts the privacy of your users. Consider canceling the connections by invoking `SslErrorHandler#cancel()`."
-        errorLine1="                                            handler.proceed();"
-        errorLine2="                                            ~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SettingsActivity.java"
-            line="420"
+            line="6"
             column="45"/>
     </issue>
 
@@ -1667,7 +1458,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="1656"
+            line="1650"
             column="13"/>
     </issue>
 
@@ -1728,23 +1519,12 @@
 
     <issue
         id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is never &lt; 26"
-        errorLine1="            if (Build.VERSION.SDK_INT &lt; Build.VERSION_CODES.O) {"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/BootCompletedReceiver.java"
-            line="33"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
         message="Unnecessary; `SDK_INT` is always >= 26"
         errorLine1="            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="581"
+            line="596"
             column="17"/>
     </issue>
 
@@ -1755,7 +1535,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="825"
+            line="840"
             column="17"/>
     </issue>
 
@@ -1766,7 +1546,7 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="832"
+            line="847"
             column="17"/>
     </issue>
 
@@ -1777,7 +1557,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="741"
+            line="723"
             column="13"/>
     </issue>
 
@@ -1788,7 +1568,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="757"
+            line="739"
             column="13"/>
     </issue>
 
@@ -1799,18 +1579,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="780"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 21"
-        errorLine1="    @TargetApi(Build.VERSION_CODES.LOLLIPOP)"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="1000"
+            line="762"
             column="5"/>
     </issue>
 
@@ -1849,35 +1618,13 @@
 
     <issue
         id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 26"
-        errorLine1="        if (Build.VERSION.SDK_INT >= 26)"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/at/bitfire/cert4android/NotificationUtils.kt"
-            line="20"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
         message="Unnecessary; `SDK_INT` is always >= 21"
         errorLine1="    @TargetApi(Build.VERSION_CODES.LOLLIPOP)"
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="169"
+            line="140"
             column="5"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 26"
-        errorLine1="        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsLocationSendService.java"
-            line="317"
-            column="13"/>
     </issue>
 
     <issue
@@ -1887,7 +1634,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/util/SupportUtil.java"
-            line="53"
+            line="44"
             column="13"/>
     </issue>
 
@@ -1898,7 +1645,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_logjobs_list_view.xml"
-            line="99"
+            line="98"
             column="25"/>
     </issue>
 
@@ -1928,116 +1675,6 @@
         message="This folder configuration (`v23`) is unnecessary; `minSdkVersion` is 26. Merge all the resources in this folder into `values`.">
         <location
             file="src/main/res/values-v23"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
-        message="This field leaks a context object"
-        errorLine1="    private final Context context;"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/LoadLogjobsListTask.java"
-            line="27"
-            column="5"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (net.eneiluj.nextcloud.phonetrack.android.activity.LogjobsListViewActivity.LoadCategoryListTask)"
-        errorLine1="    private class LoadCategoryListTask extends AsyncTask&lt;Void, Void, List&lt;NavigationAdapter.NavigationItem>> {"
-        errorLine2="                  ~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/LogjobsListViewActivity.java"
-            line="810"
-            column="19"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper.SyncTask)"
-        errorLine1="    private class SyncTask extends AsyncTask&lt;Void, Void, LoginStatus> {"
-        errorLine2="                  ~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="334"
-            column="19"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper.GetNCColorTask)"
-        errorLine1="    private class GetNCColorTask extends AsyncTask&lt;Void, Void, LoginStatus> {"
-        errorLine2="                  ~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="515"
-            column="19"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper.ShareDeviceTask)"
-        errorLine1="    private class ShareDeviceTask extends AsyncTask&lt;Void, Void, LoginStatus> {"
-        errorLine2="                  ~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="689"
-            column="19"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper.GetSessionPositionsTask)"
-        errorLine1="    private class GetSessionPositionsTask extends AsyncTask&lt;Void, Void, LoginStatus> {"
-        errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="783"
-            column="19"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper.CreateSessionTask)"
-        errorLine1="    private class CreateSessionTask extends AsyncTask&lt;Void, Void, LoginStatus> {"
-        errorLine2="                  ~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="871"
-            column="19"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper.GetNCUserAvatarTask)"
-        errorLine1="    private class GetNCUserAvatarTask extends AsyncTask&lt;Void, Void, LoginStatus> {"
-        errorLine2="                  ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/persistence/SessionServerSyncHelper.java"
-            line="938"
-            column="19"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (net.eneiluj.nextcloud.phonetrack.android.activity.SettingsActivity.URLValidatorAsyncTask)"
-        errorLine1="    private class URLValidatorAsyncTask extends AsyncTask&lt;String, Void, Boolean> {"
-        errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SettingsActivity.java"
-            line="568"
-            column="19"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (net.eneiluj.nextcloud.phonetrack.android.activity.SettingsActivity.LoginValidatorAsyncTask)"
-        errorLine1="    private class LoginValidatorAsyncTask extends AsyncTask&lt;String, Void, LoginStatus> {"
-        errorLine2="                  ~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SettingsActivity.java"
-            line="600"
-            column="19"/>
     </issue>
 
     <issue
@@ -2295,94 +1932,6 @@
 
     <issue
         id="UnusedResources"
-        message="The resource `R.string.define_cert4android` appears to be unused"
-        errorLine1="    &lt;string name=&quot;define_cert4android&quot; translatable=&quot;false&quot; />"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="../cert4android/src/main/res/values/about_strings.xml"
-            line="4"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.string.library_cert4android_author` appears to be unused"
-        errorLine1="    &lt;string name=&quot;library_cert4android_author&quot; translatable=&quot;false&quot;>Ricki Hirner&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="../cert4android/src/main/res/values/about_strings.xml"
-            line="5"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.string.library_cert4android_authorWebsite` appears to be unused"
-        errorLine1="    &lt;string name=&quot;library_cert4android_authorWebsite&quot; translatable=&quot;false&quot;>https://www.bitfire.at&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="../cert4android/src/main/res/values/about_strings.xml"
-            line="6"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.string.library_cert4android_libraryName` appears to be unused"
-        errorLine1="    &lt;string name=&quot;library_cert4android_libraryName&quot; translatable=&quot;false&quot;>cert4android&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="../cert4android/src/main/res/values/about_strings.xml"
-            line="7"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.string.library_cert4android_libraryDescription` appears to be unused"
-        errorLine1="    &lt;string name=&quot;library_cert4android_libraryDescription&quot;>Library for managing custom certificates in an app-private key store&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="../cert4android/src/main/res/values/about_strings.xml"
-            line="8"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.string.library_cert4android_libraryWebsite` appears to be unused"
-        errorLine1="    &lt;string name=&quot;library_cert4android_libraryWebsite&quot; translatable=&quot;false&quot;>https://github.com/bitfireAT/cert4android&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="../cert4android/src/main/res/values/about_strings.xml"
-            line="9"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.string.library_cert4android_licenseId` appears to be unused"
-        errorLine1="    &lt;string name=&quot;library_cert4android_licenseId&quot; translatable=&quot;false&quot;>gpl_3_0&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="../cert4android/src/main/res/values/about_strings.xml"
-            line="10"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.string.library_cert4android_isOpenSource` appears to be unused"
-        errorLine1="    &lt;string name=&quot;library_cert4android_isOpenSource&quot; translatable=&quot;false&quot;>true&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="../cert4android/src/main/res/values/about_strings.xml"
-            line="11"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
         message="The resource `R.drawable.alphabetical_asc` appears to be unused"
         errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
         errorLine2="^">
@@ -2421,7 +1970,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="22"
+            line="21"
             column="12"/>
     </issue>
 
@@ -2432,7 +1981,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="29"
+            line="28"
             column="12"/>
     </issue>
 
@@ -2443,7 +1992,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="30"
+            line="29"
             column="12"/>
     </issue>
 
@@ -2454,7 +2003,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="31"
+            line="30"
             column="12"/>
     </issue>
 
@@ -2465,7 +2014,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="32"
+            line="31"
             column="12"/>
     </issue>
 
@@ -2476,7 +2025,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="33"
+            line="32"
             column="12"/>
     </issue>
 
@@ -2487,7 +2036,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="34"
+            line="33"
             column="12"/>
     </issue>
 
@@ -2498,7 +2047,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="35"
+            line="34"
             column="12"/>
     </issue>
 
@@ -2509,7 +2058,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="36"
+            line="35"
             column="12"/>
     </issue>
 
@@ -2520,7 +2069,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="37"
+            line="36"
             column="12"/>
     </issue>
 
@@ -2729,7 +2278,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="86"
+            line="91"
             column="13"/>
     </issue>
 
@@ -2740,7 +2289,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="96"
+            line="101"
             column="13"/>
     </issue>
 
@@ -2751,7 +2300,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="157"
+            line="162"
             column="13"/>
     </issue>
 
@@ -2762,7 +2311,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="161"
+            line="166"
             column="13"/>
     </issue>
 
@@ -2773,7 +2322,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="192"
+            line="197"
             column="13"/>
     </issue>
 
@@ -2784,7 +2333,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="193"
+            line="198"
             column="13"/>
     </issue>
 
@@ -2795,7 +2344,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="194"
+            line="199"
             column="13"/>
     </issue>
 
@@ -2806,7 +2355,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="195"
+            line="200"
             column="13"/>
     </issue>
 
@@ -2817,7 +2366,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="241"
+            line="242"
             column="13"/>
     </issue>
 
@@ -2828,7 +2377,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="288"
+            line="282"
             column="13"/>
     </issue>
 
@@ -2839,7 +2388,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="289"
+            line="283"
             column="13"/>
     </issue>
 
@@ -2850,7 +2399,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="290"
+            line="284"
             column="13"/>
     </issue>
 
@@ -2861,7 +2410,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="291"
+            line="285"
             column="13"/>
     </issue>
 
@@ -2872,7 +2421,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="292"
+            line="286"
             column="13"/>
     </issue>
 
@@ -2883,7 +2432,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="293"
+            line="287"
             column="13"/>
     </issue>
 
@@ -2894,7 +2443,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="294"
+            line="288"
             column="13"/>
     </issue>
 
@@ -2905,7 +2454,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="354"
+            line="346"
             column="13"/>
     </issue>
 
@@ -2916,7 +2465,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="363"
+            line="355"
             column="13"/>
     </issue>
 
@@ -2927,19 +2476,8 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="364"
+            line="356"
             column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
-        message="The resource `R.style.TextView_Heading` appears to be unused"
-        errorLine1="    &lt;style name=&quot;TextView.Heading&quot; parent=&quot;Base.Theme.AppCompat.Light&quot;>"
-        errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="../cert4android/src/main/res/values/styles.xml"
-            line="4"
-            column="12"/>
     </issue>
 
     <issue
@@ -2949,7 +2487,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/styles.xml"
-            line="49"
+            line="57"
             column="12"/>
     </issue>
 
@@ -2960,7 +2498,7 @@
         errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_logjobs_list_view.xml"
-            line="105"
+            line="115"
             column="64"/>
     </issue>
 
@@ -3000,23 +2538,23 @@
     <issue
         id="TooManyViews"
         message="`activity_custom_edit_form.xml` has more than 80 views, bad for performance"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
+        errorLine1="                    &lt;CheckBox"
+        errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="673"
-            column="14"/>
+            line="665"
+            column="22"/>
     </issue>
 
     <issue
         id="TooManyViews"
         message="`activity_edit_form.xml` has more than 80 views, bad for performance"
-        errorLine1="                    &lt;TextView"
-        errorLine2="                     ~~~~~~~~">
+        errorLine1="                &lt;com.google.android.material.textfield.TextInputLayout"
+        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="658"
-            column="22"/>
+            line="653"
+            column="18"/>
     </issue>
 
     <issue
@@ -3532,7 +3070,7 @@
         errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="197"
+            line="202"
             column="43"/>
     </issue>
 
@@ -3654,7 +3192,7 @@
         errorLine2="         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_settings.xml"
-            line="73"
+            line="80"
             column="10"/>
     </issue>
 
@@ -3665,7 +3203,7 @@
         errorLine2="         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_settings.xml"
-            line="89"
+            line="96"
             column="10"/>
     </issue>
 
@@ -3764,7 +3302,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="119"
+            line="131"
             column="14"/>
     </issue>
 
@@ -3775,7 +3313,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="135"
+            line="147"
             column="18"/>
     </issue>
 
@@ -3786,7 +3324,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="164"
+            line="176"
             column="18"/>
     </issue>
 
@@ -3797,7 +3335,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="191"
+            line="203"
             column="18"/>
     </issue>
 
@@ -3808,7 +3346,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="237"
+            line="249"
             column="18"/>
     </issue>
 
@@ -3819,7 +3357,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="274"
+            line="286"
             column="14"/>
     </issue>
 
@@ -3830,7 +3368,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="289"
+            line="301"
             column="18"/>
     </issue>
 
@@ -3841,7 +3379,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="321"
+            line="333"
             column="14"/>
     </issue>
 
@@ -3852,7 +3390,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="336"
+            line="348"
             column="18"/>
     </issue>
 
@@ -3863,7 +3401,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="369"
+            line="381"
             column="14"/>
     </issue>
 
@@ -3874,7 +3412,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="383"
+            line="395"
             column="18"/>
     </issue>
 
@@ -3885,7 +3423,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="419"
+            line="431"
             column="14"/>
     </issue>
 
@@ -3896,7 +3434,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="435"
+            line="447"
             column="18"/>
     </issue>
 
@@ -3907,7 +3445,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="468"
+            line="480"
             column="14"/>
     </issue>
 
@@ -3918,7 +3456,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="484"
+            line="496"
             column="18"/>
     </issue>
 
@@ -3929,7 +3467,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="519"
+            line="531"
             column="14"/>
     </issue>
 
@@ -3940,7 +3478,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="533"
+            line="545"
             column="18"/>
     </issue>
 
@@ -3951,7 +3489,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="570"
+            line="582"
             column="14"/>
     </issue>
 
@@ -3962,7 +3500,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="584"
+            line="596"
             column="18"/>
     </issue>
 
@@ -3973,7 +3511,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="621"
+            line="633"
             column="14"/>
     </issue>
 
@@ -3984,7 +3522,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="637"
+            line="649"
             column="18"/>
     </issue>
 
@@ -3995,7 +3533,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="673"
+            line="685"
             column="14"/>
     </issue>
 
@@ -4006,7 +3544,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="687"
+            line="699"
             column="18"/>
     </issue>
 
@@ -4017,7 +3555,7 @@
         errorLine2="     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="727"
+            line="739"
             column="6"/>
     </issue>
 
@@ -4061,7 +3599,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="117"
+            line="129"
             column="14"/>
     </issue>
 
@@ -4072,7 +3610,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="131"
+            line="143"
             column="18"/>
     </issue>
 
@@ -4083,7 +3621,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="166"
+            line="178"
             column="14"/>
     </issue>
 
@@ -4094,7 +3632,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="180"
+            line="192"
             column="18"/>
     </issue>
 
@@ -4105,7 +3643,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="215"
+            line="227"
             column="14"/>
     </issue>
 
@@ -4116,7 +3654,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="230"
+            line="242"
             column="18"/>
     </issue>
 
@@ -4127,7 +3665,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="262"
+            line="274"
             column="14"/>
     </issue>
 
@@ -4138,7 +3676,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="278"
+            line="290"
             column="18"/>
     </issue>
 
@@ -4149,7 +3687,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="312"
+            line="324"
             column="14"/>
     </issue>
 
@@ -4160,7 +3698,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="326"
+            line="338"
             column="18"/>
     </issue>
 
@@ -4171,7 +3709,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="362"
+            line="374"
             column="14"/>
     </issue>
 
@@ -4182,7 +3720,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="378"
+            line="390"
             column="18"/>
     </issue>
 
@@ -4193,7 +3731,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="413"
+            line="425"
             column="14"/>
     </issue>
 
@@ -4204,7 +3742,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="429"
+            line="441"
             column="18"/>
     </issue>
 
@@ -4215,7 +3753,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="464"
+            line="476"
             column="14"/>
     </issue>
 
@@ -4226,7 +3764,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="478"
+            line="490"
             column="18"/>
     </issue>
 
@@ -4237,7 +3775,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="515"
+            line="527"
             column="14"/>
     </issue>
 
@@ -4248,7 +3786,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="529"
+            line="541"
             column="18"/>
     </issue>
 
@@ -4259,7 +3797,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="566"
+            line="578"
             column="14"/>
     </issue>
 
@@ -4270,7 +3808,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="582"
+            line="594"
             column="18"/>
     </issue>
 
@@ -4281,7 +3819,7 @@
         errorLine2="             ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="618"
+            line="630"
             column="14"/>
     </issue>
 
@@ -4292,7 +3830,7 @@
         errorLine2="                 ~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="632"
+            line="644"
             column="18"/>
     </issue>
 
@@ -4303,7 +3841,7 @@
         errorLine2="     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="672"
+            line="684"
             column="6"/>
     </issue>
 
@@ -4512,7 +4050,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="208"
+            line="220"
             column="22"/>
     </issue>
 
@@ -4523,7 +4061,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="254"
+            line="266"
             column="22"/>
     </issue>
 
@@ -4534,7 +4072,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="398"
+            line="410"
             column="22"/>
     </issue>
 
@@ -4545,7 +4083,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="549"
+            line="561"
             column="22"/>
     </issue>
 
@@ -4556,7 +4094,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="600"
+            line="612"
             column="22"/>
     </issue>
 
@@ -4567,7 +4105,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="703"
+            line="715"
             column="22"/>
     </issue>
 
@@ -4600,7 +4138,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="146"
+            line="158"
             column="22"/>
     </issue>
 
@@ -4611,7 +4149,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="195"
+            line="207"
             column="22"/>
     </issue>
 
@@ -4622,7 +4160,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="341"
+            line="353"
             column="22"/>
     </issue>
 
@@ -4633,7 +4171,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="494"
+            line="506"
             column="22"/>
     </issue>
 
@@ -4644,7 +4182,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="545"
+            line="557"
             column="22"/>
     </issue>
 
@@ -4655,7 +4193,7 @@
         errorLine2="                     ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="648"
+            line="660"
             column="22"/>
     </issue>
 
@@ -4677,7 +4215,7 @@
         errorLine2="                                ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="643"
+            line="658"
             column="33"/>
     </issue>
 
@@ -4688,7 +4226,7 @@
         errorLine2="                            ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="652"
+            line="667"
             column="29"/>
     </issue>
 
@@ -4699,7 +4237,7 @@
         errorLine2="                                ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="653"
+            line="668"
             column="33"/>
     </issue>
 
@@ -4710,7 +4248,7 @@
         errorLine2="                                ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="667"
+            line="682"
             column="33"/>
     </issue>
 
@@ -4721,7 +4259,7 @@
         errorLine2="                            ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="668"
+            line="683"
             column="29"/>
     </issue>
 
@@ -4732,7 +4270,7 @@
         errorLine2="                                ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="669"
+            line="684"
             column="33"/>
     </issue>
 
@@ -4743,7 +4281,7 @@
         errorLine2="                                ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="679"
+            line="694"
             column="33"/>
     </issue>
 
@@ -4754,7 +4292,7 @@
         errorLine2="                            ~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="680"
+            line="695"
             column="29"/>
     </issue>
 
@@ -4765,7 +4303,7 @@
         errorLine2="                                ~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="681"
+            line="696"
             column="33"/>
     </issue>
 
@@ -4776,7 +4314,7 @@
         errorLine2="                                           ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="683"
+            line="698"
             column="44"/>
     </issue>
 
@@ -4787,7 +4325,7 @@
         errorLine2="                                ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="691"
+            line="706"
             column="33"/>
     </issue>
 
@@ -4963,7 +4501,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="221"
+            line="233"
             column="25"/>
     </issue>
 
@@ -4974,7 +4512,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="267"
+            line="279"
             column="25"/>
     </issue>
 
@@ -4985,7 +4523,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="314"
+            line="326"
             column="25"/>
     </issue>
 
@@ -4996,7 +4534,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="361"
+            line="373"
             column="25"/>
     </issue>
 
@@ -5007,7 +4545,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="412"
+            line="424"
             column="25"/>
     </issue>
 
@@ -5018,7 +4556,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="460"
+            line="472"
             column="25"/>
     </issue>
 
@@ -5029,7 +4567,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="511"
+            line="523"
             column="25"/>
     </issue>
 
@@ -5040,7 +4578,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="563"
+            line="575"
             column="25"/>
     </issue>
 
@@ -5051,7 +4589,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="614"
+            line="626"
             column="25"/>
     </issue>
 
@@ -5062,7 +4600,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="665"
+            line="677"
             column="25"/>
     </issue>
 
@@ -5073,7 +4611,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="717"
+            line="729"
             column="25"/>
     </issue>
 
@@ -5106,7 +4644,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="159"
+            line="171"
             column="25"/>
     </issue>
 
@@ -5117,7 +4655,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="208"
+            line="220"
             column="25"/>
     </issue>
 
@@ -5128,7 +4666,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="255"
+            line="267"
             column="25"/>
     </issue>
 
@@ -5139,7 +4677,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="303"
+            line="315"
             column="25"/>
     </issue>
 
@@ -5150,7 +4688,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="355"
+            line="367"
             column="25"/>
     </issue>
 
@@ -5161,7 +4699,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="405"
+            line="417"
             column="25"/>
     </issue>
 
@@ -5172,7 +4710,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="456"
+            line="468"
             column="25"/>
     </issue>
 
@@ -5183,7 +4721,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="508"
+            line="520"
             column="25"/>
     </issue>
 
@@ -5194,7 +4732,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="559"
+            line="571"
             column="25"/>
     </issue>
 
@@ -5205,7 +4743,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="610"
+            line="622"
             column="25"/>
     </issue>
 
@@ -5216,7 +4754,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="662"
+            line="674"
             column="25"/>
     </issue>
 
@@ -5271,7 +4809,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="139"
+            line="151"
             column="21"/>
     </issue>
 
@@ -5282,7 +4820,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="168"
+            line="180"
             column="21"/>
     </issue>
 
@@ -5293,7 +4831,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="195"
+            line="207"
             column="21"/>
     </issue>
 
@@ -5304,7 +4842,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="221"
+            line="233"
             column="25"/>
     </issue>
 
@@ -5315,7 +4853,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="241"
+            line="253"
             column="21"/>
     </issue>
 
@@ -5326,7 +4864,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="267"
+            line="279"
             column="25"/>
     </issue>
 
@@ -5337,7 +4875,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="293"
+            line="305"
             column="21"/>
     </issue>
 
@@ -5348,7 +4886,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="314"
+            line="326"
             column="25"/>
     </issue>
 
@@ -5359,7 +4897,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="340"
+            line="352"
             column="21"/>
     </issue>
 
@@ -5370,7 +4908,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="361"
+            line="373"
             column="25"/>
     </issue>
 
@@ -5381,7 +4919,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="387"
+            line="399"
             column="21"/>
     </issue>
 
@@ -5392,7 +4930,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="412"
+            line="424"
             column="25"/>
     </issue>
 
@@ -5403,7 +4941,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="439"
+            line="451"
             column="21"/>
     </issue>
 
@@ -5414,7 +4952,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="460"
+            line="472"
             column="25"/>
     </issue>
 
@@ -5425,7 +4963,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="488"
+            line="500"
             column="21"/>
     </issue>
 
@@ -5436,7 +4974,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="511"
+            line="523"
             column="25"/>
     </issue>
 
@@ -5447,7 +4985,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="537"
+            line="549"
             column="21"/>
     </issue>
 
@@ -5458,7 +4996,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="563"
+            line="575"
             column="25"/>
     </issue>
 
@@ -5469,7 +5007,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="588"
+            line="600"
             column="21"/>
     </issue>
 
@@ -5480,7 +5018,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="614"
+            line="626"
             column="25"/>
     </issue>
 
@@ -5491,7 +5029,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="641"
+            line="653"
             column="21"/>
     </issue>
 
@@ -5502,7 +5040,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="665"
+            line="677"
             column="25"/>
     </issue>
 
@@ -5513,7 +5051,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="691"
+            line="703"
             column="21"/>
     </issue>
 
@@ -5524,7 +5062,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="717"
+            line="729"
             column="25"/>
     </issue>
 
@@ -5579,7 +5117,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="135"
+            line="147"
             column="21"/>
     </issue>
 
@@ -5590,7 +5128,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="159"
+            line="171"
             column="25"/>
     </issue>
 
@@ -5601,7 +5139,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="184"
+            line="196"
             column="21"/>
     </issue>
 
@@ -5612,7 +5150,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="208"
+            line="220"
             column="25"/>
     </issue>
 
@@ -5623,7 +5161,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="234"
+            line="246"
             column="21"/>
     </issue>
 
@@ -5634,7 +5172,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="255"
+            line="267"
             column="25"/>
     </issue>
 
@@ -5645,7 +5183,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="282"
+            line="294"
             column="21"/>
     </issue>
 
@@ -5656,7 +5194,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="303"
+            line="315"
             column="25"/>
     </issue>
 
@@ -5667,7 +5205,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="330"
+            line="342"
             column="21"/>
     </issue>
 
@@ -5678,7 +5216,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="355"
+            line="367"
             column="25"/>
     </issue>
 
@@ -5689,7 +5227,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="382"
+            line="394"
             column="21"/>
     </issue>
 
@@ -5700,7 +5238,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="405"
+            line="417"
             column="25"/>
     </issue>
 
@@ -5711,7 +5249,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="433"
+            line="445"
             column="21"/>
     </issue>
 
@@ -5722,7 +5260,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="456"
+            line="468"
             column="25"/>
     </issue>
 
@@ -5733,7 +5271,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="482"
+            line="494"
             column="21"/>
     </issue>
 
@@ -5744,7 +5282,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="508"
+            line="520"
             column="25"/>
     </issue>
 
@@ -5755,7 +5293,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="533"
+            line="545"
             column="21"/>
     </issue>
 
@@ -5766,7 +5304,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="559"
+            line="571"
             column="25"/>
     </issue>
 
@@ -5777,7 +5315,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="586"
+            line="598"
             column="21"/>
     </issue>
 
@@ -5788,7 +5326,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="610"
+            line="622"
             column="25"/>
     </issue>
 
@@ -5799,7 +5337,7 @@
         errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="636"
+            line="648"
             column="21"/>
     </issue>
 
@@ -5810,19 +5348,8 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/activity_edit_form.xml"
-            line="662"
+            line="674"
             column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_alignParentRight` with `android:layout_alignParentEnd=&quot;true&quot;` to better support right-to-left layouts"
-        errorLine1="        android:layout_alignParentRight=&quot;true&quot;"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_logjobs_list_view.xml"
-            line="129"
-            column="9"/>
     </issue>
 
     <issue
@@ -5911,17 +5438,6 @@
             file="src/main/res/layout/activity_map.xml"
             line="128"
             column="13"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;16dp&quot;` to better support right-to-left layouts"
-        errorLine1="                            android:layout_marginRight=&quot;16dp&quot;"
-        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_trust_certificate.xml"
-            line="138"
-            column="29"/>
     </issue>
 
     <issue

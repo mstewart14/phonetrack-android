@@ -101,7 +101,6 @@ public class LoggerService extends Service {
     public static final String JOB_ID = "jobid";
     public static final String SCHEDULE_INTERVAL = "scheduleinterval";
 
-    private Intent syncIntent;
 
     private static volatile boolean isRunning = false;
     private static volatile boolean firstRun = false;
@@ -149,10 +148,9 @@ public class LoggerService extends Service {
 
         db = PhoneTrackSQLiteOpenHelper.getInstance(getApplicationContext());
 
-        syncIntent = new Intent(getApplicationContext(), WebTrackService.class);
-        // start websync service if needed
+        // send positions left over from before
         if (db.getLocationNotSyncedCount() > 0) {
-            startService(syncIntent);
+            UploadWorker.request(getApplicationContext());
         }
 
         mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
@@ -1029,7 +1027,7 @@ public class LoggerService extends Service {
             } catch (InterruptedException e) {
                 if (DEBUG) { SystemLogger.e(TAG, "interrupted"); }
             }
-            startService(syncIntent);
+            UploadWorker.request(getApplicationContext());
         }
     }
 
@@ -1042,9 +1040,7 @@ public class LoggerService extends Service {
         sendBroadcast(BROADCAST_LOCATION_UPDATED, logjobId);
         updateNotificationContent();
 
-        Intent syncOneDev = new Intent(getApplicationContext(), WebTrackService.class);
-        syncOneDev.putExtra(LogjobsListViewActivity.UPDATED_LOGJOB_ID, logjobId);
-        startService(syncOneDev);
+        UploadWorker.request(getApplicationContext(), logjobId);
     }
 
     // worker superclass

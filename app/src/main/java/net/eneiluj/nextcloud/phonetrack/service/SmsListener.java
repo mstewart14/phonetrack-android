@@ -27,8 +27,8 @@ import net.eneiluj.nextcloud.phonetrack.model.DBLogjob;
 import net.eneiluj.nextcloud.phonetrack.model.DBSession;
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper;
 
-import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 import static net.eneiluj.nextcloud.phonetrack.service.LoggerService.BROADCAST_LOCATION_UPDATED;
 
@@ -67,15 +67,14 @@ public class SmsListener extends BroadcastReceiver {
                     msgContent += msgBody;
                 }
 
-                String word0 = msgContent.split("\\s+")[0].trim().toLowerCase();
                 if (LoggerService.DEBUG) {
                     Log.d(TAG, "Received message: '" + msgContent + "'");
                     Log.d(TAG, "current keyword: '" + keyword + "'");
-                    Log.d(TAG, "Received from: " + msg_from);
                 }
-                if (word0.equals(keyword.trim().toLowerCase())) {
+                String[] args = commandWords(msgContent, keyword);
+                if (args != null) {
                     Log.d(TAG, "We received the keyword: "+keyword);
-                    keywordReceived(msgContent, msg_from, context);
+                    keywordReceived(args, msg_from, context);
                 }
             } catch (Exception e) {
                 Log.d(TAG, "SMS Exception caught: " + e.getMessage());
@@ -83,16 +82,36 @@ public class SmsListener extends BroadcastReceiver {
         }
     }
 
-    private void keywordReceived(String msgContent, String from, Context context) {
-        String[] words = msgContent.split("\\s+");
-        if (words.length > 1) {
-            String word1 = words[1].toLowerCase();
+    /**
+     * The words after the keyword if the text starts with it (none for a plain location request),
+     * otherwise null. The keyword may be several words; case and spacing don't matter.
+     */
+    static String[] commandWords(String message, String keyword) {
+        String text = message.trim().replaceAll("\\s+", " ");
+        String kw = keyword.trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
+        String lower = text.toLowerCase(Locale.ROOT);
+        if (kw.isEmpty()) {
+            return null;
+        }
+        if (lower.equals(kw)) {
+            return new String[0];
+        }
+        if (lower.startsWith(kw + " ")) {
+            // the command words keep their case (a job name, for one)
+            return text.substring(kw.length() + 1).split(" ");
+        }
+        return null;
+    }
+
+    private void keywordReceived(String[] args, String from, Context context) {
+        if (args.length > 0) {
+            String word1 = args[0].toLowerCase();
             // make some noise!
             if (word1.equals("alarm")) {
                 int duration = 60;
-                if (words.length > 2) {
+                if (args.length > 1) {
                     try {
-                        duration = Integer.parseInt(words[2]);
+                        duration = Integer.parseInt(args[1]);
                     }
                     catch (Exception e) {
                     }
@@ -101,12 +120,10 @@ public class SmsListener extends BroadcastReceiver {
             }
             else if (word1.equals("startlogjobs")) {
                 String logjobName = null;
-                if (words.length > 2) {
-                    // too recent solution ;-)
-                    //logjobName = String.join(" ", Arrays.copyOfRange(words, 2, words.length));
+                if (args.length > 1) {
                     logjobName = "";
-                    for (int i=2; i < words.length; i++) {
-                        logjobName += words[i] + " ";
+                    for (int i=1; i < args.length; i++) {
+                        logjobName += args[i] + " ";
                     }
                     logjobName = logjobName.trim();
                 }
@@ -115,12 +132,10 @@ public class SmsListener extends BroadcastReceiver {
             }
             else if (word1.equals("stoplogjobs")) {
                 String logjobName = null;
-                if (words.length > 2) {
-                    // too recent solution ;-)
-                    //logjobName = String.join(" ", Arrays.copyOfRange(words, 2, words.length));
+                if (args.length > 1) {
                     logjobName = "";
-                    for (int i=2; i < words.length; i++) {
-                        logjobName += words[i] + " ";
+                    for (int i=1; i < args.length; i++) {
+                        logjobName += args[i] + " ";
                     }
                     logjobName = logjobName.trim();
                 }
@@ -128,9 +143,9 @@ public class SmsListener extends BroadcastReceiver {
             }
             else if (word1.equals("createlogjob")) {
                 int minTime = 10;
-                if (words.length > 2) {
+                if (args.length > 1) {
                     try {
-                        minTime = Integer.parseInt(words[2]);
+                        minTime = Integer.parseInt(args[1]);
                     }
                     catch (Exception e) {
                     }

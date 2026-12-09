@@ -240,7 +240,7 @@
     <string name="location_permission_denied">Location permission denied</string>
     <string name="sessions_sync_success">Sessions synchronized</string>
     <string name="pref_autostart_title">Auto start</string>
-    <string name="pref_autostart_summary">Logging will start on system boot</string>
+    <string name="pref_autostart_summary">Logging will start on system boot and after app updates</string>
     <string name="pref_shownbsynced_title">Show number of synced points</string>
     <string name="pref_shownbsynced_summary">synced = sent to the server</string>
     <string name="share_dev_title">Share public PhoneTrack URL</string>

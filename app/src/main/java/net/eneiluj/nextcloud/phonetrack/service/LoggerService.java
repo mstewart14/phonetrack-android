@@ -10,7 +10,6 @@
 package net.eneiluj.nextcloud.phonetrack.service;
 
 import android.Manifest;
-import android.annotation.TargetApi;
 import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -30,10 +29,6 @@ import android.hardware.TriggerEventListener;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
-import android.net.ConnectivityManager;
-import android.net.Network;
-import android.net.NetworkCapabilities;
-import android.net.NetworkRequest;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.content.pm.ServiceInfo;
@@ -56,7 +51,6 @@ import androidx.core.app.TaskStackBuilder;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 import net.eneiluj.nextcloud.phonetrack.R;
 import net.eneiluj.nextcloud.phonetrack.android.activity.LogjobsListViewActivity;
@@ -101,7 +95,6 @@ public class LoggerService extends Service {
     public static final String JOB_ID = "jobid";
     public static final String SCHEDULE_INTERVAL = "scheduleinterval";
 
-    private Intent syncIntent;
 
     private static volatile boolean isRunning = false;
     private static volatile boolean firstRun = false;
@@ -127,7 +120,6 @@ public class LoggerService extends Service {
 
     private Map<Long, LogjobWorker> mLogjobWorkers;
 
-    private ConnectionStateMonitor connectionMonitor;
     private BroadcastReceiver powerSaverChangeReceiver;
     private BroadcastReceiver airplaneModeChangeReceiver;
 
@@ -143,16 +135,14 @@ public class LoggerService extends Service {
         }
         firstRun = true;
 
-        connectionMonitor = null;
         powerSaverChangeReceiver = null;
         airplaneModeChangeReceiver = null;
 
         db = PhoneTrackSQLiteOpenHelper.getInstance(getApplicationContext());
 
-        syncIntent = new Intent(getApplicationContext(), WebTrackService.class);
-        // start websync service if needed
+        // send positions left over from before
         if (db.getLocationNotSyncedCount() > 0) {
-            startService(syncIntent);
+            UploadWorker.request(getApplicationContext());
         }
 
         mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
@@ -224,10 +214,6 @@ public class LoggerService extends Service {
             battery = getBatteryLevelOnce();
             // register for battery level
             this.registerReceiver(this.mBatInfoReceiver, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-
-            // track network connectivity changes
-            connectionMonitor = new ConnectionStateMonitor();
-            connectionMonitor.enable(getApplicationContext());
 
             // listen to power saving mode change
             powerSaverChangeReceiver = new BroadcastReceiver() {
@@ -669,10 +655,6 @@ public class LoggerService extends Service {
         }
         thread = null;
 
-        if (connectionMonitor != null) {
-            connectionMonitor.disable(getApplicationContext());
-        }
-
         if (powerSaverChangeReceiver != null) {
             unregisterReceiver(powerSaverChangeReceiver);
         }
@@ -997,42 +979,6 @@ public class LoggerService extends Service {
         }
     }
 
-    @TargetApi(Build.VERSION_CODES.LOLLIPOP)
-    private class ConnectionStateMonitor extends ConnectivityManager.NetworkCallback {
-
-        final NetworkRequest networkRequest;
-
-        public ConnectionStateMonitor() {
-            networkRequest = new NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_CELLULAR).addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build();
-        }
-
-        public void enable(Context context) {
-            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-            connectivityManager.registerNetworkCallback(networkRequest , this);
-        }
-
-        // Likewise, you can have a disable method that simply calls ConnectivityManager#unregisterCallback(networkRequest) too.
-
-        public void disable(Context context) {
-            ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-            connectivityManager.unregisterNetworkCallback(this);
-        }
-
-        @Override
-        public void onAvailable(@NonNull Network network) {
-            if (DEBUG) { SystemLogger.d(TAG, "Network is available again: launch sync from loggerservice"); }
-            try {
-                // just to be sure the connection is effective
-                // sometimes i experienced problems when connecting to slow wifi networks
-                // i think internet access was not yet established when syncService was launched
-                TimeUnit.SECONDS.sleep(5);
-            } catch (InterruptedException e) {
-                if (DEBUG) { SystemLogger.e(TAG, "interrupted"); }
-            }
-            startService(syncIntent);
-        }
-    }
-
     private void acceptAndSyncLocation(long logjobId, CorrectingLocation loc) {
         lastLocations.put(logjobId, loc);
         lastUpdateRealtime.put(logjobId, loc.getElapsedRealtimeNanos() / 1000000);
@@ -1042,9 +988,7 @@ public class LoggerService extends Service {
         sendBroadcast(BROADCAST_LOCATION_UPDATED, logjobId);
         updateNotificationContent();
 
-        Intent syncOneDev = new Intent(getApplicationContext(), WebTrackService.class);
-        syncOneDev.putExtra(LogjobsListViewActivity.UPDATED_LOGJOB_ID, logjobId);
-        startService(syncOneDev);
+        UploadWorker.request(getApplicationContext(), logjobId);
     }
 
     // worker superclass

@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity;
 
+import net.eneiluj.nextcloud.phonetrack.util.BackgroundTask;
 import android.content.res.ColorStateList;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import net.eneiluj.nextcloud.phonetrack.android.ui.NewItemSheet;
@@ -23,7 +24,6 @@ import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
-import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
@@ -114,7 +114,7 @@ import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper;
 import net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper;
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService;
 import net.eneiluj.nextcloud.phonetrack.service.SmsListener;
-import net.eneiluj.nextcloud.phonetrack.service.WebTrackService;
+import net.eneiluj.nextcloud.phonetrack.service.UploadWorker;
 import net.eneiluj.nextcloud.phonetrack.util.ICallback;
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrack;
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClientUtil;
@@ -616,8 +616,7 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
                     }
                 }
                 if (db.getLocationNotSyncedCount() > 0) {
-                    Intent syncIntent = new Intent(LogjobsListViewActivity.this, WebTrackService.class);
-                    startService(syncIntent);
+                    UploadWorker.request(getApplicationContext());
                     showToast(getString(R.string.uploading_started));
                 }
                 else {
@@ -761,7 +760,7 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
     }
 
 
-    private class LoadCategoryListTask extends AsyncTask<Void, Void, List<NavigationAdapter.NavigationItem>> {
+    private class LoadCategoryListTask extends BackgroundTask<Void, List<NavigationAdapter.NavigationItem>> {
         @Override
         protected List<NavigationAdapter.NavigationItem> doInBackground(Void... voids) {
             /*List<NavigationAdapter.NavigationItem> categories = db.getCategories();
@@ -1048,8 +1047,8 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
                 }
             }
         };
-        new LoadLogjobsListTask(getApplicationContext(), callback, navigationSelection, query).executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
-        new LoadCategoryListTask().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR);
+        new LoadLogjobsListTask(getApplicationContext(), callback, navigationSelection, query).executeInParallel();
+        new LoadCategoryListTask().executeInParallel();
     }
 
     @Override
@@ -1696,9 +1695,9 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
         filter.addAction(LoggerService.BROADCAST_LOCATION_GPS_ENABLED);
         filter.addAction(LoggerService.BROADCAST_LOCATION_NETWORK_ENABLED);
         filter.addAction(LoggerService.BROADCAST_LOCATION_PERMISSION_DENIED);
-        filter.addAction(WebTrackService.BROADCAST_SYNC_STARTED);
-        filter.addAction(WebTrackService.BROADCAST_SYNC_DONE);
-        filter.addAction(WebTrackService.BROADCAST_SYNC_FAILED);
+        filter.addAction(UploadWorker.BROADCAST_SYNC_STARTED);
+        filter.addAction(UploadWorker.BROADCAST_SYNC_DONE);
+        filter.addAction(UploadWorker.BROADCAST_SYNC_FAILED);
         filter.addAction(SessionServerSyncHelper.BROADCAST_SESSIONS_SYNC_FAILED);
         filter.addAction(SessionServerSyncHelper.BROADCAST_SESSIONS_SYNCED);
         filter.addAction(SessionServerSyncHelper.BROADCAST_SSO_TOKEN_MISMATCH);
@@ -1737,11 +1736,11 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
                         }
                     }
                     break;
-                case WebTrackService.BROADCAST_SYNC_STARTED:
+                case UploadWorker.BROADCAST_SYNC_STARTED:
                     //swipeRefreshLayout.setRefreshing(true);
                     break;
                 // when sync is finished (fail or success)
-                case WebTrackService.BROADCAST_SYNC_DONE:
+                case UploadWorker.BROADCAST_SYNC_DONE:
                     long ljId2 = intent.getLongExtra(LoggerService.BROADCAST_EXTRA_PARAM, 0);
                     if (ljId2 != 0) {
                         if (LoggerService.DEBUG) {
@@ -1768,7 +1767,7 @@ public class LogjobsListViewActivity extends AppCompatActivity implements ItemAd
                     }
                     updateCurrentInfoDialog();
                     break;
-                case (WebTrackService.BROADCAST_SYNC_FAILED): {
+                case (UploadWorker.BROADCAST_SYNC_FAILED): {
                     //long ljId3 = intent.getLongExtra(LoggerService.BROADCAST_EXTRA_PARAM, 0);
                     String errorMessage = intent.getStringExtra(LoggerService.BROADCAST_ERROR_MESSAGE);
                     showToast(getString(R.string.uploading_failed) + "\n" + errorMessage, Toast.LENGTH_LONG);

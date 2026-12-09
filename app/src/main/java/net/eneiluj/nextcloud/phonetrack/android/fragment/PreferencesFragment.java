@@ -252,7 +252,7 @@ public class PreferencesFragment extends PreferenceFragmentCompat {
             public boolean onPreferenceChange(Preference preference,
                                               Object newValue) {
                 String newValueString = (String) newValue;
-                if (newValueString == null || newValueString.equals("")) {
+                if (newValueString == null || newValueString.trim().isEmpty()) {
                     showToast(getString(R.string.error_invalid_sms_keyword), Toast.LENGTH_LONG);
                     return false;
                 }
@@ -317,7 +317,7 @@ public class PreferencesFragment extends PreferenceFragmentCompat {
             public boolean onPreferenceChange(Preference preference,
                                               Object newValue) {
                 String newValueString = (String) newValue;
-                if (newValueString == null || newValueString.equals("")) {
+                if (newValueString == null || newValueString.trim().isEmpty()) {
                     showToast(getString(R.string.error_invalid_group_sync), Toast.LENGTH_LONG);
                     return false;
                 }

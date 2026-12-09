@@ -226,10 +226,8 @@
   <string name="sessions_sync_success">Relácia bola synchronizovaná</string>
   <string name="pref_autostart_title">Automatické spustenie</string>
   <string name="pref_autostart_summary">Záznam začne po štarte systému</string>
-  <string name="pref_autostart_default">false</string>
   <string name="pref_shownbsynced_title">Zobraziť počet synchronizovaných bodov</string>
   <string name="pref_shownbsynced_summary">synchronizované = odoslané na server</string>
-  <string name="pref_shownbsynced_default">false</string>
   <string name="share_dev_title">Zdieľať verejnú PhoneTrack URL</string>
   <string name="menu_share_dev_title">Zdieľať verejnú PhoneTrack URL</string>
   <string name="error_share_dev_same_url">Aby ste mohli zdieľať, adresa Nextcloud musí byť taká istá ako v nastaveniach účtu</string>
@@ -293,7 +291,6 @@
   <string name="about_contribution_tab_title">Prispievanie</string>
   <string name="about_license_tab_title">Licencia</string>
   <string name="shortcut_create_long">Vytvoriť novú úlohu pre záznam</string>
-  <string name="pref_key_certs">certificates</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>
@@ -306,16 +303,12 @@
   <string name="pref_value_theme_light">Svetlá</string>
   <string name="pref_value_theme_dark">Tmavá</string>
   <string name="pref_key_group_sync">groupSync</string>
-  <string name="pref_key_osmdroid_load">loadOsmdroidPath</string>
   <string name="pref_key_osmdroid_path">osmdroidPath</string>
-  <string name="pref_key_osmdroid_delete">osmdroidDelete</string>
-  <string name="pref_key_open_syslog">openSyslogManager</string>
   <string name="pref_key_providers">locationProviders</string>
   <string name="pref_key_notification_importance">notificationImportance</string>
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="pref_value_providers">1</string>
   <string name="fallback_weblogin_text">Vrátiť na starú metódu prihlasovania</string>
   <string name="fallback_weblogin_back">Späť</string>
   <string name="use_sso_toggle">Použiť účet z aplikácie Nextcloud</string>

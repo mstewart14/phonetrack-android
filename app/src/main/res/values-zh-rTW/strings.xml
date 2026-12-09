@@ -226,10 +226,8 @@
   <string name="sessions_sync_success">已同步軌跡記錄</string>
   <string name="pref_autostart_title">自啟動</string>
   <string name="pref_autostart_summary">手機重啟後自動開紿記錄</string>
-  <string name="pref_autostart_default">false</string>
   <string name="pref_shownbsynced_title">顯示同步的點數</string>
   <string name="pref_shownbsynced_summary">同步數 = 傳送至伺服器數</string>
-  <string name="pref_shownbsynced_default">false</string>
   <string name="share_dev_title">Share public PhoneTrack URL</string>
   <string name="menu_share_dev_title">Share public PhoneTrack URL</string>
   <string name="error_share_dev_same_url">Nextcloud address must be the same as in Account settings to be able to share</string>
@@ -293,7 +291,6 @@
   <string name="about_contribution_tab_title">Contribution</string>
   <string name="about_license_tab_title">License</string>
   <string name="shortcut_create_long">建立新的追蹤記錄</string>
-  <string name="pref_key_certs">certificates</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>
@@ -306,16 +303,12 @@
   <string name="pref_value_theme_light">Light</string>
   <string name="pref_value_theme_dark">Dark</string>
   <string name="pref_key_group_sync">groupSync</string>
-  <string name="pref_key_osmdroid_load">loadOsmdroidPath</string>
   <string name="pref_key_osmdroid_path">osmdroidPath</string>
-  <string name="pref_key_osmdroid_delete">osmdroidDelete</string>
-  <string name="pref_key_open_syslog">openSyslogManager</string>
   <string name="pref_key_providers">locationProviders</string>
   <string name="pref_key_notification_importance">notificationImportance</string>
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="pref_value_providers">1</string>
   <string name="fallback_weblogin_text">轉換到舊的登入方法</string>
   <string name="fallback_weblogin_back">返回</string>
   <string name="use_sso_toggle">Use account from Nextcloud Files app</string>

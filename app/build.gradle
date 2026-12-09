@@ -22,7 +22,6 @@ android {
         versionCode = 21
         versionName = "0.1.1"
         vectorDrawables.useSupportLibrary = true
-        resValue "string", "applicationId", applicationId
     }
     buildTypes {
         release {
@@ -42,12 +41,10 @@ android {
         }
         dev {
             applicationId = 'net.eneiluj.nextcloud.phonetrack.dev'
-            resValue "string", "applicationId", applicationId
             resValue "string", "app_name", "PhoneTrack Dev"
         }
         play {
             applicationId = "net.eneiluj.nextcloud.phonetrack.play"
-            resValue "string", "applicationId", applicationId
             resValue "string", "app_name", "PhoneTrack"
         }
     }

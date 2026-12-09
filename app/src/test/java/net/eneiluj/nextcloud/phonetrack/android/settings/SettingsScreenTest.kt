@@ -1,0 +1,152 @@
+package net.eneiluj.nextcloud.phonetrack.android.settings
+
+import android.app.Application
+import android.content.Context
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
+import androidx.preference.PreferenceManager
+import androidx.test.core.app.ApplicationProvider
+import net.eneiluj.nextcloud.phonetrack.R
+import net.eneiluj.nextcloud.phonetrack.android.activity.SyslogViewModel
+import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
+import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class SettingsScreenTest {
+
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val context = ApplicationProvider.getApplicationContext<Context>()
+    private val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+    private fun key(id: Int) = context.getString(id)
+
+    private class FakeHost : SettingsHost {
+        val calls = mutableListOf<String>()
+        override fun openAccount() { calls += "account" }
+        override fun openActivityLog() { calls += "log" }
+        override fun importMapFile() { calls += "import" }
+        override fun deleteMapFile() { calls += "delete" }
+        override fun requestSmsPermissions() { calls += "sms" }
+        override fun providersChanged(value: String) { calls += "providers $value" }
+        override fun themeChanged(dark: Boolean) { calls += "theme $dark" }
+        override fun colorChanged() { calls += "color" }
+        override fun freezeRulesChanged() { calls += "freeze" }
+    }
+
+    private val host = FakeHost()
+
+    @Before
+    fun clean() {
+        prefs.edit().clear().commit()
+        SettingsPrefs.storeDefaults(context)
+    }
+
+    @After
+    fun loggerOff() = SystemLogger.setEnabled(false)
+
+    private fun show() = compose.setContent { PhoneTrackTheme { SettingsScreen(host, onBack = {}, onOpenCertificates = {}) } }
+
+    @Test
+    fun groupSyncAndKeywordValidation() {
+        assertTrue(isValidGroupSync("0"))
+        assertTrue(isValidGroupSync("999999"))
+        for (bad in listOf("", "1000000", "-1", "1.5", "abc")) assertFalse(bad, isValidGroupSync(bad))
+        assertTrue(isValidSmsKeyword("phonetrack"))
+        assertFalse(isValidSmsKeyword("  "))
+    }
+
+    @Test
+    fun serverColourIsOnByDefaultAndHidesTheColourRow() {
+        assertTrue(prefs.getBoolean(key(R.string.pref_key_use_server_color), false))
+        show()
+        compose.onNodeWithText("App main color").assertDoesNotExist()
+        compose.onNodeWithText("Use server color").performScrollTo().performClick()
+        assertFalse(prefs.getBoolean(key(R.string.pref_key_use_server_color), true))
+        compose.onNodeWithText("App main color").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun choosingProvidersStoresAndTellsTheLogger() {
+        show()
+        compose.onNodeWithText("Location providers").performClick()
+        compose.onNode(hasText("Network") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).performClick()
+        assertEquals("2", prefs.getString(key(R.string.pref_key_providers), null))
+        assertEquals(listOf("providers 2"), host.calls)
+        compose.onNode(hasText("Location providers") and hasText("Network")).assertIsDisplayed() // now the row's summary
+    }
+
+    @Test
+    fun groupSyncRefusesBadNumbers() {
+        show()
+        compose.onNodeWithText("Send points by bunch of at least").performScrollTo().performClick()
+        compose.onNode(hasSetTextAction()).performTextReplacement("1234567")
+        compose.onNodeWithText("Ok").assertIsNotEnabled()
+        compose.onNode(hasSetTextAction()).performTextReplacement("010")
+        compose.onNodeWithText("Ok").performClick()
+        assertEquals("10", prefs.getString(key(R.string.pref_key_group_sync), null))
+    }
+
+    @Test
+    fun smsKeywordShowsOnlyWhenListening() {
+        show()
+        compose.onNodeWithText("SMS keyword").assertDoesNotExist()
+        compose.onNodeWithText("Listen to SMS").performScrollTo().performClick()
+        assertTrue(prefs.getBoolean(key(R.string.pref_key_sms), false))
+        assertEquals(listOf("sms"), host.calls)
+        compose.onNodeWithText("SMS keyword").performScrollTo().assertIsDisplayed()
+        // a refused permission turns it off again, and the screen follows
+        prefs.edit().putBoolean(key(R.string.pref_key_sms), false).commit()
+        compose.onNodeWithText("SMS keyword").assertDoesNotExist()
+    }
+
+    @Test
+    fun freezeRulesTellTheLogger() {
+        show()
+        compose.onNodeWithText("Respect power saving mode state").performScrollTo().performClick()
+        assertTrue(prefs.getBoolean(key(R.string.pref_key_power_saving_awareness), false))
+        assertEquals(listOf("freeze"), host.calls)
+    }
+
+    @Test
+    fun certificatesScreenShowsEmptySections() {
+        compose.setContent { PhoneTrackTheme { CertificatesScreen(onBack = {}) } }
+        compose.onNodeWithText("Trusted certificates").assertIsDisplayed()
+        compose.onNodeWithText("No addresses are allowed to use unencrypted HTTP.").assertIsDisplayed()
+    }
+
+    @Test
+    fun activityLogSwitchIsRemembered() {
+        val model = SyslogViewModel(ApplicationProvider.getApplicationContext<Application>())
+        model.toggle()
+        repeat(50) {
+            if (prefs.getBoolean(key(R.string.pref_key_syslog_enabled), false)) return@repeat
+            Thread.sleep(20)
+            ShadowLooper.idleMainLooper()
+        }
+        assertTrue(prefs.getBoolean(key(R.string.pref_key_syslog_enabled), false))
+        assertTrue(SystemLogger.getEnabled())
+    }
+}

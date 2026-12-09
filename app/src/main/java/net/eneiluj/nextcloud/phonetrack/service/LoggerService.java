@@ -54,7 +54,7 @@ import java.util.Map;
 
 import net.eneiluj.nextcloud.phonetrack.R;
 import net.eneiluj.nextcloud.phonetrack.android.activity.LogjobsListViewActivity;
-import net.eneiluj.nextcloud.phonetrack.android.fragment.PreferencesFragment;
+import net.eneiluj.nextcloud.phonetrack.android.activity.PreferencesActivity;
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob;
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper;
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil;
@@ -293,7 +293,7 @@ public class LoggerService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (isRunning) {
             final boolean logjobsUpdated = (intent != null) && intent.getBooleanExtra(LogjobsListViewActivity.UPDATED_LOGJOBS, false);
-            final boolean providersUpdated = (intent != null) && intent.getBooleanExtra(PreferencesFragment.UPDATED_PROVIDERS, false);
+            final boolean providersUpdated = (intent != null) && intent.getBooleanExtra(PreferencesActivity.UPDATED_PROVIDERS, false);
             final boolean updateNotif = (intent != null) && intent.getBooleanExtra(UPDATE_NOTIFICATION, false);
             final boolean getNextPoint = (intent != null) && intent.getBooleanExtra(GET_NEXT_POINT, false);
             if (logjobsUpdated) {
@@ -314,7 +314,7 @@ public class LoggerService extends Service {
                 if (DEBUG) {
                     SystemLogger.d(TAG, "onStartCommand : updated providers");
                 }
-                String providersValue = intent.getStringExtra(PreferencesFragment.UPDATED_PROVIDERS_VALUE);
+                String providersValue = intent.getStringExtra(PreferencesActivity.UPDATED_PROVIDERS_VALUE);
                 updatePreferences(providersValue);
                 for (long ljId : logjobs.keySet()) {
                     restartUpdates(ljId);

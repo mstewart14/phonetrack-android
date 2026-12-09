@@ -226,10 +226,8 @@
   <string name="sessions_sync_success">Οι συνεδρίες συγχρονίστηκαν</string>
   <string name="pref_autostart_title">Αυτόματη εκκίνηση</string>
   <string name="pref_autostart_summary">Η καταγραφή θα ξεκινήσει κατά την εκκίνηση του συστήματος</string>
-  <string name="pref_autostart_default">false</string>
   <string name="pref_shownbsynced_title">Εμφάνιση αριθμού συγχρονισμένων σημείων</string>
   <string name="pref_shownbsynced_summary">συγχρονίστηκαν = στάλθηκαν στο διακομιστή</string>
-  <string name="pref_shownbsynced_default">false</string>
   <string name="share_dev_title">Κοινοποίηση δημόσιας διεύθυνσης URL του PhoneTrack</string>
   <string name="menu_share_dev_title">Κοινοποίηση δημόσιας διεύθυνσης URL του PhoneTrack</string>
   <string name="error_share_dev_same_url">Η διεύθυνση Nextcloud πρέπει να είναι η ίδια όπως στις ρυθμίσεις λογαριασμού για να μπορεί να κοινοποιηθεί</string>
@@ -293,7 +291,6 @@
   <string name="about_contribution_tab_title">Συνεισφορές</string>
   <string name="about_license_tab_title">Άδεια χρήσης</string>
   <string name="shortcut_create_long">Δημιουργία νέας εργασίας καταγραφής</string>
-  <string name="pref_key_certs">certificates</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>
@@ -306,16 +303,12 @@
   <string name="pref_value_theme_light">Φωτεινό</string>
   <string name="pref_value_theme_dark">Σκοτεινό</string>
   <string name="pref_key_group_sync">groupSync</string>
-  <string name="pref_key_osmdroid_load">loadOsmdroidPath</string>
   <string name="pref_key_osmdroid_path">osmdroidPath</string>
-  <string name="pref_key_osmdroid_delete">osmdroidDelete</string>
-  <string name="pref_key_open_syslog">openSyslogManager</string>
   <string name="pref_key_providers">locationProviders</string>
   <string name="pref_key_notification_importance">notificationImportance</string>
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="pref_value_providers">1</string>
   <string name="fallback_weblogin_text">Επιστροφή σε παλιά μέθοδο σύνδεσης</string>
   <string name="fallback_weblogin_back">Πίσω</string>
   <string name="use_sso_toggle">Χρήση λογαριασμού από την εφαρμογή Nextcloud Files</string>

@@ -226,10 +226,8 @@
   <string name="sessions_sync_success">Sessies gesynchroniseerd</string>
   <string name="pref_autostart_title">Automatisch starten</string>
   <string name="pref_autostart_summary">Logboekregistratie begint als systeem opstart</string>
-  <string name="pref_autostart_default">false</string>
   <string name="pref_shownbsynced_title">Aantal synchronisatiepunten tonen</string>
   <string name="pref_shownbsynced_summary">gesynchroniseerd = naar server verzonden</string>
-  <string name="pref_shownbsynced_default">false</string>
   <string name="share_dev_title">Deel publieke PhoneTrack URL</string>
   <string name="menu_share_dev_title">Deel publieke PhoneTrack URL</string>
   <string name="error_share_dev_same_url">Nextcloud adres moet hetzelfde zijn als in account instellingen om het delen mogelijk te maken</string>
@@ -293,7 +291,6 @@
   <string name="about_contribution_tab_title">Bijdrage</string>
   <string name="about_license_tab_title">Licentie</string>
   <string name="shortcut_create_long">Maak een nieuwe logboek taak aan</string>
-  <string name="pref_key_certs">certificates</string>
   <string name="pref_key_theme">darkTheme</string>
   <string name="pref_key_color">appColor</string>
   <string name="pref_key_sms">listenSMS</string>
@@ -306,16 +303,12 @@
   <string name="pref_value_theme_light">Licht</string>
   <string name="pref_value_theme_dark">Donker</string>
   <string name="pref_key_group_sync">groupSync</string>
-  <string name="pref_key_osmdroid_load">loadOsmdroidPath</string>
   <string name="pref_key_osmdroid_path">osmdroidPath</string>
-  <string name="pref_key_osmdroid_delete">osmdroidDelete</string>
-  <string name="pref_key_open_syslog">openSyslogManager</string>
   <string name="pref_key_providers">locationProviders</string>
   <string name="pref_key_notification_importance">notificationImportance</string>
   <string name="pref_key_reset_stats">resetStats</string>
   <string name="pref_key_power_saving_awareness">powerSavingAware</string>
   <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
-  <string name="pref_value_providers">1</string>
   <string name="fallback_weblogin_text">Terug naar oude login methode</string>
   <string name="fallback_weblogin_back">Vorige</string>
   <string name="use_sso_toggle">Gebruik account van Nextcloud Bestanden app</string>

@@ -2,17 +2,6 @@
 <issues format="6" by="lint 9.5.3" type="baseline" client="gradle" dependencies="true" name="AGP (9.5.3)" variant="all" version="9.5.3">
 
     <issue
-        id="MissingSuperCall"
-        message="Overriding method should call `super.onRequestPermissionsResult`"
-        errorLine1="    public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults) {"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/PreferencesActivity.java"
-            line="77"
-            column="17"/>
-    </issue>
-
-    <issue
         id="ApplySharedPref"
         message="Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background"
         errorLine1="            credentials.edit().putString(SettingsActivity.SETTINGS_PASSWORD, old).commit();"
@@ -296,17 +285,6 @@
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/SplashscreenActivity.java"
             line="8"
             column="14"/>
-    </issue>
-
-    <issue
-        id="InflateParams"
-        message="Avoid passing `null` as the view root (needed to resolve layout parameters on the inflated layout&apos;s root element)"
-        errorLine1="        View view = LayoutInflater.from(this).inflate(R.layout.activity_preferences, null);"
-        errorLine2="                                                                                     ~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/PreferencesActivity.java"
-            line="50"
-            column="86"/>
     </issue>
 
     <issue
@@ -779,7 +757,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-ca-rES/strings.xml"
-            line="327"
+            line="320"
             column="3"/>
     </issue>
 
@@ -790,7 +768,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-es-rES/strings.xml"
-            line="327"
+            line="320"
             column="3"/>
     </issue>
 
@@ -801,7 +779,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-fr-rFR/strings.xml"
-            line="327"
+            line="320"
             column="3"/>
     </issue>
 
@@ -812,7 +790,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-pt-rPT/strings.xml"
-            line="327"
+            line="320"
             column="3"/>
     </issue>
 
@@ -823,7 +801,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-it-rIT/strings.xml"
-            line="328"
+            line="321"
             column="3"/>
     </issue>
 
@@ -834,7 +812,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="328"
+            line="321"
             column="3"/>
     </issue>
 
@@ -1271,7 +1249,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-iw-rIL/strings.xml"
-            line="327"
+            line="320"
             column="3"/>
     </issue>
 
@@ -1293,7 +1271,7 @@
         errorLine2="                                              ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/util/MapUtils.java"
-            line="97"
+            line="96"
             column="47"/>
     </issue>
 
@@ -2212,7 +2190,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="280"
+            line="278"
             column="13"/>
     </issue>
 
@@ -2223,7 +2201,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="281"
+            line="279"
             column="13"/>
     </issue>
 
@@ -2234,7 +2212,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="282"
+            line="280"
             column="13"/>
     </issue>
 
@@ -2245,7 +2223,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="283"
+            line="281"
             column="13"/>
     </issue>
 
@@ -2256,7 +2234,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="284"
+            line="282"
             column="13"/>
     </issue>
 
@@ -2267,7 +2245,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="285"
+            line="283"
             column="13"/>
     </issue>
 
@@ -2278,7 +2256,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="286"
+            line="284"
             column="13"/>
     </issue>
 
@@ -2289,7 +2267,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="344"
+            line="340"
             column="13"/>
     </issue>
 
@@ -2300,7 +2278,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="353"
+            line="347"
             column="13"/>
     </issue>
 
@@ -2311,7 +2289,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="354"
+            line="348"
             column="13"/>
     </issue>
 
@@ -2322,7 +2300,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/styles.xml"
-            line="57"
+            line="52"
             column="12"/>
     </issue>
 
@@ -2988,17 +2966,6 @@
     </issue>
 
     <issue
-        id="Autofill"
-        message="Missing `autofillHints` attribute"
-        errorLine1="        &lt;EditText"
-        errorLine2="         ~~~~~~~~">
-        <location
-            file="src/main/res/layout/preference_edit_text_integer.xml"
-            line="23"
-            column="10"/>
-    </issue>
-
-    <issue
         id="ButtonCase"
         message="The standard Android way to capitalize Ok is &quot;OK&quot; (tip: use `@android:string/ok` instead)"
         errorLine1="  &lt;string name=&quot;simple_ok&quot;>Ok&lt;/string>"
@@ -3216,17 +3183,6 @@
             file="src/main/res/layout/sync_success_toast.xml"
             line="10"
             column="6"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="        &lt;EditText"
-        errorLine2="         ~~~~~~~~">
-        <location
-            file="src/main/res/layout/preference_edit_text_integer.xml"
-            line="23"
-            column="10"/>
     </issue>
 
     <issue

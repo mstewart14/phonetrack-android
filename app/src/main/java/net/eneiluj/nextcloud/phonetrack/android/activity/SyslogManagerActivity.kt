@@ -43,6 +43,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -94,6 +95,9 @@ class SyslogViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             if (enable) withContext(Dispatchers.IO) { helper.clearSyslog() }
             SystemLogger.setEnabled(enable)
+            // remembered, so the log keeps going after the app or the phone restarts
+            PreferenceManager.getDefaultSharedPreferences(getApplication())
+                .edit { putBoolean(getApplication<Application>().getString(R.string.pref_key_syslog_enabled), enable) }
             _enabled.value = enable
         }
     }

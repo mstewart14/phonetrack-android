@@ -23,7 +23,6 @@
   <string name="setting_url">Doeladres</string>
   <string name="setting_url_long">Aan te vragen doeladres met vervanging van de waarde</string>
   <string name="setting_post_title">Gebruik POST methode</string>
-  <string name="setting_post_summary">in plaats van GET-methode. GET parameters worden geconverteerd naar POST.</string>
   <string name="action_search">Zoeken</string>
   <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Annuleer</string>
@@ -46,7 +45,6 @@
   <string name="action_map_last_min">Tijdfilter instellen</string>
   <string name="action_pin_to_homescreen">Kaart vastzetten op beginscherm</string>
   <string name="menu_delete">Verwijder</string>
-  <string name="menu_save">Opslaan</string>
   <string name="menu_preset_bike">Profiel fiets</string>
   <string name="menu_preset_walk">Profiel wandelen</string>
   <string name="menu_preset_drive">Profiel auto</string>
@@ -59,14 +57,12 @@
   <string name="setting_set_preset_summary">Kies een vooraf geconfigureerd profiel dat bij je activiteit past.</string>
   <string name="menu_select_session">Gebruik PhoneTrack sessie</string>
   <string name="menu_from_url">Gebruik PhoneTrack logging link</string>
-  <string name="menu_share">Delen</string>
   <string name="session_not_found">Session not found</string>
   <string name="fab_create_session">Sessie aanmaken</string>
   <string name="fab_create_phonetrack">Nieuwe PhoneTrack logboek taak</string>
   <string name="fab_create_custom">Nieuwe aangepaste logboek taak</string>
   <string name="fab_create_maps">Nieuwe Nextcloud Maps log job</string>
   <string name="setting_json_title">Stuur JSON payload in plaats van sleutel/waarde paren (OpenHab compatibel)</string>
-  <string name="setting_json_summary">Stuur JSON payload</string>
   <string name="setting_password">HTTP wachtwoord</string>
   <string name="setting_password_long">Wachtwoord voor basis HTTP-authenticatie (optioneel)</string>
   <string name="setting_login">HTTP login</string>
@@ -237,7 +233,6 @@
   <string name="share_dev_title">Deel publieke PhoneTrack URL</string>
   <string name="menu_share_dev_title">Deel publieke PhoneTrack URL</string>
   <string name="error_share_dev_same_url">Nextcloud adres moet hetzelfde zijn als in account instellingen om het delen mogelijk te maken</string>
-  <string name="error_share_dev_configured">Account instellingen moeten geconfigureerd zijn</string>
   <string name="error_share_dev_network">Delen toestel mislukt\nNetwerk niet beschikbaar</string>
   <string name="error_create_session_network">Aanmaken sessie mislukt\nNetwerk niet beschikbaar</string>
   <string name="error_share_dev_helper">Fout bij delen van toestel: %s</string>

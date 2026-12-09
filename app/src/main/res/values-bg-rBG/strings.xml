@@ -23,7 +23,6 @@
   <string name="setting_url">Целеви адрес</string>
   <string name="setting_url_long">Целевият адрес, който се изисква с подмяна на стойност</string>
   <string name="setting_post_title">Използвай метода POST</string>
-  <string name="setting_post_summary">вместо GET метод GET параметрите ще бъдат преобразувани в POST.</string>
   <string name="action_search">Търсене</string>
   <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Отказ</string>
@@ -46,7 +45,6 @@
   <string name="action_map_last_min">Set time filter</string>
   <string name="action_pin_to_homescreen">Поставете картата на началния екран</string>
   <string name="menu_delete">Изтрий</string>
-  <string name="menu_save">Запазване</string>
   <string name="menu_preset_bike">Профил велосипед</string>
   <string name="menu_preset_walk">Профил разходка</string>
   <string name="menu_preset_drive">Профил шофиране</string>
@@ -59,14 +57,12 @@
   <string name="setting_set_preset_summary">Изберете предварително настроен профил, отговарящ на дейността ви.</string>
   <string name="menu_select_session">Използвайте PhoneTrack сесия</string>
   <string name="menu_from_url">Използвайте връзката за регистриране на PhoneTrack</string>
-  <string name="menu_share">Споделяне</string>
   <string name="session_not_found">Session not found</string>
   <string name="fab_create_session">Създаване на сесия</string>
   <string name="fab_create_phonetrack">Нов PhoneTrack лог</string>
   <string name="fab_create_custom">Нов персонален лог</string>
   <string name="fab_create_maps">Нова задача в дневника на Nextcloud Maps</string>
   <string name="setting_json_title">Send JSON payload instead of key/value pairs (OpenHab compatible)</string>
-  <string name="setting_json_summary">Send JSON payload</string>
   <string name="setting_password">Парола на HTTP</string>
   <string name="setting_password_long">Парола за основно удостоверяване на HTTP (по избор)</string>
   <string name="setting_login">Логване на HTTP</string>
@@ -237,7 +233,6 @@
   <string name="share_dev_title">Споделяне на публичен URL адрес от PhoneTrack</string>
   <string name="menu_share_dev_title">Споделяне на публичен URL адрес от PhoneTrack</string>
   <string name="error_share_dev_same_url">Адресът Nextcloud трябва да бъде същият като в настройките на акаунта, за да можете да споделяте</string>
-  <string name="error_share_dev_configured">Настройките на акаунта трябва да бъдат конфигурирани</string>
   <string name="error_share_dev_network">Неуспешно споделяне на устройство \nМрежата не е достъпна</string>
   <string name="error_create_session_network">Неуспешно създаване на сесия \nМрежата не е достъпна</string>
   <string name="error_share_dev_helper">Грешка при споделяне на устройство: %s</string>

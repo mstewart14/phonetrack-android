@@ -23,7 +23,6 @@
   <string name="setting_url">Dirección objetivo</string>
   <string name="setting_url_long">Dirección objetivo que solicitar con reemplazo de valor</string>
   <string name="setting_post_title">Utilizar el método POST</string>
-  <string name="setting_post_summary">alternativa al método GET. Los parámetros GET se convertirán a POST.</string>
   <string name="action_search">Buscar</string>
   <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Cancelar</string>
@@ -46,7 +45,6 @@
   <string name="action_map_last_min">Crea filtro por tiempo</string>
   <string name="action_pin_to_homescreen">Anclar mapa a la pantalla de inicio</string>
   <string name="menu_delete">Eliminar</string>
-  <string name="menu_save">Guardar</string>
   <string name="menu_preset_bike">Perfil de bicicleta</string>
   <string name="menu_preset_walk">Perfil de caminar</string>
   <string name="menu_preset_drive">Perfil de coche</string>
@@ -59,14 +57,12 @@
   <string name="setting_set_preset_summary">Elige un perfil preconfigurado que se ajuste a tu actividad.</string>
   <string name="menu_select_session">Usar sesión de PhoneTrack</string>
   <string name="menu_from_url">Usar enlace de registro de PhoneTrack</string>
-  <string name="menu_share">Compartir</string>
   <string name="session_not_found">Session not found</string>
   <string name="fab_create_session">Crear una sesión</string>
   <string name="fab_create_phonetrack">Nueva tarea de registro PhoneTrack</string>
   <string name="fab_create_custom">Nueva tarea de registro personalizada</string>
   <string name="fab_create_maps">Nueva tarea de registro de Nextcloud Maps</string>
   <string name="setting_json_title">Enviar carga útil JSON en lugar de pares clave/valor (compatible con OpenHab)</string>
-  <string name="setting_json_summary">Enviar carga útil JSON</string>
   <string name="setting_password">Contraseña HTTP</string>
   <string name="setting_password_long">Contraseña para autenticación básica HTTP (opcional)</string>
   <string name="setting_login">Login HTTP</string>
@@ -237,7 +233,6 @@
   <string name="share_dev_title">Compartir la URL pública de PhoneTrack</string>
   <string name="menu_share_dev_title">Compartir la URL pública de PhoneTrack</string>
   <string name="error_share_dev_same_url">La dirección de Nextcloud debe ser la misma que en la configuración de cuenta para poder compartir</string>
-  <string name="error_share_dev_configured">Los ajustes de cuenta deben ser configurados</string>
   <string name="error_share_dev_network">Fallo al compartir dispositivo\nRed no disponible</string>
   <string name="error_create_session_network">Fallo al crear la sesión\nRed no disponible</string>
   <string name="error_share_dev_helper">Error al compartir el dispositivo : %s</string>

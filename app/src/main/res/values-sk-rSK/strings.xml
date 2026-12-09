@@ -23,7 +23,6 @@
   <string name="setting_url">Cieľová adresa</string>
   <string name="setting_url_long">Požadovaná cieľová adresa s náhradou hodnoty</string>
   <string name="setting_post_title">Použiť metódu POST</string>
-  <string name="setting_post_summary">namiesto metódy GET. Parametre GET budú konvertované na POST.</string>
   <string name="action_search">Hľadať</string>
   <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Ukončiť</string>
@@ -46,7 +45,6 @@
   <string name="action_map_last_min">Nastavte časový filter</string>
   <string name="action_pin_to_homescreen">Pripnúť mapu na plochu</string>
   <string name="menu_delete">Vymazať</string>
-  <string name="menu_save">Uložiť</string>
   <string name="menu_preset_bike">Profil bicykla</string>
   <string name="menu_preset_walk">Profil chôdze</string>
   <string name="menu_preset_drive">Profil jazdy</string>
@@ -59,14 +57,12 @@
   <string name="setting_set_preset_summary">Vyberte si z prednastavených profilov ten, ktorý vyhovuje vašej aktivite.</string>
   <string name="menu_select_session">Použiť reláciu PhoneTrack</string>
   <string name="menu_from_url">Použiť sledovaciu Url PhoneTrack</string>
-  <string name="menu_share">Zdieľať</string>
   <string name="session_not_found">Session not found</string>
   <string name="fab_create_session">Vytvoriť reláciu</string>
   <string name="fab_create_phonetrack">Nové PhoneTrack sledovanie</string>
   <string name="fab_create_custom">Nové vlastné sledovanie</string>
   <string name="fab_create_maps">Nové sledovanie na Nextcloud Mape</string>
   <string name="setting_json_title">Odoslať JSON payload namiesto párov kľúčov/hodnôt (kompatibilné s OpenHab)</string>
-  <string name="setting_json_summary">Odoslať JSON payload</string>
   <string name="setting_password">HTTP heslo</string>
   <string name="setting_password_long">Heslo na základnú HTTP autentifikáciu (voliteľné)</string>
   <string name="setting_login">HTTP prihlasovacie meno</string>
@@ -237,7 +233,6 @@
   <string name="share_dev_title">Zdieľať verejnú PhoneTrack URL</string>
   <string name="menu_share_dev_title">Zdieľať verejnú PhoneTrack URL</string>
   <string name="error_share_dev_same_url">Aby ste mohli zdieľať, adresa Nextcloud musí byť taká istá ako v nastaveniach účtu</string>
-  <string name="error_share_dev_configured">Nastavenia účtu musia byť zadané</string>
   <string name="error_share_dev_network">Zlyhalo zdieľanie zariadenia\nSieť nedostupná</string>
   <string name="error_create_session_network">Vytvorenie relácie \n zlyhalo. Sieť nedostupná</string>
   <string name="error_share_dev_helper">Chyba pri zdieľaní zariadenia : %s</string>

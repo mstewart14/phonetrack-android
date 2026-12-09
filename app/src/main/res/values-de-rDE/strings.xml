@@ -23,7 +23,6 @@
   <string name="setting_url">Zieladresse</string>
   <string name="setting_url_long">Zieladresse, die mit Wertersetzung angefordert werden soll</string>
   <string name="setting_post_title">POST-Methode verwenden</string>
-  <string name="setting_post_summary">anstelle der GET-Methode. GET-Parameter werden in POST umgewandelt.</string>
   <string name="action_search">Suchen</string>
   <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Abbrechen</string>
@@ -46,7 +45,6 @@
   <string name="action_map_last_min">Zeitfilter festlegen</string>
   <string name="action_pin_to_homescreen">Karte zum Startbildschirm hinzufügen</string>
   <string name="menu_delete">Löschen</string>
-  <string name="menu_save">Speichern</string>
   <string name="menu_preset_bike">Fahrrad-Profil</string>
   <string name="menu_preset_walk">Fußgänger-Profil</string>
   <string name="menu_preset_drive">Fahrzeug-Profil</string>
@@ -59,14 +57,12 @@
   <string name="setting_set_preset_summary">Wählen Sie ein vorkonfiguriertes Profil, das zu Ihrer Aktivität passt.</string>
   <string name="menu_select_session">PhoneTrack-Sitzung verwenden</string>
   <string name="menu_from_url">PhoneTrack-Protokollierungs-Link verwenden</string>
-  <string name="menu_share">Teilen</string>
   <string name="session_not_found">Session not found</string>
   <string name="fab_create_session">Sitzung erstellen</string>
   <string name="fab_create_phonetrack">Neuer PhoneTrack-Protokollierungsauftrag</string>
   <string name="fab_create_custom">Neuer benutzerdefinierter Protokollierungsauftrag</string>
   <string name="fab_create_maps">Neuer Nextcloud Maps Protokollierungsauftrag</string>
   <string name="setting_json_title">JSON-Daten, anstatt Schlüssel/Werte-Paare senden (kompatibel mit OpenHab)</string>
-  <string name="setting_json_summary">JSON-Daten senden</string>
   <string name="setting_password">HTTP-Passwort</string>
   <string name="setting_password_long">Passwort für die einfache HTTP-Authentifizierung (optional)</string>
   <string name="setting_login">HTTP-Anmeldung</string>
@@ -237,7 +233,6 @@
   <string name="share_dev_title">Öffentliche PhoneTrack-URL freigeben</string>
   <string name="menu_share_dev_title">Öffentliche PhoneTrack-URL freigeben</string>
   <string name="error_share_dev_same_url">Die Nextcloud-Adresse muss mit der in den Konteneinstellungen übereinstimmen, um sie gemeinsam nutzen zu können</string>
-  <string name="error_share_dev_configured">Die Konteneinstellungen müssen konfiguriert werden</string>
   <string name="error_share_dev_network">Gerät konnte nicht freigegeben werden\nNetzwerk nicht verfügbar</string>
   <string name="error_create_session_network">Fehler beim Erstellen der Sitzung\nNetzwerk nicht verfügbar</string>
   <string name="error_share_dev_helper">Fehler bei der Freigabe des Geräts : %s</string>

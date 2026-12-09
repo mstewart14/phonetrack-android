@@ -23,7 +23,6 @@
   <string name="setting_url">Célcím</string>
   <string name="setting_url_long">Célcím a kért értékkel</string>
   <string name="setting_post_title">Use POST method</string>
-  <string name="setting_post_summary">A GET kérés POST HTTP kérésre lesz konvertálva.</string>
   <string name="action_search">Keresés</string>
   <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Mégse</string>
@@ -46,7 +45,6 @@
   <string name="action_map_last_min">Időszűrő beállítása</string>
   <string name="action_pin_to_homescreen">Hozzáadás a kezdőképernyőhöz</string>
   <string name="menu_delete">Törlés</string>
-  <string name="menu_save">Mentés</string>
   <string name="menu_preset_bike">\"Bicikli\" profil</string>
   <string name="menu_preset_walk">\"Séta\" profil</string>
   <string name="menu_preset_drive">Vezetési profil</string>
@@ -59,14 +57,12 @@
   <string name="setting_set_preset_summary">Válassz egy előre konfigurált profilt, amely illeszkedik tevékenységedhez.</string>
   <string name="menu_select_session">Használja a PhoneTrack munkamenetet</string>
   <string name="menu_from_url">Használja a PhoneTrack naplózási hivatkozást</string>
-  <string name="menu_share">Megosztás</string>
   <string name="session_not_found">Session not found</string>
   <string name="fab_create_session">Hozzon létre egy munkamenetet</string>
   <string name="fab_create_phonetrack">Új PhoneTrack naplóbejegyzés</string>
   <string name="fab_create_custom">Új egyéni naplózási feladat</string>
   <string name="fab_create_maps">New Nextcloud Maps log job</string>
   <string name="setting_json_title">Send JSON payload instead of key/value pairs (OpenHab compatible)</string>
-  <string name="setting_json_summary">Send JSON payload</string>
   <string name="setting_password">HTTP jelszó</string>
   <string name="setting_password_long">Jelszó az alap HTTP azonosításhoz (opcionális)</string>
   <string name="setting_login">HTTP bejelentkezés</string>
@@ -237,7 +233,6 @@
   <string name="share_dev_title">Ossza meg a nyilvános PhoneTrack URL-t</string>
   <string name="menu_share_dev_title">Ossza meg a nyilvános PhoneTrack URL-t</string>
   <string name="error_share_dev_same_url">Nextcloud address must be the same as in Account settings to be able to share</string>
-  <string name="error_share_dev_configured">A fiók beállításait konfigurálni kell</string>
   <string name="error_share_dev_network">Nem sikerült megosztani az eszközt \n hálózat nem érhető el</string>
   <string name="error_create_session_network">Failed to create session\nNetwork unavailable</string>
   <string name="error_share_dev_helper">Hiba az eszköz megosztásakor: %s</string>

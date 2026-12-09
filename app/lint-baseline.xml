@@ -124,28 +124,6 @@
 
     <issue
         id="ThreadConstraint"
-        message="Call must be from `@WorkerThread`, but super method `Fragment.onCreateView(…)` is allowing `@{Main,Ui}Thread`"
-        errorLine1="        sessionList = db.getSessions();"
-        errorLine2="                         ~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
-            line="112"
-            column="26"/>
-    </issue>
-
-    <issue
-        id="ThreadConstraint"
-        message="Call must be from `@WorkerThread`, but super method `Fragment.onPrepareOptionsMenu(…)` is allowing `@{Main,Ui}Thread`"
-        errorLine1="        if (db.getSessionsNotShared().size() == 0) {"
-        errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
-            line="252"
-            column="16"/>
-    </issue>
-
-    <issue
-        id="ThreadConstraint"
         message="Statement must run from `@WorkerThread`, incompatible with earlier code that must run from `@{Main,Ui}Thread`"
         errorLine1="        } else {"
         errorLine2="               ^">
@@ -219,39 +197,6 @@
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
             line="1052"
             column="17"/>
-    </issue>
-
-    <issue
-        id="WrongConstant"
-        message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
-        errorLine1="        inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
-        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="715"
-            column="44"/>
-    </issue>
-
-    <issue
-        id="WrongConstant"
-        message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
-        errorLine1="                inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
-        errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
-            line="151"
-            column="52"/>
-    </issue>
-
-    <issue
-        id="WrongConstant"
-        message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
-        errorLine1="                inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
-        errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
-            line="158"
-            column="52"/>
     </issue>
 
     <issue
@@ -518,7 +463,7 @@
             column="35"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="106"
+            line="102"
             column="3"
             message="This definition does not require arguments"/>
     </issue>
@@ -534,7 +479,7 @@
             column="38"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="104"
+            line="100"
             column="3"
             message="This definition does not require arguments"/>
     </issue>
@@ -550,7 +495,7 @@
             column="35"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="105"
+            line="101"
             column="3"
             message="This definition does not require arguments"/>
     </issue>
@@ -566,7 +511,7 @@
             column="30"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="142"
+            line="138"
             column="3"
             message="This definition does not require arguments"/>
     </issue>
@@ -582,7 +527,7 @@
             column="30"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="143"
+            line="139"
             column="3"
             message="This definition does not require arguments"/>
     </issue>
@@ -598,7 +543,7 @@
             column="77"/>
         <location
             file="src/main/res/values-bg-rBG/strings.xml"
-            line="143"
+            line="139"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -614,7 +559,7 @@
             column="77"/>
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
-            line="143"
+            line="139"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -630,7 +575,7 @@
             column="77"/>
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
-            line="143"
+            line="139"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -646,7 +591,7 @@
             column="77"/>
         <location
             file="src/main/res/values-zh-rCN/strings.xml"
-            line="143"
+            line="139"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -662,7 +607,7 @@
             column="77"/>
         <location
             file="src/main/res/values-zh-rTW/strings.xml"
-            line="143"
+            line="139"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -678,7 +623,7 @@
             column="86"/>
         <location
             file="src/main/res/values-bg-rBG/strings.xml"
-            line="143"
+            line="139"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -694,7 +639,7 @@
             column="86"/>
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
-            line="143"
+            line="139"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -710,7 +655,7 @@
             column="86"/>
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
-            line="143"
+            line="139"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -726,7 +671,7 @@
             column="86"/>
         <location
             file="src/main/res/values-zh-rCN/strings.xml"
-            line="143"
+            line="139"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -742,7 +687,7 @@
             column="86"/>
         <location
             file="src/main/res/values-zh-rTW/strings.xml"
-            line="143"
+            line="139"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -754,11 +699,11 @@
         errorLine2="                                            ~~">
         <location
             file="src/main/res/values-bg-rBG/strings.xml"
-            line="143"
+            line="139"
             column="45"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="151"
+            line="147"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -770,11 +715,11 @@
         errorLine2="                                            ~~">
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
-            line="143"
+            line="139"
             column="45"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="151"
+            line="147"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -786,11 +731,11 @@
         errorLine2="                                             ~~">
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
-            line="143"
+            line="139"
             column="46"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="151"
+            line="147"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -802,11 +747,11 @@
         errorLine2="                                        ~~">
         <location
             file="src/main/res/values-zh-rCN/strings.xml"
-            line="143"
+            line="139"
             column="41"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="151"
+            line="147"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -818,11 +763,11 @@
         errorLine2="                                            ~~">
         <location
             file="src/main/res/values-zh-rTW/strings.xml"
-            line="143"
+            line="139"
             column="45"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="151"
+            line="147"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -834,7 +779,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-ca-rES/strings.xml"
-            line="332"
+            line="327"
             column="3"/>
     </issue>
 
@@ -845,7 +790,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-es-rES/strings.xml"
-            line="332"
+            line="327"
             column="3"/>
     </issue>
 
@@ -856,7 +801,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-fr-rFR/strings.xml"
-            line="332"
+            line="327"
             column="3"/>
     </issue>
 
@@ -867,7 +812,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-pt-rPT/strings.xml"
-            line="332"
+            line="327"
             column="3"/>
     </issue>
 
@@ -878,7 +823,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-it-rIT/strings.xml"
-            line="333"
+            line="328"
             column="3"/>
     </issue>
 
@@ -889,7 +834,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="333"
+            line="328"
             column="3"/>
     </issue>
 
@@ -900,7 +845,7 @@
         errorLine2="                           ~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="32"
+            line="31"
             column="28"/>
     </issue>
 
@@ -911,7 +856,7 @@
         errorLine2="                           ~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="32"
+            line="31"
             column="28"/>
     </issue>
 
@@ -922,7 +867,7 @@
         errorLine2="                             ~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="35"
+            line="34"
             column="30"/>
     </issue>
 
@@ -933,7 +878,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="98"
+            line="94"
             column="3"/>
     </issue>
 
@@ -944,7 +889,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="98"
+            line="94"
             column="3"/>
     </issue>
 
@@ -955,7 +900,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="99"
+            line="95"
             column="3"/>
     </issue>
 
@@ -966,7 +911,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="99"
+            line="95"
             column="3"/>
     </issue>
 
@@ -977,7 +922,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="106"
+            line="102"
             column="5"/>
     </issue>
 
@@ -988,7 +933,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="106"
+            line="102"
             column="3"/>
     </issue>
 
@@ -999,7 +944,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="106"
+            line="102"
             column="3"/>
     </issue>
 
@@ -1010,7 +955,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="107"
+            line="103"
             column="5"/>
     </issue>
 
@@ -1021,7 +966,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="114"
+            line="110"
             column="5"/>
     </issue>
 
@@ -1032,7 +977,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="139"
+            line="135"
             column="3"/>
     </issue>
 
@@ -1043,73 +988,73 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
+            line="135"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjobs_started&quot;>%d logjobs have been started&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rGB/strings.xml"
+            line="137"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjobs_started&quot;>%d logjobs have been started&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rUS/strings.xml"
+            line="137"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjobs_stopped&quot;>%d logjobs have been stopped&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rGB/strings.xml"
+            line="138"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjobs_stopped&quot;>%d logjobs have been stopped&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rUS/strings.xml"
+            line="138"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjob_created&quot;>A logjob with %d seconds frequency has been created in session %s&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rGB/strings.xml"
             line="139"
             column="3"/>
     </issue>
 
     <issue
         id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjobs_started&quot;>%d logjobs have been started&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rGB/strings.xml"
-            line="141"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjobs_started&quot;>%d logjobs have been started&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rUS/strings.xml"
-            line="141"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjobs_stopped&quot;>%d logjobs have been stopped&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rGB/strings.xml"
-            line="142"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjobs_stopped&quot;>%d logjobs have been stopped&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rUS/strings.xml"
-            line="142"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjob_created&quot;>A logjob with %d seconds frequency has been created in session %s&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values-en-rGB/strings.xml"
-            line="143"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
         message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
         errorLine1="  &lt;string name=&quot;sms_logjob_created&quot;>A logjob with %d seconds frequency has been created in session %s&lt;/string>"
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="143"
+            line="139"
             column="3"/>
     </issue>
 
@@ -1120,7 +1065,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="145"
+            line="141"
             column="3"/>
     </issue>
 
@@ -1131,7 +1076,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="145"
+            line="141"
             column="3"/>
     </issue>
 
@@ -1142,7 +1087,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="146"
+            line="142"
             column="3"/>
     </issue>
 
@@ -1153,7 +1098,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="146"
+            line="142"
             column="3"/>
     </issue>
 
@@ -1164,7 +1109,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="147"
+            line="143"
             column="5"/>
     </issue>
 
@@ -1175,7 +1120,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="149"
+            line="145"
             column="5"/>
     </issue>
 
@@ -1186,7 +1131,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="150"
+            line="146"
             column="5"/>
     </issue>
 
@@ -1197,7 +1142,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="151"
+            line="147"
             column="5"/>
     </issue>
 
@@ -1208,7 +1153,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="153"
+            line="149"
             column="5"/>
     </issue>
 
@@ -1219,7 +1164,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="154"
+            line="150"
             column="5"/>
     </issue>
 
@@ -1230,11 +1175,11 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="104"
+            line="100"
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="112"
+            line="108"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -1246,11 +1191,11 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="105"
+            line="101"
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="113"
+            line="109"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -1262,11 +1207,11 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="106"
+            line="102"
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="114"
+            line="110"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -1278,11 +1223,11 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="142"
+            line="138"
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="149"
+            line="145"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -1294,11 +1239,11 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="143"
+            line="139"
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="150"
+            line="146"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -1310,11 +1255,11 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ro-rRO/strings.xml"
-            line="206"
+            line="202"
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="220"
+            line="216"
             column="5"
             message="Conflicting number of arguments (0) here"/>
     </issue>
@@ -1326,7 +1271,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-iw-rIL/strings.xml"
-            line="332"
+            line="327"
             column="3"/>
     </issue>
 
@@ -1460,39 +1405,6 @@
             file="src/main/res/layout/fragment_logjobs_list_logjob_item.xml"
             line="97"
             column="13"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 26"
-        errorLine1="            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="596"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 26"
-        errorLine1="            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="840"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 26"
-        errorLine1="            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="847"
-            column="17"/>
     </issue>
 
     <issue
@@ -1730,28 +1642,6 @@
             file="src/main/res/drawable/ic_my_position_foreground.xml"
             line="9"
             column="27"/>
-    </issue>
-
-    <issue
-        id="MergeRootFrame"
-        message="This `&lt;FrameLayout>` can be replaced with a `&lt;merge>` tag"
-        errorLine1="&lt;FrameLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
-        errorLine2="^">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="2"
-            column="1"/>
-    </issue>
-
-    <issue
-        id="MergeRootFrame"
-        message="This `&lt;FrameLayout>` can be replaced with a `&lt;merge>` tag"
-        errorLine1="&lt;FrameLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
-        errorLine2="^">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="2"
-            column="1"/>
     </issue>
 
     <issue
@@ -2223,7 +2113,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="93"
+            line="89"
             column="13"/>
     </issue>
 
@@ -2234,7 +2124,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="103"
+            line="99"
             column="13"/>
     </issue>
 
@@ -2245,7 +2135,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="164"
+            line="160"
             column="13"/>
     </issue>
 
@@ -2256,7 +2146,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="169"
+            line="165"
             column="13"/>
     </issue>
 
@@ -2267,7 +2157,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="200"
+            line="196"
             column="13"/>
     </issue>
 
@@ -2278,7 +2168,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="201"
+            line="197"
             column="13"/>
     </issue>
 
@@ -2289,7 +2179,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="202"
+            line="198"
             column="13"/>
     </issue>
 
@@ -2300,7 +2190,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="203"
+            line="199"
             column="13"/>
     </issue>
 
@@ -2311,7 +2201,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="245"
+            line="241"
             column="13"/>
     </issue>
 
@@ -2322,7 +2212,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="285"
+            line="280"
             column="13"/>
     </issue>
 
@@ -2333,7 +2223,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="286"
+            line="281"
             column="13"/>
     </issue>
 
@@ -2344,7 +2234,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="287"
+            line="282"
             column="13"/>
     </issue>
 
@@ -2355,7 +2245,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="288"
+            line="283"
             column="13"/>
     </issue>
 
@@ -2366,7 +2256,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="289"
+            line="284"
             column="13"/>
     </issue>
 
@@ -2377,7 +2267,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="290"
+            line="285"
             column="13"/>
     </issue>
 
@@ -2388,7 +2278,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="291"
+            line="286"
             column="13"/>
     </issue>
 
@@ -2399,7 +2289,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="349"
+            line="344"
             column="13"/>
     </issue>
 
@@ -2410,7 +2300,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="358"
+            line="353"
             column="13"/>
     </issue>
 
@@ -2421,7 +2311,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="359"
+            line="354"
             column="13"/>
     </issue>
 
@@ -2470,28 +2360,6 @@
     </issue>
 
     <issue
-        id="TooManyViews"
-        message="`activity_custom_edit_form.xml` has more than 80 views, bad for performance"
-        errorLine1="                    &lt;CheckBox"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="665"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="TooManyViews"
-        message="`activity_edit_form.xml` has more than 80 views, bad for performance"
-        errorLine1="                &lt;com.google.android.material.textfield.TextInputLayout"
-        errorLine2="                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="653"
-            column="18"/>
-    </issue>
-
-    <issue
         id="UnusedNamespace"
         message="Unused namespace declaration xmlns:android; already declared on the root element"
         errorLine1="&lt;LinearLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
@@ -2520,7 +2388,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-af-rZA/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2531,7 +2399,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ar-rSA/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2542,7 +2410,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-bn-rBD/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2553,7 +2421,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ca-rES/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2564,7 +2432,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-da-rDK/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2575,7 +2443,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-el-rGR/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2586,7 +2454,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2597,7 +2465,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2608,7 +2476,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-eo-rUY/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2619,7 +2487,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-es-rES/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2630,7 +2498,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fa-rIR/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2641,7 +2509,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fi-rFI/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2652,7 +2520,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fr-rFR/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2663,7 +2531,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-gl-rES/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2674,7 +2542,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-hi-rIN/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2685,7 +2553,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-hu-rHU/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2696,7 +2564,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-in-rID/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2707,7 +2575,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-it-rIT/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2718,7 +2586,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-iw-rIL/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2729,7 +2597,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ja-rJP/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2740,7 +2608,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ko-rKR/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2751,7 +2619,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-mn-rMN/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2762,7 +2630,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ne-rNP/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2773,7 +2641,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-nl-rNL/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2784,7 +2652,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-no-rNO/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2795,7 +2663,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-oc-rFR/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2806,7 +2674,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2817,7 +2685,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rPT/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2828,7 +2696,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-qu-rPE/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2839,7 +2707,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ro-rRO/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2850,7 +2718,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2861,7 +2729,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-sk-rSK/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2872,7 +2740,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-sl-rSI/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2883,7 +2751,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-sq-rAL/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2894,7 +2762,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-sr-rSP/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2905,7 +2773,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-sv-rSE/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2916,7 +2784,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ta-rIN/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2927,7 +2795,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-te-rIN/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2938,7 +2806,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-th-rTH/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2949,7 +2817,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-tr-rTR/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2960,7 +2828,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-uk-rUA/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2971,7 +2839,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-vi-rVN/strings.xml"
-            line="193"
+            line="189"
             column="41"/>
     </issue>
 
@@ -2982,7 +2850,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="194"
+            line="190"
             column="41"/>
     </issue>
 
@@ -2993,7 +2861,7 @@
         errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="205"
+            line="201"
             column="43"/>
     </issue>
 
@@ -3087,17 +2955,6 @@
     </issue>
 
     <issue
-        id="AlwaysShowAction"
-        message="Prefer &quot;`ifRoom`&quot; instead of &quot;`always`&quot;"
-        errorLine1="        app:showAsAction=&quot;always&quot; />"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/menu/menu_logjob_fragment.xml"
-            line="29"
-            column="9"/>
-    </issue>
-
-    <issue
         id="Autofill"
         message="Missing `autofillHints` attribute"
         errorLine1="        &lt;EditText"
@@ -3148,7 +3005,7 @@
         errorLine2="                           ~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="32"
+            line="31"
             column="28"/>
     </issue>
 
@@ -3159,7 +3016,7 @@
         errorLine2="                           ~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="32"
+            line="31"
             column="28"/>
     </issue>
 
@@ -3170,7 +3027,7 @@
         errorLine2="                             ~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="35"
+            line="34"
             column="30"/>
     </issue>
 
@@ -3183,589 +3040,6 @@
             file="src/main/AndroidManifest.xml"
             line="26"
             column="33"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="33"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="68"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="82"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="131"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="147"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="176"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="203"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="249"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="286"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="301"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="333"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="348"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="381"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="395"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="431"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="447"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="480"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="496"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="531"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="545"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="582"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="596"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="633"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="649"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="685"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="699"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="    &lt;com.google.android.material.floatingactionbutton.FloatingActionButton"
-        errorLine2="     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="739"
-            column="6"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="33"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="68"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="82"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="129"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="143"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="178"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="192"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="227"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="242"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="274"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="290"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="324"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="338"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="374"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="390"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="425"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="441"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="476"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="490"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="527"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="541"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="578"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="594"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="            &lt;ImageView"
-        errorLine2="             ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="630"
-            column="14"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="                &lt;ImageView"
-        errorLine2="                 ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="644"
-            column="18"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="    &lt;com.google.android.material.floatingactionbutton.FloatingActionButton"
-        errorLine2="     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="684"
-            column="6"/>
     </issue>
 
     <issue
@@ -3947,320 +3221,12 @@
     <issue
         id="LabelFor"
         message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="48"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="99"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="220"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="266"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="410"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="561"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="612"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="715"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="48"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="97"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="158"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="207"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="353"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="506"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="557"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
-        errorLine1="                    &lt;EditText"
-        errorLine2="                     ~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="660"
-            column="22"/>
-    </issue>
-
-    <issue
-        id="LabelFor"
-        message="Missing accessibility label: provide either a view with an `android:labelFor` that references this view or provide an `android:hint`"
         errorLine1="        &lt;EditText"
         errorLine2="         ~~~~~~~~">
         <location
             file="src/main/res/layout/preference_edit_text_integer.xml"
             line="23"
             column="10"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="        editMinaccuracy.setText(&quot;30&quot;);"
-        errorLine2="                                ~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="658"
-            column="33"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="        editMintime.setText(&quot;10&quot;);"
-        errorLine2="                            ~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="667"
-            column="29"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="        editMinaccuracy.setText(&quot;20&quot;);"
-        errorLine2="                                ~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="668"
-            column="33"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="        editMindistance.setText(&quot;50&quot;);"
-        errorLine2="                                ~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="682"
-            column="33"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="        editMintime.setText(&quot;60&quot;);"
-        errorLine2="                            ~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="683"
-            column="29"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="        editMinaccuracy.setText(&quot;50&quot;);"
-        errorLine2="                                ~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="684"
-            column="33"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="        editMindistance.setText(&quot;20&quot;);"
-        errorLine2="                                ~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="694"
-            column="33"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="        editMintime.setText(&quot;300&quot;);"
-        errorLine2="                            ~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="695"
-            column="29"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="        editMinaccuracy.setText(&quot;100&quot;);"
-        errorLine2="                                ~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="696"
-            column="33"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="        editLocationRequestTimeout.setText(&quot;60&quot;);"
-        errorLine2="                                           ~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="698"
-            column="44"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="        editMinaccuracy.setText(&quot;20&quot;);"
-        errorLine2="                                ~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditLogjobFragment.java"
-            line="706"
-            column="33"/>
-    </issue>
-
-    <issue
-        id="SetTextI18n"
-        message="String literal in `setText` can not be translated. Use Android resources instead."
-        errorLine1="                editTitle.setText(&quot;From PhoneTrack logging URL&quot;);"
-        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/fragment/EditPhoneTrackLogjobFragment.java"
-            line="466"
-            column="35"/>
     </issue>
 
     <issue
@@ -4393,886 +3359,6 @@
             file="src/main/res/layout/items_sms_infodialog.xml"
             line="31"
             column="9"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="61"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="112"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="233"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="279"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="326"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="373"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="424"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="472"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="523"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="575"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="626"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="677"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="729"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="61"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="110"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="171"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="220"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="267"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="315"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="367"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="417"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="468"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="520"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="571"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="622"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlSymmetry"
-        message="When you define `paddingLeft` you should probably also define `paddingRight` for right-to-left symmetry"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="674"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="37"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="61"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="86"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="112"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="151"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="180"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="207"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="233"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="253"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="279"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="305"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="326"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="352"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="373"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="399"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="424"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="451"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="472"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="500"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="523"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="549"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="575"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="600"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="626"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="653"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="677"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="703"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_custom_edit_form.xml"
-            line="729"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="37"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="61"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="86"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="110"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="147"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="171"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="196"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="220"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="246"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="267"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="294"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="315"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="342"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="367"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="394"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="417"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="445"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="468"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="494"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="520"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="545"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="571"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="598"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="622"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;32dp&quot;` to better support right-to-left layouts"
-        errorLine1="                    android:layout_marginRight=&quot;32dp&quot;"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="648"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:paddingLeft` with `android:paddingStart=&quot;5dp&quot;` to better support right-to-left layouts"
-        errorLine1="                        android:paddingLeft=&quot;5dp&quot;"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_edit_form.xml"
-            line="674"
-            column="25"/>
     </issue>
 
     <issue

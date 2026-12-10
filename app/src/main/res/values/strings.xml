@@ -228,6 +228,21 @@
     <string name="settings_network_category">Network</string>
     <string name="settings_logging_category">Logging</string>
     <string name="settings_sms_category">Sms</string>
+    <string name="settings_sms_senders_title">Who can send commands</string>
+    <string name="settings_sms_senders_anyone">Anyone</string>
+    <string name="settings_sms_senders_contacts">My contacts and allowed numbers</string>
+    <string name="settings_sms_senders_allowed">Allowed numbers only</string>
+    <string name="settings_sms_senders_no_contacts">Contacts permission is off, so only allowed numbers can send commands. Tap to allow it.</string>
+    <string name="settings_sms_allowed_title">Allowed numbers</string>
+    <string name="settings_sms_allowed_none">None</string>
+    <string name="settings_sms_allowed_message">These numbers can always send commands. A number matches with or without its country code.</string>
+    <string name="settings_sms_allowed_add_label">Phone number</string>
+    <string name="settings_sms_allowed_add">Add</string>
+    <string name="settings_sms_allowed_remove">Remove %s</string>
+    <string name="settings_sms_help_title">SMS commands</string>
+    <string name="settings_sms_help_summary">What you can text this phone. Long-press \"Listen to SMS\" for this too.</string>
+    <string name="settings_sms_help_send">Send by SMS</string>
+    <string name="sms_help">PhoneTrack SMS commands:\n%1$s: reply with this phone\'s position\n%1$s alarm [seconds]: ring at full volume (60 s if no number); send again to stop\n%1$s startlogjobs [job name]: start all stopped jobs, or the one named\n%1$s stoplogjobs [job name]: stop all running jobs, or the one named\n%1$s createlogjob [seconds]: new job in the first session, logging every N seconds (10 if no number)\n%1$s help: this list</string>
     <string name="settings_map_category">Map</string>
     <string name="settings_debug_category">Debugging</string>
     <string name="settings_osmdroid_label">Import Mapsforge offline map tiles file</string>
@@ -352,6 +367,8 @@
     <string name="pref_key_sms" translatable="false">listenSMS</string>
     <string name="pref_key_preset_hint_disabled" translatable="false">presetHintDisabled</string>
     <string name="pref_key_sms_keyword" translatable="false">SMSkeyword</string>
+    <string name="pref_key_sms_senders" translatable="false">smsSenders</string>
+    <string name="pref_key_sms_allowed_numbers" translatable="false">smsAllowedNumbers</string>
     <string name="pref_key_use_server_color" translatable="false">useServerColor</string>
     <string name="pref_key_avatar" translatable="false">ncAvatar</string>
     <string name="pref_key_autostart" translatable="false">autostart</string>

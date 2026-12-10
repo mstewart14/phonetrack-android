@@ -20,12 +20,14 @@ import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.activity.LogjobsListViewActivity
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
+import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 import java.util.Locale
 import java.util.concurrent.Executors
 
 /**
  * Commands texted to the phone, starting with the keyword (Settings): a position by itself,
- * "alarm [seconds]", "startlogjobs [job]", "stoplogjobs [job]" or "createlogjob [interval]".
+ * "alarm [seconds]", "startlogjobs [job]", "stoplogjobs [job]", "createlogjob [interval]" or
+ * "help". Only senders allowed by [SmsSenders] are answered.
  */
 class SmsListener : BroadcastReceiver() {
 
@@ -49,6 +51,11 @@ class SmsListener : BroadcastReceiver() {
             }
             val args = commandWords(content, keyword) ?: return
             Log.d(TAG, "We received the keyword: $keyword")
+            if (!SmsSenders.isAllowed(context, from)) {
+                // no reply either: an unknown sender learns nothing, not even that the keyword is right
+                SystemLogger.w(TAG, "SMS command ignored: the sender isn't allowed (Settings → Who can send commands)")
+                return
+            }
             keywordReceived(args, from, context)
         } catch (e: Exception) {
             Log.d(TAG, "SMS Exception caught: ${e.message}")
@@ -78,6 +85,7 @@ class SmsListener : BroadcastReceiver() {
         // a job's name may be several words
         val jobName = if (args.size > 1) args.drop(1).joinToString(" ") else null
         when (args[0].lowercase(Locale.ROOT)) {
+            "help" -> reply(context, from, helpText(context, keywordOf(context)))
             "alarm" -> startAlarm(context, from, args.getOrNull(1)?.toIntOrNull() ?: 60)
             "startlogjobs" -> inBackground { startOrStopLogjobs(context, true, from, jobName) }
             "stoplogjobs" -> inBackground { startOrStopLogjobs(context, false, from, jobName) }
@@ -171,7 +179,7 @@ class SmsListener : BroadcastReceiver() {
         )
     }
 
-    /** Texts back, if the app may send texts. */
+    /** Texts back, if the app may send texts; a long text goes in several parts. */
     private fun reply(context: Context, to: String, content: String) {
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) return
         val sms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -179,7 +187,8 @@ class SmsListener : BroadcastReceiver() {
         } else {
             @Suppress("DEPRECATION") SmsManager.getDefault()
         }
-        sms.sendTextMessage(to, null, content, null, null)
+        val parts = sms.divideMessage(content)
+        if (parts.size > 1) sms.sendMultipartTextMessage(to, null, parts, null, null) else sms.sendTextMessage(to, null, content, null, null)
         Log.d(TAG, "Send SMS: $content")
     }
 
@@ -188,6 +197,14 @@ class SmsListener : BroadcastReceiver() {
         const val BROADCAST_LOGJOB_LIST_UPDATED = "net.eneiluj.nextcloud.phonetrack.broadcast.logjob_list_updated"
 
         private val BACKGROUND = Executors.newSingleThreadExecutor()
+
+        /** The keyword commands start with (Settings → SMS keyword). */
+        fun keywordOf(context: Context): String =
+            PreferenceManager.getDefaultSharedPreferences(context)
+                .getString(context.getString(R.string.pref_key_sms_keyword), null)?.trim()?.takeIf { it.isNotEmpty() } ?: "phonetrack"
+
+        /** The list of commands, with the keyword they start with. */
+        fun helpText(context: Context, keyword: String): String = context.getString(R.string.sms_help, keyword)
 
         // the alarm ringing, if any (main thread only)
         private var handler: Handler? = null

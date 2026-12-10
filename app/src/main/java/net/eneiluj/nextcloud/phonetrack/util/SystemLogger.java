@@ -7,9 +7,22 @@ import android.util.Log;
 import net.eneiluj.nextcloud.phonetrack.android.activity.SyslogManagerActivity;
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper;
 
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
 public class SystemLogger {
     private static PhoneTrackSQLiteOpenHelper db = null;
     private static boolean enabled = false;
+    /** Lines are written in the order they were logged, never on the caller's (often main) thread. */
+    private static final Executor writer = Executors.newSingleThreadExecutor();
+
+    /** Adds a line to the Activity log, when it's on. */
+    private static void save(String level, String tag, String message) {
+        PhoneTrackSQLiteOpenHelper helper = db;
+        if (enabled && helper != null) {
+            writer.execute(() -> helper.addSyslog(level, tag, message));
+        }
+    }
 
     public static void setEnabled(boolean newEnabled) {
         enabled = newEnabled;
@@ -27,43 +40,31 @@ public class SystemLogger {
 
     public static void v(String tag, String message) {
         Log.v(tag, message);
-        if (enabled) {
-            db.addSyslog("v", tag, message);
-        }
+        save("v", tag, message);
     }
 
     public static void d(String tag, String message) {
         Log.d(tag, message);
-        if (enabled) {
-            db.addSyslog("d", tag, message);
-        }
+        save("d", tag, message);
     }
 
     public static void i(String tag, String message) {
         Log.i(tag, message);
-        if (enabled) {
-            db.addSyslog("i", tag, message);
-        }
+        save("i", tag, message);
     }
 
     public static void w(String tag, String message) {
         Log.w(tag, message);
-        if (enabled) {
-            db.addSyslog("w", tag, message);
-        }
+        save("w", tag, message);
     }
 
     public static void e(String tag, String message) {
         Log.e(tag, message);
-        if (enabled) {
-            db.addSyslog("e", tag, message);
-        }
+        save("e", tag, message);
     }
 
     public static void wtf(String tag, String message) {
         Log.wtf(tag, message);
-        if (enabled) {
-            db.addSyslog("f", tag, message);
-        }
+        save("f", tag, message);
     }
 }

@@ -16,6 +16,7 @@ import net.eneiluj.nextcloud.phonetrack.persistence.room.SessionEntity
 import net.eneiluj.nextcloud.phonetrack.persistence.room.SyslogEntity
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
 import net.eneiluj.nextcloud.phonetrack.util.CorrectingLocation
+import net.eneiluj.nextcloud.phonetrack.util.JobPasswords
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
 
 /**
@@ -57,6 +58,7 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
 
     // ---- log jobs
 
+    /** Adds a log job; its password is kept apart from the database ([JobPasswords]). */
     fun addLogjob(logjob: DBLogjob): Long = database.logjobs().insert(
         LogjobEntity(
             id = logjob.id.coerceAtLeast(0),
@@ -73,12 +75,11 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
             nbSync = logjob.nbSync,
             token = logjob.token,
             login = logjob.login,
-            password = logjob.password,
             useSignificantMotion = logjob.useSignificantMotion,
             useSignificantMotionMixed = logjob.useSignificantMotionMixed,
             locationTimeout = logjob.locationRequestTimeout,
         ),
-    )
+    ).also { JobPasswords.set(context, it, logjob.password) }
 
     fun getLogjob(id: Long): DBLogjob? = database.logjobs().get(id)?.let(::toModel)
 
@@ -146,19 +147,23 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
                 json = job.json,
                 token = job.token,
                 login = job.login,
-                password = job.password,
                 useSignificantMotion = job.useSignificantMotion,
                 useSignificantMotionMixed = job.useSignificantMotionMixed,
                 locationTimeout = job.locationRequestTimeout,
             ),
         )
-        return if (rows > 0) job else oldLogjob
+        if (rows == 0) return oldLogjob
+        JobPasswords.set(context, job.id, job.password)
+        return job
     }
 
-    /** Deletes a log job and its positions. */
-    fun deleteLogjob(id: Long) = database.runInTransaction {
-        database.locations().deleteOfLogjob(id)
-        database.logjobs().delete(id)
+    /** Deletes a log job, its positions and its password. */
+    fun deleteLogjob(id: Long) {
+        database.runInTransaction {
+            database.locations().deleteOfLogjob(id)
+            database.logjobs().delete(id)
+        }
+        JobPasswords.set(context, id, null)
     }
 
     fun incNbSync(logjob: DBLogjob) {
@@ -192,6 +197,13 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
 
     fun getLastSyncError(ljId: Long): SyncError =
         database.logjobs().lastSyncError(ljId)?.let { SyncError(it.time, it.text.orEmpty()) } ?: SyncError(0, "")
+
+    private fun toModel(e: LogjobEntity) = DBLogjob(
+        e.id, e.title.orEmpty(), e.url.orEmpty(), e.token.orEmpty(), e.deviceName.orEmpty(),
+        e.minTime, e.minDistance, e.minAccuracy, e.keepGpsOn,
+        e.useSignificantMotion, e.useSignificantMotionMixed, e.locationTimeout,
+        e.post, e.enabled, e.nbSync, e.login, JobPasswords.get(context, e.id), e.json,
+    )
 
     // ---- positions
 
@@ -304,13 +316,6 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
 
         private fun toModel(e: SessionEntity) = DBSession(
             e.id, e.token.orEmpty(), e.name.orEmpty(), e.nextUrl.orEmpty(), e.publicToken, e.isFromShare, e.isPublic,
-        )
-
-        private fun toModel(e: LogjobEntity) = DBLogjob(
-            e.id, e.title.orEmpty(), e.url.orEmpty(), e.token.orEmpty(), e.deviceName.orEmpty(),
-            e.minTime, e.minDistance, e.minAccuracy, e.keepGpsOn,
-            e.useSignificantMotion, e.useSignificantMotionMixed, e.locationTimeout,
-            e.post, e.enabled, e.nbSync, e.login, e.password, e.json,
         )
 
         private fun toModel(e: LocationEntity) = DBLogjobLocation(

@@ -7,10 +7,12 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import net.eneiluj.nextcloud.phonetrack.persistence.room.Migrations
 import net.eneiluj.nextcloud.phonetrack.persistence.room.PhoneTrackDatabase
+import net.eneiluj.nextcloud.phonetrack.util.JobPasswords
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -28,6 +30,9 @@ class MigrationTest {
 
     private val name = "migration-test"
     private val context: Context = ApplicationProvider.getApplicationContext()
+
+    private val passwords = mutableMapOf<Long, String>()
+    private val migrations = Migrations.all { id, password -> passwords.put(id, password); true }
 
     @get:Rule
     val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), PhoneTrackDatabase::class.java)
@@ -50,7 +55,7 @@ class MigrationTest {
             // ids already given out and deleted must not come back
             db.execSQL("UPDATE sqlite_sequence SET seq = 7601 WHERE name = 'LOCATIONS'")
         }
-        helper.runMigrationsAndValidate(name, 20, true, *Migrations.ALL).close()
+        helper.runMigrationsAndValidate(name, 21, true, *migrations).close()
 
         val room = PhoneTrackDatabase.build(context, name)
         try {
@@ -73,7 +78,7 @@ class MigrationTest {
             assertEquals(6842, job.nbSync)
             assertEquals(1700000200L, job.lastLoc)
             assertEquals("me", job.login)
-            assertEquals("secret", job.password)
+            assertEquals(mapOf(7L to "secret"), passwords)
             assertTrue(job.useSignificantMotionMixed)
             assertEquals(0, job.locationTimeout) // was null: read as 0 before too
 
@@ -107,7 +112,7 @@ class MigrationTest {
             db.execSQL("INSERT INTO LOGJOBS (TITLE, URL, TOKEN, DEVICENAME, MINTIME, MINDISTANCE, MINACCURACY, ENABLED) VALUES ('old', 'https://x', 't', 'd', 60, 0, 50, 1)")
             db.execSQL("INSERT INTO LOCATIONS (LOGJOBID, LAT, LON, TIME) VALUES (1, 1.0, 2.0, 3)")
         }
-        helper.runMigrationsAndValidate(name, 20, true, *Migrations.ALL).close()
+        helper.runMigrationsAndValidate(name, 21, true, *migrations).close()
 
         val room = PhoneTrackDatabase.build(context, name)
         try {
@@ -120,6 +125,53 @@ class MigrationTest {
             assertTrue(room.syslog().between(Long.MIN_VALUE, Long.MAX_VALUE).isEmpty()) // table made by the version-19 step
         } finally {
             room.close()
+        }
+    }
+
+    private fun version20(): Unit = helper.createDatabase(name, 20).use { db ->
+        for ((id, password) in listOf(3 to "'pw three'", 4 to "NULL", 5 to "''")) {
+            db.execSQL("INSERT INTO LOGJOBS (ID, TITLE, MINTIME, MINDISTANCE, MINACCURACY, KEEPGPSON, POST, JSON, ENABLED, NBSYNC, LASTSYNC, LASTLOC, LASTACTIVATIONSYSTEM, LASTACTIVATIONGPS, LASTSYNCERRTIME, LOGIN, PASSWORD, USESIGMOTION, USESIGMOTIONMIXED, LOCTIMEOUT) " +
+                "VALUES ($id, 'job $id', 10, 0, 50, 0, 1, 0, 1, 12, 0, 0, 0, 0, 0, 'me', $password, 0, 0, 59)")
+        }
+        db.execSQL("UPDATE sqlite_sequence SET seq = 9 WHERE name = 'LOGJOBS'")
+    }
+
+    @Test
+    fun version20PasswordsMoveOutOfTheDatabase() {
+        version20()
+        // as the app opens it: they go to the file that isn't backed up
+        val room = PhoneTrackDatabase.build(context, name)
+        try {
+            val job = room.logjobs().get(3)!!
+            assertEquals("job 3", job.title)
+            assertEquals("me", job.login)
+            assertEquals(12, job.nbSync)
+            assertEquals(3, room.logjobs().all().size)
+            assertEquals("pw three", JobPasswords.get(context, 3))
+            assertNull(JobPasswords.get(context, 4))
+            assertNull(JobPasswords.get(context, 5))
+            assertEquals(10L, room.logjobs().insert(job.copy(id = 0))) // ids aren't reused
+            room.query("PRAGMA table_info(LOGJOBS)", null).use {
+                while (it.moveToNext()) assertFalse(it.getString(1) == "PASSWORD")
+            }
+        } finally {
+            room.close()
+        }
+        val file = context.getDatabasePath(name).readBytes().toString(Charsets.ISO_8859_1)
+        assertFalse("still in the file", file.contains("pw three"))
+    }
+
+    @Test
+    fun aPasswordThatCannotBeSavedStaysInTheDatabase() {
+        version20()
+        val failing = Migrations.all { _, _ -> false }
+        assertThrows(IllegalStateException::class.java) { helper.runMigrationsAndValidate(name, 21, true, *failing) }
+        SQLiteDatabase.openDatabase(context.getDatabasePath(name).path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+            assertEquals(20, db.version)
+            db.rawQuery("SELECT PASSWORD FROM LOGJOBS WHERE ID = 3", null).use {
+                it.moveToFirst()
+                assertEquals("pw three", it.getString(0))
+            }
         }
     }
 

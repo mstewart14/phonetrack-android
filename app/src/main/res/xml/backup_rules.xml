@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Android 11 and older (and adb backup). Keep in step with data_extraction_rules.xml.
-     Excluded: the Nextcloud login password (util/CredentialStore), the Nextcloud
+     Excluded: the Nextcloud login password (util/CredentialStore), custom jobs' passwords
+     (util/JobPasswords), the last position sent by SMS (service/SentSms), the Nextcloud
      Files app account link (Single Sign-On library) and the login WebView's cookies.
      Logging jobs, their session tokens and ordinary settings are still backed up. -->
 <full-backup-content>
     <exclude domain="sharedpref" path="credentials.xml" />
+    <exclude domain="sharedpref" path="job_credentials.xml" />
+    <exclude domain="sharedpref" path="sent_sms.xml" />
     <exclude domain="sharedpref" path="single-sign-on.xml" />
     <exclude domain="root" path="app_webview/" />
 </full-backup-content>

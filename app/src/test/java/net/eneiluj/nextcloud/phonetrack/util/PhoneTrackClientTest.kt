@@ -73,6 +73,24 @@ class PhoneTrackClientTest {
     }
 
     @Test
+    fun appPasswordIsDeletedWithItsOwnLogin() {
+        reply("{}")
+        client.deleteAppPassword()
+        val request = server.takeRequest()
+        assertEquals("DELETE", request.method)
+        assertEquals("/nc/ocs/v2.php/core/apppassword", request.target)
+        assertEquals(okhttp3.Credentials.basic("ann", "pw"), request.headers["Authorization"])
+        assertEquals("true", request.headers["OCS-APIRequest"])
+    }
+
+    @Test
+    fun loggedAddressesHoldNoTokens() {
+        assertEquals("/index.php/apps/phonetrack/api/getuserpositions/***", PhoneTrackClient.forLog("/index.php/apps/phonetrack/api/getuserpositions/tok?limit=5"))
+        assertEquals("/index.php/apps/phonetrack/api/sharedevice/***", PhoneTrackClient.forLog("/index.php/apps/phonetrack/api/sharedevice/tok/phone"))
+        assertEquals("/index.php/apps/phonetrack/api/getsessions", PhoneTrackClient.forLog("/index.php/apps/phonetrack/api/getsessions"))
+    }
+
+    @Test
     fun errorStatusesAreServerErrors() {
         reply("", 401)
         try {

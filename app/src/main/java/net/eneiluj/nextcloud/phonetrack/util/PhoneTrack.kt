@@ -7,6 +7,7 @@ import androidx.preference.PreferenceManager
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses
 import net.eneiluj.nextcloud.phonetrack.net.LegacyTrustStore
+import net.eneiluj.nextcloud.phonetrack.service.SentSms
 
 class PhoneTrack : Application() {
 
@@ -19,6 +20,7 @@ class PhoneTrack : Application() {
         // move a password left in the default preferences out of backups,
         // even if it's never read again (e.g. when using the Nextcloud Files account)
         CredentialStore.migrate(this)
+        SentSms.removeOld(this)
         // certificates accepted with cert4android move to the new per-host pins (once)
         LegacyTrustStore.migrate(this)
         // HTTPS only: load the addresses allowed to use plain HTTP

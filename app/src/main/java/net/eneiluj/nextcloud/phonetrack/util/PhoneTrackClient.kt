@@ -168,12 +168,22 @@ class PhoneTrackClient(
         }
     }
 
+    /**
+     * Deletes the app password this client logs in with, on the server: it stops working and
+     * leaves the account's list of devices. The server refuses (403) for a password that isn't
+     * an app password.
+     */
+    @Throws(IOException::class)
+    fun deleteAppPassword() {
+        request("/ocs/v2.php/core/apppassword", "DELETE", ocs = true)
+    }
+
     private fun get(target: String): Reply = if (nextcloudAPI != null) sso(target, "GET") else request(target)
 
     /** With the password: through the shared client. */
     private fun request(target: String, method: String = "GET", jsonBody: String? = null, etag: String? = null, ocs: Boolean = false): Reply {
         val address = url + target.removePrefix("/")
-        Log.d(TAG, "$method $address")
+        Log.d(TAG, "$method ${forLog(target)}")
         val request = Request.Builder().url(address)
             .header("Authorization", Credentials.basic(username, password))
             .header("User-Agent", userAgent)
@@ -230,6 +240,11 @@ class PhoneTrackClient(
         private const val TAG = "PhoneTrackClient"
         private const val SESSIONS = "/index.php/apps/phonetrack/api/getsessions"
         private val JSON_TYPE = "application/json".toMediaType()
+
+        private val PRIVATE_PART = Regex("(/(?:getuserpositions|sharedevice|createsession|avatar)/).*")
+
+        /** A request's address without session tokens, names or parameters. */
+        internal fun forLog(target: String): String = target.substringBefore('?').replace(PRIVATE_PART, "$1***")
 
         private fun enc(value: String) = URLEncoder.encode(value, "utf-8")
     }

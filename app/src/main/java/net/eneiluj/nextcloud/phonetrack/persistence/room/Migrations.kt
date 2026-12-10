@@ -4,7 +4,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 /**
- * From the hand-written database (versions 1 to 19) to Room (20).
+ * From the hand-written database (versions 1 to 19) to Room (20), and Room's own upgrades since.
  *
  * The old upgrade steps run first, as the old code ran them, so an install of any age has
  * every column. Then each table is rebuilt in the shape Room expects (the same columns, now
@@ -12,7 +12,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  */
 object Migrations {
 
-    val ALL: Array<Migration> = (1..19).map { from ->
+    /** Every migration; [savePassword] stores a job's password (version 21) and says if it's safely saved. */
+    fun all(savePassword: (jobId: Long, password: String) -> Boolean): Array<Migration> =
+        arrayOf(*beforeRoom, passwordsOut(savePassword))
+
+    private val beforeRoom: Array<Migration> = (1..19).map { from ->
         object : Migration(from, 20) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 legacyUpgrade(db, from)
@@ -20,6 +24,37 @@ object Migrations {
             }
         }
     }.toTypedArray()
+
+    /**
+     * From 20 to 21: each job's password goes to [savePassword] and the column goes. If one can't
+     * be saved the upgrade fails, leaving the database as it was, and is tried again next time.
+     */
+    private fun passwordsOut(savePassword: (Long, String) -> Boolean) = object : Migration(20, 21) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // the old table's pages are overwritten, not just marked free
+            db.query("PRAGMA secure_delete = ON").close()
+            db.query("SELECT ID, PASSWORD FROM LOGJOBS WHERE PASSWORD IS NOT NULL AND PASSWORD <> ''").use {
+                while (it.moveToNext()) check(savePassword(it.getLong(0), it.getString(1))) { "couldn't save a job's password" }
+            }
+            rebuild(
+                db, "LOGJOBS",
+                "`ID` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `TITLE` TEXT, `URL` TEXT, `DEVICENAME` TEXT, " +
+                    "`MINTIME` INTEGER NOT NULL, `MINDISTANCE` INTEGER NOT NULL, `MINACCURACY` INTEGER NOT NULL, " +
+                    "`KEEPGPSON` INTEGER NOT NULL, `POST` INTEGER NOT NULL, `JSON` INTEGER NOT NULL, `ENABLED` INTEGER NOT NULL, " +
+                    "`NBSYNC` INTEGER NOT NULL, `LASTSYNC` INTEGER NOT NULL, `LASTLOC` INTEGER NOT NULL, " +
+                    "`LASTACTIVATIONSYSTEM` INTEGER NOT NULL, `LASTACTIVATIONGPS` INTEGER NOT NULL, " +
+                    "`LASTSYNCERRTIME` INTEGER NOT NULL, `LASTSYNCERR` TEXT, `TOKEN` TEXT, `LOGIN` TEXT, " +
+                    "`USESIGMOTION` INTEGER NOT NULL, `USESIGMOTIONMIXED` INTEGER NOT NULL, `LOCTIMEOUT` INTEGER NOT NULL",
+                listOf(
+                    "ID", "TITLE", "URL", "DEVICENAME", "MINTIME" to "0", "MINDISTANCE" to "0", "MINACCURACY" to "0",
+                    "KEEPGPSON" to "0", "POST" to "0", "JSON" to "0", "ENABLED" to "0", "NBSYNC" to "0", "LASTSYNC" to "0",
+                    "LASTLOC" to "0", "LASTACTIVATIONSYSTEM" to "0", "LASTACTIVATIONGPS" to "0", "LASTSYNCERRTIME" to "0",
+                    "LASTSYNCERR", "TOKEN", "LOGIN", "USESIGMOTION" to "0", "USESIGMOTIONMIXED" to "0",
+                    "LOCTIMEOUT" to "0",
+                ),
+            )
+        }
+    }
 
     /** The old SQLiteOpenHelper.onUpgrade, unchanged. */
     private fun legacyUpgrade(db: SupportSQLiteDatabase, oldVersion: Int) {

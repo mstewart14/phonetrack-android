@@ -2,6 +2,8 @@ package net.eneiluj.nextcloud.phonetrack.android.activity
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Test
 
 /** Review B3: the nc://login/ link the login page hands back. */
@@ -41,5 +43,13 @@ class LoginDataUrlTest {
 
     private companion object {
         const val PREFIX = "nc://login/"
+    }
+
+    @Test
+    fun sameHostIgnoresCaseSchemePortAndPath() {
+        assertTrue(SettingsActivity.sameHost("https://Cloud.example/nc/", "http://cloud.example:8080"))
+        assertFalse(SettingsActivity.sameHost("https://cloud.example.evil.test/", "https://cloud.example/"))
+        assertFalse(SettingsActivity.sameHost("https://cloud.example@evil.test/", "https://cloud.example/"))
+        assertFalse(SettingsActivity.sameHost("not an address", "not an address"))
     }
 }

@@ -43,7 +43,6 @@ data class LogjobEntity(
     @ColumnInfo(name = "LASTSYNCERR") val lastSyncError: String? = null,
     @ColumnInfo(name = "TOKEN") val token: String?,
     @ColumnInfo(name = "LOGIN") val login: String?,
-    @ColumnInfo(name = "PASSWORD") val password: String?,
     @ColumnInfo(name = "USESIGMOTION") val useSignificantMotion: Boolean,
     @ColumnInfo(name = "USESIGMOTIONMIXED") val useSignificantMotionMixed: Boolean,
     @ColumnInfo(name = "LOCTIMEOUT") val locationTimeout: Int,

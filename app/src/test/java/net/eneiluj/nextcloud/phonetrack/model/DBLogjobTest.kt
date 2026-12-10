@@ -47,4 +47,16 @@ class DBLogjobTest {
         assertFalse(empty().isPhonetrack)
         assertTrue(DBLogjob(0, "", "https://c/", "t", "d", 10, 0, 50, false, false, false, 0, false, true, 0, null, null, false).isPhonetrack)
     }
+
+    @Test
+    fun textFormsHoldNoSecrets() {
+        val job = DBLogjob(
+            1, "title", "https://x.example/log/urltoken", "jobtoken", "phone", 10, 0, 50, false, false, false, 0,
+            false, true, 0, "joblogin", "jobpassword", false,
+        )
+        val session = DBSession(1, "sessiontoken", "walks", "https://x.example", "publictoken", false, true)
+        for (secret in listOf("urltoken", "jobtoken", "joblogin", "jobpassword", "sessiontoken", "publictoken")) {
+            assertFalse(secret, "$job ${job.toPrivateString()} $session".contains(secret))
+        }
+    }
 }

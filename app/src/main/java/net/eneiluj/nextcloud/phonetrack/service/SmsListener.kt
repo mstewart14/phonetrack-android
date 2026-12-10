@@ -50,7 +50,7 @@ class SmsListener : BroadcastReceiver() {
                 Log.d(TAG, "current keyword: '$keyword'")
             }
             val args = commandWords(content, keyword) ?: return
-            Log.d(TAG, "We received the keyword: $keyword")
+            Log.d(TAG, "it starts with the keyword")
             if (!SmsSenders.isAllowed(context, from)) {
                 // no reply either: an unknown sender learns nothing, not even that the keyword is right
                 SystemLogger.w(TAG, "SMS command ignored: the sender isn't allowed (Settings → Who can send commands)")
@@ -189,7 +189,7 @@ class SmsListener : BroadcastReceiver() {
         }
         val parts = sms.divideMessage(content)
         if (parts.size > 1) sms.sendMultipartTextMessage(to, null, parts, null, null) else sms.sendTextMessage(to, null, content, null, null)
-        Log.d(TAG, "Send SMS: $content")
+        if (LoggerService.DEBUG) Log.d(TAG, "Send SMS: $content")
     }
 
     companion object {

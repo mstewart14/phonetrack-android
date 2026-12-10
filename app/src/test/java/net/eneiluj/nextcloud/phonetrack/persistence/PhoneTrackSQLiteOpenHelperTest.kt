@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjobLocation
 import net.eneiluj.nextcloud.phonetrack.persistence.room.PhoneTrackDatabase
+import net.eneiluj.nextcloud.phonetrack.util.JobPasswords
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -35,6 +36,31 @@ class PhoneTrackSQLiteOpenHelperTest {
 
     private fun position(jobId: Long, time: Long, synced: Boolean = false, currentRun: Boolean = true) =
         DBLogjobLocation(0, jobId, 49.0, -123.0, time, null, null, null, null, null, 50.0, "ua", synced, currentRun)
+
+    @Test
+    fun aJobsPasswordFollowsTheJobButNotIntoTheDatabase() {
+        val job = job("a").apply { login = "me"; password = "pw" }
+        val id = db.addLogjob(job)
+        assertEquals("pw", db.getLogjob(id)!!.password)
+        assertEquals("pw", db.logjobs.single().password)
+
+        fun save(password: String?) = db.getLogjob(id)!!.let {
+            db.updateLogjobAndSync(it, it.title, it.token, it.url, it.deviceName, it.post, 10, 3, 20, false, false, false, 0, it.login, password, false)
+        }
+        save("new")
+        assertEquals("new", db.getLogjob(id)!!.password)
+
+        // deleted, and brought back by Undo
+        val deleted = db.getLogjob(id)!!
+        db.deleteLogjob(id)
+        assertNull(JobPasswords.get(context, id))
+        assertEquals(id, db.addLogjob(deleted))
+        assertEquals("new", db.getLogjob(id)!!.password)
+
+        save("")
+        assertNull(db.getLogjob(id)!!.password)
+        db.deleteLogjob(id)
+    }
 
     @Test
     fun sentPositionsOfAnEarlierRunAreDeleted() {

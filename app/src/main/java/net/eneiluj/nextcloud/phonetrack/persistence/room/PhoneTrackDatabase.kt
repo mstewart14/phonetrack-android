@@ -5,14 +5,16 @@ import android.os.Build
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import net.eneiluj.nextcloud.phonetrack.util.JobPasswords
 
 /**
  * The app's database. Version 20 is the first with Room; versions 1 to 19 were managed by
- * hand-written SQLiteOpenHelper code and are upgraded by [Migrations].
+ * hand-written SQLiteOpenHelper code and are upgraded by [Migrations]. Version 21
+ * moved the jobs' passwords out, to [JobPasswords].
  */
 @Database(
     entities = [SessionEntity::class, LogjobEntity::class, LocationEntity::class, SyslogEntity::class],
-    version = 20,
+    version = 21,
 )
 abstract class PhoneTrackDatabase : RoomDatabase() {
     abstract fun sessions(): SessionDao
@@ -29,7 +31,7 @@ abstract class PhoneTrackDatabase : RoomDatabase() {
             } else {
                 Room.databaseBuilder(context, PhoneTrackDatabase::class.java, name)
             }
-            builder.addMigrations(*Migrations.ALL)
+            builder.addMigrations(*Migrations.all { jobId, password -> JobPasswords.set(context, jobId, password) })
             // Robolectric tests set up and check their data on the main thread; the app never does
             if (Build.FINGERPRINT == "robolectric") builder.allowMainThreadQueries()
             return builder.build()

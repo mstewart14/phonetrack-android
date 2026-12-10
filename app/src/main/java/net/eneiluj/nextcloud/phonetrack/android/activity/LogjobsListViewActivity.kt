@@ -46,6 +46,7 @@ import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
+import net.eneiluj.nextcloud.phonetrack.service.SentSms
 import net.eneiluj.nextcloud.phonetrack.service.SmsListener
 import net.eneiluj.nextcloud.phonetrack.service.UploadWorker
 import net.eneiluj.nextcloud.phonetrack.util.ICallback
@@ -108,15 +109,7 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
     /** Only shows the SMS for the id PhoneTrack itself stored when it sent it. */
     private fun readSmsInfo(intent: Intent) {
         val id = intent.getStringExtra(PARAM_SMSINFO_ID) ?: return
-        if (id != prefs.getString(PREF_SMSINFO_ID, null)) return
-        val content = prefs.getString(PREF_SMSINFO_CONTENT, null)
-        val from = prefs.getString(PREF_SMSINFO_FROM, "").orEmpty()
-        prefs.edit {
-            remove(PREF_SMSINFO_ID)
-            remove(PREF_SMSINFO_CONTENT)
-            remove(PREF_SMSINFO_FROM)
-        }
-        if (content != null) smsInfo = from to content
+        SentSms.take(this, id)?.let { smsInfo = it.from to it.content }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -361,9 +354,6 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
         private const val PERMISSION_NOTIFICATIONS = 4
 
         const val PARAM_SMSINFO_ID = "net.eneiluj.nextcloud.phonetrack.smsinfoId"
-        const val PREF_SMSINFO_ID = "smsinfoId"
-        const val PREF_SMSINFO_CONTENT = "smsinfoContent"
-        const val PREF_SMSINFO_FROM = "smsinfoFrom"
 
         const val CREDENTIALS_CHANGED = "net.eneiluj.nextcloud.phonetrack.CREDENTIALS_CHANGED"
         const val UPDATED_LOGJOBS = "net.eneiluj.nextcloud.phonetrack.UPDATED_LOGJOBS"

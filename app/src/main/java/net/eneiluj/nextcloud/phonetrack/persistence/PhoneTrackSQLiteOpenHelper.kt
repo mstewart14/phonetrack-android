@@ -49,7 +49,7 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
     /** Updates a session with what the server has; returns how many rows changed. */
     internal fun updateSession(id: Long, remoteSession: DBSession): Int {
         val rows = database.sessions().update(toEntity(id, remoteSession))
-        Log.d(TAG, "updateSession: $remoteSession => $rows rows updated")
+        Log.d(TAG, "updateSession: #$id/${remoteSession.name} => $rows rows updated")
         return rows
     }
 

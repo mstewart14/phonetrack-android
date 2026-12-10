@@ -173,7 +173,7 @@ class PhoneTrackClient(
     /** With the password: through the shared client. */
     private fun request(target: String, method: String = "GET", jsonBody: String? = null, etag: String? = null, ocs: Boolean = false): Reply {
         val address = url + target.removePrefix("/")
-        Log.d(TAG, "$method $address")
+        Log.d(TAG, "$method ${forLog(target)}")
         val request = Request.Builder().url(address)
             .header("Authorization", Credentials.basic(username, password))
             .header("User-Agent", userAgent)
@@ -230,6 +230,11 @@ class PhoneTrackClient(
         private const val TAG = "PhoneTrackClient"
         private const val SESSIONS = "/index.php/apps/phonetrack/api/getsessions"
         private val JSON_TYPE = "application/json".toMediaType()
+
+        private val PRIVATE_PART = Regex("(/(?:getuserpositions|sharedevice|createsession|avatar)/).*")
+
+        /** A request's address without session tokens, names or parameters. */
+        internal fun forLog(target: String): String = target.substringBefore('?').replace(PRIVATE_PART, "$1***")
 
         private fun enc(value: String) = URLEncoder.encode(value, "utf-8")
     }

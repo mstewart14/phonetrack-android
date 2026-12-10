@@ -73,6 +73,13 @@ class PhoneTrackClientTest {
     }
 
     @Test
+    fun loggedAddressesHoldNoTokens() {
+        assertEquals("/index.php/apps/phonetrack/api/getuserpositions/***", PhoneTrackClient.forLog("/index.php/apps/phonetrack/api/getuserpositions/tok?limit=5"))
+        assertEquals("/index.php/apps/phonetrack/api/sharedevice/***", PhoneTrackClient.forLog("/index.php/apps/phonetrack/api/sharedevice/tok/phone"))
+        assertEquals("/index.php/apps/phonetrack/api/getsessions", PhoneTrackClient.forLog("/index.php/apps/phonetrack/api/getsessions"))
+    }
+
+    @Test
     fun errorStatusesAreServerErrors() {
         reply("", 401)
         try {

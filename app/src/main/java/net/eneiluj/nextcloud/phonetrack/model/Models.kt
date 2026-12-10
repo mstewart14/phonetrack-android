@@ -82,7 +82,8 @@ class DBLogjob(
         return true
     }
 
-    override fun toString() = "#DBLogjob$id/$title, $isEnabled, $url, $token, $deviceName"
+    /** Without the address (which may hold a token), session token, login or password: it may be logged. */
+    override fun toString() = "#DBLogjob$id/$title, $isEnabled, $deviceName"
 
     /** The job's settings, without addresses, names or credentials (for the Activity log). */
     fun toPrivateString() = """
@@ -110,7 +111,8 @@ class DBSession(
     var isFromShare: Boolean,
     var isPublic: Boolean,
 ) {
-    override fun toString() = "#$id/$name, $token, $nextURL, $publicToken, $isFromShare"
+    /** Without the tokens: it may be logged. */
+    override fun toString() = "#$id/$name, $nextURL, $isFromShare"
 }
 
 /** When a job's last upload failed, and why (time 0: it didn't). */

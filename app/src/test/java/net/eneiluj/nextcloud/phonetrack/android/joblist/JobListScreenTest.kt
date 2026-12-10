@@ -174,14 +174,14 @@ class JobListScreenTest {
         serviceUpdates()
         compose.onNodeWithTag("row-$id").performTouchInput { swipeRight(startX = left + 10f, endX = right, durationMillis = 400) }
         compose.mainClock.advanceTimeBy(2000)
-        runUntil { db.getLogjob(id).isEnabled }
+        runUntil { db.getLogjob(id)?.isEnabled == true }
         // let any repeat happen: switching on adds the status line, changing the row's height
         repeat(20) {
             Thread.sleep(50)
             ShadowLooper.idleMainLooper()
             compose.waitForIdle()
         }
-        assertTrue(db.getLogjob(id).isEnabled)
+        assertTrue(db.getLogjob(id)!!.isEnabled)
         assertEquals(1, serviceUpdates())
         assertTrue(model.rows!!.single { it.id == id }.enabled)
     }

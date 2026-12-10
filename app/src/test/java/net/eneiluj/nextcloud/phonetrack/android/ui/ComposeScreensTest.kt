@@ -33,7 +33,9 @@ class ComposeScreensTest {
     val compose = createComposeRule()
 
     @After
-    fun loggerOff() = SystemLogger.setEnabled(false)
+    fun loggerOff() {
+        SystemLogger.enabled = false
+    }
 
     @Test
     fun darkThemeLightensABlackChoiceAndTextContrasts() {
@@ -82,7 +84,7 @@ class ComposeScreensTest {
 
     @Test
     fun activityLogExplainsHowToTurnItOnThenTurnsOn() {
-        SystemLogger.setEnabled(false)
+        SystemLogger.enabled = false
         compose.setContent { PhoneTrackTheme { SyslogScreen(onBack = {}) } }
         compose.onNodeWithText("Activity logs are off", substring = true).assertIsDisplayed()
         compose.onNodeWithContentDescription("More options").performClick()
@@ -90,12 +92,12 @@ class ComposeScreensTest {
         // the log is cleared on a background thread first; waitUntil doesn't run the
         // main looper that the view model then resumes on, so run it here
         repeat(50) {
-            if (!SystemLogger.getEnabled()) {
+            if (!SystemLogger.enabled) {
                 Thread.sleep(100)
                 ShadowLooper.idleMainLooper()
             }
         }
-        assertTrue(SystemLogger.getEnabled())
+        assertTrue(SystemLogger.enabled)
     }
 
     private fun problem(reason: Reason) = UntrustedCertificateException(

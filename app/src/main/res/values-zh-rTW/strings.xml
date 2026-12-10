@@ -131,7 +131,7 @@
   <string name="sms_alarm_stopped">Alarm has been stopped</string>
   <string name="sms_logjobs_started">%d 追蹤記錄已經開始</string>
   <string name="sms_logjobs_stopped">%d 追蹤記錄已經停止</string>
-  <string name="sms_logjob_created">已設定軌跡記錄 %s 的記錄頻率為每 %d 秒</string>
+  <string name="sms_logjob_created">已設定軌跡記錄 %2$s 的記錄頻率為每 %1$d 秒</string>
   <string name="sms_logjob_creation_impossible">無法建立記録，找不到軌跡記錄。</string>
   <string name="sms_failure_timeout_sms">PhoneTrack failed to get position after %d seconds</string>
   <string name="sms_failure_timeout_notification">%1$d sec timeout reached, an error SMS has been sent to %2$s</string>

@@ -71,7 +71,7 @@ class JobEditorScreenTest {
 
         val id = host.finished
         assertNotNull(id)
-        val job = PhoneTrackSQLiteOpenHelper.getInstance(app).getLogjob(id!!)
+        val job = PhoneTrackSQLiteOpenHelper.getInstance(app).getLogjob(id!!)!!
         assertEquals("Walks", job.title)
         assertEquals(30, job.locationRequestTimeout)
     }

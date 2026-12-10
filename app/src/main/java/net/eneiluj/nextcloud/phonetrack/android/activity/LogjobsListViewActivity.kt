@@ -80,7 +80,6 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
 
     private val syncDone = object : ICallback {
         override fun onFinish() = runOnUiThread { model.refresh() }
-        override fun onFinish(result: String?, message: String?) = Unit
         override fun onScheduled() = Unit
     }
 
@@ -240,18 +239,14 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
     }
 
     override fun newSession(name: String) {
-        val created = db.phonetrackServerSyncHelper.createSession(name, object : ICallback {
-            override fun onFinish() = Unit
-            override fun onScheduled() = Unit
-            override fun onFinish(sessionId: String?, message: String?) = runOnUiThread {
-                if (sessionId != null) {
-                    lifecycleScope.launch { snackbar.showSnackbar(getString(R.string.action_session_created)) }
-                    synchronize()
-                } else {
-                    toast(getString(R.string.error_create_session_helper, message), Toast.LENGTH_LONG)
-                }
+        val created = db.phonetrackServerSyncHelper.createSession(name) { sessionId, message ->
+            if (sessionId != null) {
+                lifecycleScope.launch { snackbar.showSnackbar(getString(R.string.action_session_created)) }
+                synchronize()
+            } else {
+                toast(getString(R.string.error_create_session_helper, message), Toast.LENGTH_LONG)
             }
-        })
+        }
         if (!created) toast(getString(R.string.error_create_session_network), Toast.LENGTH_LONG)
     }
 

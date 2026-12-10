@@ -253,8 +253,8 @@ class LoggerService : Service() {
     }
 
     private fun newWorker(job: DBLogjob): LogjobWorker = when {
-        job.useSignificantMotion() -> SignificantMotionWorker(job)
-        job.keepGpsOnBetweenFixes() -> ClassicGpsOnWorker(job)
+        job.useSignificantMotion -> SignificantMotionWorker(job)
+        job.keepGpsOnBetweenFixes -> ClassicGpsOnWorker(job)
         else -> ClassicWorker(job)
     }
 
@@ -695,7 +695,7 @@ class LoggerService : Service() {
     private inner class SignificantMotionWorker(job: DBLogjob) : LogjobWorker(job) {
         private val sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
         private val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_SIGNIFICANT_MOTION)
-        private val useMixedMode = job.useSignificantMotionMixed()
+        private val useMixedMode = job.useSignificantMotionMixed
         private var motionDetected = false
 
         // the sensor calls back on the main thread: the work goes to the logging thread

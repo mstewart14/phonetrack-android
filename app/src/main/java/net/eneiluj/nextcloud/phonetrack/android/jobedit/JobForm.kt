@@ -132,8 +132,8 @@ data class JobForm(
         return job.title != s.title || job.url != s.url || job.token != s.token || job.deviceName != s.deviceName ||
             job.post != s.post || job.json != s.json || job.login != s.login || job.password != s.password ||
             job.minTime != s.minTime || job.minDistance != s.minDistance || job.minAccuracy != s.minAccuracy ||
-            job.keepGpsOnBetweenFixes() != s.keepGpsOn || job.useSignificantMotion() != s.sigMotion ||
-            job.useSignificantMotionMixed() != s.sigMotionMixed || job.locationRequestTimeout != s.timeout
+            job.keepGpsOnBetweenFixes != s.keepGpsOn || job.useSignificantMotion != s.sigMotion ||
+            job.useSignificantMotionMixed != s.sigMotionMixed || job.locationRequestTimeout != s.timeout
     }
 
     // a timeout that isn't a number counted as 60 in the old editor
@@ -168,10 +168,10 @@ data class JobForm(
             minTime = job.minTime.toString(),
             minDistance = job.minDistance.toString(),
             minAccuracy = job.minAccuracy.toString(),
-            keepGpsOn = job.keepGpsOnBetweenFixes(),
-            sigMotion = sigMotionSupported && job.useSignificantMotion(),
-            sigMotionInterval = !sigMotionSupported || !job.useSignificantMotion() || job.minTime > 0,
-            sigMotionMixed = sigMotionSupported && job.useSignificantMotionMixed(),
+            keepGpsOn = job.keepGpsOnBetweenFixes,
+            sigMotion = sigMotionSupported && job.useSignificantMotion,
+            sigMotionInterval = !sigMotionSupported || !job.useSignificantMotion || job.minTime > 0,
+            sigMotionMixed = sigMotionSupported && job.useSignificantMotionMixed,
             timeout = job.locationRequestTimeout.toString(),
         )
     }

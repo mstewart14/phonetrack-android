@@ -131,7 +131,7 @@
   <string name="sms_alarm_stopped">闹钟已停止</string>
   <string name="sms_logjobs_started">%d 个日志任务已经开始</string>
   <string name="sms_logjobs_stopped">%d 个日志任务已经开始</string>
-  <string name="sms_logjob_created">在会话 %s 中创建了一个 %d 秒频率的日志任务</string>
+  <string name="sms_logjob_created">在会话 %2$s 中创建了一个 %1$d 秒频率的日志任务</string>
   <string name="sms_logjob_creation_impossible">无法创建日志作业，找不到会话</string>
   <string name="sms_failure_timeout_sms">PhoneTrack 在 %d 秒后无法获得位置</string>
   <string name="sms_failure_timeout_notification">%1$d 秒超时已达到，错误短信已发送至 %2$s</string>

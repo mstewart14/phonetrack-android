@@ -116,7 +116,7 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
             val infoId = info?.id
             val state = withContext(Dispatchers.IO) {
                 val all = db.logjobs
-                val shown = (if (q == null) db.searchLogjobs(null, null) else db.searchLogjobs(q, null)).filter(f::matches)
+                val shown = db.searchLogjobs(q).filter(f::matches)
                 Loaded(
                     shown.map(::row),
                     JobCounts.of(all),
@@ -207,7 +207,7 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
             withContext(Dispatchers.IO) {
                 val job = db.getLogjob(id) ?: return@withContext
                 val reset = prefs.getBoolean(getApplication<Application>().getString(R.string.pref_key_reset_stats), false)
-                db.toggleEnabled(job, null, reset)
+                db.toggleEnabled(job, reset)
             }
             notifyLoggerService(id)
             refresh()
@@ -328,7 +328,7 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
 
         val lines = buildList {
             if (run.isNotEmpty()) add(R.drawable.ic_phonetrack_grey_24dp to c.getString(R.string.logjob_info_nbpoints, run.size))
-            if (distance != 0.0) add(R.drawable.ic_length_grey_24dp to c.getString(R.string.logjob_info_distance, SupportUtil.formatDistance(distance, c)))
+            if (distance != 0.0) add(R.drawable.ic_length_grey_24dp to c.getString(R.string.logjob_info_distance, SupportUtil.formatDistance(distance)))
             if (duration != 0L) add(R.drawable.ic_timer_grey_24dp to c.getString(R.string.logjob_info_duration, SupportUtil.formatDuration(duration, c)))
             if (job.isEnabled) add(R.drawable.ic_power_grey_24dp to c.getString(R.string.logjob_info_last_activation, ago(activated), date(activated)))
             if (lastLoc != 0L && run.isNotEmpty()) add(R.drawable.ic_phonetrack_grey_24dp to c.getString(R.string.logjob_info_lastloc, ago(lastLoc), date(lastLoc)))

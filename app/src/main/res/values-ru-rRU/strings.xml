@@ -131,7 +131,7 @@
   <string name="sms_alarm_stopped">Будильник остановлен</string>
   <string name="sms_logjobs_started">%d журналов запущено</string>
   <string name="sms_logjobs_stopped">%d журналов остановлено</string>
-  <string name="sms_logjob_created">В сессии %s был создан журнал с частотой записи %d секунд</string>
+  <string name="sms_logjob_created">В сессии %2$s был создан журнал с частотой записи %1$d секунд</string>
   <string name="sms_logjob_creation_impossible">Невозможно создать журнал, сессия не найдена</string>
   <string name="sms_failure_timeout_sms">Не удалось получить позицию в течении %d секунд</string>
   <string name="sms_failure_timeout_notification">Достигнут таймаут %1$d сек, было отправлено SMS сообщение об ошибке %2$s</string>

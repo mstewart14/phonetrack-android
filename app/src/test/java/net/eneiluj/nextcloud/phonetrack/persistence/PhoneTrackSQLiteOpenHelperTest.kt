@@ -46,7 +46,7 @@ class PhoneTrackSQLiteOpenHelperTest {
         db.setLocationSynced(earlier.id)
         assertTrue(db.getLocation(current.id)!!.isSynced)
         assertNull(db.getLocation(earlier.id))
-        assertEquals(0, db.getLocationNotSyncedCount())
+        assertEquals(0, db.locationNotSyncedCount)
     }
 
     @Test
@@ -54,7 +54,7 @@ class PhoneTrackSQLiteOpenHelperTest {
         val id = db.addLogjob(job("a"))
         db.addLocation(position(id, 1, synced = true))
         db.addLocation(position(id, 2, synced = false))
-        db.incNbSync(db.getLogjob(id))
+        db.incNbSync(db.getLogjob(id)!!)
         db.resetLogjobCurrentRun(id)
         val left = db.getLocationsOfLogjob(id).single()
         assertEquals(2L, left.timestamp)
@@ -67,17 +67,17 @@ class PhoneTrackSQLiteOpenHelperTest {
     @Test
     fun editingAJobKeepsItsState() {
         val id = db.addLogjob(job("a"))
-        val before = db.getLogjob(id)
-        db.toggleEnabled(before, null, false)
+        val before = db.getLogjob(id)!!
+        db.toggleEnabled(before, false)
         db.incNbSync(before)
         db.setLastSyncError(id, 5, "boom")
         db.setLastLocTimestamp(id, 99)
         val edited = db.updateLogjobAndSync(
             before, "renamed", "tok2", "https://other.example", "Phone", true, 60, 5, 30,
-            true, false, true, 15, "me", "pw", true, null,
+            true, false, true, 15, "me", "pw", true,
         )
         assertEquals("renamed", edited.title)
-        val stored = db.getLogjob(id)
+        val stored = db.getLogjob(id)!!
         assertEquals("renamed", stored.title)
         assertEquals("https://other.example", stored.url)
         assertEquals(60, stored.minTime)
@@ -95,12 +95,12 @@ class PhoneTrackSQLiteOpenHelperTest {
         db.addLogjob(job("Walks", enabled = true))
         db.addLogjob(job("around town"))
         db.addLogjob(job("bike", enabled = true))
-        assertEquals(mapOf("0" to 1, "1" to 2), db.getEnabledCount())
-        assertEquals(listOf("Walks", "around town", "bike").sortedBy { it }, db.searchLogjobs(null, null).map { it.title }.sortedBy { it })
-        assertEquals(listOf("around town"), db.searchLogjobs("TOWN", null).map { it.title })
-        assertEquals(listOf("bike", "around town", "Walks"), db.getLogjobs().map { it.title }) // newest first
-        db.deleteLogjob(db.getLogjobs().first().id)
-        assertEquals(2, db.getLogjobs().size)
+        assertEquals(mapOf("0" to 1, "1" to 2), db.enabledCount)
+        assertEquals(listOf("Walks", "around town", "bike").sortedBy { it }, db.searchLogjobs(null).map { it.title }.sortedBy { it })
+        assertEquals(listOf("around town"), db.searchLogjobs("TOWN").map { it.title })
+        assertEquals(listOf("bike", "around town", "Walks"), db.logjobs.map { it.title }) // newest first
+        db.deleteLogjob(db.logjobs.first().id)
+        assertEquals(2, db.logjobs.size)
     }
 
     @Test
@@ -109,7 +109,7 @@ class PhoneTrackSQLiteOpenHelperTest {
         db.addLocation(position(id, 1))
         db.deleteLogjob(id)
         assertNull(db.getLogjob(id))
-        assertEquals(0, db.getLocationNotSyncedCount())
+        assertEquals(0, db.locationNotSyncedCount)
     }
 
     @Test
@@ -127,13 +127,13 @@ class PhoneTrackSQLiteOpenHelperTest {
         val dbSession = net.eneiluj.nextcloud.phonetrack.model.DBSession(0, "tok", "walks", "https://c", "pub", false, true)
         val id = db.addSession(dbSession)
         assertNotNull(db.getSession(id))
-        assertEquals("walks", db.getSession(id).name)
-        assertEquals("tok", db.getTokenMap().keys.single())
-        assertEquals(1, db.getSessionsPublic().size)
+        assertEquals("walks", db.getSession(id)!!.name)
+        assertEquals("tok", db.tokenMap.keys.single())
+        assertEquals(1, db.sessionsPublic.size)
         db.updateSession(id, net.eneiluj.nextcloud.phonetrack.model.DBSession(0, "tok", "renamed", "https://c", "pub", true, false))
-        assertEquals("renamed", db.getSession(id).name)
-        assertTrue(db.getSessionsNotShared().isEmpty())
+        assertEquals("renamed", db.getSession(id)!!.name)
+        assertTrue(db.sessionsNotShared.isEmpty())
         db.deleteSession(id)
-        assertTrue(db.getSessions().isEmpty())
+        assertTrue(db.sessions.isEmpty())
     }
 }

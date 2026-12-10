@@ -198,7 +198,7 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             PhoneTrackClient(
                 prefs.getString(SettingsActivity.SETTINGS_URL, SettingsActivity.DEFAULT_SETTINGS) ?: "",
                 prefs.getString(SettingsActivity.SETTINGS_USERNAME, SettingsActivity.DEFAULT_SETTINGS) ?: "",
-                CredentialStore.getPassword(context) ?: "",
+                CredentialStore.getPassword(context),
                 null,
                 context,
             )

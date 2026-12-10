@@ -114,7 +114,7 @@ class LoggerServiceTest {
         val logger = start()
         waitUntil { LoggerService.isRunning() }
 
-        db.getLogjob(job)!!.let { db.toggleEnabled(it, null, false) }
+        db.getLogjob(job)!!.let { db.toggleEnabled(it, false) }
         service!!.withIntent(
             Intent(app, LoggerService::class.java)
                 .putExtra(LogjobsListViewActivity.UPDATED_LOGJOBS, true)

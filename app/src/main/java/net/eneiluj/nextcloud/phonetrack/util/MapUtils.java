@@ -15,14 +15,17 @@ import androidx.preference.PreferenceManager;
 
 import net.eneiluj.nextcloud.phonetrack.R;
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService;
-import net.eneiluj.nextcloud.phonetrack.android.activity.MapActivity;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import org.osmdroid.tileprovider.util.StorageUtils;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 public class MapUtils {
@@ -70,13 +73,37 @@ public class MapUtils {
             File f = new File(primaryExternalStorage.getAbsolutePath()+ File.separator);
             if (f.exists()) {
                 if (LoggerService.DEBUG) { Log.e(TAG,"prima file exists"); }
-                maps.addAll(MapActivity.scan(f));
+                maps.addAll(scan(f));
             }
         }
 
         List<File> mapList = new ArrayList<>();
         mapList.addAll(maps);
         return mapList;
+    }
+
+    /**
+     * Offline map files: those imported into the app's own storage, which needs no permission,
+     * and any in an "osmdroid" folder at the top of a storage volume, where readable.
+     */
+    public static List<File> findMapFiles(Context context) {
+        Set<File> maps = new HashSet<>(getMapFileNames(context));
+        for (StorageUtils.StorageInfo storage : StorageUtils.getStorageList()) {
+            File f = new File(storage.path + File.separator + "osmdroid" + File.separator);
+            if (f.exists()) {
+                maps.addAll(scan(f));
+            }
+        }
+        return new ArrayList<>(maps);
+    }
+
+    private static List<File> scan(File dir) {
+        List<File> found = new ArrayList<>();
+        File[] files = dir.listFiles(file -> file.getName().toLowerCase(Locale.ROOT).endsWith(".map"));
+        if (files != null) {
+            Collections.addAll(found, files);
+        }
+        return found;
     }
 
     public static boolean importMapFile(Context context, Uri selectedfile) {

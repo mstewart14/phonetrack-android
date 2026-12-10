@@ -37,8 +37,6 @@
   <string name="action_logjob_deleted">Protokollierungsauftrag gelöscht</string>
   <string name="action_logjob_restored">Protokollierungsauftrag wiederhergestellt</string>
   <string name="action_undo">Widerrufen</string>
-  <string name="action_drawer_open">Seitenmenü öffnen</string>
-  <string name="action_drawer_close">Seitenmenü schließen</string>
   <string name="action_frequency">Aktualisierungshäufigkeit festlegen</string>
   <string name="action_map_limit">Maximale Punkteanzahl festlegen</string>
   <string name="action_map_last_min">Zeitfilter festlegen</string>
@@ -114,8 +112,6 @@
   <string name="map_choose_frequency_dialog_message">Wie viele Sekunden zwischen zwei Kartenaktualisierungen?</string>
   <string name="map_choose_limit_dialog_title">Wählen Sie die maximale Anzahl der pro Gerät angezeigten Datenpunkte</string>
   <string name="map_choose_limit_dialog_message">Verringern Sie diese Anzahl, um die Sichtbarkeit auf der Karte zu verbessern</string>
-  <string name="map_choose_last_min_dialog_title">Anzahl der anzuzeigenden letzten Minuten wählen</string>
-  <string name="map_choose_last_min_dialog_message">Datenpunkte, die weniger als N Minuten in der Vergangenheit liegen, werden angezeigt. Auf 0 (Null) setzen, um sie zu deaktivieren.</string>
   <string name="item_all_devices_label">Alle Geräte</string>
   <string name="popup_battery_value">Battery level : %.2f %%</string>
   <string name="popup_altitude_value">Altitude: %.2f m</string>

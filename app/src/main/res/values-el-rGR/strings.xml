@@ -37,8 +37,6 @@
   <string name="action_logjob_deleted">Η εργασία καταγραφής διαγράφηκε</string>
   <string name="action_logjob_restored">Η εργασία καταγραφής αποκαταστάθηκε</string>
   <string name="action_undo">Αναίρεση</string>
-  <string name="action_drawer_open">άνοιγμα πλευρικού μενού</string>
-  <string name="action_drawer_close">κλείσιμο πλευρικού μενού</string>
   <string name="action_frequency">Ορισμός συχνότητας ανανέωσης</string>
   <string name="action_map_limit">Ορισμός μέγιστου αριθμού σημείων</string>
   <string name="action_map_last_min">Ορισμός χρονικού φίλτρου</string>
@@ -114,8 +112,6 @@
   <string name="map_choose_frequency_dialog_message">Πόσα δευτερόλεπτα μεταξύ δύο ανανεώσεων χάρτη;</string>
   <string name="map_choose_limit_dialog_title">Επιλέξτε μέγιστο αριθμό σημείων που εμφανίζονται ανά συσκευή</string>
   <string name="map_choose_limit_dialog_message">Μειώστε αυτόν τον αριθμό για να αυξήσετε την ορατότητα στον χάρτη</string>
-  <string name="map_choose_last_min_dialog_title">Επιλέξτε τον αριθμό των τελευταίων λεπτών για εμφάνιση</string>
-  <string name="map_choose_last_min_dialog_message">Θα εμφανιστούν σημεία που είναι πιο πρόσφατα από N λεπτά στο παρελθόν. Ρυθμίστε το σε 0 για απενεργοποίηση.</string>
   <string name="item_all_devices_label">Όλες οι συσκευές</string>
   <string name="popup_battery_value">Battery level : %.2f %%</string>
   <string name="popup_altitude_value">Altitude: %.2f m</string>

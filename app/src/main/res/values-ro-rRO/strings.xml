@@ -37,8 +37,6 @@
   <string name="action_logjob_deleted">Jurnal sters</string>
   <string name="action_logjob_restored">Jurnal restabilit</string>
   <string name="action_undo">Revenire</string>
-  <string name="action_drawer_open">deschide meniul lateral</string>
-  <string name="action_drawer_close">inchide meniul lateral</string>
   <string name="action_frequency">Seteaza frecventa de reimprospatare</string>
   <string name="action_map_limit">Setați numărul maxim de puncte</string>
   <string name="action_map_last_min">Setați filtrul de timp</string>
@@ -114,8 +112,6 @@
   <string name="map_choose_frequency_dialog_message">Câte secunde între două reîmprospătări ale hărții?</string>
   <string name="map_choose_limit_dialog_title">Alegeți numărul maxim de puncte afișate pe dispozitiv</string>
   <string name="map_choose_limit_dialog_message">Reduceți acest număr pentru a crește vizibilitatea pe hartă</string>
-  <string name="map_choose_last_min_dialog_title">Alege numărul de minute precedente pentru afișat</string>
-  <string name="map_choose_last_min_dialog_message">Vor fi afișate punctele care sunt mai recente de N minute în trecut. Setați-le la 0 pentru dezactivare.</string>
   <string name="item_all_devices_label">Toate dispozitivele</string>
   <string name="popup_battery_value">Battery level : %.2f %%</string>
   <string name="popup_altitude_value">Altitude: %.2f m</string>

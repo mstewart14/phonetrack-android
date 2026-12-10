@@ -31,6 +31,8 @@
     <string name="simple_yes">Yes</string>
     <string name="simple_no">No</string>
     <string name="simple_ok">Ok</string>
+    <string name="login_other_server_title">Use another server?</string>
+    <string name="login_other_server_message">The server gave its address as %1$s, but you logged in at %2$s. Use %1$s?</string>
     <string name="simple_edit_pt">Edit PhoneTrack log job</string>
     <string name="simple_edit_cu">Edit custom log job</string>
     <string name="simple_about">About</string>

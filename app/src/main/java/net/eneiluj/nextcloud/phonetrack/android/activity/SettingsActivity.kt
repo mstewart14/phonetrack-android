@@ -8,9 +8,14 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.edit
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
@@ -20,6 +25,7 @@ import com.nextcloud.android.sso.exceptions.SSOException
 import com.nextcloud.android.sso.helper.SingleAccountHelper
 import com.nextcloud.android.sso.model.SingleSignOnAccount
 import com.nextcloud.android.sso.ui.UiExceptionManager
+import java.net.URLDecoder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,7 +44,7 @@ import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.util.CredentialStore
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClientUtil
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClientUtil.LoginStatus
-import java.net.URLDecoder
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 /**
  * Settings → Account: the Nextcloud Files app's account, or a server logged into with its
@@ -54,6 +60,12 @@ class SettingsActivity : AppCompatActivity(), AccountHost {
     private var page by mutableStateOf(Page.FORM)
     private var webUrl by mutableStateOf("")
     private var useFilesAccount by mutableStateOf(false)
+
+    /** A login for another server than the one typed, waiting for the user's yes or no. */
+    private var otherServer by mutableStateOf<OtherServer?>(null)
+
+    private class OtherServer(val url: String, val username: String, val password: String)
+
     private val grants by lazy { LoginGrants(TrustedCertificates.get(this), AllowedHttpAddresses.get(this)) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -80,8 +92,25 @@ class SettingsActivity : AppCompatActivity(), AccountHost {
                         ConnectingScreen(onBack = {})
                     }
                 }
+                otherServer?.let { OtherServerDialog(it) }
             }
         }
+    }
+
+    /** Asks before logging in to a server other than the one typed. */
+    @Composable
+    private fun OtherServerDialog(login: OtherServer) {
+        fun answer(use: Boolean) {
+            otherServer = null
+            if (use) checkLogin(login.url, login.username, login.password) else backToForm()
+        }
+        AlertDialog(
+            onDismissRequest = { answer(false) },
+            title = { Text(stringResource(R.string.login_other_server_title)) },
+            text = { Text(stringResource(R.string.login_other_server_message, login.url, webUrl)) },
+            confirmButton = { TextButton(onClick = { answer(true) }) { Text(stringResource(R.string.simple_yes)) } },
+            dismissButton = { TextButton(onClick = { answer(false) }) { Text(stringResource(R.string.simple_no)) } },
+        )
     }
 
     override fun onDestroy() {
@@ -157,7 +186,9 @@ class SettingsActivity : AppCompatActivity(), AccountHost {
         val user = info.username
         val password = info.password
         if (server != null && user != null && password != null) {
-            checkLogin(normalizeUrlSuffix(server), user, password)
+            val url = normalizeUrlSuffix(server)
+            // any page reached from the login page could hand over a login: only the server typed is used unasked
+            if (sameHost(url, webUrl)) checkLogin(url, user, password) else otherServer = OtherServer(url, user, password)
         }
     }
 
@@ -253,6 +284,12 @@ class SettingsActivity : AppCompatActivity(), AccountHost {
                     ?: throw IllegalArgumentException("Illegal magic login URL element detected: $value")
             }
             return info
+        }
+
+        /** Whether both addresses are on the same host; false if either isn't a web address. */
+        internal fun sameHost(url: String, other: String): Boolean {
+            val host = url.toHttpUrlOrNull()?.host ?: return false
+            return host == other.toHttpUrlOrNull()?.host
         }
 
         /** [url] without a trailing WebDAV path, ending in "/". */

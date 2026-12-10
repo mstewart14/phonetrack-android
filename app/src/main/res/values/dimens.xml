@@ -8,7 +8,6 @@
     <dimen name="spacer_6x">48dp</dimen>
 
     <dimen name="avatar_size">36dp</dimen>
-    <dimen name="spacer_activity_sides">0dp</dimen>
 
     <!-- Default screen margins, per the Android Design guidelines. -->
 

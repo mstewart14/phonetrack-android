@@ -92,6 +92,25 @@ object ServerReplies {
 
     private fun JsonArray.string(i: Int) = this[i].jsonPrimitive.content
 
+    private fun JsonElement.field(i: Int): JsonElement? = (this as? JsonArray)?.getOrNull(i)
+
+    private fun JsonElement.text(i: Int): String? = (field(i) as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull
+
+    /**
+     * getsessions: the id of the device called [deviceName] in the session [sessionToken], or
+     * null if it isn't there. Each session lists its devices at index 3 as [id, name, alias, color, ...].
+     */
+    @JvmStatic
+    fun deviceId(text: String, sessionToken: String, deviceName: String): Long? = read(text) { root ->
+        val session = root.jsonArray.firstOrNull { it.text(1) == sessionToken } ?: return@read null
+        val devices = session.field(3) as? JsonArray ?: return@read null
+        devices.firstOrNull { it.text(1) == deviceName }?.text(0)?.toLongOrNull()
+    }
+
+    /** setDeviceColor: 1 when saved, 2 when the session isn't the user's, 3 when there's no such device. */
+    @JvmStatic
+    fun colorDone(text: String): Int = read(text) { json.decodeFromJsonElement<Done>(it).done }
+
     /** getuserpositions: {token: {device: {color, points: [...]}}}; [] when there are none. */
     @JvmStatic
     fun sessionPositions(text: String, sessionToken: String): SessionPositions = read(text) { root ->

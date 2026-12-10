@@ -85,8 +85,7 @@ class PhoneTrackClient(
 
     @Throws(IOException::class, JSONException::class, TokenMismatchException::class)
     fun getSessions(lastModified: Long, lastETag: String?): Sessions {
-        val target = "/index.php/apps/phonetrack/api/getsessions"
-        val reply = if (nextcloudAPI != null) sso(target, "GET") else request(target, etag = lastETag)
+        val reply = if (nextcloudAPI != null) sso(SESSIONS, "GET") else request(SESSIONS, etag = lastETag)
         return Sessions(ServerReplies.sessions(reply.text), reply.etag, reply.lastModified)
     }
 
@@ -129,11 +128,44 @@ class PhoneTrackClient(
         ServerReplies.createdSession(get("/index.php/apps/phonetrack/api/createsession/" + enc(sessionName)).text)
 
     @Throws(IOException::class, JSONException::class, TokenMismatchException::class)
-    fun getSessionPositions(session: DBSession, limit: Long?, tsmin: Long?): SessionPositions {
-        val query = listOfNotNull(limit?.let { "limit=$it" }, tsmin?.let { "tsmin=$it" }).joinToString("&")
+    fun getSessionPositions(session: DBSession, limit: Long?, tsmin: Long?, offset: Long = 0): SessionPositions {
+        // per device, the server returns the newest [limit] points from [tsmin] on, skipping [offset] newer ones
+        val query = listOfNotNull(
+            limit?.let { "limit=$it" },
+            tsmin?.let { "tsmin=$it" },
+            offset.takeIf { it > 0 }?.let { "offset=$it" },
+        ).joinToString("&")
         val target = "/index.php/apps/phonetrack/api/getuserpositions/" + enc(session.token) +
             if (query.isEmpty()) "" else "?$query"
         return ServerReplies.sessionPositions(get(target).text, session.token)
+    }
+
+    /** What became of a device colour sent to the server. */
+    enum class ColorSaved { SAVED, NOT_OWNER, NO_DEVICE }
+
+    /** Sets a device's colour ("#rrggbb") in a session of the user's, for every app that shows it. */
+    @Throws(IOException::class, JSONException::class, TokenMismatchException::class)
+    fun setDeviceColor(sessionToken: String, deviceName: String, color: String): ColorSaved {
+        // the colour is set by the device's id, which only the session list gives
+        val id = ServerReplies.deviceId(get(SESSIONS).text, sessionToken, deviceName) ?: return ColorSaved.NO_DEVICE
+        // a page route: the OCS-APIRequest header stands in for the web page's CSRF token
+        val target = "/index.php/apps/phonetrack/setDeviceColor"
+        val reply = if (nextcloudAPI != null) {
+            sso(target, "POST", listOf(QueryParam("session", sessionToken), QueryParam("device", id.toString()), QueryParam("color", color)), ocs = true)
+        } else {
+            val body = kotlinx.serialization.json.buildJsonObject {
+                put("session", kotlinx.serialization.json.JsonPrimitive(sessionToken))
+                put("device", kotlinx.serialization.json.JsonPrimitive(id))
+                put("color", kotlinx.serialization.json.JsonPrimitive(color))
+            }.toString()
+            request(target, "POST", body, ocs = true)
+        }
+        return when (ServerReplies.colorDone(reply.text)) {
+            1 -> ColorSaved.SAVED
+            2 -> ColorSaved.NOT_OWNER
+            3 -> ColorSaved.NO_DEVICE
+            else -> throw ServerException.badReply()
+        }
     }
 
     private fun get(target: String): Reply = if (nextcloudAPI != null) sso(target, "GET") else request(target)
@@ -161,9 +193,12 @@ class PhoneTrackClient(
     }
 
     /** With a Nextcloud Files account: through the sign-in library. */
-    private fun sso(target: String, method: String, params: Collection<QueryParam>? = null): Reply {
+    private fun sso(target: String, method: String, params: Collection<QueryParam>? = null, ocs: Boolean = false): Reply {
         val request = NextcloudRequest.Builder().setMethod(method).setUrl(target)
-            .apply { if (params != null) setParameter(params) }
+            .apply {
+                if (params != null) setParameter(params)
+                if (ocs) setHeader(mapOf("OCS-APIRequest" to listOf("true")))
+            }
             .build()
         try {
             nextcloudAPI!!.performNetworkRequestV2(request).body.use { body: InputStream ->
@@ -193,6 +228,7 @@ class PhoneTrackClient(
 
     companion object {
         private const val TAG = "PhoneTrackClient"
+        private const val SESSIONS = "/index.php/apps/phonetrack/api/getsessions"
         private val JSON_TYPE = "application/json".toMediaType()
 
         private fun enc(value: String) = URLEncoder.encode(value, "utf-8")

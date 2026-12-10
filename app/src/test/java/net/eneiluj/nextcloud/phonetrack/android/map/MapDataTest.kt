@@ -68,6 +68,53 @@ class MapDataTest {
     }
 
     @Test
+    fun aTimeFilterFetchesItsWholeWindowNotJustTheLimit() {
+        val data = MapData(3, windowStart = 1000)
+        assertEquals("before anything arrives, ask from the window's start", 1000L, data.nextTsmin)
+        assertEquals(MapData.WINDOW_CAP, data.keep)
+        data.addServer(mapOf("A" to (1001L..1005L).map(::point)), emptyMap())
+        assertEquals("the max points setting doesn't cut the window", 5, data.points("A").size)
+        assertEquals(1006L, data.nextTsmin)
+        assertFalse("max points doesn't matter with a time filter", data.changeLimit(50))
+        assertEquals(5, data.points("A").size)
+    }
+
+    @Test
+    fun aLongerTimeFilterFetchesAgainAndAShorterOneDoesNot() {
+        val data = MapData(300, windowStart = 1000)
+        data.addServer(mapOf("A" to listOf(point(1500))), emptyMap())
+        data.markHistoryLoaded()
+
+        assertFalse("shorter: what's there covers it", data.changeWindow(2000))
+        assertTrue(data.historyLoaded)
+        assertEquals("the fetched history still starts at 1000", 1000L, data.windowStart)
+        assertFalse("back to the first filter needs nothing new", data.changeWindow(1000))
+
+        assertTrue("longer: fetch again", data.changeWindow(500))
+        assertFalse(data.historyLoaded)
+        assertTrue(data.points("A").isEmpty())
+        assertEquals(500L, data.nextTsmin)
+    }
+
+    @Test
+    fun switchingBetweenAllAndATimeFilterFetchesAgain() {
+        val data = MapData(300)
+        assertFalse(data.changeWindow(null))
+        assertTrue(data.changeWindow(1000))
+        data.markHistoryLoaded()
+        assertTrue(data.changeWindow(null))
+        assertFalse(data.historyLoaded)
+        assertNull(data.nextTsmin)
+        assertEquals(300, data.keep)
+    }
+
+    @Test
+    fun windowStartOfATimeFilter() {
+        assertNull(MapViewModel.windowStart(0, 10_000))
+        assertEquals(10_000L - 3600, MapViewModel.windowStart(60, 10_000))
+    }
+
+    @Test
     fun colorsOnlyForKnownDevicesAndChangesCount() {
         val data = MapData(300)
         assertFalse(data.addServer(emptyMap(), mapOf("Ghost" to "#ff0000")))

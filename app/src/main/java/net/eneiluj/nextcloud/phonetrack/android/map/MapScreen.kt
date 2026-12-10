@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.android.map
 
+import android.widget.Toast
 import android.text.format.DateUtils
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -108,6 +109,13 @@ fun MapScreen(model: MapViewModel, host: MapHost, map: TrackMap) {
     var editing by rememberSaveable { mutableStateOf<Setting?>(null) }
     var choosingLayer by rememberSaveable { mutableStateOf(false) }
     var coloring by rememberSaveable { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            Toast.makeText(context, it, Toast.LENGTH_LONG).show()
+            model.messageShown()
+        }
+    }
     var editingKey by rememberSaveable { mutableStateOf(false) }
     val closeThen: (() -> Unit) -> Unit = { action -> scope.launch { drawer.close() }; action() }
 
@@ -560,7 +568,7 @@ private fun TimeFilterDialog(minutes: Int, onDismiss: () -> Unit, onConfirm: (In
     LaunchedEffect(Unit) { focus.requestFocus() }
 }
 
-/** The palette as swatches, plus going back to the automatic (or server's) colour. */
+/** The palette as swatches, plus dropping a colour kept only on this phone. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ColorDialog(device: DeviceView, onDismiss: () -> Unit, onChoose: (String?) -> Unit) {
@@ -570,7 +578,7 @@ private fun ColorDialog(device: DeviceView, onDismiss: () -> Unit, onChoose: (St
         text = {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 for (hex in MapData.PALETTE) {
-                    val current = device.colorChosen && hex.equals(device.color, ignoreCase = true)
+                    val current = hex.equals(device.color, ignoreCase = true)
                     Box(
                         Modifier
                             .size(48.dp)

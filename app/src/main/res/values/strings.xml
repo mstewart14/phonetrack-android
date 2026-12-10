@@ -129,6 +129,8 @@
     <string name="action_choose_color">Choose a colour for %s</string>
     <string name="map_color_title">Colour for %s</string>
     <string name="map_color_automatic">Automatic</string>
+    <string name="map_color_phone_only">The colour couldn\'t be saved on the server, so only this phone shows it.</string>
+    <string name="map_color_phone_only_shared">This session is shared with you, so only this phone shows the colour.</string>
     <string name="map_thunderforest_key">Thunderforest key</string>
     <string name="map_thunderforest_key_message">OpenCycleMap needs an API key from thunderforest.com (the free Hobby Project plan is enough). With a key, OpenCycleMap appears under Map source.</string>
     <string name="map_thunderforest_key_label">API key</string>

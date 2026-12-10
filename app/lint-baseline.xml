@@ -26,17 +26,6 @@
     <issue
         id="DefaultLocale"
         message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
-        errorLine1="                if (pathname.getName().toLowerCase().endsWith(&quot;.map&quot;)) {"
-        errorLine2="                                       ~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="1526"
-            column="40"/>
-    </issue>
-
-    <issue
-        id="DefaultLocale"
-        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
         errorLine1="            String word1 = args[0].toLowerCase();"
         errorLine2="                                   ~~~~~~~~~~~">
         <location
@@ -54,17 +43,6 @@
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
             line="276"
             column="21"/>
-    </issue>
-
-    <issue
-        id="InlinedApi"
-        message="Field requires API level 33 (current min is 26): `android.content.Context#RECEIVER_NOT_EXPORTED`"
-        errorLine1="        registerReceiver(mBroadcastReceiver, filter, Context.RECEIVER_NOT_EXPORTED);"
-        errorLine2="                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="1686"
-            column="54"/>
     </issue>
 
     <issue
@@ -101,83 +79,6 @@
     </issue>
 
     <issue
-        id="ThreadConstraint"
-        message="Condition must run from `@WorkerThread`, while branches must run from `@{Main,Ui}Thread`"
-        errorLine1="            if (lj.isPhonetrack()"
-        errorLine2="                ^">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="1050"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="WrongConstant"
-        message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
-        errorLine1="                            inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
-        errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="725"
-            column="64"/>
-    </issue>
-
-    <issue
-        id="WrongConstant"
-        message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
-        errorLine1="                            inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
-        errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="733"
-            column="64"/>
-    </issue>
-
-    <issue
-        id="WrongConstant"
-        message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
-        errorLine1="                            inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
-        errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="764"
-            column="64"/>
-    </issue>
-
-    <issue
-        id="WrongConstant"
-        message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
-        errorLine1="                            inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
-        errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="772"
-            column="64"/>
-    </issue>
-
-    <issue
-        id="WrongConstant"
-        message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
-        errorLine1="                            inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
-        errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="803"
-            column="64"/>
-    </issue>
-
-    <issue
-        id="WrongConstant"
-        message="Must be one or more of: InputMethodManager.SHOW_IMPLICIT, InputMethodManager.SHOW_FORCED"
-        errorLine1="                            inputMethodManager.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);"
-        errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="811"
-            column="64"/>
-    </issue>
-
-    <issue
         id="CustomSplashScreen"
         message="The application should not provide its own launch screen"
         errorLine1="public class SplashscreenActivity extends AppCompatActivity {"
@@ -197,17 +98,6 @@
             file="src/main/AndroidManifest.xml"
             line="48"
             column="13"/>
-    </issue>
-
-    <issue
-        id="DiscouragedApi"
-        message="Use of `scheduleAtFixedRate` is strongly discouraged because it can lead to unexpected behavior when Android processes become cached (tasks may unexpectedly execute hundreds or thousands of times in quick succession when a process changes from cached to uncached); prefer using `schedule`"
-        errorLine1="        timer.scheduleAtFixedRate(timerTask, 0, currentFreq*1000);"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="1250"
-            column="9"/>
     </issue>
 
     <issue
@@ -243,7 +133,7 @@
             column="30"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="137"
+            line="135"
             column="3"
             message="This definition does not require arguments"/>
     </issue>
@@ -259,7 +149,7 @@
             column="30"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="138"
+            line="136"
             column="3"
             message="This definition does not require arguments"/>
     </issue>
@@ -275,7 +165,7 @@
             column="77"/>
         <location
             file="src/main/res/values-bg-rBG/strings.xml"
-            line="138"
+            line="136"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -291,7 +181,7 @@
             column="77"/>
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
-            line="138"
+            line="136"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -307,7 +197,7 @@
             column="77"/>
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
-            line="138"
+            line="136"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -323,7 +213,7 @@
             column="77"/>
         <location
             file="src/main/res/values-zh-rCN/strings.xml"
-            line="138"
+            line="136"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -339,7 +229,7 @@
             column="77"/>
         <location
             file="src/main/res/values-zh-rTW/strings.xml"
-            line="138"
+            line="136"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -355,7 +245,7 @@
             column="86"/>
         <location
             file="src/main/res/values-bg-rBG/strings.xml"
-            line="138"
+            line="136"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -371,7 +261,7 @@
             column="86"/>
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
-            line="138"
+            line="136"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -387,7 +277,7 @@
             column="86"/>
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
-            line="138"
+            line="136"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -403,7 +293,7 @@
             column="86"/>
         <location
             file="src/main/res/values-zh-rCN/strings.xml"
-            line="138"
+            line="136"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -419,7 +309,7 @@
             column="86"/>
         <location
             file="src/main/res/values-zh-rTW/strings.xml"
-            line="138"
+            line="136"
             column="3"
             message="Conflicting argument declaration here"/>
     </issue>
@@ -431,11 +321,11 @@
         errorLine2="                                            ~~">
         <location
             file="src/main/res/values-bg-rBG/strings.xml"
-            line="138"
+            line="136"
             column="45"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="149"
+            line="148"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -447,11 +337,11 @@
         errorLine2="                                            ~~">
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
-            line="138"
+            line="136"
             column="45"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="149"
+            line="148"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -463,11 +353,11 @@
         errorLine2="                                             ~~">
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
-            line="138"
+            line="136"
             column="46"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="149"
+            line="148"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -479,11 +369,11 @@
         errorLine2="                                        ~~">
         <location
             file="src/main/res/values-zh-rCN/strings.xml"
-            line="138"
+            line="136"
             column="41"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="149"
+            line="148"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -495,11 +385,11 @@
         errorLine2="                                            ~~">
         <location
             file="src/main/res/values-zh-rTW/strings.xml"
-            line="138"
+            line="136"
             column="45"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="149"
+            line="148"
             column="5"
             message="Conflicting argument type (`d&apos;) here"/>
     </issue>
@@ -511,7 +401,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-ca-rES/strings.xml"
-            line="312"
+            line="310"
             column="3"/>
     </issue>
 
@@ -522,7 +412,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-es-rES/strings.xml"
-            line="312"
+            line="310"
             column="3"/>
     </issue>
 
@@ -533,7 +423,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-fr-rFR/strings.xml"
-            line="312"
+            line="310"
             column="3"/>
     </issue>
 
@@ -544,7 +434,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-pt-rPT/strings.xml"
-            line="312"
+            line="310"
             column="3"/>
     </issue>
 
@@ -555,7 +445,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-it-rIT/strings.xml"
-            line="313"
+            line="311"
             column="3"/>
     </issue>
 
@@ -566,7 +456,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="313"
+            line="311"
             column="3"/>
     </issue>
 
@@ -610,7 +500,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="93"
+            line="91"
             column="3"/>
     </issue>
 
@@ -621,7 +511,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="93"
+            line="91"
             column="3"/>
     </issue>
 
@@ -632,7 +522,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="94"
+            line="92"
             column="3"/>
     </issue>
 
@@ -643,7 +533,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="94"
+            line="92"
             column="3"/>
     </issue>
 
@@ -654,7 +544,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="101"
+            line="99"
             column="3"/>
     </issue>
 
@@ -665,7 +555,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="101"
+            line="99"
             column="3"/>
     </issue>
 
@@ -676,7 +566,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="104"
+            line="102"
             column="5"/>
     </issue>
 
@@ -687,7 +577,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="105"
+            line="103"
             column="5"/>
     </issue>
 
@@ -698,7 +588,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="112"
+            line="110"
             column="5"/>
     </issue>
 
@@ -709,7 +599,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="134"
+            line="132"
             column="3"/>
     </issue>
 
@@ -720,6 +610,17 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
+            line="132"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_logjobs_started&quot;>%d logjobs have been started&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rGB/strings.xml"
             line="134"
             column="3"/>
     </issue>
@@ -730,19 +631,8 @@
         errorLine1="  &lt;string name=&quot;sms_logjobs_started&quot;>%d logjobs have been started&lt;/string>"
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/values-en-rGB/strings.xml"
-            line="136"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;logjobs&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_logjobs_started&quot;>%d logjobs have been started&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="136"
+            line="134"
             column="3"/>
     </issue>
 
@@ -753,7 +643,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="137"
+            line="135"
             column="3"/>
     </issue>
 
@@ -764,7 +654,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="137"
+            line="135"
             column="3"/>
     </issue>
 
@@ -775,7 +665,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="138"
+            line="136"
             column="3"/>
     </issue>
 
@@ -786,6 +676,17 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
+            line="136"
+            column="3"/>
+    </issue>
+
+    <issue
+        id="PluralsCandidate"
+        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
+        errorLine1="  &lt;string name=&quot;sms_failure_timeout_sms&quot;>PhoneTrack failed to get position after %d seconds&lt;/string>"
+        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-en-rGB/strings.xml"
             line="138"
             column="3"/>
     </issue>
@@ -796,19 +697,8 @@
         errorLine1="  &lt;string name=&quot;sms_failure_timeout_sms&quot;>PhoneTrack failed to get position after %d seconds&lt;/string>"
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="src/main/res/values-en-rGB/strings.xml"
-            line="140"
-            column="3"/>
-    </issue>
-
-    <issue
-        id="PluralsCandidate"
-        message="Formatting %d followed by words (&quot;seconds&quot;): This should probably be a plural rather than a string"
-        errorLine1="  &lt;string name=&quot;sms_failure_timeout_sms&quot;>PhoneTrack failed to get position after %d seconds&lt;/string>"
-        errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="140"
+            line="138"
             column="3"/>
     </issue>
 
@@ -819,7 +709,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="141"
+            line="139"
             column="3"/>
     </issue>
 
@@ -830,7 +720,7 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="141"
+            line="139"
             column="3"/>
     </issue>
 
@@ -841,7 +731,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="145"
+            line="144"
             column="5"/>
     </issue>
 
@@ -852,7 +742,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="147"
+            line="146"
             column="5"/>
     </issue>
 
@@ -863,7 +753,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="148"
+            line="147"
             column="5"/>
     </issue>
 
@@ -874,7 +764,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="149"
+            line="148"
             column="5"/>
     </issue>
 
@@ -885,7 +775,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="151"
+            line="150"
             column="5"/>
     </issue>
 
@@ -896,7 +786,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="152"
+            line="151"
             column="5"/>
     </issue>
 
@@ -907,11 +797,11 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="137"
+            line="135"
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="147"
+            line="146"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -923,11 +813,11 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="138"
+            line="136"
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="148"
+            line="147"
             column="5"
             message="Conflicting number of arguments (1) here"/>
     </issue>
@@ -939,11 +829,11 @@
         errorLine2="  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ro-rRO/strings.xml"
-            line="196"
+            line="194"
             column="3"/>
         <location
             file="src/main/res/values/strings.xml"
-            line="213"
+            line="212"
             column="5"
             message="Conflicting number of arguments (0) here"/>
     </issue>
@@ -955,7 +845,7 @@
         errorLine2="  ^">
         <location
             file="src/main/res/values-iw-rIL/strings.xml"
-            line="312"
+            line="310"
             column="3"/>
     </issue>
 
@@ -966,7 +856,7 @@
         errorLine2="                                              ~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/util/MapUtils.java"
-            line="96"
+            line="123"
             column="47"/>
     </issue>
 
@@ -979,50 +869,6 @@
             file="src/main/res/xml/network_security_config.xml"
             line="6"
             column="45"/>
-    </issue>
-
-    <issue
-        id="NotifyDataSetChanged"
-        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
-        errorLine1="                    adapterDevices.notifyDataSetChanged();"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="625"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="NotifyDataSetChanged"
-        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
-        errorLine1="        adapterDevices.notifyDataSetChanged();"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="674"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="NotifyDataSetChanged"
-        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
-        errorLine1="        notifyDataSetChanged();"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/model/NavigationAdapter.java"
-            line="153"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="NotifyDataSetChanged"
-        message="It will always be more efficient to use more specific change events if you can. Rely on `notifyDataSetChanged` as a last resort."
-        errorLine1="        notifyDataSetChanged();"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/model/NavigationAdapter.java"
-            line="158"
-            column="9"/>
     </issue>
 
     <issue
@@ -1060,28 +906,6 @@
 
     <issue
         id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 26"
-        errorLine1="        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="697"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 26"
-        errorLine1="                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {"
-        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/android/activity/MapActivity.java"
-            line="824"
-            column="25"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
         message="Unnecessary; `SDK_INT` is always >= 24"
         errorLine1="@TargetApi(Build.VERSION_CODES.N)"
         errorLine2="~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
@@ -1111,13 +935,6 @@
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/util/SupportUtil.java"
             line="44"
             column="13"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="This folder configuration (`v21`) is unnecessary; `minSdkVersion` is 26. Merge all the resources in this folder into `drawable`.">
-        <location
-            file="src/main/res/drawable-v21"/>
     </issue>
 
     <issue
@@ -1170,7 +987,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="11"
+            line="10"
             column="12"/>
     </issue>
 
@@ -1181,7 +998,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="17"
+            line="14"
             column="12"/>
     </issue>
 
@@ -1192,7 +1009,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="23"
+            line="20"
             column="12"/>
     </issue>
 
@@ -1203,7 +1020,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="24"
+            line="21"
             column="12"/>
     </issue>
 
@@ -1214,7 +1031,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="25"
+            line="22"
             column="12"/>
     </issue>
 
@@ -1225,7 +1042,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="26"
+            line="23"
             column="12"/>
     </issue>
 
@@ -1236,7 +1053,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="27"
+            line="24"
             column="12"/>
     </issue>
 
@@ -1247,7 +1064,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="28"
+            line="25"
             column="12"/>
     </issue>
 
@@ -1258,7 +1075,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="29"
+            line="26"
             column="12"/>
     </issue>
 
@@ -1269,7 +1086,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="30"
+            line="27"
             column="12"/>
     </issue>
 
@@ -1280,7 +1097,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/colors.xml"
-            line="31"
+            line="28"
             column="12"/>
     </issue>
 
@@ -1302,7 +1119,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/dimens.xml"
-            line="8"
+            line="6"
             column="12"/>
     </issue>
 
@@ -1313,7 +1130,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/dimens.xml"
-            line="9"
+            line="7"
             column="12"/>
     </issue>
 
@@ -1324,7 +1141,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/dimens.xml"
-            line="10"
+            line="8"
             column="12"/>
     </issue>
 
@@ -1335,7 +1152,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/dimens.xml"
-            line="12"
+            line="10"
             column="12"/>
     </issue>
 
@@ -1346,7 +1163,7 @@
         errorLine2="           ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/dimens.xml"
-            line="18"
+            line="16"
             column="12"/>
     </issue>
 
@@ -1478,7 +1295,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="91"
+            line="89"
             column="13"/>
     </issue>
 
@@ -1489,7 +1306,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="101"
+            line="99"
             column="13"/>
     </issue>
 
@@ -1500,7 +1317,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="162"
+            line="161"
             column="13"/>
     </issue>
 
@@ -1511,7 +1328,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="166"
+            line="165"
             column="13"/>
     </issue>
 
@@ -1522,7 +1339,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="193"
+            line="192"
             column="13"/>
     </issue>
 
@@ -1533,7 +1350,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="194"
+            line="193"
             column="13"/>
     </issue>
 
@@ -1544,7 +1361,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="195"
+            line="194"
             column="13"/>
     </issue>
 
@@ -1555,7 +1372,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="196"
+            line="195"
             column="13"/>
     </issue>
 
@@ -1566,7 +1383,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="238"
+            line="237"
             column="13"/>
     </issue>
 
@@ -1577,7 +1394,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="275"
+            line="274"
             column="13"/>
     </issue>
 
@@ -1588,7 +1405,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="276"
+            line="275"
             column="13"/>
     </issue>
 
@@ -1599,7 +1416,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="277"
+            line="276"
             column="13"/>
     </issue>
 
@@ -1610,7 +1427,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="278"
+            line="277"
             column="13"/>
     </issue>
 
@@ -1621,7 +1438,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="279"
+            line="278"
             column="13"/>
     </issue>
 
@@ -1632,7 +1449,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="280"
+            line="279"
             column="13"/>
     </issue>
 
@@ -1643,7 +1460,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="281"
+            line="280"
             column="13"/>
     </issue>
 
@@ -1654,7 +1471,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="337"
+            line="336"
             column="13"/>
     </issue>
 
@@ -1676,7 +1493,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-af-rZA/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1687,7 +1504,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ar-rSA/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1698,7 +1515,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-bn-rBD/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1709,7 +1526,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ca-rES/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1720,7 +1537,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-da-rDK/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1731,7 +1548,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-el-rGR/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1742,7 +1559,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rGB/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1753,7 +1570,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-en-rUS/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1764,7 +1581,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-eo-rUY/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1775,7 +1592,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-es-rES/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1786,7 +1603,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fa-rIR/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1797,7 +1614,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fi-rFI/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1808,7 +1625,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fr-rFR/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1819,7 +1636,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-gl-rES/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1830,7 +1647,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-hi-rIN/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1841,7 +1658,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-hu-rHU/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1852,7 +1669,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-in-rID/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1863,7 +1680,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-it-rIT/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1874,7 +1691,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-iw-rIL/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1885,7 +1702,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ja-rJP/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1896,7 +1713,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ko-rKR/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1907,7 +1724,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-mn-rMN/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1918,7 +1735,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ne-rNP/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1929,7 +1746,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-nl-rNL/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1940,7 +1757,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-no-rNO/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1951,7 +1768,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-oc-rFR/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1962,7 +1779,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1973,7 +1790,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rPT/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1984,7 +1801,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-qu-rPE/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -1995,7 +1812,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ro-rRO/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2006,7 +1823,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2017,7 +1834,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-sk-rSK/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2028,7 +1845,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-sl-rSI/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2039,7 +1856,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-sq-rAL/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2050,7 +1867,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-sr-rSP/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2061,7 +1878,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-sv-rSE/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2072,7 +1889,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ta-rIN/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2083,7 +1900,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-te-rIN/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2094,7 +1911,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-th-rTH/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2105,7 +1922,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-tr-rTR/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2116,7 +1933,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-uk-rUA/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2127,7 +1944,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-vi-rVN/strings.xml"
-            line="183"
+            line="181"
             column="41"/>
     </issue>
 
@@ -2138,7 +1955,7 @@
         errorLine2="                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
-            line="184"
+            line="182"
             column="41"/>
     </issue>
 
@@ -2149,7 +1966,7 @@
         errorLine2="                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings.xml"
-            line="198"
+            line="197"
             column="43"/>
     </issue>
 
@@ -2284,138 +2101,6 @@
             file="src/main/AndroidManifest.xml"
             line="26"
             column="33"/>
-    </issue>
-
-    <issue
-        id="ContentDescription"
-        message="Missing `contentDescription` attribute on image"
-        errorLine1="    &lt;ImageView"
-        errorLine2="     ~~~~~~~~~">
-        <location
-            file="src/main/res/layout/item_navigation.xml"
-            line="8"
-            column="6"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Redundant attribute `layout_alignParentRight`; already defining `layout_alignParentEnd` with `targetSdkVersion` 37"
-        errorLine1="            android:layout_alignParentRight=&quot;true&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_map.xml"
-            line="36"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Redundant attribute `layout_alignParentRight`; already defining `layout_alignParentEnd` with `targetSdkVersion` 37"
-        errorLine1="            android:layout_alignParentRight=&quot;true&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_map.xml"
-            line="48"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Consider replacing `android:layout_marginRight` with `android:layout_marginEnd=&quot;10dp&quot;` to better support right-to-left layouts"
-        errorLine1="            android:layout_marginRight=&quot;10dp&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_map.xml"
-            line="51"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 37"
-        errorLine1="            android:layout_alignLeft=&quot;@+id/ic_map_layers&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_map.xml"
-            line="64"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 37"
-        errorLine1="            android:layout_alignLeft=&quot;@+id/ic_center_map&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_map.xml"
-            line="83"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 37"
-        errorLine1="            android:layout_alignLeft=&quot;@+id/ic_center_map&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_map.xml"
-            line="98"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 37"
-        errorLine1="            android:layout_alignLeft=&quot;@+id/ic_center_map&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_map.xml"
-            line="113"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Redundant attribute `layout_alignLeft`; already defining `layout_alignStart` with `targetSdkVersion` 37"
-        errorLine1="            android:layout_alignLeft=&quot;@+id/ic_center_map&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_map.xml"
-            line="128"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Redundant attribute `layout_alignParentRight`; already defining `layout_alignParentEnd` with `targetSdkVersion` 37"
-        errorLine1="        android:layout_alignParentRight=&quot;true&quot;"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/item_navigation.xml"
-            line="21"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Redundant attribute `layout_toLeftOf`; already defining `layout_toStartOf` with `targetSdkVersion` 37"
-        errorLine1="        android:layout_toLeftOf=&quot;@id/navigationItemCount&quot;"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/item_navigation.xml"
-            line="32"
-            column="9"/>
-    </issue>
-
-    <issue
-        id="RtlHardcoded"
-        message="Redundant attribute `layout_marginLeft`; already defining `layout_marginStart` with `targetSdkVersion` 37"
-        errorLine1="        android:layout_marginLeft=&quot;44dp&quot;"
-        errorLine2="        ~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/item_navigation.xml"
-            line="34"
-            column="9"/>
     </issue>
 
 </issues>

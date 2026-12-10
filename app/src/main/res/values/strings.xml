@@ -40,8 +40,6 @@
     <string name="action_logjob_deleted">Log job deleted</string>
     <string name="action_logjob_restored">Log job restored</string>
     <string name="action_undo">Undo</string>
-    <string name="action_drawer_open">open side menu</string>
-    <string name="action_drawer_close">close side menu</string>
     <string name="action_frequency">Set refresh frequency</string>
     <string name="action_map_limit">Set max point number</string>
     <string name="action_map_last_min">Set time filter</string>
@@ -125,9 +123,34 @@
     <string name="map_choose_frequency_dialog_message">How many seconds between two map refresh ?</string>
     <string name="map_choose_limit_dialog_title">Choose max number of points displayed per device</string>
     <string name="map_choose_limit_dialog_message">Reduce this number to increase visibility on the map</string>
-    <string name="map_choose_last_min_dialog_title">Choose number of last minutes to display</string>
-    <string name="map_choose_last_min_dialog_message">Points that are more recent than N minutes in the past will be displayed. Set it to 0 to disable.</string>
     <string name="item_all_devices_label">All devices</string>
+    <string name="action_show_track">Show %s on the map</string>
+    <string name="action_show_all_tracks">Show all devices on the map</string>
+    <string name="action_choose_color">Choose a colour for %s</string>
+    <string name="map_color_title">Colour for %s</string>
+    <string name="map_color_automatic">Automatic</string>
+    <string name="map_thunderforest_key">Thunderforest key</string>
+    <string name="map_thunderforest_key_message">OpenCycleMap needs an API key from thunderforest.com (the free Hobby Project plan is enough). With a key, OpenCycleMap appears under Map source.</string>
+    <string name="map_thunderforest_key_label">API key</string>
+    <string name="map_thunderforest_key_remove">Remove</string>
+    <string name="map_seconds">%d s</string>
+    <string name="map_minutes">%d min</string>
+    <string name="map_all_time">All</string>
+    <string name="map_hours">%d h</string>
+    <plurals name="map_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="map_time_filter_title">Time filter</string>
+    <string name="map_time_filter_message">Show only the points of the last:</string>
+    <string name="map_time_filter_all">0 shows all points.</string>
+    <string name="map_unit_minutes">Minutes</string>
+    <string name="map_unit_hours">Hours</string>
+    <string name="map_unit_days">Days</string>
+    <plurals name="map_points">
+        <item quantity="one">%d point</item>
+        <item quantity="other">%d points</item>
+    </plurals>
     <string name="popup_battery_value">Battery level : %.2f %%</string>
     <string name="popup_altitude_value">Altitude: %.2f m</string>
     <string name="popup_accuracy_value">Accuracy: %.2f m</string>
@@ -154,7 +177,7 @@
     <string name="sms_failure_permission_notification">Failed to get location permission, an error SMS has been sent to %1$s</string>
     <string name="sms_failure_provider_sms">PhoneTrack failed to get position because GPS service is disabled</string>
     <string name="sms_failure_provider_notification">GPS service is disabled, an error SMS has been sent to %1$s</string>
-    <string name="map_choose_layer">Choose a map tile provider</string>
+    <string name="map_choose_layer">Map source</string>
     <string name="drawer_connect_hint">Tap here to connect</string>
     <string name="homescreen_map_shortcut_long_title">Map for %s</string>
     <string name="display_info_menu_title">Logjob information</string>

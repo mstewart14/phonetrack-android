@@ -37,8 +37,6 @@
   <string name="action_logjob_deleted">Log job deleted</string>
   <string name="action_logjob_restored">Log job restored</string>
   <string name="action_undo">Undo</string>
-  <string name="action_drawer_open">open side menu</string>
-  <string name="action_drawer_close">close side menu</string>
   <string name="action_frequency">Set refresh frequency</string>
   <string name="action_map_limit">Set max point number</string>
   <string name="action_map_last_min">Set time filter</string>
@@ -114,8 +112,6 @@
   <string name="map_choose_frequency_dialog_message">How many seconds between two map refresh ?</string>
   <string name="map_choose_limit_dialog_title">Choose max number of points displayed per device</string>
   <string name="map_choose_limit_dialog_message">Reduce this number to increase visibility on the map</string>
-  <string name="map_choose_last_min_dialog_title">Choose number of last minutes to display</string>
-  <string name="map_choose_last_min_dialog_message">Points that are more recent than N minutes in the past will be displayed. Set it to 0 to disable.</string>
   <string name="item_all_devices_label">All devices</string>
   <string name="popup_battery_value">Battery level : %.2f %%</string>
   <string name="popup_altitude_value">Altitude: %.2f m</string>

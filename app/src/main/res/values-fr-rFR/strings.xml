@@ -37,8 +37,6 @@
   <string name="action_logjob_deleted">Log job supprimé</string>
   <string name="action_logjob_restored">Log job restauré</string>
   <string name="action_undo">Annuler</string>
-  <string name="action_drawer_open">ouvrir le menu latéral</string>
-  <string name="action_drawer_close">fermer le menu latéral</string>
   <string name="action_frequency">Changer la fréquence de rafraichissement</string>
   <string name="action_map_limit">Définir le nombre maximum de points</string>
   <string name="action_map_last_min">Définir le filtre de temps</string>
@@ -114,8 +112,6 @@
   <string name="map_choose_frequency_dialog_message">Combien de secondes entre les rafraichissements ?</string>
   <string name="map_choose_limit_dialog_title">Choisissez le nombre maximum de points affichés par appareil</string>
   <string name="map_choose_limit_dialog_message">Réduire ce nombre pour augmenter la visibilité sur la carte</string>
-  <string name="map_choose_last_min_dialog_title">Choisissez le nombre de dernières minutes à afficher</string>
-  <string name="map_choose_last_min_dialog_message">Les points qui sont plus récents que N minutes dans le passé seront affichés. Mettre à 0 pour désactiver.</string>
   <string name="item_all_devices_label">Tous les appareils</string>
   <string name="popup_battery_value">Niveau de batterie : %.2f %%</string>
   <string name="popup_altitude_value">Altitude : %.2fm</string>

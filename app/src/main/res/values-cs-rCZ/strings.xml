@@ -37,8 +37,6 @@
   <string name="action_logjob_deleted">Úloha zaznamenávání odstraněna</string>
   <string name="action_logjob_restored">Úloha zaznamenávání obnovena</string>
   <string name="action_undo">Vrátit zpět</string>
-  <string name="action_drawer_open">otevřít postranní nabídku</string>
-  <string name="action_drawer_close">zavřít postranní nabídku</string>
   <string name="action_frequency">Nastavit četnost obnovování</string>
   <string name="action_map_limit">Nastavit nejvyšší umožněný počet bodů</string>
   <string name="action_map_last_min">Nastavit časový filtr</string>
@@ -114,8 +112,6 @@
   <string name="map_choose_frequency_dialog_message">V jak dlouhých intervalech (v sekundách) překreslovat mapu?</string>
   <string name="map_choose_limit_dialog_title">Zvolte kolik nejvýše bodů z jednoho zařízení zobrazovat na mapě</string>
   <string name="map_choose_limit_dialog_message">Pro zlepšení viditelnosti na mapě tento počet snižte</string>
-  <string name="map_choose_last_min_dialog_title">Vyberte za kolik posledních minut zobrazit</string>
-  <string name="map_choose_last_min_dialog_message">Zobrazí se body, které jsou novější než N minuty v minulosti. Pokud chcete vypnout, nastavte na 0 (nula).</string>
   <string name="item_all_devices_label">Všechna zařízení</string>
   <string name="popup_battery_value">Battery level : %.2f %%</string>
   <string name="popup_altitude_value">Altitude: %.2f m</string>

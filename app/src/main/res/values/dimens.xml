@@ -3,8 +3,6 @@
 
     <!-- Default screen margins, per the Android Design guidelines. -->
     <dimen name="spacer_1qx">2dp</dimen>
-    <dimen name="spacer_1hx">4dp</dimen>
-    <dimen name="spacer_1x">8dp</dimen>
     <dimen name="spacer_3x">24dp</dimen>
     <dimen name="spacer_5x">40dp</dimen>
     <dimen name="spacer_6x">48dp</dimen>
@@ -17,6 +15,5 @@
     <!-- Buttons -->
     <dimen name="button_elevation">5dp</dimen>
 
-    <dimen name="secondary_font_size">14sp</dimen>
 
 </resources>

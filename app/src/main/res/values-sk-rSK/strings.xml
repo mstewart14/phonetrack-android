@@ -37,8 +37,6 @@
   <string name="action_logjob_deleted">Sledovanie zmazané</string>
   <string name="action_logjob_restored">Sledovanie obnovené</string>
   <string name="action_undo">Späť</string>
-  <string name="action_drawer_open">otvoriť bočné menu</string>
-  <string name="action_drawer_close">zatvoriť bočné menu</string>
   <string name="action_frequency">Nastaviť frekvenciu obnovovania</string>
   <string name="action_map_limit">Nastavte max. počet bodov</string>
   <string name="action_map_last_min">Nastavte časový filter</string>
@@ -114,8 +112,6 @@
   <string name="map_choose_frequency_dialog_message">Koľko sekúnd medzi dvoma obnoveniami mapy?</string>
   <string name="map_choose_limit_dialog_title">Vyberte max. počet zobrazených bodov zo zariadenia</string>
   <string name="map_choose_limit_dialog_message">Znížte toto číslo zvýšením viditeľnosti na mape</string>
-  <string name="map_choose_last_min_dialog_title">Vyberte počet posledných minút, ktoré budú zobrazené</string>
-  <string name="map_choose_last_min_dialog_message">Zobrazia sa body, ktoré sú novšie než posledných N minút. Pre vypnutie nastavte 0.</string>
   <string name="item_all_devices_label">Všetky zariadenia</string>
   <string name="popup_battery_value">Battery level : %.2f %%</string>
   <string name="popup_altitude_value">Altitude: %.2f m</string>

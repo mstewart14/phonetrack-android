@@ -30,41 +30,8 @@
         errorLine2="                                   ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="108"
+            line="125"
             column="36"/>
-    </issue>
-
-    <issue
-        id="InlinedApi"
-        message="Field requires API level 29 (current min is 26): `android.content.pm.ServiceInfo#FOREGROUND_SERVICE_TYPE_LOCATION`"
-        errorLine1="                    ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION);"
-        errorLine2="                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="276"
-            column="21"/>
-    </issue>
-
-    <issue
-        id="ScheduleExactAlarm"
-        message="When scheduling exact alarms, apps should explicitly call `AlarmManager#canScheduleExactAlarms` or handle `SecurityException`s"
-        errorLine1="                alarmManager.setExactAndAllowWhileIdle("
-        errorLine2="                ^">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="1170"
-            column="17"/>
-    </issue>
-
-    <issue
-        id="ScheduleExactAlarm"
-        message="When scheduling exact alarms, apps should explicitly call `AlarmManager#canScheduleExactAlarms` or handle `SecurityException`s"
-        errorLine1="                alarmManager.setExactAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, SystemClock.elapsedRealtime() + millisDelay, nextPointIntent);"
-        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="1397"
-            column="17"/>
     </issue>
 
     <issue
@@ -129,7 +96,7 @@
         errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="268"
+            line="288"
             column="30"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
@@ -145,7 +112,7 @@
         errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="271"
+            line="291"
             column="30"/>
         <location
             file="src/main/res/values-pt-rBR/strings.xml"
@@ -161,7 +128,7 @@
         errorLine2="                                                                            ~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="312"
+            line="332"
             column="77"/>
         <location
             file="src/main/res/values-bg-rBG/strings.xml"
@@ -177,7 +144,7 @@
         errorLine2="                                                                            ~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="312"
+            line="332"
             column="77"/>
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
@@ -193,7 +160,7 @@
         errorLine2="                                                                            ~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="312"
+            line="332"
             column="77"/>
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
@@ -209,7 +176,7 @@
         errorLine2="                                                                            ~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="312"
+            line="332"
             column="77"/>
         <location
             file="src/main/res/values-zh-rCN/strings.xml"
@@ -225,7 +192,7 @@
         errorLine2="                                                                            ~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="312"
+            line="332"
             column="77"/>
         <location
             file="src/main/res/values-zh-rTW/strings.xml"
@@ -241,7 +208,7 @@
         errorLine2="                                                                                     ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="312"
+            line="332"
             column="86"/>
         <location
             file="src/main/res/values-bg-rBG/strings.xml"
@@ -257,7 +224,7 @@
         errorLine2="                                                                                     ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="312"
+            line="332"
             column="86"/>
         <location
             file="src/main/res/values-pl-rPL/strings.xml"
@@ -273,7 +240,7 @@
         errorLine2="                                                                                     ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="312"
+            line="332"
             column="86"/>
         <location
             file="src/main/res/values-ru-rRU/strings.xml"
@@ -289,7 +256,7 @@
         errorLine2="                                                                                     ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="312"
+            line="332"
             column="86"/>
         <location
             file="src/main/res/values-zh-rCN/strings.xml"
@@ -305,7 +272,7 @@
         errorLine2="                                                                                     ~~~~~~~~~~~">
         <location
             file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/SmsListener.java"
-            line="312"
+            line="332"
             column="86"/>
         <location
             file="src/main/res/values-zh-rTW/strings.xml"
@@ -869,39 +836,6 @@
             file="src/main/res/xml/network_security_config.xml"
             line="6"
             column="45"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 26"
-        errorLine1="        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="723"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 26"
-        errorLine1="        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="739"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        message="Unnecessary; `SDK_INT` is always >= 26"
-        errorLine1="    @RequiresApi(Build.VERSION_CODES.O)"
-        errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.java"
-            line="762"
-            column="5"/>
     </issue>
 
     <issue

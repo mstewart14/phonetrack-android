@@ -25,6 +25,8 @@ object CredentialStore {
     fun setPassword(context: Context, password: String) =
         prefs(context).edit { putString(SettingsActivity.SETTINGS_PASSWORD, password) }
 
+    fun clear(context: Context) = prefs(context).edit { remove(SettingsActivity.SETTINGS_PASSWORD) }
+
     /** Moves a password still in the default preferences into the credentials file. */
     fun migrate(context: Context) {
         prefs(context)

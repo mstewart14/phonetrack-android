@@ -168,6 +168,16 @@ class PhoneTrackClient(
         }
     }
 
+    /**
+     * Deletes the app password this client logs in with, on the server: it stops working and
+     * leaves the account's list of devices. The server refuses (403) for a password that isn't
+     * an app password.
+     */
+    @Throws(IOException::class)
+    fun deleteAppPassword() {
+        request("/ocs/v2.php/core/apppassword", "DELETE", ocs = true)
+    }
+
     private fun get(target: String): Reply = if (nextcloudAPI != null) sso(target, "GET") else request(target)
 
     /** With the password: through the shared client. */

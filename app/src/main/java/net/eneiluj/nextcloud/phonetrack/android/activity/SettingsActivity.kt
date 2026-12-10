@@ -34,6 +34,7 @@ import net.eneiluj.nextcloud.phonetrack.android.account.AccountHost
 import net.eneiluj.nextcloud.phonetrack.android.account.AccountScreen
 import net.eneiluj.nextcloud.phonetrack.android.account.ConnectingScreen
 import net.eneiluj.nextcloud.phonetrack.android.account.LoginGrants
+import net.eneiluj.nextcloud.phonetrack.android.account.PasswordLogin
 import net.eneiluj.nextcloud.phonetrack.android.account.WebLoginScreen
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
 import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses
@@ -154,6 +155,7 @@ class SettingsActivity : AppCompatActivity(), AccountHost {
 
     private fun useAccount(account: SingleSignOnAccount) {
         SingleAccountHelper.applyCurrentAccount(this, account.name)
+        PasswordLogin.forget(this)
         prefs.edit {
             putBoolean(SETTINGS_USE_SSO, true)
             putString(SETTINGS_SSO_URL, account.url + "/")

@@ -5,7 +5,6 @@
   <string name="label_enabled">Habilitado</string>
   <string name="label_phonetrack_lj">Tareas de registro PhoneTrack</string>
   <string name="label_custom_lj">Tareas de registro personalizadas</string>
-  <string name="label_custom">Personalizado</string>
   <string name="action_create">Nueva tarea de registro</string>
   <string name="action_create_share">Importar URL de registro PhTrk</string>
   <string name="action_create_custom_share">Importar URL de registro personalizada</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Información de la tarea de registro</string>
   <string name="display_map_menu_title">Mapa de sesiones de tareas de registro</string>
   <string name="export_gpx_menu_title">Exportar a GPX</string>
-  <string name="file_saved_success">Tarea de registro exportada en %s</string>
   <string name="syslog_saved_success">Registro de actividades exportado en %s</string>
   <string name="delete_logjob_menu_title">Borrar tarea de registro</string>
   <string name="action_sorting_method">Orden</string>
-  <string name="manage_accounts">Administrar cuentas</string>
   <string name="is_running">procesando (%s pendiente, %s enviado)</string>
   <string name="settings_server_settings">Cuenta</string>
   <string name="settings_url">Dirección del servidor</string>

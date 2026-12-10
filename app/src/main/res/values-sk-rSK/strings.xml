@@ -5,7 +5,6 @@
   <string name="label_enabled">Zapnuté</string>
   <string name="label_phonetrack_lj">PhoneTrack sledovania</string>
   <string name="label_custom_lj">Vlastné sledovania</string>
-  <string name="label_custom">Vlastné</string>
   <string name="action_create">Nové sledovanie</string>
   <string name="action_create_share">Importovať PhTrk URL</string>
   <string name="action_create_custom_share">Importovať vlastnú URL</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Informácie o úlohe záznamu</string>
   <string name="display_map_menu_title">Mapa sedení úloh záznamu</string>
   <string name="export_gpx_menu_title">Exportovať do GPX</string>
-  <string name="file_saved_success">Úloha záznamu bola exportovaná v %s</string>
   <string name="syslog_saved_success">Záznam aktivity bol exportovaný do %s</string>
   <string name="delete_logjob_menu_title">Vymazať úlohu záznamu</string>
   <string name="action_sorting_method">Metóda triedenia</string>
-  <string name="manage_accounts">Spravovať účty</string>
   <string name="is_running">spustené (%s čakajúce, %s odoslané)</string>
   <string name="settings_server_settings">Účet</string>
   <string name="settings_url">Adresa servera</string>

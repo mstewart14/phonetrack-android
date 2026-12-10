@@ -5,7 +5,6 @@
   <string name="label_enabled">Aktiviert</string>
   <string name="label_phonetrack_lj">PhoneTrack-Protokollierungsaufträge</string>
   <string name="label_custom_lj">Benutzerdefinierte Protokollierungsaufträge</string>
-  <string name="label_custom">Benutzerdefiniert</string>
   <string name="action_create">Neuer Protokollierungsauftrag</string>
   <string name="action_create_share">PhTrk-Protokollierungs-URL importieren</string>
   <string name="action_create_custom_share">Benutzerdefinierte Protokollierungs-URL importieren</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Informationen des Protokollierungsauftrags</string>
   <string name="display_map_menu_title">Karte der Protokollierungsauftragssitzung</string>
   <string name="export_gpx_menu_title">Als GPX exportieren</string>
-  <string name="file_saved_success">Protokollierungsauftrag als %s exportiert</string>
   <string name="syslog_saved_success">Aktivitätsprotokoll exportiert nach %s</string>
   <string name="delete_logjob_menu_title">Protokollierungsauftrag löschen</string>
   <string name="action_sorting_method">Sortiermethode</string>
-  <string name="manage_accounts">Konten verwalten</string>
   <string name="is_running">wird ausgeführt (%s ausstehend, %s gesendet)</string>
   <string name="settings_server_settings">Konto</string>
   <string name="settings_url">Serveradresse</string>

@@ -5,7 +5,6 @@
   <string name="label_enabled">Włączone</string>
   <string name="label_phonetrack_lj">Zadania rejestratora PhoneTrack</string>
   <string name="label_custom_lj">Niestandardowe zadania rejestratora</string>
-  <string name="label_custom">Niestandardowe</string>
   <string name="action_create">Nowe zadanie rejestratora</string>
   <string name="action_create_share">Importuj adres URL rejestrowania PhTrk</string>
   <string name="action_create_custom_share">Importuj niestandardowy adres URL rejestrowania</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Informacje o logowaniu</string>
   <string name="display_map_menu_title">Mapa sesji</string>
   <string name="export_gpx_menu_title">Eksportuj do GPX</string>
-  <string name="file_saved_success">Rejestr wyeksportowany do %s</string>
   <string name="syslog_saved_success">Dziennik aktywności wyeksportowany do %s</string>
   <string name="delete_logjob_menu_title">Usuń zadanie rejestratora</string>
   <string name="action_sorting_method">Metoda sortowania</string>
-  <string name="manage_accounts">Zarządzaj kontami</string>
   <string name="is_running">uruchomionych (%s oczekujących, %s wysłanych)</string>
   <string name="settings_server_settings">Konto</string>
   <string name="settings_url">Adres serwera</string>

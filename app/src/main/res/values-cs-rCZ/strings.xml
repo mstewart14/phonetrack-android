@@ -5,7 +5,6 @@
   <string name="label_enabled">Zapnuto</string>
   <string name="label_phonetrack_lj">PhoneTrack úlohy zaznamenávání</string>
   <string name="label_custom_lj">Uživatelsky určené úlohy zaznamenávání</string>
-  <string name="label_custom">Uživatelsky určené</string>
   <string name="action_create">Nová úloha zaznamenávání</string>
   <string name="action_create_share">Importovat URL adresu PhTrk zaznamenávání</string>
   <string name="action_create_custom_share">Importovat URL uživatelsky určeného zaznamenávání</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Informace o úloze zaznamenávání</string>
   <string name="display_map_menu_title">Mapa relace úlohy zaznamenávání</string>
   <string name="export_gpx_menu_title">Exportovat do GPX</string>
-  <string name="file_saved_success">Úloha zaznamenávání exportována do %s</string>
   <string name="syslog_saved_success">Záznam aktivity exportován do %s</string>
   <string name="delete_logjob_menu_title">Smazat úlohu zaznamenávání</string>
   <string name="action_sorting_method">Způsob řazení</string>
-  <string name="manage_accounts">Spravovat účty</string>
   <string name="is_running">spuštěné (%s čeká, %s odesláno)</string>
   <string name="settings_server_settings">Účet</string>
   <string name="settings_url">Adresa serveru</string>

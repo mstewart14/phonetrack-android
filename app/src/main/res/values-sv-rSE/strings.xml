@@ -5,7 +5,6 @@
   <string name="label_enabled">Aktiverad</string>
   <string name="label_phonetrack_lj">Spårning, telefon data</string>
   <string name="label_custom_lj">Anpassade loggjobb</string>
-  <string name="label_custom">Skräddarsydd</string>
   <string name="action_create">Nytt loggjobb</string>
   <string name="action_create_share">Importera PhTrk loggnings-URL</string>
   <string name="action_create_custom_share">Importera egen loggnings-URL</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Information, loggning</string>
   <string name="display_map_menu_title">Karta över loggnings session</string>
   <string name="export_gpx_menu_title">Exportera till GPX</string>
-  <string name="file_saved_success">Loggjobb exporterat i %s</string>
   <string name="syslog_saved_success">Activity log exported in %s</string>
   <string name="delete_logjob_menu_title">Ta bort loggjobb</string>
   <string name="action_sorting_method">Sorting method</string>
-  <string name="manage_accounts">Manage accounts</string>
   <string name="is_running">kör (%s kvarstå, %s skickad)</string>
   <string name="settings_server_settings">Konto</string>
   <string name="settings_url">Serveradress</string>

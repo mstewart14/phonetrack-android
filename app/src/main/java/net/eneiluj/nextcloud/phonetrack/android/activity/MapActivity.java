@@ -157,7 +157,6 @@ public class MapActivity extends AppCompatActivity {
 
     Toolbar toolbar;
     DrawerLayout drawerLayoutMap;
-    TextView account;
     RelativeLayout relativeLayoutMap;
 
     RecyclerView listNavigationDevices;
@@ -257,7 +256,6 @@ public class MapActivity extends AppCompatActivity {
 
         toolbar = findViewById(R.id.mapActivityActionBar);
         drawerLayoutMap = findViewById(R.id.drawerLayoutMap);
-        account = findViewById(R.id.account);
         relativeLayoutMap = findViewById(R.id.relativelayoutMap);
         listNavigationDevices = findViewById(R.id.navigationList);
         listNavigationMenu = findViewById(R.id.navigationMenu);

@@ -5,7 +5,6 @@
   <string name="label_enabled">Ativos</string>
   <string name="label_phonetrack_lj">Tarefas PhoneTrack</string>
   <string name="label_custom_lj">Tarefas personalizadas</string>
-  <string name="label_custom">Personalizado</string>
   <string name="action_create">Nova tarefa de registo</string>
   <string name="action_create_share">Importar URL de registo PhTrk</string>
   <string name="action_create_custom_share">Importar URL personalizado de registo</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Informação</string>
   <string name="display_map_menu_title">Mapa da sessão da tarefa</string>
   <string name="export_gpx_menu_title">Exportar para GPX</string>
-  <string name="file_saved_success">Tarefa exportada para %s</string>
   <string name="syslog_saved_success">Registo de atividade exportado para %s</string>
   <string name="delete_logjob_menu_title">Eliminar tarefa</string>
   <string name="action_sorting_method">Sorting method</string>
-  <string name="manage_accounts">Gerir contas</string>
   <string name="is_running">a correr (%s pendentes, %s enviados)</string>
   <string name="settings_server_settings">Conta</string>
   <string name="settings_url">Endereço do servidor</string>

@@ -5,7 +5,6 @@
   <string name="label_enabled">Ingeschakeld</string>
   <string name="label_phonetrack_lj">PhoneTrack logboek taken</string>
   <string name="label_custom_lj">Gepersonaliseerde logboek taken</string>
-  <string name="label_custom">Gepersonaliseerd</string>
   <string name="action_create">Nieuwe logboek taak</string>
   <string name="action_create_share">PhTrk URL voor logboekregistratie importeren</string>
   <string name="action_create_custom_share">URL voor aangepaste logboekregistratie Importeren</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Logtaak informatie</string>
   <string name="display_map_menu_title">Kaart van de logtaak sessie</string>
   <string name="export_gpx_menu_title">Exporteren naar GPX</string>
-  <string name="file_saved_success">Logtaak geëxporteerd in %s</string>
   <string name="syslog_saved_success">Activiteiten log geëxporteerd in %s</string>
   <string name="delete_logjob_menu_title">Logtaak verwijderen</string>
   <string name="action_sorting_method">Sorteermethode</string>
-  <string name="manage_accounts">Beheer accounts</string>
   <string name="is_running">draaiend (%s in behandeling, %s verzonden)</string>
   <string name="settings_server_settings">Account</string>
   <string name="settings_url">Serveradres</string>

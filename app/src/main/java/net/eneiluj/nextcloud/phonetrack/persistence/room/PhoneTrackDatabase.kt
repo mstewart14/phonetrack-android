@@ -30,8 +30,10 @@ abstract class PhoneTrackDatabase : RoomDatabase() {
             }
             return builder
                 .addMigrations(*Migrations.ALL)
-                // TODO: some screens still read the database on the main thread, as before Room;
-                // move those reads off it with the screens' rewrite (step 6), then remove this
+                // TODO step 7: LoggerService still reads the database on the main thread (start,
+                // commands, motion triggers, time-outs, notification); move its work onto its
+                // logging thread with the Kotlin conversion, then remove this. The screens,
+                // SystemLogger and SmsListener no longer need it.
                 .allowMainThreadQueries()
                 .build()
         }

@@ -29,6 +29,8 @@ import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 
 import static net.eneiluj.nextcloud.phonetrack.service.LoggerService.BROADCAST_LOCATION_UPDATED;
 
@@ -38,6 +40,7 @@ public class SmsListener extends BroadcastReceiver {
 
     // those static attributes are unique and accessible to any SmsListener instance
     private static Handler handler = null;
+    private static final Executor BACKGROUND = Executors.newSingleThreadExecutor();
     private static Ringtone ringtone;
     private static int initialAlarmVolume = 0;
 
@@ -103,6 +106,20 @@ public class SmsListener extends BroadcastReceiver {
         return null;
     }
 
+    /** Job commands use the database: off the main thread, keeping the broadcast alive till done. */
+    private void inBackground(Runnable work) {
+        PendingResult pending = goAsync();
+        BACKGROUND.execute(() -> {
+            try {
+                work.run();
+            } catch (Exception e) {
+                Log.d(TAG, "SMS command failed: " + e.getMessage());
+            } finally {
+                pending.finish();
+            }
+        });
+    }
+
     private void keywordReceived(String[] args, String from, Context context) {
         if (args.length > 0) {
             String word1 = args[0].toLowerCase();
@@ -128,7 +145,8 @@ public class SmsListener extends BroadcastReceiver {
                     logjobName = logjobName.trim();
                 }
                 Log.v(TAG, "LOLO '"+logjobName+"'");
-                startOrStopLogjobs(context, true, from, logjobName);
+                final String name = logjobName;
+                inBackground(() -> startOrStopLogjobs(context, true, from, name));
             }
             else if (word1.equals("stoplogjobs")) {
                 String logjobName = null;
@@ -139,7 +157,8 @@ public class SmsListener extends BroadcastReceiver {
                     }
                     logjobName = logjobName.trim();
                 }
-                startOrStopLogjobs(context, false, from, logjobName);
+                final String name = logjobName;
+                inBackground(() -> startOrStopLogjobs(context, false, from, name));
             }
             else if (word1.equals("createlogjob")) {
                 int minTime = 10;
@@ -150,7 +169,8 @@ public class SmsListener extends BroadcastReceiver {
                     catch (Exception e) {
                     }
                 }
-                createLogjob(context, from, minTime);
+                final int interval = minTime;
+                inBackground(() -> createLogjob(context, from, interval));
             }
         }
         else {

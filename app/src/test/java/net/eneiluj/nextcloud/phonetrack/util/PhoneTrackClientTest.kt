@@ -93,6 +93,31 @@ class PhoneTrackClientTest {
     }
 
     @Test
+    fun deviceColourIsSetByTheDevicesIdWithoutACsrfToken() {
+        reply("""[["Family","tok","pub",[["7","Pixel",null,null,"n",[],[],null]],1,"x","y"]]""")
+        reply("""{"done":1}""")
+        assertEquals(PhoneTrackClient.ColorSaved.SAVED, client.setDeviceColor("tok", "Pixel", "#1e88e5"))
+        assertEquals("/nc/index.php/apps/phonetrack/api/getsessions", server.takeRequest().target)
+        val set = server.takeRequest()
+        assertEquals("POST", set.method)
+        assertEquals("/nc/index.php/apps/phonetrack/setDeviceColor", set.target)
+        assertEquals("true", set.headers["OCS-APIRequest"])
+        val body = JSONObject(set.body!!.utf8())
+        assertEquals("tok", body.getString("session"))
+        assertEquals(7, body.getInt("device"))
+        assertEquals("#1e88e5", body.getString("color"))
+    }
+
+    @Test
+    fun deviceColourInASessionThatIsNotTheUsers() {
+        reply("""[["Family","tok","pub",[["7","Pixel",null,null,"n",[],[],null]],1,"x","y"]]""")
+        reply("""{"done":2}""")
+        assertEquals(PhoneTrackClient.ColorSaved.NOT_OWNER, client.setDeviceColor("tok", "Pixel", "#1e88e5"))
+        reply("""[]""")
+        assertEquals("an unknown device isn't sent", PhoneTrackClient.ColorSaved.NO_DEVICE, client.setDeviceColor("tok", "Pixel", "#1e88e5"))
+    }
+
+    @Test
     fun positionsWithLimitAndStart() {
         reply("""{"tok":[]}""")
         val session = DBSession(1, "tok", "Family", "https://x/", "pub", false, true)
@@ -101,6 +126,9 @@ class PhoneTrackClientTest {
         reply("""{"tok":[]}""")
         client.getSessionPositions(session, null, null)
         assertEquals("/nc/index.php/apps/phonetrack/api/getuserpositions/tok", server.takeRequest().target)
+        reply("""{"tok":[]}""")
+        client.getSessionPositions(session, 1000, 1765000000, offset = 2000)
+        assertEquals("/nc/index.php/apps/phonetrack/api/getuserpositions/tok?limit=1000&tsmin=1765000000&offset=2000", server.takeRequest().target)
     }
 
     @Test

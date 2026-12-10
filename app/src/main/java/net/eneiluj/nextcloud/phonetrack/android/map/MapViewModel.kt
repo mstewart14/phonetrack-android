@@ -20,6 +20,8 @@ import net.eneiluj.nextcloud.phonetrack.model.BasicLocation
 import net.eneiluj.nextcloud.phonetrack.model.DBSession
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.util.IGetLastPosCallback
+import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClient
+import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 import kotlin.coroutines.resume
 
@@ -57,6 +59,8 @@ data class MapState(
     val options: MapOptions = MapOptions(),
     /** Goes up each time the map should zoom to the devices. */
     val zoomRequest: Int = 0,
+    /** A message to show once (a string resource), or null. */
+    val message: Int? = null,
 ) {
     companion object {
         const val DEFAULT_FREQUENCY = 15
@@ -78,7 +82,7 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
 
     private var session: DBSession? = null
     private var sessionId = 0L
-    private val data = MapData(state.limit)
+    private val data = MapData(state.limit, windowStart(state.lastMinutes))
     private val hidden = HashSet<String>()
     private var polling: Job? = null
 
@@ -141,18 +145,48 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
         if (changed) publish()
     }
 
+    /** Gets the history for the time filter if it isn't in yet, otherwise only the server's new points. */
     private suspend fun readServer() {
         val session = session ?: return
-        val reply = suspendCancellableCoroutine { cont ->
+        if (data.historyLoaded) {
+            fetch(session, data.nextTsmin, data.keep, 0)
+        } else if (loadHistory(session)) {
+            data.markHistoryLoaded()
+        }
+    }
+
+    /**
+     * With no time filter, each device's newest [MapData.limit] points. With one, each device's
+     * newest point (so devices with nothing recent still show), then every point since the
+     * filter's start, a page at a time, up to [MapData.WINDOW_CAP]. False if a request failed.
+     */
+    private suspend fun loadHistory(session: DBSession): Boolean {
+        val start = data.windowStart ?: return fetch(session, null, data.limit, 0) != null
+        fetch(session, null, 1, 0) ?: return false
+        var offset = 0
+        while (offset < MapData.WINDOW_CAP) {
+            val page = fetch(session, start, MapData.PAGE, offset) ?: return false
+            // a device with a full page may have older points in the window
+            if (page.values.none { it.size >= MapData.PAGE }) break
+            offset += MapData.PAGE
+        }
+        return true
+    }
+
+    /** One request for the session's points; adds and shows them. Null if it failed. */
+    private suspend fun fetch(session: DBSession, tsmin: Long?, limit: Int, offset: Int): Map<String, List<BasicLocation>>? {
+        val reply = suspendCancellableCoroutine<Pair<Map<String, List<BasicLocation>>, Map<String, String?>>?> { cont ->
             val callback = IGetLastPosCallback { locations, colors, message ->
-                if (!message.isNullOrEmpty()) SystemLogger.d(TAG, "positions: $message")
-                if (cont.isActive) cont.resume(locations.orEmpty() to colors.orEmpty())
+                if (!message.isEmpty()) SystemLogger.d(TAG, "positions: $message")
+                val result = if (message.isEmpty()) locations.orEmpty() to colors.orEmpty() else null
+                if (cont.isActive) cont.resume(result)
             }
             val started = db.phonetrackServerSyncHelper
-                .getSessionPositions(session, data.nextTsmin, data.limit.toLong(), callback)
-            if (!started) cont.resume(emptyMap<String, List<BasicLocation>>() to emptyMap())
-        }
+                .getSessionPositions(session, tsmin, limit.toLong(), callback, offset.toLong())
+            if (!started) cont.resume(null)
+        } ?: return null
         if (data.addServer(reply.first, reply.second)) publish()
+        return reply.first
     }
 
     private fun publish(zoom: Boolean = state.options.autoZoom) {
@@ -202,11 +236,42 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
     private fun chosenColor(device: String): String? =
         session?.let { prefs.getString(colorKey(it, device), null) }
 
-    /** Picks [device]'s colour on this phone; null goes back to the server's or an automatic one. */
+    /**
+     * Picks [device]'s colour: shown here at once, then saved on the server so every app shows
+     * it. Where that can't be done (a session shared with this user, or no connection) only
+     * this phone keeps it. Null drops this phone's own choice, going back to the server's
+     * colour or an automatic one.
+     */
     fun chooseColor(device: String, color: String?) {
         val session = session ?: return
-        prefs.edit { if (color == null) remove(colorKey(session, device)) else putString(colorKey(session, device), color) }
+        val key = colorKey(session, device)
+        prefs.edit { if (color == null) remove(key) else putString(key, color) }
         publish(zoom = false)
+        if (color == null) return
+        if (session.isFromShare) {
+            state = state.copy(message = R.string.map_color_phone_only_shared)
+            return
+        }
+        val started = db.phonetrackServerSyncHelper.setDeviceColor(session, device, color) { saved, error ->
+            when (saved) {
+                PhoneTrackClient.ColorSaved.SAVED -> {
+                    data.setColor(device, color)
+                    // the server has it: drop this phone's copy, so a colour set elsewhere later shows here
+                    if (prefs.getString(key, null) == color) prefs.edit { remove(key) }
+                    publish(zoom = false)
+                }
+                PhoneTrackClient.ColorSaved.NOT_OWNER -> state = state.copy(message = R.string.map_color_phone_only_shared)
+                else -> {
+                    SystemLogger.d(TAG, "colour not saved on the server: ${saved ?: error}")
+                    state = state.copy(message = R.string.map_color_phone_only)
+                }
+            }
+        }
+        if (!started) state = state.copy(message = R.string.map_color_phone_only)
+    }
+
+    fun messageShown() {
+        state = state.copy(message = null)
     }
 
     private fun colorKey(session: DBSession, device: String) = "$PREF_COLOR${session.token}_$device"
@@ -232,19 +297,21 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
     fun setLimit(points: Int) {
         if (points <= 0) return
         prefs.edit { putInt(PREF_LIMIT, points) }
-        val more = points > data.limit
-        data.changeLimit(points)
+        val refetch = data.changeLimit(points)
         state = state.copy(limit = points)
         publish(zoom = false)
         // a higher limit fetches the history again
-        if (more && polling != null) restartPolling()
+        if (refetch && polling != null) restartPolling()
     }
 
     fun setLastMinutes(minutes: Int) {
         val value = minutes.coerceAtLeast(0)
         prefs.edit { putInt(PREF_LAST_MINUTES, value) }
         state = state.copy(lastMinutes = value)
+        val refetch = data.changeWindow(windowStart(value))
         publish(zoom = false)
+        // a longer filter fetches the history again
+        if (refetch && polling != null) restartPolling()
     }
 
     fun changeOptions(change: (MapOptions) -> MapOptions) {
@@ -281,6 +348,11 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
 
     companion object {
         private const val TAG = "MapViewModel"
+
+        /** Where a time filter of [minutes] starts (seconds), or null for All. */
+        fun windowStart(minutes: Int, nowSeconds: Long = System.currentTimeMillis() / 1000): Long? =
+            if (minutes <= 0) null else nowSeconds - 60L * minutes
+
         const val PREF_FREQUENCY = "map_freq"
         const val PREF_LIMIT = "map_limit"
         const val PREF_LAST_MINUTES = "map_last_min"

@@ -10,8 +10,12 @@ import java.util.TreeMap
  * kept once. The old map stopped asking the server for anything older than the phone's newest
  * point, which hid the whole history: the server's position here only moves with what the
  * server itself sent.
+ *
+ * What the history is depends on the time filter: with none (All), each device's newest [limit]
+ * points; with one, every point since [windowStart], up to [WINDOW_CAP] per device. Once the
+ * history is in ([historyLoaded]), later requests ask only for newer points.
  */
-class MapData(limit: Int) {
+class MapData(limit: Int, windowStart: Long? = null) {
 
     private val tracks = HashMap<String, TreeMap<Long, BasicLocation>>()
     private val colors = HashMap<String, String?>()
@@ -19,12 +23,23 @@ class MapData(limit: Int) {
     /** The newest point the server has sent; the next request asks only for later ones. */
     private var newestFromServer: Long? = null
 
-    /** How many points each device keeps, the newest ones. */
+    /** How many points each device keeps with no time filter, the newest ones. */
     var limit: Int = limit
         private set
 
-    /** What to ask the server for: only what it hasn't sent yet, or everything when null. */
-    val nextTsmin: Long? get() = newestFromServer?.plus(1)
+    /** The time filter's start (seconds), or null for All. */
+    var windowStart: Long? = windowStart
+        private set
+
+    /** The history for the current filter has been fetched; until then [historyLoaded] is false. */
+    var historyLoaded = false
+        private set
+
+    /** How many points each device keeps: [limit] for All, [WINDOW_CAP] with a time filter. */
+    val keep: Int get() = if (windowStart == null) limit else WINDOW_CAP
+
+    /** What to ask the server for once the history is in: only what it hasn't sent yet. */
+    val nextTsmin: Long? get() = newestFromServer?.plus(1) ?: windowStart
 
     val deviceNames: Set<String> get() = tracks.keys
 
@@ -49,22 +64,53 @@ class MapData(limit: Int) {
         return changed
     }
 
+    /** The whole history for the current filter has arrived. */
+    fun markHistoryLoaded() {
+        historyLoaded = true
+    }
+
     /** Points of [device], oldest first. */
     fun points(device: String): List<BasicLocation> = tracks[device]?.values?.toList().orEmpty()
 
     fun color(device: String): String? = colors[device]
 
+    /** The server now has [color] for [device]. */
+    fun setColor(device: String, color: String) {
+        colors[device] = color
+    }
+
     /**
-     * Changes how many points are kept. A higher limit forgets everything, so the next request
-     * fetches the history again; a lower one only drops the oldest points.
+     * Changes how many points are kept with no time filter. A higher limit forgets everything,
+     * so the history is fetched again; a lower one only drops the oldest points. Returns true
+     * when the history has to be fetched again.
      */
-    fun changeLimit(newLimit: Int) {
-        if (newLimit > limit) {
-            tracks.clear()
-            newestFromServer = null
-        }
+    fun changeLimit(newLimit: Int): Boolean {
+        val refetch = windowStart == null && newLimit > limit
         limit = newLimit
-        tracks.values.forEach { trim(it) }
+        if (refetch) forget() else tracks.values.forEach { trim(it) }
+        return refetch
+    }
+
+    /**
+     * Changes the time filter's start (null: All). A filter going back further than what was
+     * fetched, or a change between All and a time filter, forgets everything, so the history is
+     * fetched again. A shorter filter keeps what's there, and [windowStart] stays where the
+     * fetched history starts. Returns true when the history has to be fetched again.
+     */
+    fun changeWindow(newStart: Long?): Boolean {
+        val old = windowStart
+        val refetch = if (old == null || newStart == null) (old == null) != (newStart == null) else newStart < old
+        if (refetch) {
+            windowStart = newStart
+            forget()
+        }
+        return refetch
+    }
+
+    private fun forget() {
+        tracks.clear()
+        newestFromServer = null
+        historyLoaded = false
     }
 
     private fun add(device: String, points: List<BasicLocation>): Boolean {
@@ -79,10 +125,16 @@ class MapData(limit: Int) {
     }
 
     private fun trim(track: TreeMap<Long, BasicLocation>) {
-        while (track.size > limit) track.pollFirstEntry()
+        while (track.size > keep) track.pollFirstEntry()
     }
 
     companion object {
+        /** The most points per device fetched for a time filter. */
+        const val WINDOW_CAP = 10_000
+
+        /** Points per request when fetching a time filter's history. */
+        const val PAGE = 1_000
+
         /** Colours to choose from, and given in turn to devices the server has no colour for. */
         val PALETTE = listOf(
             "#E53935", "#1E88E5", "#43A047", "#FB8C00", "#8E24AA", "#00ACC1",

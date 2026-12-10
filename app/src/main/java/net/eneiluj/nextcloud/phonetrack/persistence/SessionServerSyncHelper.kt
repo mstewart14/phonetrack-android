@@ -311,15 +311,30 @@ class SessionServerSyncHelper private constructor(private val dbHelper: PhoneTra
     }
 
     /**
-     * Gets a session's positions, [limit] per device from [lastTimestamp] on; [callback] gets
-     * them. Returns false, without calling back, if there's no network.
+     * Gets a session's positions: per device, the newest [limit] from [lastTimestamp] on, skipping
+     * the [offset] newest of those; [callback] gets them. Returns false, without calling back, if
+     * there's no network.
      */
-    fun getSessionPositions(session: DBSession, lastTimestamp: Long?, limit: Long?, callback: IGetLastPosCallback): Boolean {
+    fun getSessionPositions(
+        session: DBSession, lastTimestamp: Long?, limit: Long?, callback: IGetLastPosCallback, offset: Long = 0,
+    ): Boolean {
         if (!isSyncPossible) return false
-        background({ request { it.getSessionPositions(session, limit, lastTimestamp) } }) {
+        background({ request { it.getSessionPositions(session, limit, lastTimestamp, offset) } }) {
             if (LoggerService.DEBUG) Log.i(TAG, "positions of ${it.value?.locations?.size ?: 0} devices")
             callback.onFinish(it.value?.locations.orEmpty(), it.value?.colors, errorText(it))
         }
+        return true
+    }
+
+    /**
+     * Sets [device]'s colour in [session] on the server; [callback] gets what became of it (null
+     * if the request failed) and the error. Returns false, without calling back, if there's no network.
+     */
+    fun setDeviceColor(
+        session: DBSession, device: String, color: String, callback: (PhoneTrackClient.ColorSaved?, String) -> Unit,
+    ): Boolean {
+        if (!isSyncPossible) return false
+        background({ request { it.setDeviceColor(session.token, device, color) } }) { callback(it.value, errorText(it)) }
         return true
     }
 

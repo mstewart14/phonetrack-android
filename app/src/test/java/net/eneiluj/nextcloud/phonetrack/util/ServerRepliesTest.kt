@@ -24,6 +24,24 @@ class ServerRepliesTest {
     }
 
     @Test
+    fun deviceIdByName() {
+        // devices are [id, name, alias, color, nametoken, geofences, proximity, shape]
+        val text = """[["Family","tok1","pub1",[["12","Pixel",null,"#ff0000","nt",[],[],"round"],[13,"Tablet",null,null,"nt2",[],[],null]],1,"x","y"],
+            ["Other","tok2","pub2",[["40","Pixel",null,null,"n",[],[],null]],0,"x","y"]]"""
+        assertEquals(12L, ServerReplies.deviceId(text, "tok1", "Pixel"))
+        assertEquals(13L, ServerReplies.deviceId(text, "tok1", "Tablet"))
+        assertEquals("by session", 40L, ServerReplies.deviceId(text, "tok2", "Pixel"))
+        assertNull(ServerReplies.deviceId(text, "tok1", "Watch"))
+        assertNull(ServerReplies.deviceId(text, "nope", "Pixel"))
+    }
+
+    @Test
+    fun colorReply() {
+        assertEquals(1, ServerReplies.colorDone("""{"done":1}"""))
+        assertEquals(2, ServerReplies.colorDone("""{"done":2}"""))
+    }
+
+    @Test
     fun sessionsWithQuotedNumbers() {
         assertFalse(ServerReplies.sessions("""[["S","t","p",null,"0","x","y"]]""")[0].isPublic)
     }

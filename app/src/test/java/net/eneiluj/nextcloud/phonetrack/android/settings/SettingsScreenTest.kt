@@ -11,6 +11,10 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
@@ -124,6 +128,33 @@ class SettingsScreenTest {
         // a refused permission turns it off again, and the screen follows
         prefs.edit().putBoolean(key(R.string.pref_key_sms), false).commit()
         compose.onNodeWithText("SMS keyword").assertDoesNotExist()
+    }
+
+    @Test
+    fun smsSendersAllowedNumbersAndHelp() {
+        prefs.edit().putBoolean(key(R.string.pref_key_sms), true).commit()
+        show()
+        compose.onNodeWithText("My contacts and allowed numbers").performScrollTo().assertIsDisplayed()
+        // Robolectric grants nothing by default: contacts mode says so
+        compose.onNodeWithText("Contacts permission is off", substring = true).performScrollTo().performClick()
+        assertEquals(listOf("sms"), host.calls)
+
+        compose.onNodeWithText("Allowed numbers").performScrollTo().performClick()
+        compose.onNodeWithTag("allowed-number").performTextReplacement("+1 604 555 0101")
+        compose.onNodeWithText("Add").performClick()
+        compose.onNodeWithTag("allowed-number").performTextReplacement("604-555-0101")
+        compose.onNodeWithText("Add").assertIsNotEnabled() // the same number
+        compose.onNodeWithText("Ok").performClick()
+        assertEquals("+1 604 555 0101", prefs.getString(key(R.string.pref_key_sms_allowed_numbers), null))
+
+        compose.onNodeWithText("Who can send commands").performScrollTo().performClick()
+        compose.onNodeWithText("Allowed numbers only").performClick()
+        assertEquals("allowed", prefs.getString(key(R.string.pref_key_sms_senders), null))
+        compose.onNodeWithText("Contacts permission is off", substring = true).assertDoesNotExist()
+
+        compose.onNodeWithText("Listen to SMS").performScrollTo().performTouchInput { longClick() }
+        compose.onNodeWithTag("sms-help").assertTextContains("phonetrack alarm", substring = true)
+        assertTrue("a long press doesn't toggle", prefs.getBoolean(key(R.string.pref_key_sms), false))
     }
 
     @Test

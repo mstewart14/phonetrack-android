@@ -3,6 +3,13 @@ package net.eneiluj.nextcloud.phonetrack.android.settings
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.foundation.background
+import net.eneiluj.nextcloud.phonetrack.service.SmsSenders
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -136,6 +143,13 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
     val defaultColor = colorResource(R.color.primary).toArgb()
 
     var dialog by rememberSaveable { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    // checked again on return from the permission dialog or the system settings
+    var canReadContacts by remember { mutableStateOf(SmsSenders.canReadContacts(context)) }
+    LifecycleResumeEffect(Unit) {
+        canReadContacts = SmsSenders.canReadContacts(context)
+        onPauseOrDispose {}
+    }
 
     PhoneTrackScaffold(title = stringResource(R.string.action_settings), onBack = onBack) { padding ->
         Column(
@@ -184,14 +198,35 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
 
             Category(R.string.settings_sms_category)
             val sms = prefs.bool(key(R.string.pref_key_sms))
-            ToggleRow(R.drawable.ic_sms_grey_24dp, stringResource(R.string.settings_sms), stringResource(R.string.settings_sms_subtitle), sms) {
+            ToggleRow(
+                R.drawable.ic_sms_grey_24dp, stringResource(R.string.settings_sms), stringResource(R.string.settings_sms_subtitle), sms,
+                onLongClick = { dialog = DIALOG_SMS_HELP },
+            ) {
                 prefs.set(key(R.string.pref_key_sms), it)
                 if (it) host.requestSmsPermissions()
             }
             if (sms) {
                 ActionRow(R.drawable.ic_key_grey_24dp, stringResource(R.string.settings_sms_keyword_title),
                     prefs.string(key(R.string.pref_key_sms_keyword), "phonetrack")) { dialog = DIALOG_KEYWORD }
+                val mode = SmsSenders.Mode.of(prefs.string(key(R.string.pref_key_sms_senders), SmsSenders.Mode.CONTACTS.value))
+                val modeName = stringResource(SMS_SENDER_MODES.first { it.first == mode }.second)
+                ActionRow(R.drawable.ic_group_work_grey_24dp, stringResource(R.string.settings_sms_senders_title), modeName) {
+                    dialog = DIALOG_SMS_SENDERS
+                }
+                if (mode == SmsSenders.Mode.CONTACTS && !canReadContacts) {
+                    ActionRow(null, stringResource(R.string.settings_sms_senders_no_contacts), onClick = host::requestSmsPermissions)
+                }
+                if (mode != SmsSenders.Mode.ANYONE) {
+                    prefs.string(key(R.string.pref_key_sms_allowed_numbers), "") // follow changes
+                    val allowed = SmsSenders.allowedNumbers(context)
+                    ActionRow(null, stringResource(R.string.settings_sms_allowed_title),
+                        if (allowed.isEmpty()) stringResource(R.string.settings_sms_allowed_none) else allowed.joinToString(", ")) {
+                        dialog = DIALOG_SMS_ALLOWED
+                    }
+                }
             }
+            ActionRow(R.drawable.ic_info_outline_grey600_24dp, stringResource(R.string.settings_sms_help_title),
+                stringResource(R.string.settings_sms_help_summary)) { dialog = DIALOG_SMS_HELP }
 
             Category(R.string.settings_saving_category)
             SwitchRow(prefs, key(R.string.pref_key_power_saving_awareness), R.drawable.ic_power_plug_grey_24dp,
@@ -237,6 +272,18 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
             close()
             prefs.set(key(R.string.pref_key_sms_keyword), it)
         }
+        DIALOG_SMS_HELP -> SmsHelpDialog(onDismiss = close)
+        DIALOG_SMS_ALLOWED -> AllowedNumbersDialog(onDismiss = close)
+        DIALOG_SMS_SENDERS -> ChoiceDialog(
+            stringResource(R.string.settings_sms_senders_title),
+            SMS_SENDER_MODES.map { it.first.value to stringResource(it.second) },
+            prefs.string(key(R.string.pref_key_sms_senders), SmsSenders.Mode.CONTACTS.value),
+            onDismiss = close,
+        ) {
+            close()
+            prefs.set(key(R.string.pref_key_sms_senders), it)
+            if (it == SmsSenders.Mode.CONTACTS.value && !canReadContacts) host.requestSmsPermissions()
+        }
         DIALOG_GROUP_SYNC -> TextDialog(
             stringResource(R.string.settings_group_sync_title),
             stringResource(R.string.settings_group_sync_long),
@@ -265,6 +312,9 @@ private const val DIALOG_PROVIDERS = "providers"
 private const val DIALOG_KEYWORD = "keyword"
 private const val DIALOG_GROUP_SYNC = "groupSync"
 private const val DIALOG_COLOR = "color"
+private const val DIALOG_SMS_HELP = "smsHelp"
+private const val DIALOG_SMS_SENDERS = "smsSenders"
+private const val DIALOG_SMS_ALLOWED = "smsAllowed"
 
 @Composable
 internal fun Category(title: Int) {
@@ -308,10 +358,20 @@ internal fun ActionRow(icon: Int?, title: String, summary: String? = null, trail
     Box(Modifier.clickable(onClick = onClick)) { RowContent(icon, title, summary, trailing) }
 }
 
-/** An on/off row; the whole row toggles. */
+/** An on/off row; the whole row toggles, and a long press does [onLongClick] if given. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun ToggleRow(icon: Int, title: String, summary: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Box(Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onChange)) {
+private fun ToggleRow(
+    icon: Int, title: String, summary: String, checked: Boolean, onLongClick: (() -> Unit)? = null, onChange: (Boolean) -> Unit,
+) {
+    val modifier = if (onLongClick == null) {
+        Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+    } else {
+        Modifier
+            .combinedClickable(role = Role.Switch, onLongClick = onLongClick) { onChange(!checked) }
+            .semantics { toggleableState = ToggleableState(checked) }
+    }
+    Box(modifier) {
         RowContent(icon, title, summary) { Switch(checked = checked, onCheckedChange = null) }
     }
 }

@@ -6,7 +6,6 @@
     <string name="label_enabled">Enabled</string>
     <string name="label_phonetrack_lj">PhoneTrack log jobs</string>
     <string name="label_custom_lj">Custom log jobs</string>
-    <string name="label_custom">Custom</string>
     <string name="action_create">New log job</string>
     <string name="action_create_share">Import PhTrk logging URL</string>
     <string name="action_create_custom_share">Import custom logging URL</string>
@@ -161,12 +160,10 @@
     <string name="display_info_menu_title">Logjob information</string>
     <string name="display_map_menu_title">Map of logjob\'s session</string>
     <string name="export_gpx_menu_title">Export to GPX</string>
-    <string name="file_saved_success">Logjob exported in %s</string>
     <string name="syslog_saved_success">Activity log exported in %s</string>
     <string name="syslog_off_hint">Activity logs are off. Turn them on with “Enable activity logs” in the ⋮ menu.</string>
     <string name="delete_logjob_menu_title">Delete logjob</string>
     <string name="action_sorting_method">Sorting method</string>
-    <string name="manage_accounts">Manage accounts</string>
 
     <string name="is_running">running (%s pending, %s sent)</string>
 
@@ -397,6 +394,29 @@
         <item quantity="other">Sending is paused for %2$d addresses that use unencrypted HTTP. Tap to fix the first one, %1$s.</item>
     </plurals>
     <string name="http_paused_account">your Nextcloud account</string>
+    <string name="action_open_menu">Open menu</string>
+    <string name="status_located">Position found</string>
+    <string name="status_searching">Looking for a position</string>
+    <plurals name="status_pending">
+        <item quantity="one">%d position waiting to be sent</item>
+        <item quantity="other">%d positions waiting to be sent</item>
+    </plurals>
+    <plurals name="status_sent">
+        <item quantity="one">%d position sent</item>
+        <item quantity="other">%d positions sent</item>
+    </plurals>
+    <plurals name="logjobs_deleted">
+        <item quantity="one">%d log job deleted</item>
+        <item quantity="other">%d log jobs deleted</item>
+    </plurals>
+    <plurals name="delete_logjobs_title">
+        <item quantity="one">Delete the log job?</item>
+        <item quantity="other">Delete %d log jobs?</item>
+    </plurals>
+    <string name="delete_unused_trust">No other log job and not your account uses these any more:</string>
+    <string name="unused_certificate">the certificate you trusted for %s</string>
+    <string name="unused_http">unencrypted HTTP to %s</string>
+    <string name="forget_unused_trust">Forget them too (you\'ll be asked again if you need them)</string>
     <string name="test_connection">Test connection</string>
     <string name="test_connection_ok">Connection to %1$s works</string>
     <string name="test_connection_failed">Couldn\'t connect to %1$s: %2$s</string>

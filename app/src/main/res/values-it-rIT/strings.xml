@@ -5,7 +5,6 @@
   <string name="label_enabled">Abilitato</string>
   <string name="label_phonetrack_lj">Log PhoneTrack</string>
   <string name="label_custom_lj">Log personalizzati</string>
-  <string name="label_custom">Personalizzato</string>
   <string name="action_create">Nuovo log job</string>
   <string name="action_create_share">Importa l\'URL di registrazione di PhTrk</string>
   <string name="action_create_custom_share">Importa URL di registrazione personalizzato</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Informazioni su Logjob</string>
   <string name="display_map_menu_title">Mappa della sessione del logjob</string>
   <string name="export_gpx_menu_title">Esporta in GPX</string>
-  <string name="file_saved_success">Logjob esportato in %s</string>
   <string name="syslog_saved_success">Registro attività esportato in %s</string>
   <string name="delete_logjob_menu_title">Elimina logjob</string>
   <string name="action_sorting_method">Metodo di ordinamento</string>
-  <string name="manage_accounts">Gestisci account</string>
   <string name="is_running">in esecuzione (%s in sospeso, %s inviato)</string>
   <string name="settings_server_settings">Account</string>
   <string name="settings_url">Indirizzo Server</string>

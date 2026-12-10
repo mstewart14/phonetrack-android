@@ -5,7 +5,6 @@
   <string name="label_enabled">已启用</string>
   <string name="label_phonetrack_lj">PhoneTrack 日志任务</string>
   <string name="label_custom_lj">自定义日志任务</string>
-  <string name="label_custom">自定义</string>
   <string name="action_create">新建日志任务</string>
   <string name="action_create_share">导入 PhoneTrack 追踪URL</string>
   <string name="action_create_custom_share">导入自定义追踪URL</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">日志信息</string>
   <string name="display_map_menu_title">日志作业会话地图</string>
   <string name="export_gpx_menu_title">导出到 GPX</string>
-  <string name="file_saved_success">日志作业已导出到 %s</string>
   <string name="syslog_saved_success">Activity log exported in %s</string>
   <string name="delete_logjob_menu_title">删除日志</string>
   <string name="action_sorting_method">Sorting method</string>
-  <string name="manage_accounts">Manage accounts</string>
   <string name="is_running">正在运行(%s 待定, %s 已发送)</string>
   <string name="settings_server_settings">账户</string>
   <string name="settings_url">Server address</string>

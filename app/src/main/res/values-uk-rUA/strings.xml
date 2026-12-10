@@ -5,7 +5,6 @@
   <string name="label_enabled">Увімкнено</string>
   <string name="label_phonetrack_lj">Завдання журналювання PhoneTrack</string>
   <string name="label_custom_lj">Користувацькі завдання журналювання</string>
-  <string name="label_custom">Користувацький</string>
   <string name="action_create">Нове завдання журналювання</string>
   <string name="action_create_share">Імпортувати URL журналювання PhTrk</string>
   <string name="action_create_custom_share">Імпорт користувацького URL журналювання</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Інформація журналювання</string>
   <string name="display_map_menu_title">Карта сесій журналювання</string>
   <string name="export_gpx_menu_title">Експортувати в GPX</string>
-  <string name="file_saved_success">Журнал експортовано в %s</string>
   <string name="syslog_saved_success">Журнал активності експортовано в %s</string>
   <string name="delete_logjob_menu_title">Видалити журнал</string>
   <string name="action_sorting_method">Метод сортування</string>
-  <string name="manage_accounts">Керування обліковими записами</string>
   <string name="is_running">у роботі (%s в очікуванні, %s відправлено)</string>
   <string name="settings_server_settings">Обліковий запис</string>
   <string name="settings_url">Адреса сервера</string>

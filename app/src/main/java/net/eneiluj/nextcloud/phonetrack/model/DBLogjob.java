@@ -7,7 +7,7 @@ import java.io.Serializable;
 /**
  * DBLogjob represents a single logjob from the local SQLite database with all attributes.
  */
-public class DBLogjob implements Item, Serializable {
+public class DBLogjob implements Serializable {
 
     private long id;
     private String title;
@@ -215,10 +215,6 @@ public class DBLogjob implements Item, Serializable {
         return !getToken().isEmpty() && !getDeviceName().isEmpty() && !getUrl().isEmpty();
     }
 
-    @Override
-    public boolean isSection() {
-        return false;
-    }
 
     @Override
     public String toString() {

@@ -5,7 +5,6 @@
   <string name="label_enabled">Habilitado</string>
   <string name="label_phonetrack_lj">Log de trabalhos PhoneTrack</string>
   <string name="label_custom_lj">Trabalhos de registro personalizados</string>
-  <string name="label_custom">Personalizado</string>
   <string name="action_create">Nova tarefa no log</string>
   <string name="action_create_share">Importar URL do registro PhTrk</string>
   <string name="action_create_custom_share">Importar URL de registro personalizado</string>
@@ -97,9 +96,9 @@
   <string name="logjob_info_lastloc">Última localização adquirida\n%1$s atrás em\n%2$s</string>
   <string name="logjob_info_lastsync">Last successful sync\n%1$s ago at\n%2$s</string>
   <string name="logjob_info_lastsync_error">Last synchronization error\n%1$s ago at\n%2$s\n\n%3$s</string>
-  <string name="logjob_info_distance">Distância total</string>
-  <string name="logjob_info_duration">Duração Total</string>
-  <string name="logjob_info_nbpoints">Pontos</string>
+  <string name="logjob_info_distance">Distância total\n%s</string>
+  <string name="logjob_info_duration">Duração total\n%s</string>
+  <string name="logjob_info_nbpoints">%d pontos</string>
   <string name="reset_current_run">Redefinir estatísticas </string>
   <string name="duration_days">dias</string>
   <string name="dialog_title_import_pt_url">Importar link de registro do PhoneTrack</string>
@@ -151,11 +150,9 @@
   <string name="display_info_menu_title">Logjob information</string>
   <string name="display_map_menu_title">Map of logjob\'s session</string>
   <string name="export_gpx_menu_title">Export to GPX</string>
-  <string name="file_saved_success">Logjob exported in %s</string>
   <string name="syslog_saved_success">Registro de atividade exportado em %s</string>
   <string name="delete_logjob_menu_title">Excluir o registro logjob</string>
   <string name="action_sorting_method">Método de classificação</string>
-  <string name="manage_accounts">Gerenciar contas</string>
   <string name="is_running">execução (%s pendente, %s enviado)</string>
   <string name="settings_server_settings">Conta</string>
   <string name="settings_url">Endereço do servidor</string>

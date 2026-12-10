@@ -5,7 +5,6 @@
   <string name="label_enabled">Engedélyezve</string>
   <string name="label_phonetrack_lj">PhoneTrack naplóbejegyzések</string>
   <string name="label_custom_lj">Egyéni naplóbejegyzések</string>
-  <string name="label_custom">Egyéni</string>
   <string name="action_create">Új naplóbejegyzés</string>
   <string name="action_create_share">Importálja a PhTrk naplózási URL-címét</string>
   <string name="action_create_custom_share">Egyéni naplózási URL import</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Logjob information</string>
   <string name="display_map_menu_title">Map of logjob\'s session</string>
   <string name="export_gpx_menu_title">Export to GPX</string>
-  <string name="file_saved_success">Logjob exported in %s</string>
   <string name="syslog_saved_success">Activity log exported in %s</string>
   <string name="delete_logjob_menu_title">Delete logjob</string>
   <string name="action_sorting_method">Sorting method</string>
-  <string name="manage_accounts">Manage accounts</string>
   <string name="is_running">futás (%s függőben,%s elküldve)</string>
   <string name="settings_server_settings">Account</string>
   <string name="settings_url">Server address</string>

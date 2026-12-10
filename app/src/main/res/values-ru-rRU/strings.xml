@@ -5,7 +5,6 @@
   <string name="label_enabled">Включено</string>
   <string name="label_phonetrack_lj">Задания журналов PhoneTrack</string>
   <string name="label_custom_lj">Задания журнала пользователя</string>
-  <string name="label_custom">Пользователя</string>
   <string name="action_create">Новое задание журнала</string>
   <string name="action_create_share">Импорт URL журнала PhTrk</string>
   <string name="action_create_custom_share">Импорт URL журнала пользователя</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Информация о задании журнала</string>
   <string name="display_map_menu_title">Карта лога сессии</string>
   <string name="export_gpx_menu_title">Экспорт в GPX</string>
-  <string name="file_saved_success">Задание журнала экспортировано в %s</string>
   <string name="syslog_saved_success">Activity log exported in %s</string>
   <string name="delete_logjob_menu_title">Удалить задание журнала</string>
   <string name="action_sorting_method">Метод сортировки</string>
-  <string name="manage_accounts">Управление аккаунтами</string>
   <string name="is_running">выполнение (ожидает %s, отправлено %s)</string>
   <string name="settings_server_settings">Учетная запись</string>
   <string name="settings_url">Адрес сервера</string>

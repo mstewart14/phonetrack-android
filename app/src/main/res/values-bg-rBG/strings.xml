@@ -5,7 +5,6 @@
   <string name="label_enabled">Включено</string>
   <string name="label_phonetrack_lj">PhoneTrack логове</string>
   <string name="label_custom_lj">Персонални логове</string>
-  <string name="label_custom">Персонализирано</string>
   <string name="action_create">Създай нов лог</string>
   <string name="action_create_share">Ипортирай PhTrk URL за запис на лог</string>
   <string name="action_create_custom_share">Ипортивай URL за лог</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Logjob information</string>
   <string name="display_map_menu_title">Map of logjob\'s session</string>
   <string name="export_gpx_menu_title">Export to GPX</string>
-  <string name="file_saved_success">Logjob exported in %s</string>
   <string name="syslog_saved_success">Activity log exported in %s</string>
   <string name="delete_logjob_menu_title">Delete logjob</string>
   <string name="action_sorting_method">Sorting method</string>
-  <string name="manage_accounts">Manage accounts</string>
   <string name="is_running">изпълнение (%s изчакват, %s изпратени)</string>
   <string name="settings_server_settings">Профил</string>
   <string name="settings_url">Адрес на сървъра</string>

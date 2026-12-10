@@ -5,7 +5,6 @@
   <string name="label_enabled">Activés</string>
   <string name="label_phonetrack_lj">Jobs PhoneTrack</string>
   <string name="label_custom_lj">Jobs personnalisés</string>
-  <string name="label_custom">Personnalisé</string>
   <string name="action_create">Nouveau log job</string>
   <string name="action_create_share">Importer URL PT</string>
   <string name="action_create_custom_share">Importer URL personnalisée</string>
@@ -150,11 +149,9 @@
   <string name="display_info_menu_title">Informations sur le logjob</string>
   <string name="display_map_menu_title">Carte pour la session du logjob</string>
   <string name="export_gpx_menu_title">Exporter en GPX</string>
-  <string name="file_saved_success">Logjob exporté dans %s</string>
   <string name="syslog_saved_success">Journal d\'activité exporté dans %s</string>
   <string name="delete_logjob_menu_title">Supprimer le logjob</string>
   <string name="action_sorting_method">Méthode de tri</string>
-  <string name="manage_accounts">Gérer les comptes</string>
   <string name="is_running">en marche (%s en attente, %s envoyés)</string>
   <string name="settings_server_settings">Compte</string>
   <string name="settings_url">Adresse du serveur</string>

@@ -192,7 +192,9 @@ class JobListScreenTest {
         show()
         compose.onNodeWithTag("row-$id").performTouchInput { swipeLeft(startX = right - 10f, endX = left, durationMillis = 400) }
         compose.mainClock.advanceTimeBy(2000)
-        runUntil { db.getLogjob(id) == null }
+        // the row goes in the background, then the service is told back on the main thread:
+        // wait for both, or a busy machine counts before the second step
+        runUntil { db.getLogjob(id) == null && org.robolectric.Shadows.shadowOf(app).peekNextStartedService() != null }
         assertEquals(1, serviceUpdates())
         compose.onNodeWithText("Undo").assertExists()
     }

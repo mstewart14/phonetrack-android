@@ -20,9 +20,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import androidx.core.content.edit
 import androidx.core.location.LocationManagerCompat
-import androidx.preference.PreferenceManager
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
@@ -36,7 +34,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.activity.LogjobsListViewActivity
 import java.util.Locale
-import java.util.UUID
 import kotlin.coroutines.resume
 import kotlin.math.roundToLong
 
@@ -186,12 +183,7 @@ class SmsLocationWorker(context: Context, params: WorkerParameters) : CoroutineW
         val context = applicationContext
         // The dialog content stays inside the app; the intent only carries a random id,
         // so other apps can't open the list screen with a dialog text of their choice.
-        val smsInfoId = UUID.randomUUID().toString()
-        PreferenceManager.getDefaultSharedPreferences(context).edit {
-            putString(LogjobsListViewActivity.PREF_SMSINFO_ID, smsInfoId)
-            putString(LogjobsListViewActivity.PREF_SMSINFO_CONTENT, smsContent)
-            putString(LogjobsListViewActivity.PREF_SMSINFO_FROM, fromName)
-        }
+        val smsInfoId = SentSms.save(context, fromName, smsContent)
         val open = Intent(context, LogjobsListViewActivity::class.java)
             .putExtra(LogjobsListViewActivity.PARAM_SMSINFO_ID, smsInfoId)
         val channel = CHANNEL_ID.toString()

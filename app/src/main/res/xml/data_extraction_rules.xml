@@ -4,12 +4,14 @@
     <cloud-backup>
         <exclude domain="sharedpref" path="credentials.xml" />
         <exclude domain="sharedpref" path="job_credentials.xml" />
+        <exclude domain="sharedpref" path="sent_sms.xml" />
         <exclude domain="sharedpref" path="single-sign-on.xml" />
         <exclude domain="root" path="app_webview/" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="credentials.xml" />
         <exclude domain="sharedpref" path="job_credentials.xml" />
+        <exclude domain="sharedpref" path="sent_sms.xml" />
         <exclude domain="sharedpref" path="single-sign-on.xml" />
         <exclude domain="root" path="app_webview/" />
     </device-transfer>

@@ -1,6 +1,7 @@
 package net.eneiluj.nextcloud.phonetrack.persistence.room
 
 import android.content.Context
+import android.os.Build
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -28,14 +29,10 @@ abstract class PhoneTrackDatabase : RoomDatabase() {
             } else {
                 Room.databaseBuilder(context, PhoneTrackDatabase::class.java, name)
             }
-            return builder
-                .addMigrations(*Migrations.ALL)
-                // TODO step 7: LoggerService still reads the database on the main thread (start,
-                // commands, motion triggers, time-outs, notification); move its work onto its
-                // logging thread with the Kotlin conversion, then remove this. The screens,
-                // SystemLogger and SmsListener no longer need it.
-                .allowMainThreadQueries()
-                .build()
+            builder.addMigrations(*Migrations.ALL)
+            // Robolectric tests set up and check their data on the main thread; the app never does
+            if (Build.FINGERPRINT == "robolectric") builder.allowMainThreadQueries()
+            return builder.build()
         }
     }
 }

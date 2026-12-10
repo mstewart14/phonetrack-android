@@ -67,7 +67,9 @@ class SettingsScreenTest {
     }
 
     @After
-    fun loggerOff() = SystemLogger.setEnabled(false)
+    fun loggerOff() {
+        SystemLogger.enabled = false
+    }
 
     private fun show() = compose.setContent { PhoneTrackTheme { SettingsScreen(host, onBack = {}, onOpenCertificates = {}) } }
 
@@ -144,7 +146,7 @@ class SettingsScreenTest {
 
     @Test
     fun activityLogSwitchIsRemembered() {
-        SystemLogger.setEnabled(false) // the logger's state is shared by all tests
+        SystemLogger.enabled = false // the logger's state is shared by all tests
         val model = SyslogViewModel(ApplicationProvider.getApplicationContext<Application>())
         model.toggle()
         // turning it on clears the old log on a background thread first
@@ -154,6 +156,6 @@ class SettingsScreenTest {
             ShadowLooper.idleMainLooper()
         }
         assertTrue(prefs.getBoolean(key(R.string.pref_key_syslog_enabled), false))
-        assertTrue(SystemLogger.getEnabled())
+        assertTrue(SystemLogger.enabled)
     }
 }

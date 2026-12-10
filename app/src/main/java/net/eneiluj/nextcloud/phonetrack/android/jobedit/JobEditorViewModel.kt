@@ -112,7 +112,7 @@ class JobEditorViewModel(
                     job, values.title, values.token, values.url, values.deviceName, values.post,
                     values.minTime, values.minDistance, values.minAccuracy, values.keepGpsOn,
                     values.sigMotion, values.sigMotionMixed, values.timeout,
-                    values.login, values.password, values.json, null,
+                    values.login, values.password, values.json,
                 ).id
             }
         } else {

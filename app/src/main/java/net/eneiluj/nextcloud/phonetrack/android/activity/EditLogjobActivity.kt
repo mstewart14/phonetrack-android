@@ -22,7 +22,6 @@ import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
 import net.eneiluj.nextcloud.phonetrack.net.ConnectionTest
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
-import net.eneiluj.nextcloud.phonetrack.util.ICallback
 
 /**
  * Edits a log job, or creates one when no [PARAM_LOGJOB_ID] is given. One subclass per kind
@@ -109,21 +108,17 @@ abstract class EditLogjobActivity : AppCompatActivity(), JobEditorHost {
             toast(getString(R.string.error_share_dev_same_url))
             return
         }
-        val started = syncHelper.shareDevice(token, deviceName, object : ICallback {
-            override fun onFinish() = Unit
-            override fun onScheduled() = Unit
-            override fun onFinish(publicUrl: String?, message: String?) {
-                if (publicUrl == null) {
-                    toast(getString(R.string.error_share_dev_helper, message))
-                    return
-                }
+        val started = syncHelper.shareDevice(token, deviceName) { publicUrl, message ->
+            if (publicUrl == null) {
+                toast(getString(R.string.error_share_dev_helper, message))
+            } else {
                 val send = Intent(Intent.ACTION_SEND)
                     .setType("text/plain")
                     .putExtra(Intent.EXTRA_SUBJECT, getString(R.string.share_dev_title))
                     .putExtra(Intent.EXTRA_TEXT, publicUrl)
                 startActivity(Intent.createChooser(send, getString(R.string.share_dev_title)))
             }
-        })
+        }
         if (!started) toast(getString(R.string.error_share_dev_network))
     }
 
@@ -137,12 +132,11 @@ class EditPhoneTrackLogjobActivity : EditLogjobActivity() {
     override val kind = JobKind.PHONETRACK
 
     override fun newJob(defaults: DBLogjob): DBLogjob = defaults.apply {
-        setUrl(getString(R.string.default_nextcloud_url))
-        setDeviceName(android.os.Build.MODEL.replace(" ", "").replace("/", ""))
+        url = getString(R.string.default_nextcloud_url)
+        deviceName = android.os.Build.MODEL.replace(" ", "").replace("/", "")
         sharedText()?.let { if (!setAttrFromLoggingUrl(it)) toast(getString(R.string.error_invalid_pt_url)) }
-    }.let { job ->
-        // the token has no setter: rebuild with the placeholder unless the shared address set one
-        if (job.token.isNullOrEmpty()) job.withToken(getString(R.string.default_session_token)) else job
+        // the placeholder, unless the shared address set one
+        if (token.isEmpty()) token = getString(R.string.default_session_token)
     }
 }
 
@@ -151,10 +145,10 @@ class EditCustomLogjobActivity : EditLogjobActivity() {
     override val kind = JobKind.CUSTOM
 
     override fun newJob(defaults: DBLogjob): DBLogjob = defaults.apply {
-        setUrl("https://" + getString(R.string.example_hostname) + "/page?lat=%LAT&lon=%LON&timestamp=%TIMESTAMP")
+        url = "https://" + getString(R.string.example_hostname) + "/page?lat=%LAT&lon=%LON&timestamp=%TIMESTAMP"
         val shared = sharedText()
         if (shared != null) {
-            if (shared.startsWith("http")) setUrl(shared) else toast(getString(R.string.error_invalid_url))
+            if (shared.startsWith("http")) url = shared else toast(getString(R.string.error_invalid_url))
         }
     }
 }
@@ -165,9 +159,3 @@ class EditMapsLogjobActivity : EditLogjobActivity() {
 
     override fun newJob(defaults: DBLogjob): DBLogjob = defaults
 }
-
-private fun DBLogjob.withToken(token: String) = DBLogjob(
-    id, title, url, token, deviceName, minTime, minDistance, minAccuracy, keepGpsOnBetweenFixes(),
-    useSignificantMotion(), useSignificantMotionMixed(), locationRequestTimeout, post, isEnabled ?: false,
-    nbSync, login, password, json,
-)

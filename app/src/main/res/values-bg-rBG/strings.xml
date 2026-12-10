@@ -131,7 +131,7 @@
   <string name="sms_alarm_stopped">Алармата е спряна</string>
   <string name="sms_logjobs_started">Стартирани са %d сесии</string>
   <string name="sms_logjobs_stopped">Спрени са %d сесии</string>
-  <string name="sms_logjob_created">В сесия %s е създадена лоджия с %d секундна честота</string>
+  <string name="sms_logjob_created">В сесия %2$s е създадена лоджия с %1$d секундна честота</string>
   <string name="sms_logjob_creation_impossible">Невъзможно е да се създаде задача, не е намерена сесия</string>
   <string name="sms_failure_timeout_sms">PhoneTrack failed to get position after %d seconds</string>
   <string name="sms_failure_timeout_notification">%1$d sec timeout reached, an error SMS has been sent to %2$s</string>

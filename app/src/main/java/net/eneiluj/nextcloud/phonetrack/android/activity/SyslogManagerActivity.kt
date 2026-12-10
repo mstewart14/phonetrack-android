@@ -86,15 +86,15 @@ class SyslogViewModel(app: Application) : AndroidViewModel(app) {
     val lines: StateFlow<List<SyslogEntity>> = helper.database.syslog().observeAll()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    private val _enabled = MutableStateFlow(SystemLogger.getEnabled())
+    private val _enabled = MutableStateFlow(SystemLogger.enabled)
     val enabled: StateFlow<Boolean> = _enabled.asStateFlow()
 
     /** Turning the log on starts it afresh; turning it off keeps what's there. */
     fun toggle() {
-        val enable = !SystemLogger.getEnabled()
+        val enable = !SystemLogger.enabled
         viewModelScope.launch {
             if (enable) withContext(Dispatchers.IO) { helper.clearSyslog() }
-            SystemLogger.setEnabled(enable)
+            SystemLogger.enabled = enable
             // remembered, so the log keeps going after the app or the phone restarts
             PreferenceManager.getDefaultSharedPreferences(getApplication())
                 .edit { putBoolean(getApplication<Application>().getString(R.string.pref_key_syslog_enabled), enable) }

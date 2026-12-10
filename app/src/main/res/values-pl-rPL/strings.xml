@@ -131,7 +131,7 @@
   <string name="sms_alarm_stopped">Alarm został zatrzymany</string>
   <string name="sms_logjobs_started">Rozpoczęto %d zadań rejestrowania</string>
   <string name="sms_logjobs_stopped">%d zadań rejestrowania zostało zatrzymanych</string>
-  <string name="sms_logjob_created">W sesji %s utworzono zadanie rejestrowania z częstotliwością %d sekund</string>
+  <string name="sms_logjob_created">W sesji %2$s utworzono zadanie rejestrowania z częstotliwością %1$d sekund</string>
   <string name="sms_logjob_creation_impossible">Nie można utworzyć zadania rejestratora, ponieważ nie znaleziono sesji</string>
   <string name="sms_failure_timeout_sms">PhoneTrack nie mógł uzyskać pozycji po %d sekundach</string>
   <string name="sms_failure_timeout_notification">Upłynął limit czasu %1$d s, wiadomość SMS o błędzie została wysłana do %2$s</string>

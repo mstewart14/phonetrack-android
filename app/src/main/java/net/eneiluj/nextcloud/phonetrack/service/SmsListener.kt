@@ -1,6 +1,5 @@
 package net.eneiluj.nextcloud.phonetrack.service
 
-import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -12,9 +11,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Telephony
-import android.telephony.SmsManager
 import android.util.Log
-import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.activity.LogjobsListViewActivity
@@ -179,17 +176,8 @@ class SmsListener : BroadcastReceiver() {
         )
     }
 
-    /** Texts back, if the app may send texts; a long text goes in several parts. */
     private fun reply(context: Context, to: String, content: String) {
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) return
-        val sms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            context.getSystemService(SmsManager::class.java)
-        } else {
-            @Suppress("DEPRECATION") SmsManager.getDefault()
-        }
-        val parts = sms.divideMessage(content)
-        if (parts.size > 1) sms.sendMultipartTextMessage(to, null, parts, null, null) else sms.sendTextMessage(to, null, content, null, null)
-        if (LoggerService.DEBUG) Log.d(TAG, "Send SMS: $content")
+        Sms.send(context, to, content)
     }
 
     companion object {

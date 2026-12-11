@@ -165,7 +165,7 @@ class PhoneTrackClient(
         // a page route: the OCS-APIRequest header stands in for the web page's CSRF token
         val target = "/index.php/apps/phonetrack/setDeviceColor"
         val reply = if (nextcloudAPI != null) {
-            sso(target, "POST", listOf(QueryParam("session", sessionToken), QueryParam("device", id.toString()), QueryParam("color", color)), ocs = true)
+            sso(target, "POST", listOf(QueryParam("session", sessionToken), QueryParam("device", id.toString()), QueryParam("color", color)))
         } else {
             val body = kotlinx.serialization.json.buildJsonObject {
                 put("session", kotlinx.serialization.json.JsonPrimitive(sessionToken))
@@ -216,12 +216,11 @@ class PhoneTrackClient(
         }
     }
 
-    /** With a Nextcloud Files account: through the sign-in library. */
-    private fun sso(target: String, method: String, params: Collection<QueryParam>? = null, ocs: Boolean = false): Reply {
+    /** With a Nextcloud Files account: through the sign-in library, which adds the OCS-APIRequest header and refuses one set here. */
+    private fun sso(target: String, method: String, params: Collection<QueryParam>? = null): Reply {
         val request = NextcloudRequest.Builder().setMethod(method).setUrl(target)
             .apply {
                 if (params != null) setParameter(params)
-                if (ocs) setHeader(mapOf("OCS-APIRequest" to listOf("true")))
             }
             .build()
         try {

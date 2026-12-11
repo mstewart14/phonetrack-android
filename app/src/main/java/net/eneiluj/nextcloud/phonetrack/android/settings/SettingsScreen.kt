@@ -77,6 +77,8 @@ interface SettingsHost {
     fun importMapFile()
     fun deleteMapFile()
     fun requestSmsPermissions()
+    /** Lets the user change whether Android's battery optimisation applies to the app. */
+    fun changeBatteryOptimization()
     /** The location providers setting changed to [value]. */
     fun providersChanged(value: String)
     fun themeChanged(dark: Boolean)
@@ -153,8 +155,10 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
     val context = LocalContext.current
     // checked again on return from the permission dialog or the system settings
     var canReadContacts by remember { mutableStateOf(SmsSenders.canReadContacts(context)) }
+    var unrestricted by remember { mutableStateOf(SupportUtil.isIgnoringBatteryOptimizations(context)) }
     LifecycleResumeEffect(Unit) {
         canReadContacts = SmsSenders.canReadContacts(context)
+        unrestricted = SupportUtil.isIgnoringBatteryOptimizations(context)
         onPauseOrDispose {}
     }
 
@@ -260,6 +264,9 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
                 R.string.settings_offline_mode_awareness_title, R.string.settings_offline_mode_awareness_subtitle) { host.freezeRulesChanged() }
             ActionRow(R.drawable.ic_group_work_grey_24dp, stringResource(R.string.settings_group_sync_title),
                 prefs.string(key(R.string.pref_key_group_sync), "0")) { dialog = DIALOG_GROUP_SYNC }
+            ActionRow(R.drawable.ic_power_plug_grey_24dp, stringResource(R.string.settings_battery_title),
+                stringResource(if (unrestricted) R.string.settings_battery_unrestricted else R.string.settings_battery_restricted),
+                onClick = host::changeBatteryOptimization)
 
             Category(R.string.settings_map_category)
             ActionRow(R.drawable.ic_folder_grey600_24dp, stringResource(R.string.settings_osmdroid_label), onClick = host::importMapFile)

@@ -1,9 +1,13 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity
 
 import android.Manifest
+import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.provider.Settings
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -15,10 +19,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.app.NavUtils
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
+import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
+import androidx.preference.PreferenceManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.settings.CertificatesScreen
 import net.eneiluj.nextcloud.phonetrack.android.settings.SettingsHost
 import net.eneiluj.nextcloud.phonetrack.android.settings.SettingsPrefs
@@ -28,9 +36,7 @@ import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
 import net.eneiluj.nextcloud.phonetrack.util.MapUtils
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrack
-import androidx.core.content.edit
-import androidx.preference.PreferenceManager
-import net.eneiluj.nextcloud.phonetrack.R
+import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
 
 /** The app's settings, with Manage certificates as a page of its own. */
 class PreferencesActivity : AppCompatActivity(), SettingsHost {
@@ -85,6 +91,21 @@ class PreferencesActivity : AppCompatActivity(), SettingsHost {
         )
         if (all.any { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }) {
             smsPermissions.launch(all)
+        }
+    }
+
+    @SuppressLint("BatteryLife") // logging in the background is what the app is for
+    override fun changeBatteryOptimization() {
+        // asks to turn it off; the system's list is where it's turned on again
+        val screen = if (SupportUtil.isIgnoringBatteryOptimizations(this)) {
+            Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+        } else {
+            Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, "package:$packageName".toUri())
+        }
+        try {
+            startActivity(screen)
+        } catch (e: ActivityNotFoundException) {
+            Log.w("PhoneTrack", "no battery optimization settings: $e")
         }
     }
 

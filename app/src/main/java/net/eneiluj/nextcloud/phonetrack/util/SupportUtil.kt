@@ -58,8 +58,12 @@ object SupportUtil {
     /** In doze, and not exempt from battery optimisation. */
     fun isDozing(context: Context): Boolean {
         val power = context.getSystemService(PowerManager::class.java)
-        return power.isDeviceIdleMode && !power.isIgnoringBatteryOptimizations(context.packageName)
+        return power.isDeviceIdleMode && !isIgnoringBatteryOptimizations(context)
     }
+
+    /** Whether the app is exempt from Android's battery optimisation. */
+    fun isIgnoringBatteryOptimizations(context: Context): Boolean =
+        context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)
 
     fun getAppVersionName(context: Context): String = try {
         context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "???"

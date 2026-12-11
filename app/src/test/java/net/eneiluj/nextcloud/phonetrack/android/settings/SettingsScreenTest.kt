@@ -56,6 +56,7 @@ class SettingsScreenTest {
         override fun importMapFile() { calls += "import" }
         override fun deleteMapFile() { calls += "delete" }
         override fun requestSmsPermissions() { calls += "sms" }
+        override fun changeBatteryOptimization() { calls += "battery" }
         override fun providersChanged(value: String) { calls += "providers $value" }
         override fun themeChanged(dark: Boolean) { calls += "theme $dark" }
         override fun colorChanged() { calls += "color" }
@@ -170,6 +171,13 @@ class SettingsScreenTest {
         compose.onNodeWithText("Ok").performClick()
         assertEquals("50000", prefs.getString(key(R.string.pref_key_stored_positions), null))
         compose.onNodeWithText("The newest 50,000", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun batteryOptimizationRow() {
+        show()
+        compose.onNodeWithText("Battery optimization").performScrollTo().performClick()
+        assertEquals(listOf("battery"), host.calls)
     }
 
     @Test

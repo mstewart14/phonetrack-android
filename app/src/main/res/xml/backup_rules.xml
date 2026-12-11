@@ -4,6 +4,8 @@
      (util/JobPasswords), the last position sent by SMS (service/SentSms), the alarm
      volume to put back (service/SmsAlarm), the Nextcloud
      Files app account link (Single Sign-On library) and the login WebView's cookies.
+     Also map images already viewed, and offline map files, which are bigger than the 25 MB
+     a cloud backup may have: over that, Android backs up nothing at all.
      Logging jobs, their session tokens and ordinary settings are still backed up. -->
 <full-backup-content>
     <exclude domain="sharedpref" path="credentials.xml" />
@@ -12,4 +14,6 @@
     <exclude domain="sharedpref" path="sms_alarm.xml" />
     <exclude domain="sharedpref" path="single-sign-on.xml" />
     <exclude domain="root" path="app_webview/" />
+    <exclude domain="file" path="osmdroid/" />
+    <exclude domain="external" path="." />
 </full-backup-content>

@@ -1,11 +1,14 @@
 package net.eneiluj.nextcloud.phonetrack.persistence
 
 import android.content.Context
+import androidx.core.content.edit
+import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjobLocation
 import net.eneiluj.nextcloud.phonetrack.persistence.room.PhoneTrackDatabase
 import net.eneiluj.nextcloud.phonetrack.util.JobPasswords
+import net.eneiluj.nextcloud.phonetrack.util.StoredPositions
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -60,6 +63,53 @@ class PhoneTrackSQLiteOpenHelperTest {
         save("")
         assertNull(db.getLogjob(id)!!.password)
         db.deleteLogjob(id)
+    }
+
+    @Test
+    fun onlySentPositionsOverTheLimitGo() {
+        val busy = db.addLogjob(job("busy"))
+        val quiet = db.addLogjob(job("quiet"))
+        for (time in 1L..5) db.addLocation(position(busy, time, synced = true))
+        db.addLocation(position(busy, 0, synced = false)) // the oldest, but not sent
+        db.addLocation(position(quiet, 1, synced = true))
+        assertEquals(3, db.trimSentLocations(2))
+        assertEquals(listOf(0L, 4L, 5L), db.getLocationsOfLogjob(busy).map { it.timestamp })
+        assertEquals(1, db.getLocationsOfLogjob(quiet).size)
+        assertEquals(4, db.locationCount)
+        assertEquals(0, db.trimSentLocations(2))
+        assertEquals(3, db.trimSentLocations(0)) // busy's two and quiet's one
+        assertEquals(listOf(0L), db.getLocationsOfLogjob(busy).map { it.timestamp })
+    }
+
+    @Test
+    fun storedPositionsAreTrimmedOnceAnHour() {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        prefs.edit(commit = true) { putString("storedPositions", "1") }
+        val id = db.addLogjob(job("a"))
+        fun add() = db.addLocation(position(id, db.locationCount.toLong(), synced = true))
+        add(); add()
+        val now = 1_800_000_000_000L
+        StoredPositions.trimIfDue(context, db, now)
+        assertEquals(1, db.locationCount)
+        add()
+        StoredPositions.trimIfDue(context, db, now + 60_000)
+        assertEquals(2, db.locationCount)
+        StoredPositions.trimIfDue(context, db, now + 3_600_000)
+        assertEquals(1, db.locationCount)
+        prefs.edit(commit = true) { clear() }
+        assertEquals(10_000, StoredPositions.limit(context))
+        for (bad in listOf("", "-1", "1.5", "1000001", "99999999999")) assertNull(bad, StoredPositions.parse(bad))
+    }
+
+    @Test
+    fun newestPositionsWithinATime() {
+        val id = db.addLogjob(job("a"))
+        for (time in 1L..5) db.addLocation(position(id, time))
+        fun newest(since: Long, limit: Int) = db.getNewestLocationsOfLogjob(id, since, limit).map { it.timestamp }
+        assertEquals(listOf(4L, 5L), newest(1, 2))
+        assertEquals(listOf(3L, 4L, 5L), newest(3, 10))
+        assertEquals("nothing that recent: the newest", listOf(5L), newest(9, 10))
+        assertEquals(5, newest(Long.MIN_VALUE, 10).size)
     }
 
     @Test

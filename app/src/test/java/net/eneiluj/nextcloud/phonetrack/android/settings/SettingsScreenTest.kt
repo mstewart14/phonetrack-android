@@ -158,6 +158,21 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun positionsKeptPerJob() {
+        show()
+        compose.onNodeWithText("The newest 10,000", substring = true).performScrollTo().performClick()
+        compose.onNode(hasSetTextAction()).performTextReplacement("50000")
+        compose.onNodeWithText("Up to about 4.6", substring = true).assertIsDisplayed()
+        compose.onNode(hasSetTextAction()).performTextReplacement("1000001")
+        compose.onNodeWithText("A number from 0 to 1,000,000").assertIsDisplayed()
+        compose.onNodeWithText("Ok").assertIsNotEnabled()
+        compose.onNode(hasSetTextAction()).performTextReplacement("050000")
+        compose.onNodeWithText("Ok").performClick()
+        assertEquals("50000", prefs.getString(key(R.string.pref_key_stored_positions), null))
+        compose.onNodeWithText("The newest 50,000", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun freezeRulesTellTheLogger() {
         show()
         compose.onNodeWithText("Respect power saving mode state").performScrollTo().performClick()

@@ -72,6 +72,18 @@ interface LocationDao {
     @Query("SELECT COUNT(*) FROM LOCATIONS WHERE LOGJOBID = :logjobId AND CURRENTRUN = 1") fun currentRunCount(logjobId: Long): Int
     @Query("SELECT COUNT(*) FROM LOCATIONS WHERE LOGJOBID = :logjobId AND SYNCED = 0") fun notSyncedCount(logjobId: Long): Int
     @Query("SELECT COUNT(*) FROM LOCATIONS WHERE SYNCED = 0") fun notSyncedCount(): Int
+    @Query("SELECT COUNT(*) FROM LOCATIONS") fun count(): Int
+
+    /** A job's newest [limit] positions from [since] (seconds) on, oldest first. */
+    @Query("SELECT * FROM (SELECT * FROM LOCATIONS WHERE LOGJOBID = :logjobId AND TIME >= :since ORDER BY TIME DESC LIMIT :limit) ORDER BY TIME ASC")
+    fun newest(logjobId: Long, since: Long, limit: Int): List<LocationEntity>
+
+    /** Deletes a job's sent positions but the newest [keep]; those not sent yet stay. */
+    @Query(
+        "DELETE FROM LOCATIONS WHERE LOGJOBID = :logjobId AND SYNCED = 1 AND ID NOT IN " +
+            "(SELECT ID FROM LOCATIONS WHERE LOGJOBID = :logjobId AND SYNCED = 1 ORDER BY TIME DESC, ID DESC LIMIT :keep)",
+    )
+    fun trimSent(logjobId: Long, keep: Int): Int
 
     /** Marks a position sent; one from an earlier run is no longer needed, so it goes. */
     @Transaction

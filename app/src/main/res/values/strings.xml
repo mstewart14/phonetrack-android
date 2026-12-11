@@ -261,6 +261,12 @@
     <string name="settings_theming_category">Theming</string>
     <string name="settings_group_sync_title">Send points by bunch of at least</string>
     <string name="settings_group_sync_long">Wait until there is at least N points to send them to the server. This will save a lot of network data usage but points will not always be sent in real time.</string>
+    <string name="settings_stored_positions_title">Positions kept per job</string>
+    <string name="settings_stored_positions_summary">The newest %1$,d, and any not sent yet</string>
+    <string name="settings_stored_positions_used">On this phone now: %1$,d (about %2$s)</string>
+    <string name="settings_stored_positions_message">How many sent positions each log job keeps on this phone, for its statistics and the map without a network. Older ones are deleted from this phone right away. The server keeps its own copy.</string>
+    <string name="settings_stored_positions_size">Up to about %1$s for each job</string>
+    <string name="settings_stored_positions_error">A number from 0 to %1$,d</string>
     <string name="settings_saving_category">Power/data saving</string>
     <string name="settings_power_saving_awareness_title">Respect power saving mode state</string>
     <string name="settings_power_saving_awareness_subtitle">Freeze active logjobs while power saving mode is enabled</string>
@@ -378,6 +384,7 @@
     <string name="pref_value_theme_light">Light</string>
     <string name="pref_value_theme_dark">Dark</string>
     <string name="pref_key_group_sync" translatable="false">groupSync</string>
+    <string name="pref_key_stored_positions" translatable="false">storedPositions</string>
     <string name="pref_key_osmdroid_path" translatable="false">osmdroidPath</string>
     <string name="pref_key_syslog_enabled" translatable="false">syslogEnabled</string>
     <string name="pref_key_providers" translatable="false">locationProviders</string>

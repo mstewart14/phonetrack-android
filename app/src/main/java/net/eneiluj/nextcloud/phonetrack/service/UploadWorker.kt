@@ -31,6 +31,7 @@ import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper
 import net.eneiluj.nextcloud.phonetrack.persistence.WebTrackHelper
 import net.eneiluj.nextcloud.phonetrack.util.AccountClient
+import net.eneiluj.nextcloud.phonetrack.util.StoredPositions
 import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 import org.json.JSONArray
 import org.json.JSONObject
@@ -70,6 +71,7 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
                     Intent(applicationContext, LoggerService::class.java).putExtra(LoggerService.UPDATE_NOTIFICATION, true)
                 )
             }
+            StoredPositions.trimIfDue(applicationContext, db)
             broadcast(BROADCAST_SYNC_DONE) // stops the job list's loading animation
         }
         Result.success()

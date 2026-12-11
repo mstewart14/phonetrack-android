@@ -113,6 +113,16 @@ class PhoneTrackSQLiteOpenHelperTest {
     }
 
     @Test
+    fun activityLogKeepsItsNewestLines() {
+        val limit = PhoneTrackSQLiteOpenHelper.SYSLOG_LINES
+        val extra = PhoneTrackSQLiteOpenHelper.SYSLOG_TRIM_EVERY
+        room.runInTransaction { repeat(limit + 2 * extra) { db.addSyslog("d", "t", "line $it") } }
+        val lines = db.getSyslogs(null, null)
+        assertTrue("${lines.size}", lines.size in limit..limit + extra)
+        assertEquals("line ${limit + 2 * extra - 1}", lines.maxByOrNull { it.id }!!.message)
+    }
+
+    @Test
     fun sentPositionsOfAnEarlierRunAreDeleted() {
         val id = db.addLogjob(job("a"))
         db.addLocation(position(id, 1, currentRun = true))

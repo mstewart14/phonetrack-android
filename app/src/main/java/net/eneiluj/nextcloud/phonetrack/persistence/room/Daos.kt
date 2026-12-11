@@ -114,5 +114,7 @@ interface SyslogDao {
     fun between(min: Long, max: Long): List<SyslogEntity>
     /** Every line, oldest first, emitted again whenever the table changes. */
     @Query("SELECT * FROM SYSLOG ORDER BY ID") fun observeAll(): Flow<List<SyslogEntity>>
+    /** Deletes all but the newest [keep] lines. */
+    @Query("DELETE FROM SYSLOG WHERE ID <= (SELECT MAX(ID) FROM SYSLOG) - :keep") fun trim(keep: Int)
     @Query("DELETE FROM SYSLOG") fun deleteAll()
 }

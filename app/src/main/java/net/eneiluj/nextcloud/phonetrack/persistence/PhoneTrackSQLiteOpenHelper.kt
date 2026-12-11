@@ -302,9 +302,14 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
 
     // ---- Activity log
 
-    fun addSyslog(level: String, tag: String, message: String): Long =
+    fun addSyslog(level: String, tag: String, message: String): Long {
+        // only now and then: it's a little over the limit in between
+        if (syslogAdded.getAndIncrement() % SYSLOG_TRIM_EVERY == 0) database.syslog().trim(SYSLOG_LINES)
         // the Activity log screen observes the table (SyslogDao.observeAll), so no broadcast
-        database.syslog().insert(SyslogEntity(0, tag, message, level, System.currentTimeMillis() / 1000))
+        return database.syslog().insert(SyslogEntity(0, tag, message, level, System.currentTimeMillis() / 1000))
+    }
+
+    private val syslogAdded = AtomicInteger()
 
     /** The lines logged between the two times (seconds; null: no limit). */
     fun getSyslogs(tsMin: Int?, tsMax: Int?): List<SyslogEntity> =
@@ -317,6 +322,10 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
 
     companion object {
         private const val TAG = "PhoneTrackSQLiteOpenHelper"
+
+        /** How many lines the Activity log keeps, the newest ones. */
+        const val SYSLOG_LINES = 10_000
+        const val SYSLOG_TRIM_EVERY = 200
 
         // holds only the application context
         @SuppressLint("StaticFieldLeak")

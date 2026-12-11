@@ -255,6 +255,7 @@
     <string name="osmdroid_file_load_exception">Error while copying map file</string>
     <string name="settings_no_osmdroid_files_found">No map file found in app data</string>
     <string name="settings_save_syslogs">Save activity logs</string>
+    <string name="syslog_share_failed">The activity log couldn\'t be shared</string>
     <string name="settings_share_syslogs">Share activity logs</string>
     <string name="settings_toggle_syslogs">Enable activity logs</string>
     <string name="settings_syslog_label">Activity logs</string>

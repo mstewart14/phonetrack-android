@@ -1,6 +1,7 @@
 package net.eneiluj.nextcloud.phonetrack.android.activity
 
 import android.app.Application
+import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -39,12 +40,17 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.core.content.FileProvider
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.core.content.edit
 import androidx.preference.PreferenceManager
+import java.io.File
+import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -62,8 +68,6 @@ import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.persistence.room.SyslogEntity
 import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
-import java.text.SimpleDateFormat
-import java.util.Locale
 
 /** The Activity log: what the logger and sync have been doing, when turned on. */
 class SyslogManagerActivity : AppCompatActivity() {
@@ -143,6 +147,20 @@ class SyslogViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Writes the export to a file other apps can be given; null if it can't be written. */
+    suspend fun exportFile(): Uri? = withContext(Dispatchers.IO) {
+        val context = getApplication<Application>()
+        try {
+            // see res/xml/file_paths.xml
+            val file = File(File(context.cacheDir, "logs").apply { mkdirs() }, "phonetrack-logs.txt")
+            file.writeText(exportText())
+            FileProvider.getUriForFile(context, context.packageName + ".files", file)
+        } catch (e: IOException) {
+            Log.e(TAG, "writing the activity log to share failed", e)
+            null
+        }
+    }
+
     private fun displayName(uri: Uri): String =
         getApplication<Application>().contentResolver
             .query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
@@ -180,10 +198,18 @@ fun SyslogScreen(onBack: () -> Unit, model: SyslogViewModel = viewModel()) {
             }
             BarAction(R.drawable.ic_share_grey_24dp, shareTitle) {
                 scope.launch {
+                    val file = model.exportFile()
+                    if (file == null) {
+                        Toast.makeText(context, R.string.syslog_share_failed, Toast.LENGTH_LONG).show()
+                        return@launch
+                    }
+                    // as a file: there's a limit to how much text an intent can hold
                     val send = Intent(Intent.ACTION_SEND)
                         .setType("text/plain")
                         .putExtra(Intent.EXTRA_SUBJECT, "phonetrack logs")
-                        .putExtra(Intent.EXTRA_TEXT, model.exportText())
+                        .putExtra(Intent.EXTRA_STREAM, file)
+                        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    send.clipData = ClipData.newRawUri("", file)
                     context.startActivity(Intent.createChooser(send, shareTitle))
                 }
             }

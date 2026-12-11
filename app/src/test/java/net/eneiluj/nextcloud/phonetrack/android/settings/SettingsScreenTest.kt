@@ -6,22 +6,23 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.longClick
-import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.activity.SyslogViewModel
+import net.eneiluj.nextcloud.phonetrack.android.map.MapImages
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
 import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses
 import net.eneiluj.nextcloud.phonetrack.net.TrustedCertificates
@@ -171,6 +172,29 @@ class SettingsScreenTest {
         compose.onNodeWithText("Ok").performClick()
         assertEquals("50000", prefs.getString(key(R.string.pref_key_stored_positions), null))
         compose.onNodeWithText("The newest 50,000", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun mapImagesBeingClearedShowIt() {
+        val stored = listOf(MapImages.Stored("a", "Layer A", 2_000_000), MapImages.Stored("b", "Layer B", 1_000_000))
+        val cleared = mutableListOf<String>()
+        compose.setContent {
+            PhoneTrackTheme { ClearMapImagesDialog(stored, setOf("a"), onDismiss = {}) { cleared += it.source } }
+        }
+        compose.onNodeWithTag("clearing-a").assertIsDisplayed()
+        compose.onNodeWithText("Clearing…").assertIsDisplayed()
+        compose.onNodeWithTag("clear-a").assertDoesNotExist()
+        compose.onNodeWithTag("clear-b").performClick()
+        assertEquals(listOf("b"), cleared)
+    }
+
+    @Test
+    fun spaceForMapImages() {
+        show()
+        compose.onNodeWithText("Up to 100 MB", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("No limit: never removed automatically").performScrollTo().performClick()
+        assertEquals("0", prefs.getString(key(R.string.pref_key_map_images), null))
+        compose.onNodeWithText("No limit: never removed automatically", substring = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test

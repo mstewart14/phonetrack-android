@@ -25,6 +25,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -39,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -48,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -61,8 +64,10 @@ import androidx.core.content.edit
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.preference.PreferenceManager
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.eneiluj.nextcloud.phonetrack.R
+import net.eneiluj.nextcloud.phonetrack.android.map.MapImages
 import net.eneiluj.nextcloud.phonetrack.android.ui.ColorPicker
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackScaffold
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
@@ -173,6 +178,23 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
         }
     }
 
+    val scope = rememberCoroutineScope()
+    var mapImages by remember { mutableStateOf(emptyList<MapImages.Stored>()) }
+    // the layers whose images are being removed, which can take a few seconds
+    var clearing by remember { mutableStateOf(emptySet<String>()) }
+    /** Does [change] to the map images (of layer [source]), then looks again at what's stored. */
+    fun changeMapImages(source: String? = null, change: () -> Unit) {
+        if (source != null) clearing += source
+        scope.launch {
+            mapImages = withContext(Dispatchers.IO) {
+                change()
+                MapImages.stored(context)
+            }
+            if (source != null) clearing -= source
+        }
+    }
+    LaunchedEffect(Unit) { changeMapImages {} }
+
     PhoneTrackScaffold(title = stringResource(R.string.action_settings), onBack = onBack) { padding ->
         Column(
             Modifier
@@ -272,6 +294,18 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
             ActionRow(R.drawable.ic_folder_grey600_24dp, stringResource(R.string.settings_osmdroid_label), onClick = host::importMapFile)
             ActionRow(R.drawable.ic_delete_grey_24dp, stringResource(R.string.settings_osmdroid_delete_label), onClick = host::deleteMapFile)
 
+            val limitMb = prefs.string(key(R.string.pref_key_map_images), MapImages.DEFAULT_LIMIT_MB.toString()).toIntOrNull() ?: MapImages.DEFAULT_LIMIT_MB
+            ActionRow(R.drawable.ic_map_grey_24dp, stringResource(R.string.settings_map_images_title),
+                (if (limitMb == 0) stringResource(R.string.settings_map_images_no_limit)
+                else stringResource(R.string.settings_map_images_limit, fileSize(context, MapImages.bytes(limitMb)))) +
+                    "\n" + stringResource(R.string.settings_map_images_used, fileSize(context, mapImages.sumOf { it.bytes }))) {
+                dialog = DIALOG_MAP_IMAGES
+            }
+            if (mapImages.isNotEmpty()) {
+                ActionRow(R.drawable.ic_delete_grey_24dp, stringResource(R.string.settings_map_images_clear),
+                    stringResource(R.string.settings_map_images_clear_summary)) { dialog = DIALOG_CLEAR_MAP_IMAGES }
+            }
+
             Category(R.string.settings_debug_category)
             ActionRow(R.drawable.ic_baseline_list_alt_24, stringResource(R.string.settings_syslog_label), onClick = host::openActivityLog)
         }
@@ -315,6 +349,21 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
             close()
             prefs.set(key(R.string.pref_key_sms_senders), it)
             if (it == SmsSenders.Mode.CONTACTS.value && !canReadContacts) host.requestSmsPermissions()
+        }
+        DIALOG_MAP_IMAGES -> ChoiceDialog(
+            stringResource(R.string.settings_map_images_title),
+            MapImages.LIMITS_MB.map {
+                it.toString() to if (it == 0) stringResource(R.string.settings_map_images_no_limit) else fileSize(context, MapImages.bytes(it))
+            },
+            prefs.string(key(R.string.pref_key_map_images), MapImages.DEFAULT_LIMIT_MB.toString()),
+            onDismiss = close,
+        ) {
+            close()
+            prefs.set(key(R.string.pref_key_map_images), it)
+            changeMapImages { MapImages.trim(context, MapImages.bytes(it.toInt())) }
+        }
+        DIALOG_CLEAR_MAP_IMAGES -> ClearMapImagesDialog(mapImages, clearing, onDismiss = close) { stored ->
+            changeMapImages(stored.source) { MapImages.clear(context, stored.source) }
         }
         DIALOG_STORED_POSITIONS -> TextDialog(
             stringResource(R.string.settings_stored_positions_title),
@@ -362,6 +411,8 @@ private const val DIALOG_PROVIDERS = "providers"
 private const val DIALOG_KEYWORD = "keyword"
 private const val DIALOG_GROUP_SYNC = "groupSync"
 private const val DIALOG_COLOR = "color"
+private const val DIALOG_MAP_IMAGES = "mapImages"
+private const val DIALOG_CLEAR_MAP_IMAGES = "clearMapImages"
 private const val DIALOG_STORED_POSITIONS = "storedPositions"
 private const val DIALOG_SMS_HELP = "smsHelp"
 private const val DIALOG_SMS_SENDERS = "smsSenders"
@@ -448,7 +499,7 @@ private fun ChoiceDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 for ((value, name) in choices) {
                     Row(
                         Modifier
@@ -466,6 +517,49 @@ private fun ChoiceDialog(
         },
         confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.simple_cancel)) } },
+    )
+}
+
+/** The stored images of each map layer, each with a button to remove them. */
+@Composable
+internal fun ClearMapImagesDialog(
+    stored: List<MapImages.Stored>, clearing: Set<String>, onDismiss: () -> Unit, onClear: (MapImages.Stored) -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_map_images_clear)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                if (stored.isEmpty()) {
+                    Text(stringResource(R.string.settings_map_images_none))
+                } else {
+                    Text(stringResource(R.string.settings_map_images_clear_warning), Modifier.padding(bottom = 8.dp))
+                }
+                for (layer in stored) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(layer.layer, style = MaterialTheme.typography.bodyLarge)
+                            Text(
+                                if (layer.source in clearing) stringResource(R.string.settings_map_images_clearing)
+                                else fileSize(LocalContext.current, layer.bytes),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        }
+                        if (layer.source in clearing) {
+                            // as tall as the button, so nothing moves
+                            Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                                CircularProgressIndicator(Modifier.size(24.dp).testTag("clearing-${layer.source}"))
+                            }
+                        } else {
+                            TextButton(onClick = { onClear(layer) }, modifier = Modifier.testTag("clear-${layer.source}")) {
+                                Text(stringResource(R.string.settings_map_images_clear_one))
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.simple_ok)) } },
     )
 }
 

@@ -277,6 +277,16 @@
     <string name="settings_stored_positions_message">How many sent positions each log job keeps on this phone, for its statistics and the map without a network. Older ones are deleted from this phone right away. The server keeps its own copy.</string>
     <string name="settings_stored_positions_size">Up to about %1$s for each job</string>
     <string name="settings_stored_positions_error">A number from 0 to %1$,d</string>
+    <string name="settings_map_images_title">Space for viewed map images</string>
+    <string name="settings_map_images_limit">Up to %1$s; the oldest are removed first</string>
+    <string name="settings_map_images_no_limit">No limit: never removed automatically</string>
+    <string name="settings_map_images_used">Using %1$s</string>
+    <string name="settings_map_images_clear">Clear viewed map images</string>
+    <string name="settings_map_images_clear_summary">They\'re downloaded again when viewed</string>
+    <string name="settings_map_images_clear_one">Clear</string>
+    <string name="settings_map_images_clearing">Clearing…</string>
+    <string name="settings_map_images_clear_warning">Images can go on downloading for a minute after you leave the map, so a map you\'ve just viewed may come back.</string>
+    <string name="settings_map_images_none">No map images stored</string>
     <string name="settings_battery_title">Battery optimization</string>
     <string name="settings_battery_unrestricted">Off for PhoneTrack: logging isn\'t held back</string>
     <string name="settings_battery_restricted">On: Android may delay logging. Tap to turn it off for PhoneTrack.</string>
@@ -397,6 +407,7 @@
     <string name="pref_value_theme_light">Light</string>
     <string name="pref_value_theme_dark">Dark</string>
     <string name="pref_key_group_sync" translatable="false">groupSync</string>
+    <string name="pref_key_map_images" translatable="false">mapImagesLimitMb</string>
     <string name="pref_key_stored_positions" translatable="false">storedPositions</string>
     <string name="pref_key_osmdroid_path" translatable="false">osmdroidPath</string>
     <string name="pref_key_syslog_enabled" translatable="false">syslogEnabled</string>

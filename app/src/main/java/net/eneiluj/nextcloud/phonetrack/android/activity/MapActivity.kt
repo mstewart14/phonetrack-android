@@ -16,8 +16,12 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.map.MapHost
+import net.eneiluj.nextcloud.phonetrack.android.map.MapImages
 import net.eneiluj.nextcloud.phonetrack.android.map.MapScreen
 import net.eneiluj.nextcloud.phonetrack.android.map.MapViewModel
 import net.eneiluj.nextcloud.phonetrack.android.map.TrackMap
@@ -53,6 +57,10 @@ class MapActivity : AppCompatActivity(), MapHost {
         }
         model.open(sessionId)
         map = TrackMap(this, model.camera)
+        if (savedInstanceState == null) {
+            val context = applicationContext
+            lifecycleScope.launch(Dispatchers.IO) { MapImages.trim(context) }
+        }
         setContent {
             PhoneTrackTheme {
                 MapScreen(model, this, map)

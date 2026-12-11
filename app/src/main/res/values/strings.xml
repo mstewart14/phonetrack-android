@@ -244,7 +244,7 @@
     <string name="settings_sms_help_title">SMS commands</string>
     <string name="settings_sms_help_summary">What you can text this phone. Long-press \"Listen to SMS\" for this too.</string>
     <string name="settings_sms_help_send">Send by SMS</string>
-    <string name="sms_help">PhoneTrack SMS commands:\n%1$s: reply with this phone\'s position\n%1$s alarm [seconds]: ring at full volume (60 s if no number); send again to stop\n%1$s startlogjobs [job name]: start all stopped jobs, or the one named\n%1$s stoplogjobs [job name]: stop all running jobs, or the one named\n%1$s createlogjob [seconds]: new job in the first session, logging every N seconds (10 if no number)\n%1$s help: this list</string>
+    <string name="sms_help">PhoneTrack SMS commands:\n%1$s: reply with this phone\'s position\n%1$s alarm [seconds]: ring at full volume (60 s if no number, 600 at most); send again to stop\n%1$s startlogjobs [job name]: start all stopped jobs, or the one named\n%1$s stoplogjobs [job name]: stop all running jobs, or the one named\n%1$s createlogjob [seconds]: new job in the first session, logging every N seconds (10 if no number)\n%1$s help: this list</string>
     <string name="settings_map_category">Map</string>
     <string name="settings_debug_category">Debugging</string>
     <string name="settings_osmdroid_label">Import Mapsforge offline map tiles file</string>
@@ -255,12 +255,22 @@
     <string name="osmdroid_file_load_exception">Error while copying map file</string>
     <string name="settings_no_osmdroid_files_found">No map file found in app data</string>
     <string name="settings_save_syslogs">Save activity logs</string>
+    <string name="syslog_share_failed">The activity log couldn\'t be shared</string>
     <string name="settings_share_syslogs">Share activity logs</string>
     <string name="settings_toggle_syslogs">Enable activity logs</string>
     <string name="settings_syslog_label">Activity logs</string>
     <string name="settings_theming_category">Theming</string>
     <string name="settings_group_sync_title">Send points by bunch of at least</string>
     <string name="settings_group_sync_long">Wait until there is at least N points to send them to the server. This will save a lot of network data usage but points will not always be sent in real time.</string>
+    <string name="settings_stored_positions_title">Positions kept per job</string>
+    <string name="settings_stored_positions_summary">The newest %1$,d, and any not sent yet</string>
+    <string name="settings_stored_positions_used">On this phone now: %1$,d (about %2$s)</string>
+    <string name="settings_stored_positions_message">How many sent positions each log job keeps on this phone, for its statistics and the map without a network. Older ones are deleted from this phone right away. The server keeps its own copy.</string>
+    <string name="settings_stored_positions_size">Up to about %1$s for each job</string>
+    <string name="settings_stored_positions_error">A number from 0 to %1$,d</string>
+    <string name="settings_battery_title">Battery optimization</string>
+    <string name="settings_battery_unrestricted">Off for PhoneTrack: logging isn\'t held back</string>
+    <string name="settings_battery_restricted">On: Android may delay logging. Tap to turn it off for PhoneTrack.</string>
     <string name="settings_saving_category">Power/data saving</string>
     <string name="settings_power_saving_awareness_title">Respect power saving mode state</string>
     <string name="settings_power_saving_awareness_subtitle">Freeze active logjobs while power saving mode is enabled</string>
@@ -378,6 +388,7 @@
     <string name="pref_value_theme_light">Light</string>
     <string name="pref_value_theme_dark">Dark</string>
     <string name="pref_key_group_sync" translatable="false">groupSync</string>
+    <string name="pref_key_stored_positions" translatable="false">storedPositions</string>
     <string name="pref_key_osmdroid_path" translatable="false">osmdroidPath</string>
     <string name="pref_key_syslog_enabled" translatable="false">syslogEnabled</string>
     <string name="pref_key_providers" translatable="false">locationProviders</string>

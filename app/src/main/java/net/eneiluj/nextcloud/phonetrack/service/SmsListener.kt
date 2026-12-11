@@ -1,20 +1,10 @@
 package net.eneiluj.nextcloud.phonetrack.service
 
-import android.Manifest
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.media.AudioManager
-import android.media.Ringtone
-import android.media.RingtoneManager
-import android.os.Build
-import android.os.Handler
-import android.os.Looper
 import android.provider.Telephony
-import android.telephony.SmsManager
 import android.util.Log
-import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.activity.LogjobsListViewActivity
@@ -96,37 +86,15 @@ class SmsListener : BroadcastReceiver() {
         }
     }
 
-    /** Rings at full alarm volume for [duration] seconds; a second "alarm" stops it. */
-    private fun startAlarm(context: Context, from: String, duration: Int) {
-        val audio = context.getSystemService(AudioManager::class.java)
-        val ringing = handler
-        if (ringing != null) {
-            Log.d(TAG, "stopping the alarm")
-            ringing.removeCallbacksAndMessages(null)
-            stopAlarm(audio)
+    /** Rings for [seconds]; a second "alarm" stops it. */
+    private fun startAlarm(context: Context, from: String, seconds: Int) {
+        if (SmsAlarm.isRinging) {
+            SmsAlarm.stop(context)
             reply(context, from, context.getString(R.string.sms_alarm_stopped))
-            return
+        } else {
+            val ringing = SmsAlarm.start(context, seconds)
+            reply(context, from, context.getString(R.string.sms_alarm_started, ringing))
         }
-        Log.d(TAG, "starting the alarm")
-        initialAlarmVolume = audio.getStreamVolume(AudioManager.STREAM_ALARM)
-        audio.setStreamVolume(AudioManager.STREAM_ALARM, audio.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0)
-        val sound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
-        ringtone = RingtoneManager.getRingtone(context, sound)?.apply {
-            @Suppress("DEPRECATION") // AudioAttributes would need a different stream setup; this keeps the alarm volume
-            streamType = AudioManager.STREAM_ALARM
-            play()
-        }
-        handler = Handler(Looper.getMainLooper()).apply { postDelayed({ stopAlarm(audio) }, duration * 1000L) }
-        reply(context, from, context.getString(R.string.sms_alarm_started, duration))
-    }
-
-    private fun stopAlarm(audio: AudioManager) {
-        ringtone?.stop()
-        ringtone = null
-        audio.setStreamVolume(AudioManager.STREAM_ALARM, initialAlarmVolume, 0)
-        handler = null
     }
 
     /** Turns the jobs called [jobName] (all of them if null) on or off. */
@@ -179,17 +147,8 @@ class SmsListener : BroadcastReceiver() {
         )
     }
 
-    /** Texts back, if the app may send texts; a long text goes in several parts. */
     private fun reply(context: Context, to: String, content: String) {
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) return
-        val sms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            context.getSystemService(SmsManager::class.java)
-        } else {
-            @Suppress("DEPRECATION") SmsManager.getDefault()
-        }
-        val parts = sms.divideMessage(content)
-        if (parts.size > 1) sms.sendMultipartTextMessage(to, null, parts, null, null) else sms.sendTextMessage(to, null, content, null, null)
-        if (LoggerService.DEBUG) Log.d(TAG, "Send SMS: $content")
+        Sms.send(context, to, content)
     }
 
     companion object {
@@ -205,11 +164,6 @@ class SmsListener : BroadcastReceiver() {
 
         /** The list of commands, with the keyword they start with. */
         fun helpText(context: Context, keyword: String): String = context.getString(R.string.sms_help, keyword)
-
-        // the alarm ringing, if any (main thread only)
-        private var handler: Handler? = null
-        private var ringtone: Ringtone? = null
-        private var initialAlarmVolume = 0
 
         /**
          * The words after the keyword if the text starts with it (none for a plain location request),

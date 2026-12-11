@@ -10,7 +10,6 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.os.PowerManager
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.setContent
@@ -27,7 +26,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.net.toUri
@@ -51,6 +49,7 @@ import net.eneiluj.nextcloud.phonetrack.service.SmsListener
 import net.eneiluj.nextcloud.phonetrack.service.UploadWorker
 import net.eneiluj.nextcloud.phonetrack.util.ICallback
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClientUtil
+import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
 import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 
 /**
@@ -95,7 +94,7 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
                 if (askBackgroundLocation) BackgroundLocationDialog()
             }
         }
-        checkAndRequestPermissions()
+        if (savedInstanceState == null) askPermissions()
         lifecycleScope.launch {
             val enabled = withContext(Dispatchers.IO) { db.enabledCount["1"] ?: 0 }
             if (enabled > 0) {
@@ -121,7 +120,7 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
     @androidx.compose.runtime.Composable
     private fun BackgroundLocationDialog() {
         AlertDialog(
-            onDismissRequest = { askBackgroundLocation = false },
+            onDismissRequest = { backgroundLocationAnswered(false) },
             title = { Text(stringResource(R.string.background_location_permission_title)) },
             text = {
                 Text(
@@ -130,15 +129,9 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
-                    askBackgroundLocation = false
-                    // this request takes the user to the app's settings page
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION), PERMISSION_BACKGROUND_LOCATION)
-                    }
-                }) { Text(stringResource(R.string.simple_yes)) }
+                TextButton(onClick = { backgroundLocationAnswered(true) }) { Text(stringResource(R.string.simple_yes)) }
             },
-            dismissButton = { TextButton(onClick = { askBackgroundLocation = false }) { Text(stringResource(R.string.simple_no)) } },
+            dismissButton = { TextButton(onClick = { backgroundLocationAnswered(false) }) { Text(stringResource(R.string.simple_no)) } },
         )
     }
 
@@ -152,25 +145,65 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
             arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
         }
 
-    @SuppressLint("BatteryLife")
-    private fun checkAndRequestPermissions() {
+    // The start-up questions come one at a time, each once the one before is answered (Android
+    // drops a permission request made while another is showing): location, notifications,
+    // background location, battery optimisation.
+
+    private val locationAnswer = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { askNotifications() }
+    private val notificationsAnswer = registerForActivityResult(ActivityResultContracts.RequestPermission()) { askBackground() }
+    private val backgroundAnswer = registerForActivityResult(ActivityResultContracts.RequestPermission()) { askBattery() }
+
+    /** Asked when logging finds it has no permission; nothing follows. */
+    private val locationAgain = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {}
+
+    /** The start-up questions are being asked. */
+    private var asking = false
+
+    private fun askPermissions() {
+        asking = true
         val location = locationPermissions()
-        if (!location.all(::granted)) {
-            ActivityCompat.requestPermissions(this, location, PERMISSION_LOCATION)
-        }
-        // Android 11+: background location is granted in the app's settings, so explain first
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION)) {
-            askBackgroundLocation = true
-        }
+        if (location.all(::granted)) askNotifications() else locationAnswer.launch(location)
+    }
+
+    private fun askNotifications() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !granted(Manifest.permission.POST_NOTIFICATIONS)) {
-            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), PERMISSION_NOTIFICATIONS)
+            notificationsAnswer.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            askBackground()
         }
+    }
+
+    /** Android 11+: background location is granted in the app's settings, so explain first. */
+    private fun askBackground() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && granted(Manifest.permission.ACCESS_FINE_LOCATION) &&
+            !granted(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+        ) {
+            askBackgroundLocation = true
+        } else {
+            askBattery()
+        }
+    }
+
+    /** The answer to [BackgroundLocationDialog]. */
+    private fun backgroundLocationAnswered(yes: Boolean) {
+        askBackgroundLocation = false
+        // this request takes the user to the app's settings page
+        if (yes && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            backgroundAnswer.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+        } else {
+            askBattery()
+        }
+    }
+
+    /** Only once: after that it's in the settings. */
+    @SuppressLint("BatteryLife") // logging in the background is what the app is for
+    private fun askBattery() {
+        asking = false
+        if (prefs.getBoolean(PREF_BATTERY_ASKED, false) || SupportUtil.isIgnoringBatteryOptimizations(this)) return
+        prefs.edit { putBoolean(PREF_BATTERY_ASKED, true) }
+        SystemLogger.d(TAG, "request for ignoring battery optimizations")
         try {
-            val power = getSystemService(POWER_SERVICE) as PowerManager
-            if (!power.isIgnoringBatteryOptimizations(packageName)) {
-                SystemLogger.d(TAG, "request for ignoring battery optimizations")
-                startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, "package:$packageName".toUri()))
-            }
+            startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, "package:$packageName".toUri()))
         } catch (e: Exception) {
             SystemLogger.d(TAG, "Unable to request ignoring battery optimizations: $e")
         }
@@ -340,7 +373,7 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
                 LoggerService.BROADCAST_LOCATION_GPS_ENABLED -> toast(getString(R.string.using_gps), Toast.LENGTH_LONG)
                 LoggerService.BROADCAST_LOCATION_PERMISSION_DENIED -> {
                     toast(getString(R.string.location_permission_denied), Toast.LENGTH_LONG)
-                    ActivityCompat.requestPermissions(this@LogjobsListViewActivity, locationPermissions(), PERMISSION_LOCATION)
+                    if (!asking) locationAgain.launch(locationPermissions())
                 }
             }
         }
@@ -349,9 +382,7 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
     companion object {
         private const val TAG = "LogjobsListViewActivity"
 
-        const val PERMISSION_LOCATION = 1
-        const val PERMISSION_BACKGROUND_LOCATION = 3
-        private const val PERMISSION_NOTIFICATIONS = 4
+        private const val PREF_BATTERY_ASKED = "batteryOptimizationAsked"
 
         const val PARAM_SMSINFO_ID = "net.eneiluj.nextcloud.phonetrack.smsinfoId"
 

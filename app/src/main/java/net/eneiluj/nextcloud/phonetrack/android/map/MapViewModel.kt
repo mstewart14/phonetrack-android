@@ -134,11 +134,14 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
     /** The points of this phone's jobs that log to this session, not all sent yet. */
     private suspend fun readLocal() {
         val session = session ?: return
+        // only what the map can show: this runs at every new point
+        val since = data.windowStart ?: Long.MIN_VALUE
+        val keep = data.keep
         val local = withContext(Dispatchers.IO) {
             val helper = db.phonetrackServerSyncHelper
             db.logjobs
                 .filter { it.isPhonetrack && it.token == session.token && helper.isAccountUrl(it.url) }
-                .map { it.deviceName to db.getLocationsOfLogjob(it.id).toList<BasicLocation>() }
+                .map { it.deviceName to db.getNewestLocationsOfLogjob(it.id, since, keep).toList<BasicLocation>() }
         }
         var changed = false
         for ((device, points) in local) if (data.addLocal(device, points)) changed = true

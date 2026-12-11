@@ -15,7 +15,6 @@ import android.os.BatteryManager
 import android.os.CancellationSignal
 import android.os.Build
 import android.provider.ContactsContract
-import android.telephony.SmsManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -131,20 +130,7 @@ class SmsLocationWorker(context: Context, params: WorkerParameters) : CoroutineW
         if (text(content)) notifySent(content, notification)
     }
 
-    private fun text(content: String): Boolean {
-        val context = applicationContext
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED) {
-            Log.d(TAG, "no permission to send texts")
-            return false
-        }
-        val smsManager = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            context.getSystemService(SmsManager::class.java)
-        } else {
-            @Suppress("DEPRECATION") SmsManager.getDefault()
-        }
-        smsManager.sendTextMessage(from, null, content, null, null)
-        return true
-    }
+    private fun text(content: String): Boolean = Sms.send(applicationContext, from, content)
 
     private fun hasLocationPermission(): Boolean {
         val needed = buildList {

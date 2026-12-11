@@ -2,15 +2,11 @@ package net.eneiluj.nextcloud.phonetrack.android.settings
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.compose.foundation.background
-import net.eneiluj.nextcloud.phonetrack.service.SmsSenders
-import androidx.lifecycle.compose.LifecycleResumeEffect
-import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.foundation.combinedClickable
+import android.text.format.Formatter
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -48,20 +45,30 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.preference.PreferenceManager
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.ui.ColorPicker
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackScaffold
+import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
+import net.eneiluj.nextcloud.phonetrack.service.SmsSenders
+import net.eneiluj.nextcloud.phonetrack.util.StoredPositions
+import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
 
 /** What the settings screen asks of its activity: other screens, files, and telling the logger. */
 interface SettingsHost {
@@ -70,6 +77,8 @@ interface SettingsHost {
     fun importMapFile()
     fun deleteMapFile()
     fun requestSmsPermissions()
+    /** Lets the user change whether Android's battery optimisation applies to the app. */
+    fun changeBatteryOptimization()
     /** The location providers setting changed to [value]. */
     fun providersChanged(value: String)
     fun themeChanged(dark: Boolean)
@@ -146,9 +155,22 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
     val context = LocalContext.current
     // checked again on return from the permission dialog or the system settings
     var canReadContacts by remember { mutableStateOf(SmsSenders.canReadContacts(context)) }
+    var unrestricted by remember { mutableStateOf(SupportUtil.isIgnoringBatteryOptimizations(context)) }
     LifecycleResumeEffect(Unit) {
         canReadContacts = SmsSenders.canReadContacts(context)
+        unrestricted = SupportUtil.isIgnoringBatteryOptimizations(context)
         onPauseOrDispose {}
+    }
+
+    // how many positions the phone holds; counted again when the limit changes
+    var storedPositions by remember { mutableStateOf<Int?>(null) }
+    var limitChanged by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(limitChanged) {
+        storedPositions = withContext(Dispatchers.IO) {
+            val db = PhoneTrackSQLiteOpenHelper.getInstance(context)
+            if (limitChanged > 0) StoredPositions.trimNow(context, db)
+            db.locationCount
+        }
     }
 
     PhoneTrackScaffold(title = stringResource(R.string.action_settings), onBack = onBack) { padding ->
@@ -174,6 +196,13 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
             SwitchRow(prefs, key(R.string.pref_key_notification_importance), R.drawable.ic_notifications_grey_24dp,
                 R.string.settings_notification_importance_title, R.string.settings_notification_importance_subtitle)
             SwitchRow(prefs, key(R.string.pref_key_reset_stats), R.drawable.ic_sync_grey_24dp, R.string.settings_reset_stats, R.string.settings_reset_stats_subtitle)
+            val kept = StoredPositions.parse(prefs.string(key(R.string.pref_key_stored_positions), "")) ?: StoredPositions.DEFAULT_LIMIT
+            ActionRow(
+                R.drawable.ic_save_grey_24dp, stringResource(R.string.settings_stored_positions_title),
+                stringResource(R.string.settings_stored_positions_summary, kept) + storedPositions?.let {
+                    "\n" + stringResource(R.string.settings_stored_positions_used, it, fileSize(context, StoredPositions.bytes(it)))
+                }.orEmpty(),
+            ) { dialog = DIALOG_STORED_POSITIONS }
 
             Category(R.string.settings_theming_category)
             val dark = prefs.bool(key(R.string.pref_key_theme))
@@ -235,6 +264,9 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
                 R.string.settings_offline_mode_awareness_title, R.string.settings_offline_mode_awareness_subtitle) { host.freezeRulesChanged() }
             ActionRow(R.drawable.ic_group_work_grey_24dp, stringResource(R.string.settings_group_sync_title),
                 prefs.string(key(R.string.pref_key_group_sync), "0")) { dialog = DIALOG_GROUP_SYNC }
+            ActionRow(R.drawable.ic_power_plug_grey_24dp, stringResource(R.string.settings_battery_title),
+                stringResource(if (unrestricted) R.string.settings_battery_unrestricted else R.string.settings_battery_restricted),
+                onClick = host::changeBatteryOptimization)
 
             Category(R.string.settings_map_category)
             ActionRow(R.drawable.ic_folder_grey600_24dp, stringResource(R.string.settings_osmdroid_label), onClick = host::importMapFile)
@@ -284,6 +316,24 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
             prefs.set(key(R.string.pref_key_sms_senders), it)
             if (it == SmsSenders.Mode.CONTACTS.value && !canReadContacts) host.requestSmsPermissions()
         }
+        DIALOG_STORED_POSITIONS -> TextDialog(
+            stringResource(R.string.settings_stored_positions_title),
+            stringResource(R.string.settings_stored_positions_message),
+            prefs.string(key(R.string.pref_key_stored_positions), StoredPositions.DEFAULT_LIMIT.toString()),
+            error = stringResource(R.string.settings_stored_positions_error, StoredPositions.MAX_LIMIT),
+            isValid = { it.isNotEmpty() && StoredPositions.parse(it) != null },
+            number = true,
+            hint = { text ->
+                StoredPositions.parse(text)?.let {
+                    resources.getString(R.string.settings_stored_positions_size, fileSize(context, StoredPositions.bytes(it)))
+                }
+            },
+            onDismiss = close,
+        ) {
+            close()
+            prefs.set(key(R.string.pref_key_stored_positions), it.toInt().toString())
+            limitChanged++
+        }
         DIALOG_GROUP_SYNC -> TextDialog(
             stringResource(R.string.settings_group_sync_title),
             stringResource(R.string.settings_group_sync_long),
@@ -312,6 +362,7 @@ private const val DIALOG_PROVIDERS = "providers"
 private const val DIALOG_KEYWORD = "keyword"
 private const val DIALOG_GROUP_SYNC = "groupSync"
 private const val DIALOG_COLOR = "color"
+private const val DIALOG_STORED_POSITIONS = "storedPositions"
 private const val DIALOG_SMS_HELP = "smsHelp"
 private const val DIALOG_SMS_SENDERS = "smsSenders"
 private const val DIALOG_SMS_ALLOWED = "smsAllowed"
@@ -418,11 +469,16 @@ private fun ChoiceDialog(
     )
 }
 
-/** Asks for a value; OK stays off while [isValid] says no, with [error] under the field. */
+private fun fileSize(context: Context, bytes: Long) = Formatter.formatShortFileSize(context, bytes)
+
+/**
+ * Asks for a value; OK stays off while [isValid] says no, with [error] under the field. Otherwise
+ * [hint] goes there, if it gives one for the value.
+ */
 @Composable
 private fun TextDialog(
     title: String, message: String, current: String, error: String, isValid: (String) -> Boolean,
-    number: Boolean = false, onDismiss: () -> Unit, onSave: (String) -> Unit,
+    number: Boolean = false, hint: (String) -> String? = { null }, onDismiss: () -> Unit, onSave: (String) -> Unit,
 ) {
     var text by rememberSaveable { mutableStateOf(current) }
     val trimmed = text.trim()
@@ -438,7 +494,7 @@ private fun TextDialog(
                     onValueChange = { text = it },
                     singleLine = true,
                     isError = !valid,
-                    supportingText = if (valid) null else { { Text(error) } },
+                    supportingText = (if (valid) hint(trimmed) else error)?.let { { Text(it) } },
                     keyboardOptions = if (number) KeyboardOptions(keyboardType = KeyboardType.Number) else KeyboardOptions.Default,
                     modifier = Modifier.fillMaxWidth(),
                 )

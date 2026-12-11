@@ -56,6 +56,7 @@ class SettingsScreenTest {
         override fun importMapFile() { calls += "import" }
         override fun deleteMapFile() { calls += "delete" }
         override fun requestSmsPermissions() { calls += "sms" }
+        override fun changeBatteryOptimization() { calls += "battery" }
         override fun providersChanged(value: String) { calls += "providers $value" }
         override fun themeChanged(dark: Boolean) { calls += "theme $dark" }
         override fun colorChanged() { calls += "color" }
@@ -155,6 +156,28 @@ class SettingsScreenTest {
         compose.onNodeWithText("Listen to SMS").performScrollTo().performTouchInput { longClick() }
         compose.onNodeWithTag("sms-help").assertTextContains("phonetrack alarm", substring = true)
         assertTrue("a long press doesn't toggle", prefs.getBoolean(key(R.string.pref_key_sms), false))
+    }
+
+    @Test
+    fun positionsKeptPerJob() {
+        show()
+        compose.onNodeWithText("The newest 10,000", substring = true).performScrollTo().performClick()
+        compose.onNode(hasSetTextAction()).performTextReplacement("50000")
+        compose.onNodeWithText("Up to about 4.6", substring = true).assertIsDisplayed()
+        compose.onNode(hasSetTextAction()).performTextReplacement("1000001")
+        compose.onNodeWithText("A number from 0 to 1,000,000").assertIsDisplayed()
+        compose.onNodeWithText("Ok").assertIsNotEnabled()
+        compose.onNode(hasSetTextAction()).performTextReplacement("050000")
+        compose.onNodeWithText("Ok").performClick()
+        assertEquals("50000", prefs.getString(key(R.string.pref_key_stored_positions), null))
+        compose.onNodeWithText("The newest 50,000", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun batteryOptimizationRow() {
+        show()
+        compose.onNodeWithText("Battery optimization").performScrollTo().performClick()
+        assertEquals(listOf("battery"), host.calls)
     }
 
     @Test

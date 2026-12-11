@@ -5,6 +5,7 @@
         <exclude domain="sharedpref" path="credentials.xml" />
         <exclude domain="sharedpref" path="job_credentials.xml" />
         <exclude domain="sharedpref" path="sent_sms.xml" />
+        <exclude domain="sharedpref" path="sms_alarm.xml" />
         <exclude domain="sharedpref" path="single-sign-on.xml" />
         <exclude domain="root" path="app_webview/" />
     </cloud-backup>
@@ -12,6 +13,7 @@
         <exclude domain="sharedpref" path="credentials.xml" />
         <exclude domain="sharedpref" path="job_credentials.xml" />
         <exclude domain="sharedpref" path="sent_sms.xml" />
+        <exclude domain="sharedpref" path="sms_alarm.xml" />
         <exclude domain="sharedpref" path="single-sign-on.xml" />
         <exclude domain="root" path="app_webview/" />
     </device-transfer>

@@ -153,9 +153,10 @@ class PhoneTrackClientTest {
     fun shareAndCreateEncodeNames() {
         reply("""{"done":1,"code":0,"sharetoken":"abc"}""")
         assertEquals("abc", client.shareDevice("tok", "my phone"))
-        assertEquals("/nc/index.php/apps/phonetrack/api/sharedevice/tok/my+phone", server.takeRequest().target)
+        assertEquals("/nc/index.php/apps/phonetrack/api/sharedevice/tok/my%20phone", server.takeRequest().target)
         reply("""{"done":0}""")
-        assertNull(client.createSession("Trip"))
+        assertNull(client.createSession("My trip"))
+        assertEquals("/nc/index.php/apps/phonetrack/api/createsession/My%20trip", server.takeRequest().target)
     }
 
     @Test

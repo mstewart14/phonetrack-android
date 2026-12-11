@@ -11,6 +11,10 @@ import com.nextcloud.android.sso.QueryParam
 import com.nextcloud.android.sso.aidl.NextcloudRequest
 import com.nextcloud.android.sso.api.NextcloudAPI
 import com.nextcloud.android.sso.exceptions.TokenMismatchException
+import java.io.ByteArrayOutputStream
+import java.io.Closeable
+import java.io.IOException
+import java.io.InputStream
 import net.eneiluj.nextcloud.phonetrack.model.DBSession
 import net.eneiluj.nextcloud.phonetrack.net.Http
 import net.eneiluj.nextcloud.phonetrack.net.ServerException
@@ -22,10 +26,6 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONException
-import java.io.ByteArrayOutputStream
-import java.io.IOException
-import java.io.InputStream
-import java.net.URLEncoder
 
 /**
  * The Nextcloud account's server: PhoneTrack sessions, Nextcloud Maps and the account's colour
@@ -44,10 +44,19 @@ class PhoneTrackClient(
     private val nextcloudAPI: NextcloudAPI?,
     private val http: OkHttpClient,
     private val userAgent: String,
-) {
+) : Closeable {
 
     constructor(url: String, username: String, password: String, nextcloudAPI: NextcloudAPI?, context: Context) :
         this(url, username, password, nextcloudAPI, Http.client(context), "phonetrack-android/" + SupportUtil.getAppVersionName(context))
+
+    /** Ends the connection to the Nextcloud Files app, if there is one. */
+    override fun close() {
+        try {
+            nextcloudAPI?.close()
+        } catch (e: Exception) {
+            Log.d(TAG, "closing the SSO connection failed: $e")
+        }
+    }
 
     /** The sessions haven't changed since the ETag sent. */
     class NotModifiedException : IOException("Not modified")
@@ -246,6 +255,6 @@ class PhoneTrackClient(
         /** A request's address without session tokens, names or parameters. */
         internal fun forLog(target: String): String = target.substringBefore('?').replace(PRIVATE_PART, "$1***")
 
-        private fun enc(value: String) = URLEncoder.encode(value, "utf-8")
+        private fun enc(value: String) = WebTrackHelper.encodeUrlComponent(value)
     }
 }

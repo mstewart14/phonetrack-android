@@ -2,8 +2,11 @@ package net.eneiluj.nextcloud.phonetrack.persistence
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.database.SQLException
 import android.util.Log
 import androidx.annotation.VisibleForTesting
+import java.util.concurrent.Callable
+import java.util.concurrent.atomic.AtomicInteger
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjobLocation
@@ -259,6 +262,12 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
 
     fun getLocationsOfLogjob(ljId: Long): List<DBLogjobLocation> = database.locations().ofLogjob(ljId).map(::toModel)
 
+    /** A job's newest [limit] positions from [since] (seconds) on; if there are none, its newest one. */
+    fun getNewestLocationsOfLogjob(ljId: Long, since: Long, limit: Int): List<DBLogjobLocation> =
+        database.locations().newest(ljId, since, limit)
+            .ifEmpty { database.locations().newest(ljId, Long.MIN_VALUE, 1) }
+            .map(::toModel)
+
     fun getLocationsToSyncOfLogjob(ljId: Long): List<DBLogjobLocation> = database.locations().toSync(ljId).map(::toModel)
 
     fun getCurrentRunLocationsOfLogjob(ljId: Long): List<DBLogjobLocation> =
@@ -273,14 +282,34 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
     /** Positions of all jobs not sent yet. */
     val locationNotSyncedCount: Int get() = database.locations().notSyncedCount()
 
+    /** How many positions are stored, of all jobs. */
+    val locationCount: Int get() = database.locations().count()
+
+    /** Deletes each job's sent positions but the newest [keep]; returns how many went. */
+    fun trimSentLocations(keep: Int): Int = database.runInTransaction(
+        Callable { logjobs.sumOf { database.locations().trimSent(it.id, keep) } },
+    )
+
+    /** Gives the space of what was deleted back to the phone. */
+    fun compact() = try {
+        database.openHelper.writableDatabase.execSQL("VACUUM")
+    } catch (e: SQLException) {
+        Log.w(TAG, "couldn't compact the database: $e") // in use, say: the space is used again anyway
+    }
+
     /** Marks a position sent; one from an earlier run is deleted then. */
     fun setLocationSynced(id: Long) = database.locations().setSynced(id)
 
     // ---- Activity log
 
-    fun addSyslog(level: String, tag: String, message: String): Long =
+    fun addSyslog(level: String, tag: String, message: String): Long {
+        // only now and then: it's a little over the limit in between
+        if (syslogAdded.getAndIncrement() % SYSLOG_TRIM_EVERY == 0) database.syslog().trim(SYSLOG_LINES)
         // the Activity log screen observes the table (SyslogDao.observeAll), so no broadcast
-        database.syslog().insert(SyslogEntity(0, tag, message, level, System.currentTimeMillis() / 1000))
+        return database.syslog().insert(SyslogEntity(0, tag, message, level, System.currentTimeMillis() / 1000))
+    }
+
+    private val syslogAdded = AtomicInteger()
 
     /** The lines logged between the two times (seconds; null: no limit). */
     fun getSyslogs(tsMin: Int?, tsMax: Int?): List<SyslogEntity> =
@@ -293,6 +322,10 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
 
     companion object {
         private const val TAG = "PhoneTrackSQLiteOpenHelper"
+
+        /** How many lines the Activity log keeps, the newest ones. */
+        const val SYSLOG_LINES = 10_000
+        const val SYSLOG_TRIM_EVERY = 200
 
         // holds only the application context
         @SuppressLint("StaticFieldLeak")

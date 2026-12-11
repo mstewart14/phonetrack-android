@@ -244,7 +244,7 @@
     <string name="settings_sms_help_title">SMS commands</string>
     <string name="settings_sms_help_summary">What you can text this phone. Long-press \"Listen to SMS\" for this too.</string>
     <string name="settings_sms_help_send">Send by SMS</string>
-    <string name="sms_help">PhoneTrack SMS commands:\n%1$s: reply with this phone\'s position\n%1$s alarm [seconds]: ring at full volume (60 s if no number); send again to stop\n%1$s startlogjobs [job name]: start all stopped jobs, or the one named\n%1$s stoplogjobs [job name]: stop all running jobs, or the one named\n%1$s createlogjob [seconds]: new job in the first session, logging every N seconds (10 if no number)\n%1$s help: this list</string>
+    <string name="sms_help">PhoneTrack SMS commands:\n%1$s: reply with this phone\'s position\n%1$s alarm [seconds]: ring at full volume (60 s if no number, 600 at most); send again to stop\n%1$s startlogjobs [job name]: start all stopped jobs, or the one named\n%1$s stoplogjobs [job name]: stop all running jobs, or the one named\n%1$s createlogjob [seconds]: new job in the first session, logging every N seconds (10 if no number)\n%1$s help: this list</string>
     <string name="settings_map_category">Map</string>
     <string name="settings_debug_category">Debugging</string>
     <string name="settings_osmdroid_label">Import Mapsforge offline map tiles file</string>

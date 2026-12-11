@@ -831,17 +831,6 @@
 
     <issue
         id="UnusedResources"
-        message="The resource `R.string.export_gpx_menu_title` appears to be unused"
-        errorLine1="    &lt;string name=&quot;export_gpx_menu_title&quot;>Export to GPX&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="185"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
         message="The resource `R.string.action_sorting_method` appears to be unused"
         errorLine1="    &lt;string name=&quot;action_sorting_method&quot;>Sorting method&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">

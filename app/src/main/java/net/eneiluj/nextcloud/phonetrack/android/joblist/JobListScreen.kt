@@ -2,6 +2,8 @@ package net.eneiluj.nextcloud.phonetrack.android.joblist
 
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -101,6 +103,7 @@ import kotlinx.coroutines.launch
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.jobedit.JobKind
 import net.eneiluj.nextcloud.phonetrack.model.DBSession
+import net.eneiluj.nextcloud.phonetrack.util.GpxRange
 
 /** What the job list asks of its activity. */
 interface JobListHost {
@@ -138,6 +141,16 @@ fun JobListScreen(
     var newSheet by rememberSaveable { mutableStateOf(false) }
     var newSession by rememberSaveable { mutableStateOf(false) }
     var mapChoice by remember { mutableStateOf<List<DBSession>?>(null) }
+    // GPX export: the job asked about (range dialog open), then the job and range being saved
+    // while the file picker is open
+    var gpxAsk by rememberSaveable { mutableStateOf<Long?>(null) }
+    var gpxJob by rememberSaveable { mutableStateOf<Long?>(null) }
+    var gpxRange by rememberSaveable { mutableStateOf(GpxRange.ALL) }
+    val gpxPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/gpx+xml")) { uri ->
+        val id = gpxJob
+        gpxJob = null
+        if (id != null && uri != null) model.exportGpx(id, gpxRange, uri)
+    }
     val selecting = model.selected.isNotEmpty()
 
     LaunchedEffect(model) {
@@ -246,9 +259,22 @@ fun JobListScreen(
                             onDelete = { model.requestDelete(listOf(row.id)) },
                             onInfo = { model.showInfo(row.id) },
                             onMap = { scope.launch { host.openMap(model.sessionOf(row.id)) } },
+                            onGpx = { gpxAsk = row.id },
                         )
                     }
                 }
+            }
+        }
+    }
+
+    gpxAsk?.let { id ->
+        GpxRangeDialog(onDismiss = { gpxAsk = null }) { range ->
+            gpxAsk = null
+            scope.launch {
+                val name = model.gpxFileName(id, range) ?: return@launch
+                gpxJob = id
+                gpxRange = range
+                gpxPicker.launch(name)
             }
         }
     }
@@ -485,6 +511,7 @@ private fun JobRowItem(
     onDelete: () -> Unit,
     onInfo: () -> Unit,
     onMap: () -> Unit,
+    onGpx: () -> Unit,
 ) {
     // The row never stays swiped away: it snaps back at once, then the action runs. (An
     // animated return gets interrupted when toggling changes the row's height, the row
@@ -540,7 +567,7 @@ private fun JobRowItem(
                     onCheckedChange = { onToggle() },
                     modifier = Modifier.testTag("toggle-${row.id}"),
                 )
-                JobMenu(row, onInfo = onInfo, onMap = onMap, onDelete = onDelete)
+                JobMenu(row, onInfo = onInfo, onMap = onMap, onGpx = onGpx, onDelete = onDelete)
             }
             StatusLine(row, showSent)
           }
@@ -589,7 +616,7 @@ private fun Count(count: Int, description: String, color: Color) {
 }
 
 @Composable
-private fun JobMenu(row: JobRow, onInfo: () -> Unit, onMap: () -> Unit, onDelete: () -> Unit) {
+private fun JobMenu(row: JobRow, onInfo: () -> Unit, onMap: () -> Unit, onGpx: () -> Unit, onDelete: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
@@ -614,6 +641,14 @@ private fun JobMenu(row: JobRow, onInfo: () -> Unit, onMap: () -> Unit, onDelete
                     },
                 )
             }
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.export_gpx_menu_title)) },
+                leadingIcon = { Icon(painterResource(R.drawable.ic_save_grey_24dp), contentDescription = null) },
+                onClick = {
+                    open = false
+                    onGpx()
+                },
+            )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.delete_logjob_menu_title)) },
                 leadingIcon = { Icon(painterResource(R.drawable.ic_delete_grey_24dp), contentDescription = null) },
@@ -708,6 +743,36 @@ private fun CreateSessionDialog(onDismiss: () -> Unit, onCreate: (String) -> Uni
         confirmButton = {
             TextButton(onClick = { onCreate(name.trim()) }, enabled = name.isNotBlank()) { Text(stringResource(R.string.simple_ok)) }
         },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.simple_cancel)) } },
+    )
+}
+
+@Composable
+private fun GpxRangeDialog(onDismiss: () -> Unit, onChoose: (GpxRange) -> Unit) {
+    val options = listOf(
+        GpxRange.RUN to R.string.gpx_range_run,
+        GpxRange.DAY to R.string.gpx_range_day,
+        GpxRange.WEEK to R.string.gpx_range_week,
+        GpxRange.ALL to R.string.gpx_range_all,
+    )
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.gpx_range_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                options.forEach { (range, label) ->
+                    Text(
+                        stringResource(label),
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onChoose(range) }
+                            .padding(vertical = 12.dp),
+                    )
+                }
+            }
+        },
+        confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.simple_cancel)) } },
     )
 }

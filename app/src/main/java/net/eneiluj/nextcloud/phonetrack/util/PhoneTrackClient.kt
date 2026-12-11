@@ -15,7 +15,6 @@ import java.io.ByteArrayOutputStream
 import java.io.Closeable
 import java.io.IOException
 import java.io.InputStream
-import java.net.URLEncoder
 import net.eneiluj.nextcloud.phonetrack.model.DBSession
 import net.eneiluj.nextcloud.phonetrack.net.Http
 import net.eneiluj.nextcloud.phonetrack.net.ServerException
@@ -256,6 +255,6 @@ class PhoneTrackClient(
         /** A request's address without session tokens, names or parameters. */
         internal fun forLog(target: String): String = target.substringBefore('?').replace(PRIVATE_PART, "$1***")
 
-        private fun enc(value: String) = URLEncoder.encode(value, "utf-8")
+        private fun enc(value: String) = WebTrackHelper.encodeUrlComponent(value)
     }
 }

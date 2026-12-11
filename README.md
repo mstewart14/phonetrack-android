@@ -1,95 +1,96 @@
 # PhoneTrack for Android
-An android app to log locations to [PhoneTrack Nextcloud app](https://gitlab.com/eneiluj/phonetrack-oc) or any custom server.
 
-[![Crowdin](https://d322cqt584bo4o.cloudfront.net/phonetrack/localized.svg)](https://crowdin.com/project/phonetrack)
+An Android app that logs your phone's position to the [PhoneTrack app for Nextcloud](https://gitlab.com/eneiluj/phonetrack-oc) or to any server of your own.
 
-This is still a beta version.
+This is an updated version of [PhoneTrack-Android](https://gitlab.com/eneiluj/phonetrack-android) by Julien Veyssier (eneiluj), and is still in beta. It isn't an official release of the original project, so please report problems [here](https://github.com/mstewart14/phonetrack-android/issues).
 
-This app is originally a fork of [Nextcloud Notes for Android](https://github.com/stefan-niedermann/nextcloud-notes).
-It is also largely insired by [µLogger for Android](https://github.com/bfabiszewski/ulogger-android) for the logging service part.
-Many thanks to their developers :heart: !
+## :heart: Thank you
 
-What's different from other logging apps ?
+This app exists because of other people's work, shared freely:
 
-PhoneTrack Android app can manage multiple configurations (called log jobs)
-and log locations at different frequencies to different destinations in parallel.
-This means you can simultaneously have :
+* **Julien Veyssier** created PhoneTrack, both this app and the Nextcloud app it logs to, and looked after them for years. The ideas and features at the heart of this app are Julien's. If you find it useful, please [donate to Julien](https://liberapay.com/eneiluj/donate).
+* **Stefan Niedermann** and the contributors to [Nextcloud Notes for Android](https://github.com/nextcloud/notes-android), which PhoneTrack-Android grew from.
+* **Bartek Fabiszewski**, whose [µLogger](https://github.com/bfabiszewski/ulogger-android) inspired the logging service.
+* Everyone who contributed code, reported bugs, or translated the app on [Crowdin](https://crowdin.com/project/phonetrack).
 
-* a low frequency log job which logs one point per hour (for example) to keep track of where you go
-* a high frequency log job which logs one point every five seconds (for example) to record a hike and potentially share it for others to be able to see your position in real time
-* a medium frequency log job which logs one point every five minutes (for example) to share with your friends to help them finding you if you got separated during a city walk
+## What this version changes
 
-Log jobs are independent and can be individually activated.
+* **Kotlin:** all of the app's Java code was moved to Kotlin.
+* **New screens:** built with Jetpack Compose.
+* **Up to date:** targets Android 17, with current libraries.
+* **Security:** HTTPS unless you allow otherwise, control over who can send SMS commands, and personal details kept out of logs.
+* **Map:** loads the whole history, not only the newest points.
+* **Battery and storage:** battery-light presets, and limits on saved positions and map images.
 
-PhoneTrack-Android can log to [PhoneTrack Nextcloud app](https://gitlab.com/eneiluj/phonetrack-oc) with a `PhoneTrack log job`
-or to any server which can receive HTTP GET or POST requests with a `custom log job`.
+The [change log](CHANGELOG.md) has the details.
 
-This app is pretty simple so it has a low inpact on battery life. There has been a few comparisons with other loggers in [#8](https://gitlab.com/eneiluj/phonetrack-android/issues/8#note_130524605) and in [#175 of Nextcloud PhoneTrack](https://gitlab.com/eneiluj/phonetrack-oc/issues/175#note_130338568).
+## :robot: How it was made
+
+The changes in this version were primarily **vibe coded** with [Claude Code](https://claude.com/claude-code), using Claude Opus 5.5: the AI wrote the code, directed and tested on a phone by the maintainer. No professional Android developer or security specialist has reviewed it, so use it with that in mind.
+
+The work was guided by these Android recommendations:
+
+| Area | Guidance | In this app |
+|---|---|---|
+| Structure | [App architecture](https://developer.android.com/topic/architecture/recommendations), [Compose architecture](https://developer.android.com/develop/ui/compose/architecture) | Compose screens, with view models, Room and WorkManager |
+| Security | [Security guidelines](https://developer.android.com/privacy-and-security/security-tips), [common risks](https://developer.android.com/privacy-and-security/risks), [network security](https://developer.android.com/privacy-and-security/security-config) | The [security rules](CONTRIBUTING.md#security-rules) for every change |
+| Logging in the background | [Foreground service types](https://developer.android.com/develop/background-work/services/fgs/service-types) | Logging runs as a location service with a notification |
+| Permissions | [Requesting permissions](https://developer.android.com/training/permissions/requesting) | Asked for one at a time |
+| Database upgrades | [Room migrations](https://developer.android.com/training/data-storage/room/migrating-db-versions) | Tests check the database upgrades |
+
+How changes are checked:
+
+* **Automatically:** GitHub runs the unit tests (about 200, some using [Robolectric](https://robolectric.org)) and [Android lint](https://developer.android.com/studio/write/lint), where any new warning fails the build. It also checks the libraries for known vulnerabilities with [OSV-Scanner](https://google.github.io/osv-scanner/).
+* **By hand:** on a Pixel 6a running Android 17. There are no automated tests of the screens, and other phones and Android versions are mostly untested.
 
 ## Features
-* Create multiple log jobs to run in the background to log positions to different places
-* Send locations to PhoneTrack Nextcloud app
-* Send locations to custom server with GET or POST requests
-* Store positions when network is not available
-* Remote control by SMS:
-    * get position
-    * activate alarm
-    * start all logjobs
-    * stop all logjobs
-    * create a logjob
-* Launch on system startup
-* Display devices of a Nextcloud PhoneTrack session on a map
-* Dark theme
-* Translated in many languages on [Crowdin](https://crowdin.com/project/phonetrack)
 
+PhoneTrack can run several *log jobs* at once, each with its own destination and frequency. For example:
 
-## :link: Requirements
-* Android >= 8.0
+* one position an hour, to keep track of where you've been
+* one every five seconds, to record a hike and let others follow it live
+* one every five minutes, so friends can find you in a city
 
-If you want to log to Nextcloud PhoneTrack :
+It can also:
 
-* [Nextcloud](https://nextcloud.com/) instance running
-* [Nextcloud PhoneTrack](https://gitlab.com/eneiluj/phonetrack-oc) app enabled
+* log to PhoneTrack for Nextcloud, or to any server that accepts HTTP GET or POST requests
+* keep positions while there's no network, and send them later
+* show the devices of a Nextcloud PhoneTrack session on a map
+* answer SMS commands: send the position, sound an alarm, start or stop log jobs, or create one
+* start with the phone
+* use a dark theme, and [many languages](https://crowdin.com/project/phonetrack) (text new in this version is in English only)
 
-## User documentation
+The **[user guide](docs/README.md)** explains how to set it up and use it.
 
-[Over there](https://gitlab.com/eneiluj/phonetrack-android/wikis/userdoc)
+<img src="docs/images/list.png" width="240" alt="The list of log jobs"> <img src="docs/images/job-phonetrack.png" width="240" alt="Editing a log job"> <img src="docs/images/map.jpg" width="240" alt="Two devices on the map">
+
+## Requirements
+
+* Android 8 or newer
+* To log to Nextcloud: a [Nextcloud](https://nextcloud.com/) server with the [PhoneTrack app](https://apps.nextcloud.com/apps/phonetrack)
 
 ## Install
 
-* APK of this fork: the [latest release](https://github.com/mstewart14/phonetrack-android/releases/latest). It installs beside the original app
-* The original app: [![PhoneTrack App on fdroid.org](https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/57bb389a0c40f5cb81dc1ae21a314adb/fd.png)](https://f-droid.org/packages/net.eneiluj.nextcloud.phonetrack/)
+Download the APK from the [latest release](https://github.com/mstewart14/phonetrack-android/releases/latest).
+
+It installs as a separate app from the original, which is on [F-Droid](https://f-droid.org/packages/net.eneiluj.nextcloud.phonetrack/). Settings, log jobs and saved positions don't carry over.
 
 ## Build
 
-If you want to build this app yourself, clone this repository :
+You need JDK 17 and the Android SDK.
 
 ``` bash
-git clone --recurse-submodules https://gitlab.com/eneiluj/phonetrack-android
+git clone https://github.com/mstewart14/phonetrack-android
+cd phonetrack-android
+./gradlew assembleDevDebug
 ```
 
-or download [master branch latest archive](https://gitlab.com/eneiluj/phonetrack-android/-/archive/master/phonetrack-android-master.zip).
+This builds "PhoneTrack Dev", which installs beside the released app. The APK is in `app/build/outputs/apk/dev/debug/`.
 
-Then open/import the project in Android studio and build it.
+## Contributing
 
-## Donate
+See the [contributing guide](CONTRIBUTING.md), and the [privacy policy](PRIVACY.md) for what the app does with your data.
 
-* [Donate with Liberapay : ![Donate with Liberapay](https://liberapay.com/assets/widgets/donate.svg)](https://liberapay.com/eneiluj/donate)
-* [Donate with Paypal : <img src="https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/3ef4665a2c25662265681d6304f71b43/paypal-donate-button.png" width="80"/>](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=66PALMY8SF5JE)
+## License
 
-
-## :eyes: Screenshots
-
-[1<img src="https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/b29ea339fbb3a1dede386847e710fb49/1.png" width="300"/>](https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/b29ea339fbb3a1dede386847e710fb49/1.png)
-[2<img src="https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/c21cf9f1c58bd2341073b9a910d0d5ae/2.png" width="300"/>](https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/c21cf9f1c58bd2341073b9a910d0d5ae/2.png)
-[3<img src="https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/bfbbe80b0dd35303f81154a727b732d3/3.png" width="300"/>](https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/bfbbe80b0dd35303f81154a727b732d3/3.png)
-[4<img src="https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/cd1110b94bcd634fbbb314a590a7e3e9/4.png" width="300"/>](https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/cd1110b94bcd634fbbb314a590a7e3e9/4.png)
-[5<img src="https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/82ab4bba86fab9f3e09ace3875ed2e67/5.png" width="300"/>](https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/82ab4bba86fab9f3e09ace3875ed2e67/5.png)
-[6<img src="https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/2cea3c089c828540629246dc6f394ad5/6.png" width="300"/>](https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/2cea3c089c828540629246dc6f394ad5/6.png)
-
-## :notebook: License
-This project is licensed under the [GNU GENERAL PUBLIC LICENSE](/LICENSE).
-
-## :twisted_rightwards_arrows: Alternatives
-
-You can log to PhoneTrack with other Android apps (and one IOS one). Check out the [list of compatible loggers in PhoneTrack wiki](https://gitlab.com/eneiluj/phonetrack-oc/wikis/userdoc#logging-methods)
+[GNU General Public License, version 3](LICENSE), like the original.

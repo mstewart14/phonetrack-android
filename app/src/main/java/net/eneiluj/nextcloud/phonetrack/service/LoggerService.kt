@@ -91,7 +91,6 @@ class LoggerService : Service() {
         locManager = getSystemService(LOCATION_SERVICE) as LocationManager
         alarmManager = getSystemService(ALARM_SERVICE) as AlarmManager
         notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        notificationManager.cancelAll()
 
         thread = HandlerThread("LoggerThread").also { it.start() }
         handler = Handler(thread.looper)

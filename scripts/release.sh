@@ -13,7 +13,7 @@ version=$(sed -nE 's/^ *versionName = "(.*)"/\1/p' app/build.gradle)
 code=$(sed -nE 's/^ *versionCode = ([0-9]+)/\1/p' app/build.gradle)
 tag=v$version
 out=build/release
-apk=$out/phonetrack-fork-$version.apk
+apk=$out/phonetrack-$version.apk
 
 fail() { echo "release: $*" >&2; exit 1; }
 
@@ -53,9 +53,9 @@ publish)
     [ -f "$apk" ] && [ "$(cat "$out/commit")" = "$(git rev-parse HEAD)" ] || fail "run 'build' at this commit first"
     (cd "$out" && sha256sum -c --quiet SHA256SUMS)
     notes > "$out/notes.md"
-    git tag -a "$tag" -m "PhoneTrack fork $version"
+    git tag -a "$tag" -m "PhoneTrack $version"
     git push origin "$tag"
-    gh release create "$tag" -R "$repo" --verify-tag --title "PhoneTrack fork $version" --notes-file "$out/notes.md" "$apk" "$out/SHA256SUMS"
+    gh release create "$tag" -R "$repo" --verify-tag --title "PhoneTrack $version" --notes-file "$out/notes.md" "$apk" "$out/SHA256SUMS"
     ;;
 *)
     sed -n '2,7s/^# \{0,1\}//p' "$0"

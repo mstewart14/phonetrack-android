@@ -80,9 +80,9 @@ android {
         baseline = file("lint-baseline.xml")
         abortOnError = true
         checkDependencies = true
-        // translations aren't maintained in this fork; Untranslatable only flags
-        // locale copies of translatable="false" strings
-        disable 'MissingTranslation', 'Untranslatable'
+        // translations aren't maintained in this fork. Untranslatable stays on: a locale copy
+        // of a translatable="false" string overrides it (old links on the About screen)
+        disable 'MissingTranslation'
     }
     // Room's schema history, kept in git: the migration tests check the database against it.
     // Robolectric reads assets from the app, so debug builds carry it (a small JSON file).

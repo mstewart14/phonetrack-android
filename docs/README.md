@@ -6,7 +6,7 @@ This guide is based on the [original documentation](https://gitlab.com/eneiluj/p
 
 * [Getting started](#getting-started)
 * [Log jobs](#log-jobs)
-* [Saving battery](#saving-battery)
+* [Configuring a log job](#Pre-configurations-for-types-of-travel)
 * [The map](#the-map)
 * [Offline maps](#offline-maps)
 * [SMS commands](#sms-commands)

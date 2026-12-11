@@ -1,6 +1,7 @@
 package net.eneiluj.nextcloud.phonetrack.util
 
 import net.eneiluj.nextcloud.phonetrack.model.BasicLocation
+import net.eneiluj.nextcloud.phonetrack.model.DBLogjobLocation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -64,5 +65,18 @@ class GpxTest {
         assertEquals("a_b_c.gpx", Gpx.fileName("a/b:c"))
         assertEquals("PhoneTrack.gpx", Gpx.fileName(" .. "))
         assertFalse(Gpx.fileName("x".repeat(300)).length > 104)
+    }
+
+    @Test
+    fun rangesPickTheRightPositions() {
+        val now = 1_700_000_000L
+        fun at(ago: Long, run: Boolean) =
+            DBLogjobLocation(ago, 1, 0.0, 0.0, now - ago, null, null, null, null, null, null, null, true, run)
+        val points = listOf(at(10 * 86400, false), at(3 * 86400, false), at(2 * 3600, true), at(60, true))
+        fun ids(range: GpxRange) = range.select(points, now).map { it.id }
+        assertEquals(listOf(7200L, 60L), ids(GpxRange.RUN))
+        assertEquals(listOf(7200L, 60L), ids(GpxRange.DAY))
+        assertEquals(listOf(3 * 86400L, 7200L, 60L), ids(GpxRange.WEEK))
+        assertEquals(points.map { it.id }, ids(GpxRange.ALL))
     }
 }

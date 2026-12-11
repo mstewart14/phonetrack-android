@@ -196,7 +196,12 @@
     <string name="display_info_menu_title">Logjob information</string>
     <string name="display_map_menu_title">Map of logjob\'s session</string>
     <string name="export_gpx_menu_title">Export to GPX</string>
-    <string name="gpx_nothing">This job has no positions on the phone to export</string>
+    <string name="gpx_nothing">This job has no positions on the phone for that time</string>
+    <string name="gpx_range_title">Export which positions?</string>
+    <string name="gpx_range_run">Since the job was switched on</string>
+    <string name="gpx_range_day">Last 24 hours</string>
+    <string name="gpx_range_week">Last 7 days</string>
+    <string name="gpx_range_all">Everything on the phone</string>
     <string name="gpx_failed">Couldn\'t write the GPX file</string>
     <string name="syslog_saved_success">Activity log exported in %s</string>
     <string name="syslog_off_hint">Activity logs are off. Turn them on with “Enable activity logs” in the ⋮ menu.</string>

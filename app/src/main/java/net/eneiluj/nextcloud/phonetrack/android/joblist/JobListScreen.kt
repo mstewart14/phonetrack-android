@@ -103,6 +103,7 @@ import kotlinx.coroutines.launch
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.jobedit.JobKind
 import net.eneiluj.nextcloud.phonetrack.model.DBSession
+import net.eneiluj.nextcloud.phonetrack.util.GpxRange
 
 /** What the job list asks of its activity. */
 interface JobListHost {
@@ -140,12 +141,15 @@ fun JobListScreen(
     var newSheet by rememberSaveable { mutableStateOf(false) }
     var newSession by rememberSaveable { mutableStateOf(false) }
     var mapChoice by remember { mutableStateOf<List<DBSession>?>(null) }
-    // the job whose GPX file is being saved, while the file picker is open
+    // GPX export: the job asked about (range dialog open), then the job and range being saved
+    // while the file picker is open
+    var gpxAsk by rememberSaveable { mutableStateOf<Long?>(null) }
     var gpxJob by rememberSaveable { mutableStateOf<Long?>(null) }
+    var gpxRange by rememberSaveable { mutableStateOf(GpxRange.ALL) }
     val gpxPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/gpx+xml")) { uri ->
         val id = gpxJob
         gpxJob = null
-        if (id != null && uri != null) model.exportGpx(id, uri)
+        if (id != null && uri != null) model.exportGpx(id, gpxRange, uri)
     }
     val selecting = model.selected.isNotEmpty()
 
@@ -255,16 +259,22 @@ fun JobListScreen(
                             onDelete = { model.requestDelete(listOf(row.id)) },
                             onInfo = { model.showInfo(row.id) },
                             onMap = { scope.launch { host.openMap(model.sessionOf(row.id)) } },
-                            onGpx = {
-                                scope.launch {
-                                    val name = model.gpxFileName(row.id) ?: return@launch
-                                    gpxJob = row.id
-                                    gpxPicker.launch(name)
-                                }
-                            },
+                            onGpx = { gpxAsk = row.id },
                         )
                     }
                 }
+            }
+        }
+    }
+
+    gpxAsk?.let { id ->
+        GpxRangeDialog(onDismiss = { gpxAsk = null }) { range ->
+            gpxAsk = null
+            scope.launch {
+                val name = model.gpxFileName(id, range) ?: return@launch
+                gpxJob = id
+                gpxRange = range
+                gpxPicker.launch(name)
             }
         }
     }
@@ -733,6 +743,36 @@ private fun CreateSessionDialog(onDismiss: () -> Unit, onCreate: (String) -> Uni
         confirmButton = {
             TextButton(onClick = { onCreate(name.trim()) }, enabled = name.isNotBlank()) { Text(stringResource(R.string.simple_ok)) }
         },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.simple_cancel)) } },
+    )
+}
+
+@Composable
+private fun GpxRangeDialog(onDismiss: () -> Unit, onChoose: (GpxRange) -> Unit) {
+    val options = listOf(
+        GpxRange.RUN to R.string.gpx_range_run,
+        GpxRange.DAY to R.string.gpx_range_day,
+        GpxRange.WEEK to R.string.gpx_range_week,
+        GpxRange.ALL to R.string.gpx_range_all,
+    )
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.gpx_range_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                options.forEach { (range, label) ->
+                    Text(
+                        stringResource(label),
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onChoose(range) }
+                            .padding(vertical = 12.dp),
+                    )
+                }
+            }
+        },
+        confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.simple_cancel)) } },
     )
 }

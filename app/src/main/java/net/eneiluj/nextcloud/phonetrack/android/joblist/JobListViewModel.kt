@@ -32,6 +32,7 @@ import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
 import net.eneiluj.nextcloud.phonetrack.util.Gpx
+import net.eneiluj.nextcloud.phonetrack.util.GpxRange
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
 import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 import java.text.SimpleDateFormat
@@ -293,9 +294,14 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
 
     // GPX export
 
-    /** The file name to offer for a job's GPX file, or null (with a message) if it has no positions on the phone. */
-    suspend fun gpxFileName(id: Long): String? {
-        val job = withContext(Dispatchers.IO) { db.getLogjob(id)?.takeIf { db.getLocationsOfLogjob(id).isNotEmpty() } }
+    /**
+     * The file name to offer for a job's GPX file, or null (with a message) if it has no
+     * positions on the phone in [range].
+     */
+    suspend fun gpxFileName(id: Long, range: GpxRange): String? {
+        val job = withContext(Dispatchers.IO) {
+            db.getLogjob(id)?.takeIf { gpxPoints(id, range).isNotEmpty() }
+        }
         if (job == null) {
             message(R.string.gpx_nothing)
             return null
@@ -303,13 +309,16 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
         return Gpx.fileName(job.title)
     }
 
-    /** Writes the positions of job [id] still on the phone to [uri], a file the user picked. */
-    fun exportGpx(id: Long, uri: Uri) {
+    private fun gpxPoints(id: Long, range: GpxRange) =
+        range.select(db.getLocationsOfLogjob(id), System.currentTimeMillis() / 1000)
+
+    /** Writes the positions of job [id] in [range] to [uri], a file the user picked. */
+    fun exportGpx(id: Long, range: GpxRange, uri: Uri) {
         viewModelScope.launch {
             val app = getApplication<Application>()
             val count = withContext(Dispatchers.IO) {
                 val job = db.getLogjob(id) ?: return@withContext null
-                val points = db.getLocationsOfLogjob(id)
+                val points = gpxPoints(id, range)
                 try {
                     // "wt": replace the file if the user picked an existing one
                     app.contentResolver.openOutputStream(uri, "wt")?.bufferedWriter()?.use { Gpx.write(it, job.title, points) }

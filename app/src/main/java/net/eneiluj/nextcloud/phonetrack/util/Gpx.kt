@@ -1,9 +1,28 @@
 package net.eneiluj.nextcloud.phonetrack.util
 
 import net.eneiluj.nextcloud.phonetrack.model.BasicLocation
+import net.eneiluj.nextcloud.phonetrack.model.DBLogjobLocation
 import java.io.Writer
 import java.time.Instant
 import java.util.Locale
+
+/** How much of a job to export. */
+enum class GpxRange {
+    /** Since the job was last switched on. */
+    RUN,
+    DAY,
+    WEEK,
+    /** Everything still on the phone. */
+    ALL;
+
+    /** The positions of [points] (oldest first) in this range, at [now] (seconds). */
+    fun select(points: List<DBLogjobLocation>, now: Long): List<DBLogjobLocation> = when (this) {
+        RUN -> points.filter { it.isCurrentRun }
+        DAY -> points.filter { it.timestamp >= now - 24 * 3600 }
+        WEEK -> points.filter { it.timestamp >= now - 7 * 24 * 3600 }
+        ALL -> points
+    }
+}
 
 /** Writes positions as a GPX 1.1 track, without a library. */
 object Gpx {

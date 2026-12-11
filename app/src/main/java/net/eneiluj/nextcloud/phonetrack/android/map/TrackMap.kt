@@ -23,7 +23,6 @@ import net.eneiluj.nextcloud.phonetrack.util.MapUtils
 import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 import net.eneiluj.nextcloud.phonetrack.util.ThemeUtils
 import org.mapsforge.map.android.rendertheme.AssetsRenderTheme
-import org.osmdroid.config.Configuration
 import org.osmdroid.mapsforge.MapsForgeTileProvider
 import org.osmdroid.mapsforge.MapsForgeTileSource
 import org.osmdroid.tileprovider.MapTileProviderBasic
@@ -56,6 +55,8 @@ object MapLayers {
     /** Thunderforest's key, entered on this phone: OpenCycleMap is only offered with one. */
     const val PREF_THUNDERFOREST_KEY = "map_thunderforest_key"
 
+    private const val THUNDERFOREST_SOURCE = "ThunderforestCycle"
+
     private val cyclOsm = XYTileSource(
         "CyclOSM", 0, 20, 256, ".png",
         arrayOf(
@@ -77,7 +78,7 @@ object MapLayers {
             if (key != null) {
                 // a new cache name: tiles fetched without a key carry a watermark
                 put(OPEN_CYCLE_MAP, XYTileSource(
-                    "ThunderforestCycle", 1, 22, 256, ".png?apikey=$key",
+                    THUNDERFOREST_SOURCE, 1, 22, 256, ".png?apikey=$key",
                     arrayOf(
                         "https://a.tile.thunderforest.com/cycle/",
                         "https://b.tile.thunderforest.com/cycle/",
@@ -109,6 +110,11 @@ object MapLayers {
         online(context).keys.toList() + listOfNotNull(MAPSFORGE.takeIf { MapUtils.findMapFiles(context).isNotEmpty() })
 
     fun online(context: Context, name: String): ITileSource? = online(context)[name]
+
+    /** The layer whose images osmdroid stores under [source]. */
+    fun ofSource(context: Context, source: String): String =
+        if (source == THUNDERFOREST_SOURCE) OPEN_CYCLE_MAP
+        else online(context).entries.firstOrNull { it.value.name() == source }?.key ?: source
 }
 
 /**
@@ -121,6 +127,8 @@ class TrackMap(private val context: Context, camera: Camera?) {
     private val myLocation: MyLocationNewOverlay
     private val rotation: RotationGestureOverlay
     private val lines = HashMap<String, Polyline>()
+    /** The points each line was last given. */
+    private val drawn = HashMap<String, List<BasicLocation>>()
     private val markers = HashMap<String, Marker>()
     private val pins = HashMap<String, PinDrawable>()
     private val appColor = ThemeUtils.primaryColor(context)
@@ -130,7 +138,7 @@ class TrackMap(private val context: Context, camera: Camera?) {
 
     init {
         // must come before the view: sets the tile cache and the user agent (the app's package)
-        Configuration.getInstance().load(context, PreferenceManager.getDefaultSharedPreferences(context))
+        MapImages.configure(context)
         view = MapView(context).apply {
             setMaxZoomLevel(20.0)
             setMultiTouchControls(true)
@@ -171,14 +179,18 @@ class TrackMap(private val context: Context, camera: Camera?) {
     /** Draws the devices on the map: newest on top, the selected one above all. */
     fun show(devices: List<DeviceView>, selected: String?) {
         val names = devices.map { it.name }.toSet()
-        (lines.keys - names).forEach { lines.remove(it)?.let(view.overlays::remove) }
+        (lines.keys - names).forEach { lines.remove(it)?.let(view.overlays::remove); drawn.remove(it) }
         (markers.keys - names).forEach { markers.remove(it)?.let(view.overlays::remove); pins.remove(it) }
 
         for (device in devices) {
             val color = colorOf(device.color)
             val line = lines.getOrPut(device.name) { Polyline() }
             line.outlinePaint.color = color
-            line.setPoints(device.line.map { GeoPoint(it.lat, it.lon) })
+            // not when only a button was pressed, say: a line can be long
+            if (drawn[device.name] !== device.line) {
+                line.setPoints(device.line.map { GeoPoint(it.lat, it.lon) })
+                drawn[device.name] = device.line
+            }
 
             val marker = markers.getOrPut(device.name) { Marker(view) }
             val pin = pins[device.name]

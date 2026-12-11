@@ -34,8 +34,10 @@ data class DeviceView(
     val colorChosen: Boolean,
     /** Its newest point, where the marker is. */
     val last: BasicLocation,
-    /** The points drawn as its line (after the time filter). */
+    /** The points drawn as its line (after the time filter), thinned if there are many. */
     val line: List<BasicLocation>,
+    /** How many points it has (after the time filter). */
+    val count: Int,
     /** Ticked in the drawer: on the map when it has points inside the time filter. */
     val shown: Boolean,
     /** Drawn on the map: shown, or chosen in the drawer even with no recent points. */
@@ -54,17 +56,23 @@ data class MapState(
     /** The device in front and zoomed to, or null for all. */
     val selected: String? = null,
     val frequency: Int = DEFAULT_FREQUENCY,
-    val limit: Int = DEFAULT_LIMIT,
     val lastMinutes: Int = DEFAULT_LAST_MINUTES,
     val options: MapOptions = MapOptions(),
     /** Goes up each time the map should zoom to the devices. */
     val zoomRequest: Int = 0,
+    /** History is being fetched. */
+    val loading: Boolean = false,
+    /** How far back (seconds) it has come so far. */
+    val loadedBackTo: Long? = null,
+    /** There's a lot of history (this many points so far): the user is asked whether to go on. */
+    val askMore: Int? = null,
+    /** Older points than these are left out. */
+    val incomplete: Boolean = false,
     /** A message to show once (a string resource), or null. */
     val message: Int? = null,
 ) {
     companion object {
         const val DEFAULT_FREQUENCY = 15
-        const val DEFAULT_LIMIT = 300
         const val DEFAULT_LAST_MINUTES = 0 // 0 = all points
     }
 }
@@ -82,7 +90,7 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
 
     private var session: DBSession? = null
     private var sessionId = 0L
-    private val data = MapData(state.limit, windowStart(state.lastMinutes))
+    private val data = MapData(windowStart(state.lastMinutes))
     private val hidden = HashSet<String>()
     private var polling: Job? = null
 
@@ -134,50 +142,86 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
     /** The points of this phone's jobs that log to this session, not all sent yet. */
     private suspend fun readLocal() {
         val session = session ?: return
-        // only what the map can show: this runs at every new point
-        val since = data.windowStart ?: Long.MIN_VALUE
-        val keep = data.keep
+        val generation = data.generation
         val local = withContext(Dispatchers.IO) {
             val helper = db.phonetrackServerSyncHelper
             db.logjobs
                 .filter { it.isPhonetrack && it.token == session.token && helper.isAccountUrl(it.url) }
-                .map { it.deviceName to db.getNewestLocationsOfLogjob(it.id, since, keep).toList<BasicLocation>() }
+                // only what's new: this runs at every point logged
+                .associateWith { db.getNewestLocationsOfLogjob(it.id, data.localSince(it.id), MapData.ASK_AT).toList<BasicLocation>() }
         }
+        // the time filter was changed meanwhile: these may not be what it needs
+        if (data.generation != generation) return
         var changed = false
-        for ((device, points) in local) if (data.addLocal(device, points)) changed = true
+        for ((job, points) in local) if (data.addLocal(job.id, job.deviceName, points)) changed = true
         if (changed) publish()
     }
 
     /** Gets the history for the time filter if it isn't in yet, otherwise only the server's new points. */
     private suspend fun readServer() {
         val session = session ?: return
-        if (data.historyLoaded) {
-            fetch(session, data.nextTsmin, data.keep, 0)
+        if (data.historyLoaded || state.askMore != null) {
+            catchUp(session)
         } else if (loadHistory(session)) {
             data.markHistoryLoaded()
         }
     }
 
     /**
-     * With no time filter, each device's newest [MapData.limit] points. With one, each device's
-     * newest point (so devices with nothing recent still show), then every point since the
-     * filter's start, a page at a time, up to [MapData.WINDOW_CAP]. False if a request failed.
+     * Fetches the points since the time filter's start (or all of them) a page at a time; with a
+     * filter, first each device's newest point, so devices with nothing recent still show. Goes on
+     * where it left off. False if it isn't done: a request failed, or the user has to be asked.
      */
     private suspend fun loadHistory(session: DBSession): Boolean {
-        val start = data.windowStart ?: return fetch(session, null, data.limit, 0) != null
-        fetch(session, null, 1, 0) ?: return false
-        var offset = 0
-        while (offset < MapData.WINDOW_CAP) {
-            val page = fetch(session, start, MapData.PAGE, offset) ?: return false
-            // a device with a full page may have older points in the window
-            if (page.values.none { it.size >= MapData.PAGE }) break
-            offset += MapData.PAGE
+        try {
+            if (data.windowStart != null && data.historyOffset == 0) fetch(session, null, 1, 0) ?: return false
+            while (true) {
+                when (data.nextStep()) {
+                    HistoryStep.FETCH -> Unit
+                    HistoryStep.ASK -> {
+                        state = state.copy(askMore = data.size)
+                        return false
+                    }
+                    HistoryStep.FULL -> {
+                        state = state.copy(incomplete = true)
+                        return true
+                    }
+                }
+                state = state.copy(loading = true, loadedBackTo = data.historyBackTo)
+                // zooming at every page would keep the map moving
+                val page = fetch(session, data.windowStart, MapData.PAGE, data.historyOffset, zoom = data.historyOffset == 0)
+                    ?: return false
+                when (data.pageLoaded(page)) {
+                    MapData.Page.MORE -> Unit
+                    MapData.Page.LAST -> return true
+                    MapData.Page.REPEATED -> {
+                        SystemLogger.e(TAG, "the server sent the same page of history again")
+                        state = state.copy(incomplete = true)
+                        return true
+                    }
+                }
+            }
+        } finally {
+            // the newest of a long history are in since the first page; now show all of it
+            if (data.historyOffset > MapData.PAGE && state.options.autoZoom) zoomToDevices()
+            state = state.copy(loading = false)
         }
-        return true
+    }
+
+    /** Fetches what's new, a page at a time: there may be a lot after the screen was away. */
+    private suspend fun catchUp(session: DBSession) {
+        val since = data.nextTsmin
+        data.catchUpFrom = since
+        var offset = 0
+        do {
+            val page = fetch(session, since, MapData.PAGE, offset) ?: return
+            offset += MapData.PAGE
+        } while (offset < MapData.MAX_POINTS && page.values.any { it.size >= MapData.PAGE })
+        data.catchUpFrom = null
     }
 
     /** One request for the session's points; adds and shows them. Null if it failed. */
-    private suspend fun fetch(session: DBSession, tsmin: Long?, limit: Int, offset: Int): Map<String, List<BasicLocation>>? {
+    private suspend fun fetch(session: DBSession, tsmin: Long?, limit: Int, offset: Int, zoom: Boolean = true): Map<String, List<BasicLocation>>? {
         val reply = suspendCancellableCoroutine<Pair<Map<String, List<BasicLocation>>, Map<String, String?>>?> { cont ->
             val callback = IGetLastPosCallback { locations, colors, message ->
                 if (!message.isEmpty()) SystemLogger.d(TAG, "positions: $message")
@@ -188,8 +232,19 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
                 .getSessionPositions(session, tsmin, limit.toLong(), callback, offset.toLong())
             if (!started) cont.resume(null)
         } ?: return null
-        if (data.addServer(reply.first, reply.second)) publish()
+        if (data.addServer(reply.first, reply.second)) publish(zoom && state.options.autoZoom)
         return reply.first
+    }
+
+    /** The answer to [MapState.askMore]. */
+    fun loadMore(yes: Boolean) {
+        state = state.copy(askMore = null, incomplete = !yes)
+        if (yes) {
+            data.keepGoing = true
+            if (polling != null) restartPolling()
+        } else {
+            data.markHistoryLoaded()
+        }
     }
 
     private fun publish(zoom: Boolean = state.options.autoZoom) {
@@ -198,10 +253,10 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
         val colors = MapData.colors(names, ::chosenColor, data::color)
         val devices = names.map { name ->
             val points = data.points(name)
-            val line = MapData.recent(points, state.lastMinutes, now)
-            val shown = name !in hidden && line.isNotEmpty()
+            val recent = MapData.recent(points, state.lastMinutes, now)
+            val shown = name !in hidden && recent.isNotEmpty()
             DeviceView(
-                name, colors.getValue(name), chosenColor(name) != null, points.last(), line, shown,
+                name, colors.getValue(name), chosenColor(name) != null, points.last(), MapData.thin(recent), recent.size, shown,
                 onMap = shown || name == state.selected,
             )
         }
@@ -297,21 +352,12 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
         if (polling != null) restartPolling()
     }
 
-    fun setLimit(points: Int) {
-        if (points <= 0) return
-        prefs.edit { putInt(PREF_LIMIT, points) }
-        val refetch = data.changeLimit(points)
-        state = state.copy(limit = points)
-        publish(zoom = false)
-        // a higher limit fetches the history again
-        if (refetch && polling != null) restartPolling()
-    }
-
     fun setLastMinutes(minutes: Int) {
         val value = minutes.coerceAtLeast(0)
         prefs.edit { putInt(PREF_LAST_MINUTES, value) }
         state = state.copy(lastMinutes = value)
         val refetch = data.changeWindow(windowStart(value))
+        if (refetch) state = state.copy(askMore = null, incomplete = false)
         publish(zoom = false)
         // a longer filter fetches the history again
         if (refetch && polling != null) restartPolling()
@@ -335,7 +381,6 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
         val frequency = prefs.getInt(PREF_FREQUENCY, MapState.DEFAULT_FREQUENCY).takeIf { it > 0 } ?: MapState.DEFAULT_FREQUENCY
         return MapState(
             frequency = frequency,
-            limit = prefs.getInt(PREF_LIMIT, MapState.DEFAULT_LIMIT).coerceAtLeast(1),
             lastMinutes = prefs.getInt(PREF_LAST_MINUTES, MapState.DEFAULT_LAST_MINUTES).coerceAtLeast(0),
             options = MapOptions(
                 myPosition = prefs.getBoolean(PREF_MY_POSITION, true),
@@ -357,7 +402,6 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
             if (minutes <= 0) null else nowSeconds - 60L * minutes
 
         const val PREF_FREQUENCY = "map_freq"
-        const val PREF_LIMIT = "map_limit"
         const val PREF_LAST_MINUTES = "map_last_min"
         const val PREF_MY_POSITION = "map_myposition"
         const val PREF_FOLLOW_ME = "map_followme"

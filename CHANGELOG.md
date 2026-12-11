@@ -17,6 +17,8 @@ PhoneTrack; Android 8 or newer.
 - settings: how many sent positions each job keeps (10,000 by default), the space for viewed map
   images, and battery optimization
 - map: device colours are saved on the server, for every app that shows them
+- log jobs: export positions to GPX (this run, the last 24 hours, the last 7 days or everything on
+  the phone), saved with the system file picker
 
 ### Changed
 - rewritten in Kotlin, with new screens (Jetpack Compose); targets Android 17
@@ -26,6 +28,7 @@ PhoneTrack; Android 8 or newer.
 - an alarm set off by SMS rings for 10 minutes at most
 - start-up permission questions come one at a time
 - logging starts again after an app update
+- About names this version's maintainer and links to this repository and to the original app
 
 ### Fixed
 - with a Nextcloud Files account, the map only ever got the newest 1,000 points per device

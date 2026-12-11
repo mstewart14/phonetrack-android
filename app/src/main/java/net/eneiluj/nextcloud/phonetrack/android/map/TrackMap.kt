@@ -137,7 +137,7 @@ class TrackMap(private val context: Context, camera: Camera?) {
     private var options: MapOptions? = null
 
     init {
-        // must come before the view: sets the tile cache and the user agent (the app's package)
+        // must come before the view: sets the tile cache and the user agent
         MapImages.configure(context)
         view = MapView(context).apply {
             setMaxZoomLevel(20.0)

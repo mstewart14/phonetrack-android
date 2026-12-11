@@ -6,6 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.osmdroid.config.Configuration
@@ -66,6 +67,12 @@ class MapImagesTest {
         assertEquals("no limit", 20_000L, sizes().values.sum())
         MapImages.trim(app, 10_000)
         assertEquals(mapOf("OpenStreetMap Mapnik" to 9000L), sizes())
+    }
+
+    @Test
+    fun mapServersGetTheAppsNameNotItsId() {
+        MapImages.configure(app)
+        assertTrue(Configuration.getInstance().userAgentValue.startsWith("phonetrack-android/"))
     }
 
     @Test

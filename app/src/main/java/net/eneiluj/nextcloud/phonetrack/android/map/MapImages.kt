@@ -8,6 +8,7 @@ import androidx.annotation.WorkerThread
 import androidx.core.database.sqlite.transaction
 import androidx.preference.PreferenceManager
 import net.eneiluj.nextcloud.phonetrack.R
+import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.modules.SqlTileWriter
 import java.io.File
@@ -33,6 +34,8 @@ object MapImages {
     fun configure(context: Context) {
         Configuration.getInstance().apply {
             load(context, PreferenceManager.getDefaultSharedPreferences(context))
+            // what map servers are told; by default the app's ID
+            userAgentValue = "phonetrack-android/" + SupportUtil.getAppVersionName(context)
             tileFileSystemCacheMaxBytes = Long.MAX_VALUE
         }
         SqlTileWriter.setCleanupOnStart(false)

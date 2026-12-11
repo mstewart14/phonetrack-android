@@ -130,6 +130,9 @@ private fun CreditsTab() {
             )
         }
         Section(R.string.about_version_title) { HtmlText(stringResource(R.string.about_version, "v$version")) }
+        Section(R.string.about_original_title) {
+            HtmlText(stringResource(R.string.about_original, stringResource(R.string.url_original)))
+        }
         Section(R.string.about_maintainer_title) { HtmlText(stringResource(R.string.about_maintainer)) }
         Section(R.string.about_developers_title) { HtmlText(stringResource(R.string.about_developers)) }
         Section(R.string.about_translators_title) {

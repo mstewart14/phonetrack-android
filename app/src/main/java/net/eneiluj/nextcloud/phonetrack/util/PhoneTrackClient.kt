@@ -140,13 +140,18 @@ class PhoneTrackClient(
     fun getSessionPositions(session: DBSession, limit: Long?, tsmin: Long?, offset: Long = 0): SessionPositions {
         // per device, the server returns the newest [limit] points from [tsmin] on, skipping [offset] newer ones
         val query = listOfNotNull(
-            limit?.let { "limit=$it" },
-            tsmin?.let { "tsmin=$it" },
-            offset.takeIf { it > 0 }?.let { "offset=$it" },
-        ).joinToString("&")
-        val target = "/index.php/apps/phonetrack/api/getuserpositions/" + enc(session.token) +
-            if (query.isEmpty()) "" else "?$query"
-        return ServerReplies.sessionPositions(get(target).text, session.token)
+            limit?.let { "limit" to it },
+            tsmin?.let { "tsmin" to it },
+            offset.takeIf { it > 0 }?.let { "offset" to it },
+        )
+        val target = "/index.php/apps/phonetrack/api/getuserpositions/" + enc(session.token)
+        val reply = if (nextcloudAPI != null) {
+            // the Files app drops a query that's part of the address
+            sso(target, "GET", query.map { (name, value) -> QueryParam(name, value.toString()) })
+        } else {
+            request(target + if (query.isEmpty()) "" else query.joinToString("&", "?") { (name, value) -> "$name=$value" })
+        }
+        return ServerReplies.sessionPositions(reply.text, session.token)
     }
 
     /** What became of a device colour sent to the server. */

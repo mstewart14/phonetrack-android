@@ -16,11 +16,11 @@ This guide is based on the [original documentation](https://gitlab.com/eneiluj/p
 
 ## Getting started
 
-### 1. Allow what it needs
+### 1. Permissions setting as part of setup
 
-The first time you open PhoneTrack, it asks for these one at a time:
+The first time you open PhoneTrack, it asks for these permissions one at a time:
 
-| Question | Answer | Why |
+| Question | Recommended Answer | Why |
 |---|---|---|
 | Location | While using the app, precise | To log where you are |
 | Notifications | Allow | To show that it's logging |
@@ -59,7 +59,7 @@ While any job is on, PhoneTrack shows a notification.
 
 A *log job* says where to send positions, and how often. You can have several, and switch each on or off by itself: one logging every hour to remember where you've been, say, and another every few seconds for a hike.
 
-<img src="images/list.png" width="240" alt="The list of log jobs"> <img src="images/drawer.png" width="240" alt="The menu">
+<img src="images/list.png" width="240" alt="The list of log jobs"> -- <img src="images/drawer.png" width="240" alt="The menu">
 
 | To | Do this |
 |---|---|
@@ -99,7 +99,7 @@ With significant motion mode on, two more choices appear:
 
 In a saved PhoneTrack job, choose **Share public PhoneTrack URL** from the ⋮ menu. **Anyone with that link can see this device's positions** without logging in, so be careful who you give it to.
 
-## Saving battery
+## Pre-configurations for types of travel
 
 <img src="images/presets.png" width="240" alt="The ready-made profiles">
 
@@ -109,9 +109,11 @@ Logging often uses a lot of battery. To use less:
 * raise the minimum time, and leave **Keep GPS on between fixes** off
 * set a location timeout, so a weak signal indoors doesn't keep the GPS running
 
+These preconfigurations give you an idea of how you might manage a configuration to balance between batterydrain/storage use and granularity of recorded locations.  
+
 ## The map
 
-<img src="images/map.jpg" width="240" alt="Two devices on the map"> <img src="images/map-drawer.png" width="240" alt="The map's menu">
+<img src="images/map.jpg" width="240" alt="Two devices on the map"> -- <img src="images/map-drawer.png" width="240" alt="The map's menu">
 
 Open the menu ☰ and tap **Map**. Each device has a marker at its newest position and a line showing where it's been.
 
@@ -139,7 +141,7 @@ For **OpenCycleMap**, if you don't want the watermark, you can get a free key fr
 
 ## Offline maps
 
-1. Download the area you want, a `.map` file, from [download.mapsforge.org](https://download.mapsforge.org/). The files can be large, so use Wi-Fi.
+1. Download the region you want, a `.map` file, from [download.mapsforge.org](https://download.mapsforge.org/). The files can be large, so use Wi-Fi.
 2. In PhoneTrack, go to **Settings**, **Import Mapsforge offline map tiles file**, and choose the file.
 3. On the map, tap the map source button and choose **MapsForge**.
 

@@ -66,6 +66,13 @@ fork's security review; the IDs (S1, C1, …) refer to its findings.
   data from outside the app (URLs, login data, shared text) gets a JVM unit
   test in `app/src/test`.
 
+### Releases
+
+Set `versionName` and `versionCode` in `app/build.gradle` and give the version a
+section in `CHANGELOG.md`. Once that's merged, run `scripts/release.sh build` on
+master, try the APK, then `scripts/release.sh publish`. Releases are signed with
+a key that isn't in the repository: every update needs that same key.
+
 ### Commits
 
 One change per commit. If it fixes a review finding, name the ID in the

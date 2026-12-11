@@ -3,6 +3,15 @@ apply plugin: 'org.jetbrains.kotlin.plugin.serialization'
 apply plugin: 'com.google.devtools.ksp'
 apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
+// Release signing: keystore.properties at the project root (gitignored) names the keystore and its
+// passwords. Without it, releases are built unsigned.
+def signing = null
+def signingFile = rootProject.file('keystore.properties')
+if (signingFile.exists()) {
+    signing = new Properties()
+    signingFile.withInputStream { signing.load(it) }
+}
+
 android {
     compileSdk {
         version = release(37) {
@@ -19,12 +28,23 @@ android {
         applicationId = "net.eneiluj.nextcloud.phonetrack"
         minSdk = 26
         targetSdk = 37
-        versionCode = 21
-        versionName = "0.1.1"
+        versionCode = 22
+        versionName = "0.2.0"
         vectorDrawables.useSupportLibrary = true
+    }
+    signingConfigs {
+        if (signing != null) {
+            release {
+                storeFile = file(signing.getProperty('storeFile'))
+                storePassword = signing.getProperty('storePassword')
+                keyAlias = signing.getProperty('keyAlias')
+                keyPassword = signing.getProperty('keyPassword')
+            }
+        }
     }
     buildTypes {
         release {
+            if (signing != null) signingConfig = signingConfigs.release
             minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -42,6 +62,11 @@ android {
         dev {
             applicationId = 'net.eneiluj.nextcloud.phonetrack.dev'
             resValue "string", "app_name", "PhoneTrack Dev"
+        }
+        // this fork's own releases (scripts/release.sh); installs beside the original app
+        fork {
+            applicationId = "ca.stewartclan.phonetrack"
+            resValue "string", "app_name", "PhoneTrack Fork"
         }
         play {
             applicationId = "net.eneiluj.nextcloud.phonetrack.play"

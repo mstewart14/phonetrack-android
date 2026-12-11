@@ -38,7 +38,6 @@
   <string name="action_logjob_restored">Enregistrament restaurat</string>
   <string name="action_undo">Desfer</string>
   <string name="action_frequency">Fixar freqüència de refresc</string>
-  <string name="action_map_limit">Set max point number</string>
   <string name="action_map_last_min">Set time filter</string>
   <string name="action_pin_to_homescreen">Fixar mapa a la pantalla d\'inici</string>
   <string name="menu_delete">Esborrar</string>
@@ -110,8 +109,6 @@
   <string name="map_choose_session_dialog_impossible">Impossible mostrar una sessió en el mapa</string>
   <string name="map_choose_frequency_dialog_title">Triar freqüencia de refresc del mapa (segons)</string>
   <string name="map_choose_frequency_dialog_message">Quants segons entre el refresc de dos mapes?</string>
-  <string name="map_choose_limit_dialog_title">Choose max number of points displayed per device</string>
-  <string name="map_choose_limit_dialog_message">Reduce this number to increase visibility on the map</string>
   <string name="item_all_devices_label">Tots els dispositius</string>
   <string name="popup_battery_value">Battery level : %.2f %%</string>
   <string name="popup_altitude_value">Altitude: %.2f m</string>

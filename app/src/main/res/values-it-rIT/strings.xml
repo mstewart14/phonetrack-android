@@ -38,7 +38,6 @@
   <string name="action_logjob_restored">Log ripristinato</string>
   <string name="action_undo">Annulla</string>
   <string name="action_frequency">Imposta frequenza di aggiornamento</string>
-  <string name="action_map_limit">Imposta numero massimo di punti</string>
   <string name="action_map_last_min">Filtro di tempo</string>
   <string name="action_pin_to_homescreen">Aggiungi mappa alla schermata home</string>
   <string name="menu_delete">Cancella</string>
@@ -110,8 +109,6 @@
   <string name="map_choose_session_dialog_impossible">Impossibile visualizzare una sessione sulla mappa</string>
   <string name="map_choose_frequency_dialog_title">Scegli la frequenza di aggiornamento della mappa (sec)</string>
   <string name="map_choose_frequency_dialog_message">Quanti secondi tra due aggiornamenti della mappa?</string>
-  <string name="map_choose_limit_dialog_title">Scegli il numero massimo di punti visualizzati per dispositivo</string>
-  <string name="map_choose_limit_dialog_message">Riduci questo numero per aumentare la visibilità sulla mappa</string>
   <string name="item_all_devices_label">Tutti i dispositivi</string>
   <string name="popup_battery_value">Battery level : %.2f %%</string>
   <string name="popup_altitude_value">Altitude: %.2f m</string>

@@ -25,9 +25,9 @@ class MapDataTest {
 
     @Test
     fun thePhonesOwnPointsDontHideTheServerHistory() {
-        val data = MapData(300)
+        val data = MapData()
         // the phone's newest point comes first, as the map reads it before asking the server
-        assertTrue(data.addLocal("Pixel", listOf(point(1000))))
+        assertTrue(data.addLocal(1, "Pixel", listOf(point(1000))))
         assertNull("first request asks for everything", data.nextTsmin)
 
         assertTrue(data.addServer(mapOf("Pixel" to listOf(point(100), point(200), point(1000))), emptyMap()))
@@ -37,51 +37,101 @@ class MapDataTest {
 
     @Test
     fun onlyTheServerMovesTheNextRequest() {
-        val data = MapData(300)
+        val data = MapData()
         data.addServer(mapOf("Pixel" to listOf(point(100))), emptyMap())
-        data.addLocal("Pixel", listOf(point(500)))
+        data.addLocal(1, "Pixel", listOf(point(500)))
         assertEquals("a point not sent yet doesn't skip others' points", 101L, data.nextTsmin)
     }
 
     @Test
     fun samePointFromBothPlacesIsKeptOnce() {
-        val data = MapData(300)
-        data.addLocal("Pixel", listOf(point(100), point(300)))
+        val data = MapData()
+        data.addLocal(1, "Pixel", listOf(point(100), point(300)))
         data.addServer(mapOf("Pixel" to listOf(point(100), point(200), point(300))), emptyMap())
         assertEquals(listOf(100L, 200L, 300L), times(data, "Pixel"))
-        assertFalse("nothing new", data.addLocal("Pixel", listOf(point(300))))
+        assertFalse("nothing new", data.addLocal(1, "Pixel", listOf(point(300))))
     }
 
     @Test
-    fun keepsTheNewestPointsUpToTheLimit() {
-        val data = MapData(3)
-        data.addServer(mapOf("A" to (1L..5L).map(::point)), emptyMap())
-        assertEquals(listOf(3L, 4L, 5L), times(data, "A"))
+    fun theHistoryStopsToAskThenAtTheMost() {
+        val data = MapData()
+        assertEquals(HistoryStep.FETCH, data.nextStep())
+        // the phone's own points alone don't stop the first page
+        data.addLocal(1, "Pixel", (1L..MapData.ASK_AT).map(::point))
+        assertEquals(HistoryStep.FETCH, data.nextStep())
+        data.pageLoaded(emptyMap())
+        assertEquals(MapData.PAGE, data.historyOffset)
+        assertEquals(HistoryStep.ASK, data.nextStep())
+        data.keepGoing = true
+        assertEquals(HistoryStep.FETCH, data.nextStep())
 
-        data.changeLimit(2)
-        assertEquals(listOf(4L, 5L), times(data, "A"))
-        assertEquals("a lower limit keeps the position", 6L, data.nextTsmin)
-
-        data.changeLimit(10)
-        assertTrue("a higher limit fetches the history again", data.points("A").isEmpty())
-        assertNull(data.nextTsmin)
+        data.addServer(mapOf("A" to (1L..MapData.MAX_POINTS).map(::point)), emptyMap())
+        assertEquals(HistoryStep.FULL, data.nextStep())
+        assertEquals(MapData.MAX_POINTS, data.size)
+        assertEquals("the oldest went", MapData.MAX_POINTS.toLong(), times(data, "A").last())
+        assertTrue(data.points("Pixel").first().timestamp > 1)
     }
 
     @Test
-    fun aTimeFilterFetchesItsWholeWindowNotJustTheLimit() {
-        val data = MapData(3, windowStart = 1000)
-        assertEquals("before anything arrives, ask from the window's start", 1000L, data.nextTsmin)
-        assertEquals(MapData.WINDOW_CAP, data.keep)
-        data.addServer(mapOf("A" to (1001L..1005L).map(::point)), emptyMap())
-        assertEquals("the max points setting doesn't cut the window", 5, data.points("A").size)
-        assertEquals(1006L, data.nextTsmin)
-        assertFalse("max points doesn't matter with a time filter", data.changeLimit(50))
-        assertEquals(5, data.points("A").size)
+    fun theHistoryEndsWithAPageThatIsntFullOrComesAgain() {
+        val data = MapData()
+        fun page(from: Int, count: Int) = mapOf("A" to (from until from + count).map { point(it.toLong()) })
+        assertEquals(MapData.Page.MORE, data.pageLoaded(page(5000, MapData.PAGE)))
+        assertEquals(MapData.Page.MORE, data.pageLoaded(page(4000, MapData.PAGE)))
+        assertEquals("the same again", MapData.Page.REPEATED, data.pageLoaded(page(4000, MapData.PAGE)))
+        assertEquals(MapData.Page.LAST, data.pageLoaded(page(3990, 10)))
+    }
+
+    @Test
+    fun afterAFailedPageOfNewPointsTheNextTryStartsAtTheSamePlace() {
+        val data = MapData()
+        data.addServer(mapOf("A" to listOf(point(100))), emptyMap())
+        data.catchUpFrom = data.nextTsmin
+        data.addServer(mapOf("A" to listOf(point(5000))), emptyMap())
+        assertEquals(101L, data.nextTsmin)
+        data.catchUpFrom = null
+        assertEquals(5001L, data.nextTsmin)
+    }
+
+    @Test
+    fun anotherFilterStartsTheHistoryOver() {
+        val data = MapData(windowStart = 1000)
+        data.pageLoaded(emptyMap())
+        data.keepGoing = true
+        data.changeWindow(null)
+        assertEquals(0, data.historyOffset)
+        assertFalse(data.keepGoing)
+        assertEquals(1, data.generation)
+    }
+
+    @Test
+    fun theJobsPointsAreReadOnce() {
+        val data = MapData(windowStart = 1000)
+        assertEquals(1000, data.localSince(1))
+        data.addLocal(1, "Pixel", listOf(point(1500), point(2000)))
+        assertEquals(2000, data.localSince(1))
+        assertEquals(1000, data.localSince(2))
+        data.changeWindow(null)
+        assertEquals(Long.MIN_VALUE, data.localSince(1))
+    }
+
+    @Test
+    fun aThinnedLineKeepsItsEndsAndCorners() {
+        val straight = (0L..9_999L).map { BasicLocation(45.0, -75.0 + it * 1e-5, it, null, null, null, null, null, null, null) }
+        val points = straight.toMutableList()
+        points[4321] = BasicLocation(46.0, -75.0, 4321, null, null, null, null, null, null, null)
+        val line = MapData.thin(points, 100)
+        assertEquals(100, line.size)
+        assertEquals(points.first(), line.first())
+        assertEquals(points.last(), line.last())
+        assertTrue(points[4321] in line)
+        assertEquals("in order", line.sortedBy { it.timestamp }, line)
+        assertTrue("few enough: as they are", MapData.thin(points, 10_000) === points)
     }
 
     @Test
     fun aLongerTimeFilterFetchesAgainAndAShorterOneDoesNot() {
-        val data = MapData(300, windowStart = 1000)
+        val data = MapData(windowStart = 1000)
         data.addServer(mapOf("A" to listOf(point(1500))), emptyMap())
         data.markHistoryLoaded()
 
@@ -98,14 +148,13 @@ class MapDataTest {
 
     @Test
     fun switchingBetweenAllAndATimeFilterFetchesAgain() {
-        val data = MapData(300)
+        val data = MapData()
         assertFalse(data.changeWindow(null))
         assertTrue(data.changeWindow(1000))
         data.markHistoryLoaded()
         assertTrue(data.changeWindow(null))
         assertFalse(data.historyLoaded)
         assertNull(data.nextTsmin)
-        assertEquals(300, data.keep)
     }
 
     @Test
@@ -116,7 +165,7 @@ class MapDataTest {
 
     @Test
     fun colorsOnlyForKnownDevicesAndChangesCount() {
-        val data = MapData(300)
+        val data = MapData()
         assertFalse(data.addServer(emptyMap(), mapOf("Ghost" to "#ff0000")))
         data.addServer(mapOf("A" to listOf(point(1))), mapOf("A" to "#ff0000"))
         assertEquals("#ff0000", data.color("A"))

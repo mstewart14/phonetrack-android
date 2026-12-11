@@ -8,6 +8,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Surface
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -98,7 +99,7 @@ interface MapHost {
     val pinToHomeScreen: (() -> Unit)?
 }
 
-private enum class Setting { FREQUENCY, LIMIT, LAST_MINUTES }
+private enum class Setting { FREQUENCY, LAST_MINUTES }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -138,7 +139,6 @@ fun MapScreen(model: MapViewModel, host: MapHost, map: TrackMap) {
                     SettingItem(R.string.action_frequency, R.drawable.ic_timer_grey_24dp, stringResource(R.string.map_seconds, state.frequency)) {
                         editing = Setting.FREQUENCY
                     }
-                    SettingItem(R.string.action_map_limit, R.drawable.ic_baseline_more_horiz_24, state.limit.toString()) { editing = Setting.LIMIT }
                     val lastMinutes = timeFilterLabel(state.lastMinutes)
                     SettingItem(R.string.action_map_last_min, R.drawable.ic_baseline_av_timer_24, lastMinutes) { editing = Setting.LAST_MINUTES }
                     host.pinToHomeScreen?.let { pin ->
@@ -179,6 +179,7 @@ fun MapScreen(model: MapViewModel, host: MapHost, map: TrackMap) {
                         map.show(state.devices, state.selected)
                     },
                 )
+                HistoryNote(state, Modifier.align(Alignment.TopStart).padding(start = 10.dp, top = 40.dp, end = 72.dp))
                 MapButtons(
                     state.options,
                     onLayers = { choosingLayer = true },
@@ -201,26 +202,19 @@ fun MapScreen(model: MapViewModel, host: MapHost, map: TrackMap) {
         }
     }
 
-    editing?.takeIf { it != Setting.LAST_MINUTES }?.let { setting ->
-        val (title, message, value) = when (setting) {
-            Setting.FREQUENCY -> Triple(R.string.map_choose_frequency_dialog_title, R.string.map_choose_frequency_dialog_message, state.frequency)
-            Setting.LIMIT -> Triple(R.string.map_choose_limit_dialog_title, R.string.map_choose_limit_dialog_message, state.limit)
-            Setting.LAST_MINUTES -> error("own dialog")
-        }
+    if (editing == Setting.FREQUENCY) {
         NumberDialog(
-            title = stringResource(title),
-            message = stringResource(message),
-            value = value,
+            title = stringResource(R.string.map_choose_frequency_dialog_title),
+            message = stringResource(R.string.map_choose_frequency_dialog_message),
+            value = state.frequency,
             onDismiss = { editing = null },
-        ) { number ->
+        ) { seconds ->
             editing = null
-            when (setting) {
-                Setting.FREQUENCY -> model.setFrequency(number)
-                Setting.LIMIT -> model.setLimit(number)
-                Setting.LAST_MINUTES -> Unit
-            }
+            model.setFrequency(seconds)
         }
     }
+
+    state.askMore?.let { MoreHistoryDialog(it, model::loadMore) }
 
     coloring?.let { name ->
         val device = state.devices.find { it.name == name }
@@ -250,6 +244,52 @@ fun MapScreen(model: MapViewModel, host: MapHost, map: TrackMap) {
             model.changeOptions { it.copy(layer = layer) }
         }
     }
+}
+
+/** What of the history is on the map, while it isn't all there. */
+@Composable
+internal fun HistoryNote(state: MapState, modifier: Modifier) {
+    // each note once for each time filter
+    var loadingDismissed by rememberSaveable(state.lastMinutes) { mutableStateOf(false) }
+    var incompleteDismissed by rememberSaveable(state.lastMinutes) { mutableStateOf(false) }
+    val loading = state.loading
+    val text = when {
+        loading && !loadingDismissed -> state.loadedBackTo?.let {
+            stringResource(R.string.map_history_loading_back_to, noteTime(it))
+        } ?: stringResource(R.string.map_history_loading)
+        !loading && state.incomplete && !incompleteDismissed -> {
+            val lines = state.devices.map { it.line }.filter { it.isNotEmpty() }
+            if (lines.isEmpty()) return
+            val count = state.devices.sumOf { it.count }
+            pluralStringResource(R.plurals.map_history_newest, count, count) + "\n" + stringResource(
+                R.string.map_history_range,
+                noteTime(lines.minOf { it.first().timestamp }),
+                noteTime(lines.maxOf { it.last().timestamp }),
+            )
+        }
+        else -> return
+    }
+    Surface(modifier, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(text, Modifier.weight(1f, fill = false).padding(start = 12.dp), style = MaterialTheme.typography.bodyMedium)
+            IconButton(onClick = { if (loading) loadingDismissed = true else incompleteDismissed = true }) {
+                Icon(painterResource(R.drawable.ic_close_24), contentDescription = stringResource(R.string.map_history_dismiss))
+            }
+        }
+    }
+}
+
+private fun noteTime(timestamp: Long): String = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(timestamp * 1000)
+
+@Composable
+private fun MoreHistoryDialog(points: Int, onAnswer: (Boolean) -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onAnswer(false) },
+        title = { Text(stringResource(R.string.map_history_ask_title)) },
+        text = { Text(stringResource(R.string.map_history_ask_message, points)) },
+        confirmButton = { TextButton(onClick = { onAnswer(true) }) { Text(stringResource(R.string.map_history_ask_yes)) } },
+        dismissButton = { TextButton(onClick = { onAnswer(false) }) { Text(stringResource(R.string.map_history_ask_no)) } },
+    )
 }
 
 @Composable
@@ -291,7 +331,7 @@ private fun Devices(
         onToggle = onToggleAll,
     )
     for (device in state.devices) {
-        val count = device.line.size
+        val count = device.count
         DeviceRow(
             name = device.name,
             detail = lastSeen(device.last.timestamp) + " · " + pluralStringResource(R.plurals.map_points, count, count),

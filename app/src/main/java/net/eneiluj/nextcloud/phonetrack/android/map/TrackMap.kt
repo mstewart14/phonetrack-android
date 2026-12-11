@@ -121,6 +121,8 @@ class TrackMap(private val context: Context, camera: Camera?) {
     private val myLocation: MyLocationNewOverlay
     private val rotation: RotationGestureOverlay
     private val lines = HashMap<String, Polyline>()
+    /** The points each line was last given. */
+    private val drawn = HashMap<String, List<BasicLocation>>()
     private val markers = HashMap<String, Marker>()
     private val pins = HashMap<String, PinDrawable>()
     private val appColor = ThemeUtils.primaryColor(context)
@@ -171,14 +173,18 @@ class TrackMap(private val context: Context, camera: Camera?) {
     /** Draws the devices on the map: newest on top, the selected one above all. */
     fun show(devices: List<DeviceView>, selected: String?) {
         val names = devices.map { it.name }.toSet()
-        (lines.keys - names).forEach { lines.remove(it)?.let(view.overlays::remove) }
+        (lines.keys - names).forEach { lines.remove(it)?.let(view.overlays::remove); drawn.remove(it) }
         (markers.keys - names).forEach { markers.remove(it)?.let(view.overlays::remove); pins.remove(it) }
 
         for (device in devices) {
             val color = colorOf(device.color)
             val line = lines.getOrPut(device.name) { Polyline() }
             line.outlinePaint.color = color
-            line.setPoints(device.line.map { GeoPoint(it.lat, it.lon) })
+            // not when only a button was pressed, say: a line can be long
+            if (drawn[device.name] !== device.line) {
+                line.setPoints(device.line.map { GeoPoint(it.lat, it.lon) })
+                drawn[device.name] = device.line
+            }
 
             val marker = markers.getOrPut(device.name) { Marker(view) }
             val pin = pins[device.name]

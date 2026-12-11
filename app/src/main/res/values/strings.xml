@@ -43,7 +43,6 @@
     <string name="action_logjob_restored">Log job restored</string>
     <string name="action_undo">Undo</string>
     <string name="action_frequency">Set refresh frequency</string>
-    <string name="action_map_limit">Set max point number</string>
     <string name="action_map_last_min">Set time filter</string>
     <string name="action_pin_to_homescreen">Pin map to home screen</string>
     <string name="menu_delete">Delete</string>
@@ -123,8 +122,6 @@
     <string name="map_choose_session_dialog_impossible">Impossible to display a session on the map</string>
     <string name="map_choose_frequency_dialog_title">Choose map refresh frequency (sec)</string>
     <string name="map_choose_frequency_dialog_message">How many seconds between two map refresh ?</string>
-    <string name="map_choose_limit_dialog_title">Choose max number of points displayed per device</string>
-    <string name="map_choose_limit_dialog_message">Reduce this number to increase visibility on the map</string>
     <string name="item_all_devices_label">All devices</string>
     <string name="action_show_track">Show %s on the map</string>
     <string name="action_show_all_tracks">Show all devices on the map</string>
@@ -151,6 +148,18 @@
     <string name="map_unit_minutes">Minutes</string>
     <string name="map_unit_hours">Hours</string>
     <string name="map_unit_days">Days</string>
+    <string name="map_history_loading">Loading history…</string>
+    <string name="map_history_loading_back_to">Loading history… back to %1$s</string>
+    <plurals name="map_history_newest">
+        <item quantity="one">Only the newest %1$,d point is loaded</item>
+        <item quantity="other">Only the newest %1$,d points are loaded</item>
+    </plurals>
+    <string name="map_history_range">%1$s to %2$s</string>
+    <string name="map_history_dismiss">Dismiss</string>
+    <string name="map_history_ask_title">Keep loading?</string>
+    <string name="map_history_ask_message">Points loaded so far: %1$,d. There are more; loading them all can take a while.</string>
+    <string name="map_history_ask_yes">Keep going</string>
+    <string name="map_history_ask_no">Stop here</string>
     <plurals name="map_points">
         <item quantity="one">%d point</item>
         <item quantity="other">%d points</item>

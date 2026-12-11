@@ -23,7 +23,6 @@
   <string name="setting_url_long">Η διεύθυνση προορισμού που θα ζητηθεί με τιμή αντικατάστασης</string>
   <string name="setting_post_title">Χρήση μεθόδου POST</string>
   <string name="action_search">Αναζήτηση</string>
-  <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Ακύρωση</string>
   <string name="simple_yes">Ναι</string>
   <string name="simple_no">Όχι</string>
@@ -225,11 +224,6 @@
   <string name="error_create_session_exists">Η συνεδρία υπάρχει ήδη</string>
   <string name="error_no_account_maps">Δεν έχει ρυθμιστεί λογαριασμός, αδύνατη η αποστολή θέσεων στο Nextcloud Maps</string>
   <string name="error_token_mismatch">Παρακαλώ επαναπιστοποιήστε τον SSO λογαριασμό σας στις ρυθμίσεις</string>
-  <string name="e_unknown_host">Unknown host: %s</string>
-  <string name="e_bad_url">Bad URL: %s</string>
-  <string name="e_connect">Connection error: %s</string>
-  <string name="uploading_failed">Uploading failed:</string>
-  <string name="uploading_started">Uploading started</string>
   <string name="error_sync">Η ανάκτηση συνεδρίας απέτυχε: %1$s</string>
   <string name="error_invalid_login">Μη έγκυρη σύνδεση: %1$s</string>
   <string name="error_json">είναι ενεργοποιημένο το PhoneTrack στο διακομιστή;</string>
@@ -248,54 +242,27 @@
   <string name="error_invalid_timeout">Μη έγκυρη λήξη χρονικού ορίου</string>
   <string name="error_invalid_sms_keyword">Μη έγκυρη λέξη-κλειδί SMS</string>
   <string name="error_invalid_group_sync">Μη έγκυρος αριθμός</string>
-  <string name="url_source">https://gitlab.com/eneiluj/phonetrack-android</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/phonetrack-android/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/phonetrack-android/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/phonetrack/</string>
   <string name="about_version_title">Έκδοση</string>
   <string name="about_version">Χρησιμοποιείτε το &lt;strong&gt;%1$s&lt;/strong&gt;</string>
   <string name="about_maintainer_title">Συντηρητής</string>
-  <string name="about_maintainer">Julien Veyssier</string>
   <string name="about_developers_title">Προγραμματιστές</string>
-  <string name="about_developers">Julien Veyssier</string>
   <string name="about_translators_title">Μεταφραστές</string>
   <string name="about_translators_crowdin">Κοινότητα PhoneTrack στο &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt;</string>
   <string name="about_testers_title">Δοκιμαστές</string>
-  <string name="about_testers">Julien Veyssier</string>
   <string name="about_source_title">Πηγαίος κώδικας</string>
-  <string name="about_source">Αυτό το project φιλοξενείται στο Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">Προβλήματα</string>
-  <string name="about_issues">Μπορείτε να αναφέρετε σφάλματα, προτάσεις βελτίωσης και αιτήματα για νέες δυνατότητες στο Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">Μετάφραση</string>
-  <string name="about_translate">Γίνετε μέλος της ομάδας PhoneTrack στο Crowdin και βοηθήστε μας να μεταφράσουμε αυτήν την εφαρμογή: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">Άδεια χρήσης εφαρμογής</string>
   <string name="about_app_license">Αυτή η εφαρμογή έχει άδεια χρήσης σύμφωνα με την GNU GENERAL PUBLIC LICENSE v3+.</string>
   <string name="about_app_license_button">Προβολή άδειας</string>
-  <string name="about_app_icon_author">Julien Veyssier</string>
   <string name="about_icons_disclaimer_title">Εικονίδια</string>
   <string name="about_icons_disclaimer">&lt;p&gt;Το πρωτότυπο εικονίδιο δημιουργήθηκε από τον %1$s&lt;/p&gt;&lt;p&gt;Όλα τα άλλα εικονίδια που χρησιμοποιούνται από αυτήν την εφαρμογή είναι &lt;a href=\"https://materialdesignicons.com/\"&gt;εικονίδια Material Design&lt;/a&gt; φτιαγμένα από την Google Inc. και αδειοδοτημένα βάσει της άδειας Apache 2.0 License.&lt;/p&gt;</string>
   <string name="about_credits_tab_title">Εύσημα</string>
   <string name="about_contribution_tab_title">Συνεισφορές</string>
   <string name="about_license_tab_title">Άδεια χρήσης</string>
   <string name="shortcut_create_long">Δημιουργία νέας εργασίας καταγραφής</string>
-  <string name="pref_key_theme">darkTheme</string>
-  <string name="pref_key_color">appColor</string>
-  <string name="pref_key_sms">listenSMS</string>
-  <string name="pref_key_preset_hint_disabled">presetHintDisabled</string>
-  <string name="pref_key_sms_keyword">SMSkeyword</string>
-  <string name="pref_key_use_server_color">useServerColor</string>
-  <string name="pref_key_avatar">ncAvatar</string>
-  <string name="pref_key_autostart">autostart</string>
-  <string name="pref_key_shownbsynced">shownbsynced</string>
   <string name="pref_value_theme_light">Φωτεινό</string>
   <string name="pref_value_theme_dark">Σκοτεινό</string>
-  <string name="pref_key_group_sync">groupSync</string>
-  <string name="pref_key_osmdroid_path">osmdroidPath</string>
-  <string name="pref_key_providers">locationProviders</string>
-  <string name="pref_key_notification_importance">notificationImportance</string>
-  <string name="pref_key_reset_stats">resetStats</string>
-  <string name="pref_key_power_saving_awareness">powerSavingAware</string>
-  <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
   <string name="use_sso_toggle">Χρήση λογαριασμού από την εφαρμογή Nextcloud Files</string>
   <string name="center_map">Εμφάνιση της θέσης μου</string>
   <string name="follow_me">Παρακολούθηση της θέσης μου</string>

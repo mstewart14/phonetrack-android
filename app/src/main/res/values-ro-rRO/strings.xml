@@ -23,7 +23,6 @@
   <string name="setting_url_long">Adresa destinatiei ceruta cu valoare inlocuita</string>
   <string name="setting_post_title">Utilizați metoda POST</string>
   <string name="action_search">Caută</string>
-  <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Anulează</string>
   <string name="simple_yes">Da</string>
   <string name="simple_no">Nu</string>
@@ -225,11 +224,6 @@
   <string name="error_create_session_exists">Această sesiune există deja</string>
   <string name="error_no_account_maps">Nu este configurat niciun cont, nu se pot trimite poziții la Nextcloud Maps</string>
   <string name="error_token_mismatch">Vă rugăm să reautentificați contul SSO în setări</string>
-  <string name="e_unknown_host">Unknown host: %s</string>
-  <string name="e_bad_url">Bad URL: %s</string>
-  <string name="e_connect">Connection error: %s</string>
-  <string name="uploading_failed">Uploading failed:</string>
-  <string name="uploading_started">Uploading started</string>
   <string name="error_sync">Recuperarea sesiunii a eșuat: %1$s</string>
   <string name="error_invalid_login">Autentificare invalidă: %1$s</string>
   <string name="error_json">este activată aplicația PhoneTrack pe server?</string>
@@ -248,54 +242,27 @@
   <string name="error_invalid_timeout">Perioada timeout invalida</string>
   <string name="error_invalid_sms_keyword">Cuvânt cheie SMS nevalid</string>
   <string name="error_invalid_group_sync">Număr invalid</string>
-  <string name="url_source">https://gitlab.com/eneiluj/phonetrack-android</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/phonetrack-android/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/phonetrack-android/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/phonetrack/</string>
   <string name="about_version_title">Versiune</string>
   <string name="about_version">În prezent utilizați &lt;strong&gt;%1$s&lt;/strong&gt;</string>
   <string name="about_maintainer_title">Susținător</string>
-  <string name="about_maintainer">Julien Veyssier</string>
   <string name="about_developers_title">Dezvoltatori</string>
-  <string name="about_developers">Julien Veyssier</string>
   <string name="about_translators_title">Traducători</string>
   <string name="about_translators_crowdin">Comunitatea PhoneTrack pe &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt;</string>
   <string name="about_testers_title">Testeri</string>
-  <string name="about_testers">Julien Veyssier</string>
   <string name="about_source_title">Cod sursă</string>
-  <string name="about_source">Acest proiect este găzduit pe Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">Probleme</string>
-  <string name="about_issues">Puteți raporta erori, propuneri de îmbunătățire și cereri de caracteristici pe Gitlab issue tracker: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">Tradu</string>
-  <string name="about_translate">Alătură-te echipei PhoneTrack pe Crowdin și ajută-ne să traducem această aplicație: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">Licență aplicație</string>
   <string name="about_app_license">Această aplicatie este autorizată sub termenii GNU GENERAL PUBLIC LICENSE v3+.</string>
   <string name="about_app_license_button">Vizualizare licență</string>
-  <string name="about_app_icon_author">Julien Veyssier</string>
   <string name="about_icons_disclaimer_title">Pictograme</string>
   <string name="about_icons_disclaimer">&lt;p&gt;Iconiță originală făcută de %1$s&lt;/p&gt;&lt;p&gt;Toate iconițele folosite de această aplicație sunt &lt;a href=\"https://materialdesignicons.com/\"&gt;pictograme de design material&lt;/a&gt; făcute de Google Inc. și licențiat sub licența Apache 2.0.&lt;/p&gt;</string>
   <string name="about_credits_tab_title">Credite</string>
   <string name="about_contribution_tab_title">Contribuție</string>
   <string name="about_license_tab_title">Licență</string>
   <string name="shortcut_create_long">Creaza o noua sarcina de loguri</string>
-  <string name="pref_key_theme">darkTheme</string>
-  <string name="pref_key_color">appColor</string>
-  <string name="pref_key_sms">listenSMS</string>
-  <string name="pref_key_preset_hint_disabled">presetHintDisabled</string>
-  <string name="pref_key_sms_keyword">SMSkeyword</string>
-  <string name="pref_key_use_server_color">useServerColor</string>
-  <string name="pref_key_avatar">ncAvatar</string>
-  <string name="pref_key_autostart">autostart</string>
-  <string name="pref_key_shownbsynced">shownbsynced</string>
   <string name="pref_value_theme_light">Deschis</string>
   <string name="pref_value_theme_dark">Întunecat</string>
-  <string name="pref_key_group_sync">groupSync</string>
-  <string name="pref_key_osmdroid_path">osmdroidPath</string>
-  <string name="pref_key_providers">locationProviders</string>
-  <string name="pref_key_notification_importance">notificationImportance</string>
-  <string name="pref_key_reset_stats">resetStats</string>
-  <string name="pref_key_power_saving_awareness">powerSavingAware</string>
-  <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
   <string name="use_sso_toggle">Utilizați contul din aplicația Nextcloud File</string>
   <string name="center_map">Arată poziția mea</string>
   <string name="follow_me">Urmăreşte poziţia mea</string>

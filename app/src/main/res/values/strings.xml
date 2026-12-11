@@ -356,28 +356,31 @@
     <!-- Snackbar Actions -->
 
     <!-- URLs -->
-    <string name="url_source" translatable="false">https://gitlab.com/eneiluj/phonetrack-android</string>
-    <string name="url_issues" translatable="false">https://gitlab.com/eneiluj/phonetrack-android/issues</string>
-    <string name="url_license" translatable="false">https://gitlab.com/eneiluj/phonetrack-android/blob/master/LICENSE</string>
+    <string name="url_source" translatable="false">https://github.com/mstewart14/phonetrack-android</string>
+    <string name="url_issues" translatable="false">https://github.com/mstewart14/phonetrack-android/issues</string>
+    <string name="url_original" translatable="false">https://gitlab.com/eneiluj/phonetrack-android</string>
+    <string name="url_license" translatable="false">https://github.com/mstewart14/phonetrack-android/blob/master/LICENSE</string>
     <string name="url_translations" translatable="false">https://crowdin.com/project/phonetrack/</string>
 
     <!-- About -->
     <string name="about_version_title">Version</string>
     <string name="about_version">You are currently using &lt;strong>%1$s&lt;/strong></string>
     <string name="about_maintainer_title">Maintainer</string>
-    <string name="about_maintainer" translatable="false">Julien Veyssier</string>
+    <string name="about_maintainer" translatable="false">mstewart14</string>
     <string name="about_developers_title">Developers</string>
-    <string name="about_developers" translatable="false">Julien Veyssier</string>
+    <string name="about_developers" translatable="false">Julien Veyssier (original app)&lt;br>mstewart14, with Claude Code (this version)</string>
     <string name="about_translators_title">Translators</string>
     <string name="about_translators_crowdin">PhoneTrack community on &lt;a href="%1$s">Crowdin&lt;/a></string>
     <string name="about_testers_title">Testers</string>
-    <string name="about_testers" translatable="false">Julien Veyssier</string>
+    <string name="about_testers" translatable="false">Julien Veyssier (original app)&lt;br>mstewart14 (this version)</string>
     <string name="about_source_title">Source code</string>
-    <string name="about_source">This project is hosted on Gitlab: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="about_source">This project is hosted on GitHub: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="about_original_title">Original app</string>
+    <string name="about_original">This is an updated version of PhoneTrack-Android by Julien Veyssier: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_issues_title">Issues</string>
-    <string name="about_issues">You can report bugs, enhancement proposals and feature requests at the Gitlab issue tracker: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="about_issues">You can report bugs, enhancement proposals and feature requests on GitHub: &lt;a href="%1$s">%1$s&lt;/a></string>
     <string name="about_translate_title">Translate</string>
-    <string name="about_translate">Join the PhoneTrack team on Crowdin and help us to translate this app: &lt;a href="%1$s">%1$s&lt;/a></string>
+    <string name="about_translate">The translations come from the original app\'s project on Crowdin (&lt;a href="%1$s">%1$s&lt;/a>). To fix or add one in this version, open an issue or pull request on GitHub.</string>
     <string name="about_app_license_title">App license</string>
     <string name="about_app_license">This application is licensed under the GNU GENERAL PUBLIC LICENSE v3+.</string>
     <string name="about_app_license_button">View license</string>

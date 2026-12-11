@@ -23,7 +23,6 @@
   <string name="setting_url_long">Aan te vragen doeladres met vervanging van de waarde</string>
   <string name="setting_post_title">Gebruik POST methode</string>
   <string name="action_search">Zoeken</string>
-  <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Annuleer</string>
   <string name="simple_yes">Ja</string>
   <string name="simple_no">Nee</string>
@@ -225,11 +224,6 @@
   <string name="error_create_session_exists">De sessie bestaat al</string>
   <string name="error_no_account_maps">Er is geen account geconfigureerd, daarom is het niet mogelijk om posities naar Nextcloud Maps te sturen</string>
   <string name="error_token_mismatch">Controleer aub je SSO-account in instellingen</string>
-  <string name="e_unknown_host">Unknown host: %s</string>
-  <string name="e_bad_url">Bad URL: %s</string>
-  <string name="e_connect">Connection error: %s</string>
-  <string name="uploading_failed">Uploading failed:</string>
-  <string name="uploading_started">Uploading started</string>
   <string name="error_sync">Ophalen sessie mislukt: %1$s</string>
   <string name="error_invalid_login">Ongeldige aanmelding: %1$s</string>
   <string name="error_json">is de PhoneTrack app geactiveerd op de server?</string>
@@ -248,54 +242,27 @@
   <string name="error_invalid_timeout">Ongeldige timeout</string>
   <string name="error_invalid_sms_keyword">Ongeldig SMS-trefwoord</string>
   <string name="error_invalid_group_sync">Ongeldig getal</string>
-  <string name="url_source">https://gitlab.com/eneiluj/phonetrack-android</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/phonetrack-android/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/phonetrack-android/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/phonetrack/</string>
   <string name="about_version_title">Versie</string>
   <string name="about_version">U gebruikt momenteel &lt;strong&gt;%1$s&lt;/strong&gt;</string>
   <string name="about_maintainer_title">Beheerder</string>
-  <string name="about_maintainer">Julien Veyssier</string>
   <string name="about_developers_title">Ontwikkelaars</string>
-  <string name="about_developers">Julien Veyssier</string>
   <string name="about_translators_title">Vertalers</string>
   <string name="about_translators_crowdin">PhoneTrack Gemeenschap op &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt;</string>
   <string name="about_testers_title">Testers</string>
-  <string name="about_testers">Julien Veyssier</string>
   <string name="about_source_title">Broncode</string>
-  <string name="about_source">Dit project wordt gehost op Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">Problemen</string>
-  <string name="about_issues">U kunt fouten melden, uitbreiding voorstellen en functies aanvragen bij de Gitlab issue tracker: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">Vertaal</string>
-  <string name="about_translate">Doe mee met het PhoneTrack-team op Crowdin en help ons bij het vertalen van deze app: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">App licentie</string>
   <string name="about_app_license">Deze toepassing is gelicentieerd onder de GNU GENERAL PUBLIC LICENSE v3 +.</string>
   <string name="about_app_license_button">Bekijk licentie</string>
-  <string name="about_app_icon_author">Julien Veyssier</string>
   <string name="about_icons_disclaimer_title">Pictogrammen</string>
   <string name="about_icons_disclaimer">&lt;p&gt;Oorspronkelijke pictogram gemaakt door %1$s&lt;/p&gt;&lt;p&gt;Alle andere gebruikte pictogrammen zijn &lt;a href=\"https://materialdesignicons.com/\"&gt;Material Design Icons&lt;/a&gt; gemaakt door Google Inc. en beschikbaar onder de licentie van Apache 2.0.&lt;/p&gt;</string>
   <string name="about_credits_tab_title">Met dank aan</string>
   <string name="about_contribution_tab_title">Bijdrage</string>
   <string name="about_license_tab_title">Licentie</string>
   <string name="shortcut_create_long">Maak een nieuwe logboek taak aan</string>
-  <string name="pref_key_theme">darkTheme</string>
-  <string name="pref_key_color">appColor</string>
-  <string name="pref_key_sms">listenSMS</string>
-  <string name="pref_key_preset_hint_disabled">presetHintDisabled</string>
-  <string name="pref_key_sms_keyword">SMSkeyword</string>
-  <string name="pref_key_use_server_color">useServerColor</string>
-  <string name="pref_key_avatar">ncAvatar</string>
-  <string name="pref_key_autostart">autostart</string>
-  <string name="pref_key_shownbsynced">shownbsynced</string>
   <string name="pref_value_theme_light">Licht</string>
   <string name="pref_value_theme_dark">Donker</string>
-  <string name="pref_key_group_sync">groupSync</string>
-  <string name="pref_key_osmdroid_path">osmdroidPath</string>
-  <string name="pref_key_providers">locationProviders</string>
-  <string name="pref_key_notification_importance">notificationImportance</string>
-  <string name="pref_key_reset_stats">resetStats</string>
-  <string name="pref_key_power_saving_awareness">powerSavingAware</string>
-  <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
   <string name="use_sso_toggle">Gebruik account van Nextcloud Bestanden app</string>
   <string name="center_map">Toon mijn positie</string>
   <string name="follow_me">Volg mijn positie</string>

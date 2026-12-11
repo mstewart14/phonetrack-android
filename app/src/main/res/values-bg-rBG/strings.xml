@@ -23,7 +23,6 @@
   <string name="setting_url_long">Целевият адрес, който се изисква с подмяна на стойност</string>
   <string name="setting_post_title">Използвай метода POST</string>
   <string name="action_search">Търсене</string>
-  <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Отказ</string>
   <string name="simple_yes">Да</string>
   <string name="simple_no">Не</string>
@@ -225,11 +224,6 @@
   <string name="error_create_session_exists">Сесията вече съществува</string>
   <string name="error_no_account_maps">Няма конфигуриран акаунт, невъзможно е изпращането на позиции до Nextcloud Maps</string>
   <string name="error_token_mismatch">Моля, потвърдете отново вашия SSO акаунт в настройките</string>
-  <string name="e_unknown_host">Unknown host: %s</string>
-  <string name="e_bad_url">Bad URL: %s</string>
-  <string name="e_connect">Connection error: %s</string>
-  <string name="uploading_failed">Uploading failed:</string>
-  <string name="uploading_started">Uploading started</string>
   <string name="error_sync">Извличането на сесия не бе успешно: %1$s</string>
   <string name="error_invalid_login">Невалидно вписване: %1$s</string>
   <string name="error_json">активирано ли е приложението PhoneTrack на сървъра?</string>
@@ -248,54 +242,27 @@
   <string name="error_invalid_timeout">Невалиден период на изчакване</string>
   <string name="error_invalid_sms_keyword">Невалидна ключова дума за SMS</string>
   <string name="error_invalid_group_sync">Невалиден номер</string>
-  <string name="url_source">https://gitlab.com/eneiluj/phonetrack-android</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/phonetrack-android/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/phonetrack-android/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/phonetrack/</string>
   <string name="about_version_title">Версия</string>
   <string name="about_version">В момента използвате &lt;strong&gt;%1$s&lt;/strong&gt;</string>
   <string name="about_maintainer_title">Отговорник</string>
-  <string name="about_maintainer">Julien Veyssier</string>
   <string name="about_developers_title">Разработчици</string>
-  <string name="about_developers">Julien Veyssier</string>
   <string name="about_translators_title">Преводачи</string>
   <string name="about_translators_crowdin">Общност на PhoneTrack на &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt;</string>
   <string name="about_testers_title">Тестери</string>
-  <string name="about_testers">Julien Veyssier</string>
   <string name="about_source_title">Код</string>
-  <string name="about_source">Този проект се хоства на Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">Задачи</string>
-  <string name="about_issues">Можете да докладвате за грешки, предложения за подобрения и заявки за функции в проследяващото издание на Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">Превод</string>
-  <string name="about_translate">Присъединете се към екипа на PhoneTrack в Crowdin и ни помогнете да преведем това приложение: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">Лиценз на апликацията</string>
   <string name="about_app_license">Това приложение е лицензирано съгласно GNU GENERAL PUBLIC LICENSE v3+.</string>
   <string name="about_app_license_button">Преглед на лиценза</string>
-  <string name="about_app_icon_author">Julien Veyssier</string>
   <string name="about_icons_disclaimer_title">Икони</string>
   <string name="about_icons_disclaimer">&lt;p&gt;Оригинална икона, направена от %1$s&lt;/p&gt;&lt;p&gt;Всички други икони, използвани от това приложение са &lt;a href=\"https://materialdesignicons.com/\"&gt;Material Design Icons&lt;/a&gt; made by Google Inc. and licensed under the Apache 2.0 License.&lt;/p&gt;</string>
   <string name="about_credits_tab_title">Благодарности</string>
   <string name="about_contribution_tab_title">Принос</string>
   <string name="about_license_tab_title">Лиценз</string>
   <string name="shortcut_create_long">Създайте нова сесия за запис</string>
-  <string name="pref_key_theme">darkTheme</string>
-  <string name="pref_key_color">appColor</string>
-  <string name="pref_key_sms">listenSMS</string>
-  <string name="pref_key_preset_hint_disabled">presetHintDisabled</string>
-  <string name="pref_key_sms_keyword">SMSkeyword</string>
-  <string name="pref_key_use_server_color">useServerColor</string>
-  <string name="pref_key_avatar">ncAvatar</string>
-  <string name="pref_key_autostart">autostart</string>
-  <string name="pref_key_shownbsynced">shownbsynced</string>
   <string name="pref_value_theme_light">Светъл</string>
   <string name="pref_value_theme_dark">Тъмен</string>
-  <string name="pref_key_group_sync">groupSync</string>
-  <string name="pref_key_osmdroid_path">osmdroidPath</string>
-  <string name="pref_key_providers">locationProviders</string>
-  <string name="pref_key_notification_importance">notificationImportance</string>
-  <string name="pref_key_reset_stats">resetStats</string>
-  <string name="pref_key_power_saving_awareness">powerSavingAware</string>
-  <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
   <string name="use_sso_toggle">Използвайте акаунта от приложението Nextcloud</string>
   <string name="center_map">Show my position</string>
   <string name="follow_me">Follow my position</string>

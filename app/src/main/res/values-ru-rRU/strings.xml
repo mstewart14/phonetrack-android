@@ -23,7 +23,6 @@
   <string name="setting_url_long">Целевой адрес, который должен быть запрошен с заменой значения</string>
   <string name="setting_post_title">Использовать метод POST</string>
   <string name="action_search">Поиск</string>
-  <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Отмена</string>
   <string name="simple_yes">Да</string>
   <string name="simple_no">Нет</string>
@@ -225,11 +224,6 @@
   <string name="error_create_session_exists">Сессия уже существует</string>
   <string name="error_no_account_maps">Не настроен аккаунт, невозможно отправить позиции в карты Nextcloud</string>
   <string name="error_token_mismatch">Пожалуйста, повторно авторизуйтесь в настройках</string>
-  <string name="e_unknown_host">Unknown host: %s</string>
-  <string name="e_bad_url">Bad URL: %s</string>
-  <string name="e_connect">Connection error: %s</string>
-  <string name="uploading_failed">Uploading failed:</string>
-  <string name="uploading_started">Uploading started</string>
   <string name="error_sync">Ошибка извлечения сессии: %1$s</string>
   <string name="error_invalid_login">Неверный логин: %1$s</string>
   <string name="error_json">Приложение PhoneTrack включено на сервере?</string>
@@ -248,54 +242,27 @@
   <string name="error_invalid_timeout">Неверный тайм-аут</string>
   <string name="error_invalid_sms_keyword">Недопустимое ключевое слово SMS</string>
   <string name="error_invalid_group_sync">Недопустимый номер</string>
-  <string name="url_source">https://gitlab.com/eneiluj/phonetrack-android</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/phonetrack-android/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/phonetrack-android/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/phonetrack/</string>
   <string name="about_version_title">Версия</string>
   <string name="about_version">Вы используете &lt;strong&gt;%1$s&lt;/strong&gt;</string>
   <string name="about_maintainer_title">Разработчик</string>
-  <string name="about_maintainer">Julien Veyssier</string>
   <string name="about_developers_title">Разработчики</string>
-  <string name="about_developers">Julien Veyssier</string>
   <string name="about_translators_title">Переводчики</string>
   <string name="about_translators_crowdin">Сообщество PhoneTrack: &lt;a href=\"%1$s\"&gt;Crowdin&lt;/a&gt;</string>
   <string name="about_testers_title">Тестировщики</string>
-  <string name="about_testers">Julien Veyssier</string>
   <string name="about_source_title">Исходный код</string>
-  <string name="about_source">Этот проект размещается на Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">Проблемы</string>
-  <string name="about_issues">Вы можете сообщить ошибки, расширение предложения и пожелания на Gitlab: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">Перевод</string>
-  <string name="about_translate">Присоединяйтесь к команде PhoneTrack на Crowdin, чтобы помочь нам перевести этот app: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">Лицензия</string>
   <string name="about_app_license">Это приложение лицензируется под лицензией GNU GPL v3 +.</string>
   <string name="about_app_license_button">Показать лицензию</string>
-  <string name="about_app_icon_author">Julien Veyssier</string>
   <string name="about_icons_disclaimer_title">Значки</string>
   <string name="about_icons_disclaimer">&lt;p&gt;Оригинальный значок, сделанный %1$s&lt;/p&gt;&lt;p&gt;Все дополнительные иконки, используемые этим приложением, являются &lt;a href=\"https://materialdesignicons.com/\"&gt;Значки дизайна материалов&lt;/a&gt; сделаны Google Inc. и лицензированы под лицензией Apache 2.0.&lt;/p&gt;</string>
   <string name="about_credits_tab_title">Благодарности</string>
   <string name="about_contribution_tab_title">Содействие</string>
   <string name="about_license_tab_title">Лицензия</string>
   <string name="shortcut_create_long">Создать новое задание журнала</string>
-  <string name="pref_key_theme">darkTheme</string>
-  <string name="pref_key_color">appColor</string>
-  <string name="pref_key_sms">listenSMS</string>
-  <string name="pref_key_preset_hint_disabled">presetHintDisabled</string>
-  <string name="pref_key_sms_keyword">SMSkeyword</string>
-  <string name="pref_key_use_server_color">useServerColor</string>
-  <string name="pref_key_avatar">ncAvatar</string>
-  <string name="pref_key_autostart">autostart</string>
-  <string name="pref_key_shownbsynced">shownbsynced</string>
   <string name="pref_value_theme_light">Светлая</string>
   <string name="pref_value_theme_dark">Темная</string>
-  <string name="pref_key_group_sync">groupSync</string>
-  <string name="pref_key_osmdroid_path">osmdroidPath</string>
-  <string name="pref_key_providers">locationProviders</string>
-  <string name="pref_key_notification_importance">notificationImportance</string>
-  <string name="pref_key_reset_stats">resetStats</string>
-  <string name="pref_key_power_saving_awareness">powerSavingAware</string>
-  <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
   <string name="use_sso_toggle">Использовать учетную запись Nextcloud</string>
   <string name="center_map">Показать мою позицию</string>
   <string name="follow_me">Следовать за мной</string>

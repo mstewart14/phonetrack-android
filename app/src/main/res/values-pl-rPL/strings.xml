@@ -23,7 +23,6 @@
   <string name="setting_url_long">Adres docelowy, który należy podać dla wymiany informacji</string>
   <string name="setting_post_title">Użyj metody POST</string>
   <string name="action_search">Szukaj</string>
-  <string name="example_hostname">example.org</string>
   <string name="simple_cancel">Anuluj</string>
   <string name="simple_yes">Tak</string>
   <string name="simple_no">Nie</string>
@@ -225,11 +224,6 @@
   <string name="error_create_session_exists">Sesja już istnieje</string>
   <string name="error_no_account_maps">Niemożliwe jest wysłanie pozycji do Nextcloud Maps, ponieważ żadne konto nie jest skonfigurowane</string>
   <string name="error_token_mismatch">Ponownie uwierzytelnij swoje konto SSO w ustawieniach</string>
-  <string name="e_unknown_host">Unknown host: %s</string>
-  <string name="e_bad_url">Bad URL: %s</string>
-  <string name="e_connect">Connection error: %s</string>
-  <string name="uploading_failed">Uploading failed:</string>
-  <string name="uploading_started">Uploading started</string>
   <string name="error_sync">Odbieranie sesji nie powiodło się: %1$s</string>
   <string name="error_invalid_login">Nieprawidłowy login: %1$s</string>
   <string name="error_json">czy aplikacja PhoneTrack jest aktywowana na serwerze?</string>
@@ -248,54 +242,27 @@
   <string name="error_invalid_timeout">Nieprawidłowy limit czasu</string>
   <string name="error_invalid_sms_keyword">Nieprawidłowe słowo kluczowe SMS</string>
   <string name="error_invalid_group_sync">Nieprawidłowa ilość</string>
-  <string name="url_source">https://gitlab.com/eneiluj/phonetrack-android</string>
-  <string name="url_issues">https://gitlab.com/eneiluj/phonetrack-android/issues</string>
-  <string name="url_license">https://gitlab.com/eneiluj/phonetrack-android/blob/master/LICENSE</string>
-  <string name="url_translations">https://crowdin.com/project/phonetrack/</string>
   <string name="about_version_title">Wersja</string>
   <string name="about_version">Aktualnie używasz &lt;strong&gt;%1$s&lt;/strong&gt;</string>
   <string name="about_maintainer_title">Twórca</string>
-  <string name="about_maintainer">Julien Veyssier</string>
   <string name="about_developers_title">Deweloperzy</string>
-  <string name="about_developers">Julien Veyssier</string>
   <string name="about_translators_title">Tłumacze</string>
   <string name="about_translators_crowdin">Społeczność PhoneTrack na &lt;a href=\"%1$s\"&gt;Crowdinie&lt;/a&gt;</string>
   <string name="about_testers_title">Testerzy</string>
-  <string name="about_testers">Julien Veyssier</string>
   <string name="about_source_title">Kod źródłowy</string>
-  <string name="about_source">Projekt jest hostowany na Gitlabie: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_issues_title">Problemy</string>
-  <string name="about_issues">Możesz zgłaszać błędy, propozycje ulepszeń i prośby o funkcje w liście problemów na Gitlabie: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_translate_title">Tłumaczyć</string>
-  <string name="about_translate">Dołącz do zespołu PhoneTrack na Crowdinie i pomóż nam przetłumaczyć tę aplikację: &lt;a href=\"%1$s\"&gt;%1$s&lt;/a&gt;</string>
   <string name="about_app_license_title">Licencja aplikacji</string>
   <string name="about_app_license">Aplikacja jest na licencji GNU GENERAL PUBLIC LICENSE v3 +.</string>
   <string name="about_app_license_button">Pokaż licencję</string>
-  <string name="about_app_icon_author">Julien Veyssier</string>
   <string name="about_icons_disclaimer_title">Ikony</string>
   <string name="about_icons_disclaimer">&lt;p&gt;Oryginalna ikona wykonana przez %1$s&lt;/p&gt;&lt;p&gt;Wszystkie pozostałe ikony używane przez tę aplikację są &lt;a href=\"https://materialdesignicons.com/\"&gt;Material Design Icons&lt;/a&gt; wykonane przez Google Inc. i licencjonowane na podstawie Apache 2.0 License.&lt;/p&gt;</string>
   <string name="about_credits_tab_title">Autorzy</string>
   <string name="about_contribution_tab_title">Wkład</string>
   <string name="about_license_tab_title">Licencja</string>
   <string name="shortcut_create_long">Utwórz nowe zadanie rejestratora</string>
-  <string name="pref_key_theme">darkTheme</string>
-  <string name="pref_key_color">appColor</string>
-  <string name="pref_key_sms">listenSMS</string>
-  <string name="pref_key_preset_hint_disabled">presetHintDisabled</string>
-  <string name="pref_key_sms_keyword">SMSkeyword</string>
-  <string name="pref_key_use_server_color">useServerColor</string>
-  <string name="pref_key_avatar">ncAvatar</string>
-  <string name="pref_key_autostart">autostart</string>
-  <string name="pref_key_shownbsynced">shownbsynced</string>
   <string name="pref_value_theme_light">Jasny</string>
   <string name="pref_value_theme_dark">Ciemny</string>
-  <string name="pref_key_group_sync">groupSync</string>
-  <string name="pref_key_osmdroid_path">osmdroidPath</string>
-  <string name="pref_key_providers">locationProviders</string>
-  <string name="pref_key_notification_importance">notificationImportance</string>
-  <string name="pref_key_reset_stats">resetStats</string>
-  <string name="pref_key_power_saving_awareness">powerSavingAware</string>
-  <string name="pref_key_offline_mode_awareness">offlineModeAware</string>
   <string name="use_sso_toggle">Użyj konta z aplikacji Nextcloud Files</string>
   <string name="center_map">Pokaż moją pozycję</string>
   <string name="follow_me">Śledź moją pozycję</string>

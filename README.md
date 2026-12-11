@@ -19,7 +19,7 @@ This app exists because of other people's work, shared freely:
 * **New screens:** built with Jetpack Compose.
 * **Up to date:** targets Android 17, with current libraries.
 * **Security:** HTTPS unless you allow otherwise, control over who can send SMS commands, and personal details kept out of logs.
-* **Map:** loads the whole history, not only the newest points.
+* **Map:** Can load the whole history, not only the newest points.
 * **Battery and storage:** battery-light presets, and limits on saved positions and map images.
 
 The [change log](CHANGELOG.md) has the details.

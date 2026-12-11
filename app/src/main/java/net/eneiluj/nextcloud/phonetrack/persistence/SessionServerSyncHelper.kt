@@ -12,25 +12,23 @@ import android.util.Log
 import androidx.core.content.edit
 import androidx.core.graphics.toColorInt
 import androidx.preference.PreferenceManager
-import com.google.gson.GsonBuilder
-import com.nextcloud.android.sso.api.NextcloudAPI
 import com.nextcloud.android.sso.exceptions.NextcloudFilesAppAccountNotFoundException
 import com.nextcloud.android.sso.exceptions.NoCurrentAccountSelectedException
 import com.nextcloud.android.sso.exceptions.TokenMismatchException
 import com.nextcloud.android.sso.helper.SingleAccountHelper
+import java.io.IOException
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.activity.SettingsActivity
 import net.eneiluj.nextcloud.phonetrack.model.DBSession
 import net.eneiluj.nextcloud.phonetrack.net.CertificateProblems
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
+import net.eneiluj.nextcloud.phonetrack.util.AccountClient
 import net.eneiluj.nextcloud.phonetrack.util.BackgroundTask
-import net.eneiluj.nextcloud.phonetrack.util.CredentialStore
 import net.eneiluj.nextcloud.phonetrack.util.ICallback
 import net.eneiluj.nextcloud.phonetrack.util.IGetLastPosCallback
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClient
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClientUtil.LoginStatus
 import org.json.JSONException
-import java.io.IOException
 
 /**
  * Talks to the account's server: keeps the local list of sessions in step with it, gets the
@@ -247,32 +245,14 @@ class SessionServerSyncHelper private constructor(private val dbHelper: PhoneTra
     }
 
     /** A client for the account (made for each request, in case the settings changed); null if the SSO account is gone. */
-    private fun createPhoneTrackClient(): PhoneTrackClient? {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(appContext)
-        if (prefs.getBoolean(SettingsActivity.SETTINGS_USE_SSO, false)) {
-            return try {
-                val account = SingleAccountHelper.getCurrentSingleSignOnAccount(appContext)
-                val api = NextcloudAPI(appContext, account, GsonBuilder().create(), apiCallback)
-                PhoneTrackClient("", account.userId, "", api, appContext)
-            } catch (e: NextcloudFilesAppAccountNotFoundException) {
-                Log.e(TAG, "NextcloudFilesAppAccountNotFoundException")
-                null
-            } catch (e: NoCurrentAccountSelectedException) {
-                Log.e(TAG, "NoCurrentAccountSelectedException")
-                null
-            }
-        }
-        val url = prefs.getString(SettingsActivity.SETTINGS_URL, null) ?: SettingsActivity.DEFAULT_SETTINGS
-        val username = prefs.getString(SettingsActivity.SETTINGS_USERNAME, null) ?: SettingsActivity.DEFAULT_SETTINGS
-        return PhoneTrackClient(url, username, CredentialStore.getPassword(appContext), null, appContext)
-    }
-
-    private val apiCallback = object : NextcloudAPI.ApiConnectedListener {
-        override fun onConnected() {
-            Log.d(TAG, "API connected")
-        }
-
-        override fun onError(ex: Exception) = Unit
+    private fun createPhoneTrackClient(): PhoneTrackClient? = try {
+        AccountClient.create(appContext)
+    } catch (e: NextcloudFilesAppAccountNotFoundException) {
+        Log.e(TAG, "NextcloudFilesAppAccountNotFoundException")
+        null
+    } catch (e: NoCurrentAccountSelectedException) {
+        Log.e(TAG, "NoCurrentAccountSelectedException")
+        null
     }
 
     /** Whether [url] is the account's server (a trailing / doesn't matter). */
@@ -366,7 +346,7 @@ class SessionServerSyncHelper private constructor(private val dbHelper: PhoneTra
     ): Outcome<T> {
         val client = createPhoneTrackClient() ?: return Outcome(LoginStatus.SSO_TOKEN_MISMATCH)
         return try {
-            Outcome(LoginStatus.OK, call(client))
+            Outcome(LoginStatus.OK, client.use(call))
         } catch (_: PhoneTrackClient.NotModifiedException) {
             Log.d(TAG, "No changes, nothing to do.")
             Outcome(LoginStatus.OK)

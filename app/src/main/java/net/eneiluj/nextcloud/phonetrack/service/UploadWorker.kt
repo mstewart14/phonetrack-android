@@ -12,26 +12,6 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import com.google.gson.GsonBuilder
-import com.nextcloud.android.sso.api.NextcloudAPI
-import com.nextcloud.android.sso.helper.SingleAccountHelper
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
-import net.eneiluj.nextcloud.phonetrack.R
-import net.eneiluj.nextcloud.phonetrack.android.activity.SettingsActivity
-import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
-import net.eneiluj.nextcloud.phonetrack.model.DBLogjobLocation
-import net.eneiluj.nextcloud.phonetrack.net.CertificateProblems
-import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
-import net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper
-import net.eneiluj.nextcloud.phonetrack.persistence.WebTrackHelper
-import net.eneiluj.nextcloud.phonetrack.util.CredentialStore
-import net.eneiluj.nextcloud.phonetrack.util.PhoneTrackClient
-import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
-import org.json.JSONArray
-import org.json.JSONObject
 import java.io.IOException
 import java.net.ConnectException
 import java.net.MalformedURLException
@@ -39,6 +19,21 @@ import java.net.NoRouteToHostException
 import java.net.URISyntaxException
 import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import net.eneiluj.nextcloud.phonetrack.R
+import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
+import net.eneiluj.nextcloud.phonetrack.model.DBLogjobLocation
+import net.eneiluj.nextcloud.phonetrack.net.CertificateProblems
+import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
+import net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper
+import net.eneiluj.nextcloud.phonetrack.persistence.WebTrackHelper
+import net.eneiluj.nextcloud.phonetrack.util.AccountClient
+import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * Sends the positions waiting in the database to their jobs' servers.
@@ -114,8 +109,9 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             if (!SessionServerSyncHelper.isConfigured(applicationContext)) {
                 throw IOException(applicationContext.getString(R.string.error_no_account_maps))
             }
-            val client = phoneTrackClient()
-            oneByOne(logjob, locations) { web.postPositionToMaps(client, toMap(it)) }
+            AccountClient.create(applicationContext).use { client ->
+                oneByOne(logjob, locations) { web.postPositionToMaps(client, toMap(it)) }
+            }
         }
         // PhoneTrack: a few one by one, more in batches of 200
         logjob.deviceName.isNotEmpty() && logjob.token.isNotEmpty() -> {
@@ -179,30 +175,6 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         val intent = Intent(action).setPackage(applicationContext.packageName)
         if (jobId != null) intent.putExtra(LoggerService.BROADCAST_EXTRA_PARAM, jobId)
         applicationContext.sendBroadcast(intent)
-    }
-
-    /** A client for the account's server (Nextcloud Maps jobs). */
-    private fun phoneTrackClient(): PhoneTrackClient {
-        val context = applicationContext
-        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
-        return if (prefs.getBoolean(SettingsActivity.SETTINGS_USE_SSO, false)) {
-            val account = SingleAccountHelper.getCurrentSingleSignOnAccount(context)
-            val api = NextcloudAPI(context, account, GsonBuilder().create(), object : NextcloudAPI.ApiConnectedListener {
-                override fun onConnected() {}
-                override fun onError(ex: Exception) {
-                    log("SSO connection failed: $ex")
-                }
-            })
-            PhoneTrackClient("", "", "", api, context)
-        } else {
-            PhoneTrackClient(
-                prefs.getString(SettingsActivity.SETTINGS_URL, SettingsActivity.DEFAULT_SETTINGS) ?: "",
-                prefs.getString(SettingsActivity.SETTINGS_USERNAME, SettingsActivity.DEFAULT_SETTINGS) ?: "",
-                CredentialStore.getPassword(context),
-                null,
-                context,
-            )
-        }
     }
 
     companion object {

@@ -3,6 +3,7 @@ package net.eneiluj.nextcloud.phonetrack.android.joblist
 import android.app.Application
 import android.content.Intent
 import android.graphics.BitmapFactory
+import android.net.Uri
 import android.util.Base64
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,7 +31,9 @@ import net.eneiluj.nextcloud.phonetrack.net.TrustedCertificates
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
+import net.eneiluj.nextcloud.phonetrack.util.Gpx
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
+import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -288,6 +291,40 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
         eventChannel.send(JobListEvent.Message(getApplication<Application>().getString(text)))
     }
 
+    // GPX export
+
+    /** The file name to offer for a job's GPX file, or null (with a message) if it has no positions on the phone. */
+    suspend fun gpxFileName(id: Long): String? {
+        val job = withContext(Dispatchers.IO) { db.getLogjob(id)?.takeIf { db.getLocationsOfLogjob(id).isNotEmpty() } }
+        if (job == null) {
+            message(R.string.gpx_nothing)
+            return null
+        }
+        return Gpx.fileName(job.title)
+    }
+
+    /** Writes the positions of job [id] still on the phone to [uri], a file the user picked. */
+    fun exportGpx(id: Long, uri: Uri) {
+        viewModelScope.launch {
+            val app = getApplication<Application>()
+            val count = withContext(Dispatchers.IO) {
+                val job = db.getLogjob(id) ?: return@withContext null
+                val points = db.getLocationsOfLogjob(id)
+                try {
+                    // "wt": replace the file if the user picked an existing one
+                    app.contentResolver.openOutputStream(uri, "wt")?.bufferedWriter()?.use { Gpx.write(it, job.title, points) }
+                        ?: return@withContext null
+                    points.size
+                } catch (e: Exception) {
+                    SystemLogger.e(TAG, "GPX export failed: ${e.javaClass.simpleName}")
+                    null
+                }
+            }
+            if (count == null) message(R.string.gpx_failed)
+            else eventChannel.send(JobListEvent.Message(app.resources.getQuantityString(R.plurals.gpx_exported, count, count)))
+        }
+    }
+
     // info dialog
 
     fun showInfo(id: Long) {
@@ -351,5 +388,9 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
     suspend fun sessionOf(jobId: Long): Long = withContext(Dispatchers.IO) {
         val token = db.getLogjob(jobId)?.token.orEmpty()
         if (token.isEmpty()) 0L else db.sessions.firstOrNull { it.token == token }?.id ?: 0L
+    }
+
+    private companion object {
+        const val TAG = "JobListViewModel"
     }
 }

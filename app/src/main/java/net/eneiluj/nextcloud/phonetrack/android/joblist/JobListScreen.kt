@@ -2,6 +2,8 @@ package net.eneiluj.nextcloud.phonetrack.android.joblist
 
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -138,6 +140,13 @@ fun JobListScreen(
     var newSheet by rememberSaveable { mutableStateOf(false) }
     var newSession by rememberSaveable { mutableStateOf(false) }
     var mapChoice by remember { mutableStateOf<List<DBSession>?>(null) }
+    // the job whose GPX file is being saved, while the file picker is open
+    var gpxJob by rememberSaveable { mutableStateOf<Long?>(null) }
+    val gpxPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/gpx+xml")) { uri ->
+        val id = gpxJob
+        gpxJob = null
+        if (id != null && uri != null) model.exportGpx(id, uri)
+    }
     val selecting = model.selected.isNotEmpty()
 
     LaunchedEffect(model) {
@@ -246,6 +255,13 @@ fun JobListScreen(
                             onDelete = { model.requestDelete(listOf(row.id)) },
                             onInfo = { model.showInfo(row.id) },
                             onMap = { scope.launch { host.openMap(model.sessionOf(row.id)) } },
+                            onGpx = {
+                                scope.launch {
+                                    val name = model.gpxFileName(row.id) ?: return@launch
+                                    gpxJob = row.id
+                                    gpxPicker.launch(name)
+                                }
+                            },
                         )
                     }
                 }
@@ -485,6 +501,7 @@ private fun JobRowItem(
     onDelete: () -> Unit,
     onInfo: () -> Unit,
     onMap: () -> Unit,
+    onGpx: () -> Unit,
 ) {
     // The row never stays swiped away: it snaps back at once, then the action runs. (An
     // animated return gets interrupted when toggling changes the row's height, the row
@@ -540,7 +557,7 @@ private fun JobRowItem(
                     onCheckedChange = { onToggle() },
                     modifier = Modifier.testTag("toggle-${row.id}"),
                 )
-                JobMenu(row, onInfo = onInfo, onMap = onMap, onDelete = onDelete)
+                JobMenu(row, onInfo = onInfo, onMap = onMap, onGpx = onGpx, onDelete = onDelete)
             }
             StatusLine(row, showSent)
           }
@@ -589,7 +606,7 @@ private fun Count(count: Int, description: String, color: Color) {
 }
 
 @Composable
-private fun JobMenu(row: JobRow, onInfo: () -> Unit, onMap: () -> Unit, onDelete: () -> Unit) {
+private fun JobMenu(row: JobRow, onInfo: () -> Unit, onMap: () -> Unit, onGpx: () -> Unit, onDelete: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
@@ -614,6 +631,14 @@ private fun JobMenu(row: JobRow, onInfo: () -> Unit, onMap: () -> Unit, onDelete
                     },
                 )
             }
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.export_gpx_menu_title)) },
+                leadingIcon = { Icon(painterResource(R.drawable.ic_save_grey_24dp), contentDescription = null) },
+                onClick = {
+                    open = false
+                    onGpx()
+                },
+            )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.delete_logjob_menu_title)) },
                 leadingIcon = { Icon(painterResource(R.drawable.ic_delete_grey_24dp), contentDescription = null) },

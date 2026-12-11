@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- As in main, with this flavour's package: an app ID can't be filled in here. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="net.eneiluj.nextcloud.phonetrack"
+        android:enabled="true"
+        android:icon="@drawable/ic_add_blue_24dp"
+        android:shortcutShortLabel="@string/action_create"
+        android:shortcutLongLabel="@string/shortcut_create_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="ca.stewartclan.phonetrack"
+            android:targetClass="net.eneiluj.nextcloud.phonetrack.android.activity.EditPhoneTrackLogjobActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+</shortcuts>

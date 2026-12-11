@@ -5,6 +5,40 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+
+## 0.2.0 – 2026-12-11
+The first release of this fork. It installs as an app of its own, beside the original
+PhoneTrack; Android 8 or newer.
+
+### Added
+- battery-light presets for log jobs
+- log jobs: a Test connection button
+- SMS commands: choose who can send them (contacts, listed numbers or anyone), and a help command
+- settings: how many sent positions each job keeps (10,000 by default), the space for viewed map
+  images, and battery optimization
+- map: device colours are saved on the server, for every app that shows them
+
+### Changed
+- rewritten in Kotlin, with new screens (Jetpack Compose); targets Android 17
+- connections are HTTPS only, unless allowed for an address; self-signed certificates can be pinned
+- the map loads the whole history, or that of the time filter, instead of a number of points
+- the Activity log keeps its newest 10,000 lines and is shared as a file
+- an alarm set off by SMS rings for 10 minutes at most
+- start-up permission questions come one at a time
+- logging starts again after an app update
+
+### Fixed
+- with a Nextcloud Files account, the map only ever got the newest 1,000 points per device
+- long position texts weren't sent, as in most non-Latin alphabets
+- spaces in session and device names
+- the alarm volume stayed up if the app was killed during an SMS alarm
+- map images could make the app too big for Android to back it up
+
+### Security
+- passwords, tokens and positions stay out of the system log, and passwords out of backups
+- asks before logging in to a server other than the one typed
+- only the system can deliver SMS commands to the app
+
 ## 0.1.0 – 2020-06-25
 ### Changed
 - apply new design (like NC Notes and NC Files)

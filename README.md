@@ -44,7 +44,7 @@ This app is pretty simple so it has a low inpact on battery life. There has been
 
 
 ## :link: Requirements
-* Android >= 4.3
+* Android >= 8.0
 
 If you want to log to Nextcloud PhoneTrack :
 
@@ -57,8 +57,8 @@ If you want to log to Nextcloud PhoneTrack :
 
 ## Install
 
-* APK Direct download : [builds in Gitlab CI artifacts](https://gitlab.com/eneiluj/phonetrack-android/pipelines)
-* [![PhoneTrack App on fdroid.org](https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/57bb389a0c40f5cb81dc1ae21a314adb/fd.png)](https://f-droid.org/packages/net.eneiluj.nextcloud.phonetrack/)
+* APK of this fork: the [latest release](https://github.com/mstewart14/phonetrack-android/releases/latest). It installs beside the original app
+* The original app: [![PhoneTrack App on fdroid.org](https://gitlab.com/eneiluj/phonetrack-android/wikis/uploads/57bb389a0c40f5cb81dc1ae21a314adb/fd.png)](https://f-droid.org/packages/net.eneiluj.nextcloud.phonetrack/)
 
 ## Build
 

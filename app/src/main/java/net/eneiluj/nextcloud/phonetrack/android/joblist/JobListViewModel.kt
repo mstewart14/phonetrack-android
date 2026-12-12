@@ -148,7 +148,6 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
         located = job.isEnabled && db.getLastLocTimestamp(job.id) >= db.getLastActivationGpsTimestamp(job.id),
         pending = db.getLogjobLocationNotSyncedCount(job.id),
         sent = job.nbSync,
-        onMap = job.isPhonetrack,
     )
 
     /** HTTPS only: jobs (and the account) on plain HTTP that isn't allowed can't send. */
@@ -393,11 +392,6 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
     /** The sessions the map can show, for the drawer's Map. */
     suspend fun sessions(): List<DBSession> = withContext(Dispatchers.IO) { db.sessions }
 
-    /** The session of a job's token (0 if none), for its Map menu entry. */
-    suspend fun sessionOf(jobId: Long): Long = withContext(Dispatchers.IO) {
-        val token = db.getLogjob(jobId)?.token.orEmpty()
-        if (token.isEmpty()) 0L else db.sessions.firstOrNull { it.token == token }?.id ?: 0L
-    }
 
     private companion object {
         const val TAG = "JobListViewModel"

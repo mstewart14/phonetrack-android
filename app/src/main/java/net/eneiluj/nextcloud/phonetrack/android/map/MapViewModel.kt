@@ -17,6 +17,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import net.eneiluj.nextcloud.phonetrack.model.BasicLocation
+import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
 import net.eneiluj.nextcloud.phonetrack.model.DBSession
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.util.IGetLastPosCallback
@@ -49,8 +50,16 @@ data class Camera(val latitude: Double, val longitude: Double, val zoom: Double,
 
 data class MapState(
     val title: String = "",
-    /** The session no longer exists: the screen closes. */
+    /** The session or job no longer exists: the screen closes. */
     val missing: Boolean = false,
+    /** Opened from a job: that job's points, unless [wholeSession]. */
+    val jobMap: Boolean = false,
+    /** A job map whose job logs to a session here, so it can show the whole session. */
+    val canShowSession: Boolean = false,
+    /** A job map showing its whole session. Not remembered: a job map opens with just the job. */
+    val wholeSession: Boolean = false,
+    /** Session maps show only this phone's points (remembered for all sessions). */
+    val phoneOnly: Boolean = false,
     /** Sorted by name. */
     val devices: List<DeviceView> = emptyList(),
     /** The device in front and zoomed to, or null for all. */
@@ -71,6 +80,9 @@ data class MapState(
     /** A message to show once (a string resource), or null. */
     val message: Int? = null,
 ) {
+    /** Only points stored on this phone: nothing is asked of the server. */
+    val phoneView: Boolean get() = if (jobMap && !wholeSession) true else phoneOnly
+
     companion object {
         const val DEFAULT_FREQUENCY = 15
         const val DEFAULT_LAST_MINUTES = 0 // 0 = all points
@@ -89,25 +101,80 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
     var camera: Camera? = null
 
     private var session: DBSession? = null
-    private var sessionId = 0L
+    private var job: DBLogjob? = null
+    private var opened = false
     private val data = MapData(windowStart(state.lastMinutes))
     private val hidden = HashSet<String>()
     private var polling: Job? = null
 
-    /** Loads the session once; later calls (after a rotation) keep what's loaded. */
-    fun open(id: Long) {
-        if (id == sessionId) return
-        sessionId = id
+    /**
+     * Loads a session ([jobId] 0) or a job, and the job's session if it has one here, once; later
+     * calls (after a rotation) keep what's loaded. [wholeSession] opens a job map on its session.
+     */
+    fun open(sessionId: Long, jobId: Long = 0, wholeSession: Boolean = false) {
+        if (opened) return
+        opened = true
         viewModelScope.launch {
-            val found = withContext(Dispatchers.IO) { db.getSession(id) }
-            if (found == null) {
-                state = state.copy(missing = true)
-            } else {
-                session = found
-                state = state.copy(title = found.name)
-                if (polling != null) restartPolling()
+            val (foundJob, foundSession) = withContext(Dispatchers.IO) {
+                if (jobId == 0L) {
+                    null to db.getSession(sessionId)
+                } else {
+                    val found = db.getLogjob(jobId)
+                    found to found?.let(::sessionOf)
+                }
             }
+            if (if (jobId == 0L) foundSession == null else foundJob == null) {
+                state = state.copy(missing = true)
+                return@launch
+            }
+            job = foundJob
+            session = foundSession
+            val whole = foundJob != null && foundSession != null && wholeSession
+            state = state.copy(
+                jobMap = foundJob != null,
+                canShowSession = foundJob != null && foundSession != null,
+                wholeSession = whole,
+                selected = if (whole) jobDevice() else null,
+            )
+            state = state.copy(title = title())
+            if (polling != null) restartPolling()
         }
+    }
+
+    /** The session a job logs to, if it's one of the account's sessions here. */
+    private fun sessionOf(job: DBLogjob): DBSession? {
+        if (!job.isPhonetrack || job.token.isEmpty() || !db.phonetrackServerSyncHelper.isAccountUrl(job.url)) return null
+        return db.sessions.firstOrNull { it.token == job.token }
+    }
+
+    /** The name the job's points go under: its device name, or its title when it has none (custom jobs). */
+    private fun jobDevice(): String? = job?.let { it.deviceName.ifEmpty { it.title } }
+
+    private fun title(): String = if (state.jobMap && !state.wholeSession) job?.title.orEmpty() else session?.name.orEmpty()
+
+    /** Shows the job's whole session (true) or just the job. */
+    fun setWholeSession(on: Boolean) {
+        if (!state.canShowSession || on == state.wholeSession) return
+        state = state.copy(wholeSession = on, selected = if (on) jobDevice() else null)
+        state = state.copy(title = title())
+        startOver()
+    }
+
+    /** Session maps: only this phone's points (true), or the server's too. Remembered. */
+    fun setPhoneOnly(on: Boolean) {
+        if (on == state.phoneOnly) return
+        prefs.edit { putBoolean(PREF_PHONE_ONLY, on) }
+        val changesView = !state.jobMap || state.wholeSession
+        state = state.copy(phoneOnly = on)
+        if (changesView) startOver()
+    }
+
+    /** Forgets what's on the map and reads it again for what it now shows. */
+    private fun startOver() {
+        data.reset()
+        state = state.copy(devices = emptyList(), askMore = null, incomplete = false, loading = false, loadedBackTo = null)
+        // a running server request is cancelled with it, so its points don't come in
+        if (polling != null) restartPolling()
     }
 
     /** Fetches now and then every [MapState.frequency] seconds, while the screen is visible. */
@@ -115,9 +182,9 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
         if (polling != null) return
         polling = viewModelScope.launch {
             while (isActive) {
-                if (session != null) {
+                if (session != null || job != null) {
                     readLocal()
-                    readServer()
+                    if (!state.phoneView) readServer()
                 }
                 delay(state.frequency * 1000L)
             }
@@ -136,24 +203,34 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
 
     /** This phone logged a point: show it without waiting for the next fetch. */
     fun localPointAdded() {
-        if (session != null) viewModelScope.launch { readLocal() }
+        if (session != null || job != null) viewModelScope.launch { readLocal() }
     }
 
-    /** The points of this phone's jobs that log to this session, not all sent yet. */
+    /** The points stored on this phone for what the map shows: the job's, or those of this phone's jobs that log to the session. */
     private suspend fun readLocal() {
-        val session = session ?: return
         val generation = data.generation
+        val job = job
+        val session = session
+        val onlyJob = state.jobMap && !state.wholeSession
+        // the phone's points are all there is: read as many as the map keeps
+        val limit = if (state.phoneView) MapData.MAX_POINTS else MapData.ASK_AT
         val local = withContext(Dispatchers.IO) {
             val helper = db.phonetrackServerSyncHelper
-            db.logjobs
-                .filter { it.isPhonetrack && it.token == session.token && helper.isAccountUrl(it.url) }
-                // only what's new: this runs at every point logged
-                .associateWith { db.getNewestLocationsOfLogjob(it.id, data.localSince(it.id), MapData.ASK_AT).toList<BasicLocation>() }
+            val jobs = when {
+                onlyJob && job != null -> listOf(job)
+                session != null -> db.logjobs.filter { it.isPhonetrack && it.token == session.token && helper.isAccountUrl(it.url) }
+                else -> emptyList()
+            }
+            // only what's new: this runs at every point logged
+            jobs.associateWith { db.getNewestLocationsOfLogjob(it.id, data.localSince(it.id), limit).toList<BasicLocation>() }
         }
-        // the time filter was changed meanwhile: these may not be what it needs
+        // the time filter or the view was changed meanwhile: these may not be what it needs
         if (data.generation != generation) return
         var changed = false
-        for ((job, points) in local) if (data.addLocal(job.id, job.deviceName, points)) changed = true
+        for ((found, points) in local) {
+            val device = if (found.id == job?.id) jobDevice().orEmpty() else found.deviceName
+            if (data.addLocal(found.id, device, points)) changed = true
+        }
         if (changed) publish()
     }
 
@@ -290,22 +367,22 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
         publish(zoom = false)
     }
 
-    /** The colour picked on this phone for [device] in this session, if any. */
-    private fun chosenColor(device: String): String? =
-        session?.let { prefs.getString(colorKey(it, device), null) }
+    /** The colour picked on this phone for [device] in this session (or this job), if any. */
+    private fun chosenColor(device: String): String? = colorKey(device)?.let { prefs.getString(it, null) }
 
     /**
      * Picks [device]'s colour: shown here at once, then saved on the server so every app shows
      * it. Where that can't be done (a session shared with this user, or no connection) only
      * this phone keeps it. Null drops this phone's own choice, going back to the server's
-     * colour or an automatic one.
+     * colour or an automatic one. With only the phone's points on the map, the server isn't
+     * asked, and this phone keeps the colour.
      */
     fun chooseColor(device: String, color: String?) {
-        val session = session ?: return
-        val key = colorKey(session, device)
+        val key = colorKey(device) ?: return
         prefs.edit { if (color == null) remove(key) else putString(key, color) }
         publish(zoom = false)
-        if (color == null) return
+        val session = session
+        if (color == null || session == null || state.phoneView) return
         if (session.isFromShare) {
             state = state.copy(message = R.string.map_color_phone_only_shared)
             return
@@ -332,7 +409,9 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
         state = state.copy(message = null)
     }
 
-    private fun colorKey(session: DBSession, device: String) = "$PREF_COLOR${session.token}_$device"
+    /** A device of the session keeps its colour on both maps; a job without a session has its own. */
+    private fun colorKey(device: String): String? = session?.let { "$PREF_COLOR${it.token}_$device" }
+        ?: job?.let { "$PREF_COLOR$JOB_COLOR${it.id}" }
 
     fun thunderforestKey(): String? = MapLayers.thunderforestKey(getApplication())
 
@@ -380,6 +459,7 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
         // 0 was once possible and meant the default
         val frequency = prefs.getInt(PREF_FREQUENCY, MapState.DEFAULT_FREQUENCY).takeIf { it > 0 } ?: MapState.DEFAULT_FREQUENCY
         return MapState(
+            phoneOnly = prefs.getBoolean(PREF_PHONE_ONLY, false),
             frequency = frequency,
             lastMinutes = prefs.getInt(PREF_LAST_MINUTES, MapState.DEFAULT_LAST_MINUTES).coerceAtLeast(0),
             options = MapOptions(
@@ -408,7 +488,10 @@ class MapViewModel(app: Application) : AndroidViewModel(app) {
         const val PREF_AUTO_ZOOM = "map_autozoom"
         const val PREF_ROTATION = "map_allow_rotation"
         const val PREF_LAYER = "map_selected_layer"
+        const val PREF_PHONE_ONLY = "map_phone_only"
         /** Followed by the session token, "_" and the device name. */
         const val PREF_COLOR = "map_color_"
+        /** After [PREF_COLOR], then the job id: the colour of a job that logs to no session here. */
+        private const val JOB_COLOR = "job_"
     }
 }

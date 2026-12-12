@@ -139,7 +139,6 @@
   <string name="drawer_connect_hint">Antippen, um Verbindung herzustellen</string>
   <string name="homescreen_map_shortcut_long_title">Karte für %s</string>
   <string name="display_info_menu_title">Informationen des Protokollierungsauftrags</string>
-  <string name="display_map_menu_title">Karte der Protokollierungsauftragssitzung</string>
   <string name="export_gpx_menu_title">Als GPX exportieren</string>
   <string name="syslog_saved_success">Aktivitätsprotokoll exportiert nach %s</string>
   <string name="delete_logjob_menu_title">Protokollierungsauftrag löschen</string>

@@ -17,11 +17,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -50,6 +52,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -136,8 +139,20 @@ fun MapScreen(model: MapViewModel, host: MapHost, map: TrackMap) {
                         onChooseColor = { device -> coloring = device },
                     )
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
-                    SettingItem(R.string.action_frequency, R.drawable.ic_timer_grey_24dp, stringResource(R.string.map_seconds, state.frequency)) {
-                        editing = Setting.FREQUENCY
+                    if (state.canShowSession) {
+                        SwitchItem(R.string.map_whole_session, R.drawable.ic_group_work_grey_24dp, state.wholeSession, "whole-session", onChange = model::setWholeSession)
+                    }
+                    // a job map shows only the phone's points: on, and greyed out until it shows the whole session
+                    val jobOnly = state.jobMap && !state.wholeSession
+                    SwitchItem(
+                        R.string.map_phone_only, R.drawable.ic_phone_android_grey_24dp, jobOnly || state.phoneOnly, "phone-only",
+                        enabled = !jobOnly, onChange = model::setPhoneOnly,
+                    )
+                    // the phone's points come in as they're logged: nothing to refresh
+                    if (!state.phoneView) {
+                        SettingItem(R.string.action_frequency, R.drawable.ic_timer_grey_24dp, stringResource(R.string.map_seconds, state.frequency)) {
+                            editing = Setting.FREQUENCY
+                        }
                     }
                     val lastMinutes = timeFilterLabel(state.lastMinutes)
                     SettingItem(R.string.action_map_last_min, R.drawable.ic_baseline_av_timer_24, lastMinutes) { editing = Setting.LAST_MINUTES }
@@ -152,7 +167,19 @@ fun MapScreen(model: MapViewModel, host: MapHost, map: TrackMap) {
             topBar = {
                 TopAppBar(
                     title = {
-                        Text(stringResource(R.string.simple_map_title, state.title), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Column {
+                            val title = if (state.jobMap && !state.wholeSession) R.string.map_job_title else R.string.simple_map_title
+                            Text(stringResource(title, state.title), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (state.phoneView) {
+                                Text(
+                                    stringResource(R.string.map_phone_only_subtitle),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
                     },
                     navigationIcon = {
                         IconButton(onClick = { scope.launch { drawer.open() } }) {
@@ -432,6 +459,29 @@ private fun SettingItem(label: Int, icon: Int, value: String?, onClick: () -> Un
         badge = value?.let { { Text(it) } },
         modifier = Modifier.padding(horizontal = 12.dp),
     )
+}
+
+/** A drawer row that turns something on or off; the whole row toggles it. */
+@Composable
+private fun SwitchItem(label: Int, icon: Int, checked: Boolean, tag: String, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
+    // greyed out as Material does for disabled content
+    val color = MaterialTheme.colorScheme.onSurfaceVariant.let { if (enabled) it else it.copy(alpha = 0.38f) }
+    Row(
+        Modifier
+            .padding(horizontal = 12.dp)
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clip(CircleShape)
+            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange)
+            .padding(start = 16.dp, end = 24.dp)
+            .testTag(tag),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(icon), contentDescription = null, tint = color)
+        Spacer(Modifier.width(12.dp))
+        Text(stringResource(label), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = color)
+        Switch(checked = checked, onCheckedChange = null, enabled = enabled)
+    }
 }
 
 /** The buttons over the map, top right; those that stay on are filled. A long press shows each one's name. */

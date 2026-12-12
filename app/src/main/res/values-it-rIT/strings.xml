@@ -139,7 +139,6 @@
   <string name="drawer_connect_hint">Tocca qui per connetterti</string>
   <string name="homescreen_map_shortcut_long_title">Mappa per %s</string>
   <string name="display_info_menu_title">Informazioni su Logjob</string>
-  <string name="display_map_menu_title">Mappa della sessione del logjob</string>
   <string name="export_gpx_menu_title">Esporta in GPX</string>
   <string name="syslog_saved_success">Registro attività esportato in %s</string>
   <string name="delete_logjob_menu_title">Elimina logjob</string>

@@ -448,7 +448,8 @@ class TrackMap(private val context: Context, camera: Camera?) {
     fun showWhole(place: PrivatePlace) {
         val points = pointsOf(place)
         if (view.width == 0) view.post { showWhole(place) }
-        else view.zoomToBoundingBox(BoundingBox.fromGeoPoints(points), false, 80)
+        // room round it for the zoom buttons, which sit over the bottom of the map
+        else view.zoomToBoundingBox(BoundingBox.fromGeoPoints(points), false, (64 * view.resources.displayMetrics.density).toInt())
     }
 
     /** Moves the map to my position; false if it isn't known yet. */

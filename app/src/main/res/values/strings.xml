@@ -550,6 +550,8 @@
     <string name="private_place_my_position">Go to my position</string>
     <string name="private_place_no_position">Your position isn\'t known yet</string>
     <string name="private_place_save">Save</string>
+    <string name="private_place_panel_hide">Hide the name and settings, to make room for the map</string>
+    <string name="private_place_panel_show">Show the name and settings</string>
     <string name="private_place_delete_title">Delete %1$s?</string>
     <string name="private_place_delete_message">Positions there will be recorded again.</string>
     <string name="setting_skip_places">Leave out private places</string>

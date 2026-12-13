@@ -27,7 +27,8 @@ jobs:
         run: ./gradlew --console=plain testDevDebugUnitTest
 
       - name: Build dev debug APK
-        run: ./gradlew --console=plain assembleDevDebug
+        # --stacktrace: packaging has failed now and then with no reason given (Dec 2026)
+        run: ./gradlew --console=plain --stacktrace assembleDevDebug
 
       - uses: actions/upload-artifact@v7
         if: always()

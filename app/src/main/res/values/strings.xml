@@ -520,4 +520,38 @@
     <string name="test_connection_ok">Connection to %1$s works</string>
     <string name="test_connection_failed">Couldn\'t connect to %1$s: %2$s</string>
     <string name="error_certificate_untrusted">the server\'s certificate isn\'t trusted</string>
+
+    <!-- private places -->
+    <string name="private_places_title">Private places</string>
+    <string name="private_places_none">None: every position is kept</string>
+    <string name="private_places_explanation">Positions in these places are neither stored nor sent, so home or work stay out of your history. A job can keep them anyway (Leave out private places, in its settings). Jobs started by SMS log everywhere, in case the phone is lost.</string>
+    <string name="private_places_empty">No private places yet.</string>
+    <string name="private_places_add">Add a place</string>
+    <string name="private_place_new">New private place</string>
+    <string name="private_place_edit">Private place</string>
+    <string name="private_place_name">Name</string>
+    <string name="private_place_radius">Radius: %1$d m</string>
+    <string name="private_place_metres">%1$d m</string>
+    <string name="private_place_hint">Move the map to put the circle over the place. A position that could be inside, given its accuracy, is left out too.</string>
+    <string name="private_place_shape_circle">Circle</string>
+    <string name="private_place_shape_outline">Outline</string>
+    <string name="private_place_hint_outline">Tap the map to put corners around the place, at least 3; the last joins the first. Touch and hold a corner to drag it, or a + to add a corner there; tap a corner to select it. A position that could be inside, given its accuracy, is left out too.</string>
+    <string name="private_place_delete_corner">Delete corner</string>
+    <plurals name="private_place_corners">
+        <item quantity="one">%d corner</item>
+        <item quantity="other">%d corners</item>
+    </plurals>
+    <plurals name="private_place_outline_summary">
+        <item quantity="one">Outline, %d corner</item>
+        <item quantity="other">Outline, %d corners</item>
+    </plurals>
+    <string name="private_place_undo">Undo</string>
+    <string name="private_place_clear">Clear</string>
+    <string name="private_place_my_position">Go to my position</string>
+    <string name="private_place_no_position">Your position isn\'t known yet</string>
+    <string name="private_place_save">Save</string>
+    <string name="private_place_delete_title">Delete %1$s?</string>
+    <string name="private_place_delete_message">Positions there will be recorded again.</string>
+    <string name="setting_skip_places">Leave out private places</string>
+    <string name="setting_skip_places_summary">Positions in your private places (Settings) are neither stored nor sent.</string>
 </resources>

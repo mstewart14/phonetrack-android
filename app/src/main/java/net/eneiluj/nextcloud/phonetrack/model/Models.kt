@@ -58,6 +58,8 @@ class DBLogjob(
     var login: String?,
     var password: String?,
     var json: Boolean,
+    /** Leaves out positions in private places (Settings → Private places). */
+    var skipPlaces: Boolean = true,
 ) {
     /** Logs to a PhoneTrack session (rather than to a custom address). */
     val isPhonetrack: Boolean
@@ -98,6 +100,7 @@ class DBLogjob(
         useSignificantMotion: $useSignificantMotion
         useSignificantMotionMixed: $useSignificantMotionMixed
         locationRequestTimeout: $locationRequestTimeout
+        skipPlaces: $skipPlaces
     """.trimIndent() + "\n"
 }
 

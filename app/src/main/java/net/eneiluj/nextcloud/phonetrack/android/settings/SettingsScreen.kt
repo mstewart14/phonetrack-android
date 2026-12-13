@@ -36,6 +36,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -150,7 +151,7 @@ fun isValidGroupSync(text: String) = text.isNotEmpty() && text.length <= 6 && te
 fun isValidSmsKeyword(text: String) = text.isNotBlank()
 
 @Composable
-fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: () -> Unit) {
+fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: () -> Unit, onOpenPlaces: () -> Unit = {}) {
     val prefs = rememberSettingsPrefs()
     val resources = LocalResources.current
     fun key(id: Int) = resources.getString(id)
@@ -177,6 +178,8 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
             db.locationCount
         }
     }
+
+    val places by remember { PhoneTrackSQLiteOpenHelper.getInstance(context).watchPlaces() }.collectAsState(initial = emptyList())
 
     val scope = rememberCoroutineScope()
     var mapImages by remember { mutableStateOf(emptyList<MapImages.Stored>()) }
@@ -213,6 +216,11 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
                 stringResource(R.string.settings_providers_title),
                 PROVIDERS.firstOrNull { it.first == providers }?.let { stringResource(it.second) },
             ) { dialog = DIALOG_PROVIDERS }
+            ActionRow(
+                R.drawable.ic_location_off_grey_24dp, stringResource(R.string.private_places_title),
+                if (places.isEmpty()) stringResource(R.string.private_places_none) else places.joinToString(", ") { it.name },
+                onClick = onOpenPlaces,
+            )
             SwitchRow(prefs, key(R.string.pref_key_autostart), R.drawable.ic_power_grey_24dp, R.string.pref_autostart_title, R.string.pref_autostart_summary)
             SwitchRow(prefs, key(R.string.pref_key_shownbsynced), R.drawable.ic_filter_3_grey_24dp, R.string.pref_shownbsynced_title, R.string.pref_shownbsynced_summary)
             SwitchRow(prefs, key(R.string.pref_key_notification_importance), R.drawable.ic_notifications_grey_24dp,

@@ -118,3 +118,12 @@ interface SyslogDao {
     @Query("DELETE FROM SYSLOG WHERE ID <= (SELECT MAX(ID) FROM SYSLOG) - :keep") fun trim(keep: Int)
     @Query("DELETE FROM SYSLOG") fun deleteAll()
 }
+
+@Dao
+interface PlaceDao {
+    @Insert fun insert(place: PlaceEntity): Long
+    @Update fun update(place: PlaceEntity): Int
+    @Query("SELECT * FROM PLACES ORDER BY NAME COLLATE NOCASE, ID") fun all(): List<PlaceEntity>
+    @Query("SELECT * FROM PLACES ORDER BY NAME COLLATE NOCASE, ID") fun watch(): Flow<List<PlaceEntity>>
+    @Query("DELETE FROM PLACES WHERE ID = :id") fun delete(id: Long)
+}

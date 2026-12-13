@@ -14,11 +14,15 @@ import android.graphics.PorterDuffColorFilter
 import android.graphics.Typeface
 import android.graphics.drawable.Drawable
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.graphics.scale
 import androidx.core.graphics.toColorInt
 import androidx.preference.PreferenceManager
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.model.BasicLocation
+import net.eneiluj.nextcloud.phonetrack.model.LatLon
+import net.eneiluj.nextcloud.phonetrack.model.Outlines
+import net.eneiluj.nextcloud.phonetrack.model.PrivatePlace
 import net.eneiluj.nextcloud.phonetrack.util.MapUtils
 import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 import net.eneiluj.nextcloud.phonetrack.util.ThemeUtils
@@ -31,6 +35,9 @@ import org.osmdroid.tileprovider.tilesource.OnlineTileSourceBase
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.tileprovider.tilesource.XYTileSource
 import org.osmdroid.tileprovider.util.SimpleRegisterReceiver
+import org.osmdroid.events.MapListener
+import org.osmdroid.events.ScrollEvent
+import org.osmdroid.events.ZoomEvent
 import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.util.MapTileIndex
@@ -38,6 +45,9 @@ import org.osmdroid.views.CustomZoomButtonsController
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.views.overlay.Marker
+import org.osmdroid.events.MapEventsReceiver
+import org.osmdroid.views.overlay.MapEventsOverlay
+import org.osmdroid.views.overlay.Polygon
 import org.osmdroid.views.overlay.Polyline
 import org.osmdroid.views.overlay.ScaleBarOverlay
 import org.osmdroid.views.overlay.gestures.RotationGestureOverlay
@@ -283,6 +293,188 @@ class TrackMap(private val context: Context, camera: Camera?) {
         return MapsForgeTileProvider(SimpleRegisterReceiver(context), source, null)
     }
 
+    // ---- private places (the place editor)
+
+    private val placeShapes = ArrayList<Polygon>()
+    private var centreCircle: Polygon? = null
+    private var centreRadius: Int? = null
+    private var outline: Polygon? = null
+    private val handles = ArrayList<Marker>()
+    private var onTap: ((GeoPoint) -> Unit)? = null
+
+    /** Draws [places] in grey, under the tracks. */
+    fun showPlaces(places: List<PrivatePlace>) {
+        view.overlays.removeAll(placeShapes.toSet())
+        placeShapes.clear()
+        for (place in places) {
+            val shape = shape(Color.GRAY).apply { points = pointsOf(place) }
+            placeShapes += shape
+            view.overlays.add(0, shape)
+        }
+        view.invalidate()
+    }
+
+    /**
+     * Keeps a circle of [radius] metres at the map's centre, in the app's colour (none if null),
+     * and calls [onMove] with the centre after the map moves.
+     */
+    fun followCentre(radius: Int?, onMove: (GeoPoint) -> Unit) {
+        centreRadius = radius
+        val circle = centreCircle ?: shape(appColor).also { circle ->
+            centreCircle = circle
+            view.overlays.add(placeShapes.size, circle)
+            view.addMapListener(object : MapListener {
+                override fun onScroll(event: ScrollEvent?) = moved()
+                override fun onZoom(event: ZoomEvent?) = moved()
+                private fun moved(): Boolean {
+                    drawCentreCircle()
+                    onMove(GeoPoint(view.mapCenter.latitude, view.mapCenter.longitude))
+                    return false
+                }
+            })
+        }
+        drawCentreCircle(circle)
+    }
+
+    private fun drawCentreCircle(circle: Polygon? = centreCircle) {
+        circle ?: return
+        val radius = centreRadius
+        circle.points = if (radius == null) emptyList()
+        else Polygon.pointsAsCircle(GeoPoint(view.mapCenter.latitude, view.mapCenter.longitude), radius.toDouble())
+        view.invalidate()
+    }
+
+    /** What the user does to the outline's corners on the map. */
+    interface OutlineChanges {
+        fun moved(index: Int, point: LatLon)
+        fun inserted(edge: Int, point: LatLon)
+        fun selected(index: Int)
+    }
+
+    /**
+     * Draws the outline being made: a dot on each corner and a "+" halfway along each edge.
+     * A long press on a dot drags the corner; on a "+", it drags out a new corner. A tap on a
+     * dot selects it ([selected] is drawn bigger). Empty draws nothing.
+     */
+    fun showOutline(points: List<LatLon>, selected: Int?, changes: OutlineChanges?) {
+        val shape = outline ?: shape(appColor).also { outline = it; view.overlays.add(it) }
+        val geo = points.map { GeoPoint(it.lat, it.lon) }
+        // two corners show as a line until there's a third
+        shape.points = geo
+        view.overlays.removeAll(handles.toSet())
+        handles.clear()
+        if (changes != null) {
+            Outlines.midpoints(points).forEachIndexed { edge, middle ->
+                handles += handle(middle, plusIcon) { at, done ->
+                    shape.points = geo.toMutableList().also { it.add(edge + 1, at) }
+                    if (done) changes.inserted(edge, LatLon(at.latitude, at.longitude))
+                }
+            }
+            points.forEachIndexed { index, corner ->
+                handles += handle(corner, if (index == selected) selectedIcon else cornerIcon, onTap = { changes.selected(index) }) { at, done ->
+                    shape.points = geo.toMutableList().also { it[index] = at }
+                    if (done) changes.moved(index, LatLon(at.latitude, at.longitude))
+                }
+            }
+            view.overlays.addAll(handles)
+        }
+        view.invalidate()
+    }
+
+    /** A draggable marker at [point]; [onDrag] gets where it is, and true once it's let go. */
+    private fun handle(point: LatLon, icon: Drawable, onTap: (() -> Unit)? = null, onDrag: (GeoPoint, Boolean) -> Unit) =
+        Marker(view).apply {
+            position = GeoPoint(point.lat, point.lon)
+            this.icon = icon
+            setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+            infoWindow = null
+            isDraggable = true
+            setOnMarkerClickListener { _, _ -> onTap?.invoke(); true }
+            setOnMarkerDragListener(object : Marker.OnMarkerDragListener {
+                override fun onMarkerDragStart(marker: Marker) = Unit
+                override fun onMarkerDrag(marker: Marker) {
+                    onDrag(marker.position, false)
+                    view.invalidate()
+                }
+                override fun onMarkerDragEnd(marker: Marker) = onDrag(marker.position, true)
+            })
+        }
+
+    private val density = context.resources.displayMetrics.density
+    private val cornerIcon by lazy { dotIcon(radiusDp = 8f, filled = true) }
+    private val selectedIcon by lazy { dotIcon(radiusDp = 13f, filled = true) }
+    private val plusIcon by lazy { dotIcon(radiusDp = 8f, filled = false) }
+
+    /** A dot (or a ringed "+") in the app's colour, in a 48 dp square so it's easy to touch. */
+    private fun dotIcon(radiusDp: Float, filled: Boolean): Drawable {
+        val size = (48 * density).toInt()
+        val bitmap = createBitmap(size, size)
+        val canvas = Canvas(bitmap)
+        val c = size / 2f
+        val r = radiusDp * density
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = appColor }
+        if (filled) {
+            canvas.drawCircle(c, c, r + 2 * density, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE })
+            canvas.drawCircle(c, c, r, paint)
+        } else {
+            canvas.drawCircle(c, c, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(200, 255, 255, 255) })
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2 * density
+            canvas.drawCircle(c, c, r, paint)
+            val arm = r * 0.55f
+            canvas.drawLine(c - arm, c, c + arm, c, paint)
+            canvas.drawLine(c, c - arm, c, c + arm, paint)
+        }
+        return bitmap.toDrawable(context.resources)
+    }
+
+    /** Calls [handler] with the point tapped on the map; null stops. */
+    fun onTap(handler: ((GeoPoint) -> Unit)?) {
+        if (onTap == null && handler != null) {
+            view.overlays.add(0, MapEventsOverlay(object : MapEventsReceiver {
+                override fun singleTapConfirmedHelper(p: GeoPoint?): Boolean {
+                    val tap = onTap ?: return false
+                    p?.let(tap)
+                    return true
+                }
+
+                override fun longPressHelper(p: GeoPoint?) = false
+            }))
+        }
+        onTap = handler
+    }
+
+    /** Shows the whole of [place]. */
+    fun showWhole(place: PrivatePlace) {
+        val points = pointsOf(place)
+        if (view.width == 0) view.post { showWhole(place) }
+        else view.zoomToBoundingBox(BoundingBox.fromGeoPoints(points), false, 80)
+    }
+
+    /** Moves the map to my position; false if it isn't known yet. */
+    fun centreOnMe(): Boolean {
+        val me = myLocation.myLocation ?: return false
+        view.controller.animateTo(me, maxOf(view.zoomLevelDouble, PLACE_ZOOM), 800L)
+        return true
+    }
+
+    /** Moves the map to my position once it's known (now, if it is). */
+    fun centreOnMeWhenKnown() {
+        if (!centreOnMe()) myLocation.runOnFirstFix { view.post { centreOnMe() } }
+    }
+
+    private fun pointsOf(place: PrivatePlace): List<GeoPoint> =
+        if (place.isOutline) place.outline.orEmpty().map { GeoPoint(it.lat, it.lon) }
+        else Polygon.pointsAsCircle(GeoPoint(place.lat, place.lon), place.radius.toDouble())
+
+    private fun shape(color: Int) = Polygon().apply {
+        outlinePaint.color = color
+        outlinePaint.strokeWidth = 4f
+        fillPaint.color = Color.argb(48, Color.red(color), Color.green(color), Color.blue(color))
+        // taps go through to the map (a tap inside would otherwise open an empty pop-up)
+        setOnClickListener { _, _, _ -> false }
+    }
+
     private fun colorOf(color: String?): Int =
         color?.let { runCatching { (if (it.startsWith("#")) it else "#$it").toColorInt() }.getOrNull() } ?: appColor
 
@@ -343,6 +535,7 @@ class TrackMap(private val context: Context, camera: Camera?) {
     private companion object {
         const val TAG = "TrackMap"
         const val ICON_SIZE = 70
+        const val PLACE_ZOOM = 16.0
 
         /** The closest the map zooms by itself; the user can zoom in further. */
         const val AUTO_ZOOM = 17.0

@@ -7,6 +7,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import net.eneiluj.nextcloud.phonetrack.persistence.room.Migrations
 import net.eneiluj.nextcloud.phonetrack.persistence.room.PhoneTrackDatabase
+import net.eneiluj.nextcloud.phonetrack.persistence.room.PlaceEntity
 import net.eneiluj.nextcloud.phonetrack.util.JobPasswords
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -172,6 +173,43 @@ class MigrationTest {
                 it.moveToFirst()
                 assertEquals("pw three", it.getString(0))
             }
+        }
+    }
+
+    @Test
+    fun version21JobsLeaveOutPrivatePlaces() {
+        helper.createDatabase(name, 21).use { db ->
+            db.execSQL("INSERT INTO LOGJOBS (ID, TITLE, MINTIME, MINDISTANCE, MINACCURACY, KEEPGPSON, POST, JSON, ENABLED, NBSYNC, LASTSYNC, LASTLOC, LASTACTIVATIONSYSTEM, LASTACTIVATIONGPS, LASTSYNCERRTIME, LOGIN, USESIGMOTION, USESIGMOTIONMIXED, LOCTIMEOUT) " +
+                "VALUES (3, 'job 3', 10, 0, 50, 0, 1, 0, 1, 12, 0, 0, 0, 0, 0, 'me', 0, 0, 59)")
+        }
+        helper.runMigrationsAndValidate(name, 22, true, *migrations).close()
+
+        val room = PhoneTrackDatabase.build(context, name)
+        try {
+            val job = room.logjobs().get(3)!!
+            assertEquals("job 3", job.title)
+            assertTrue(job.skipPlaces)
+            assertTrue(room.places().all().isEmpty())
+            val id = room.places().insert(PlaceEntity(name = "Home", lat = 49.25, lon = -123.125, radius = 150))
+            assertEquals(listOf("Home"), room.places().all().map { it.name })
+            room.places().delete(id)
+            assertTrue(room.places().all().isEmpty())
+        } finally {
+            room.close()
+        }
+    }
+
+    @Test
+    fun version22PlacesStayCircles() {
+        helper.createDatabase(name, 22).use { db ->
+            db.execSQL("INSERT INTO PLACES (ID, NAME, LAT, LON, RADIUS) VALUES (1, 'home', 49.25, -123.1, 2000)")
+        }
+        helper.runMigrationsAndValidate(name, 23, true, *migrations).close()
+        val room = PhoneTrackDatabase.build(context, name)
+        try {
+            assertEquals(listOf(PlaceEntity(1, "home", 49.25, -123.1, 2000, null)), room.places().all())
+        } finally {
+            room.close()
         }
     }
 

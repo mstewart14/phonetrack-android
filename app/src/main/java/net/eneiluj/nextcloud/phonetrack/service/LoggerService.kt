@@ -48,6 +48,7 @@ import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.activity.LogjobsListViewActivity
 import net.eneiluj.nextcloud.phonetrack.android.activity.PreferencesActivity
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
+import net.eneiluj.nextcloud.phonetrack.model.PrivatePlace
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.util.CorrectingLocation
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
@@ -483,10 +484,25 @@ class LoggerService : Service() {
     }
 
     private fun acceptAndSyncLocation(jobId: Long, loc: CorrectingLocation) {
+        if (inPrivatePlace(jobId, loc)) return
         db.addLocation(jobId, loc, battery)
         sendBroadcast(BROADCAST_LOCATION_UPDATED, jobId)
         updateNotificationContent()
         UploadWorker.request(applicationContext, jobId)
+    }
+
+    /**
+     * A position the job leaves out: it may be in a private place. The worker carries on as if it
+     * were kept, so the job waits its interval as usual. Jobs started by SMS log everywhere.
+     */
+    private fun inPrivatePlace(jobId: Long, loc: CorrectingLocation): Boolean {
+        val job = jobs[jobId] ?: return false
+        if (!job.skipPlaces || SmsStartedJobs.has(this, jobId)) return false
+        val accuracy = if (loc.hasAccuracy()) loc.accuracy.toDouble() else null
+        val place = PrivatePlace.covering(db.places, loc.latitude, loc.longitude, accuracy) ?: return false
+        // the place's id only: the log is shared when asking for help
+        SystemLogger.d(TAG, "job $jobId: position in private place #${place.id}, left out")
+        return true
     }
 
     /** How one job gets its positions: on an interval, with GPS kept on, or on significant motion. */

@@ -6,7 +6,10 @@ import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjobLocation
+import net.eneiluj.nextcloud.phonetrack.model.LatLon
+import net.eneiluj.nextcloud.phonetrack.model.PrivatePlace
 import net.eneiluj.nextcloud.phonetrack.persistence.room.PhoneTrackDatabase
+import net.eneiluj.nextcloud.phonetrack.service.SmsStartedJobs
 import net.eneiluj.nextcloud.phonetrack.util.JobPasswords
 import net.eneiluj.nextcloud.phonetrack.util.StoredPositions
 import org.junit.After
@@ -187,6 +190,53 @@ class PhoneTrackSQLiteOpenHelperTest {
         assertEquals(listOf("bike", "around town", "Walks"), db.logjobs.map { it.title }) // newest first
         db.deleteLogjob(db.logjobs.first().id)
         assertEquals(2, db.logjobs.size)
+    }
+
+    @Test
+    fun privatePlacesAreSavedChangedAndDeleted() {
+        val home = db.savePlace(PrivatePlace(0, "Home", 49.25, -123.125, 150))
+        db.savePlace(PrivatePlace(0, "work", 49.28, -123.12, 300))
+        assertEquals(listOf("Home", "work"), db.places.map { it.name }) // by name, case ignored
+        db.savePlace(PrivatePlace(home, "Zoo", 49.0, -123.0, 75))
+        assertEquals(listOf("work", "Zoo"), db.places.map { it.name })
+        assertEquals(PrivatePlace(home, "Zoo", 49.0, -123.0, 75), db.places.last())
+        db.deletePlace(home)
+        assertEquals(listOf("work"), db.places.map { it.name })
+        val drawn = PrivatePlace.ofOutline(0, "Riverbank", listOf(LatLon(49.25, -123.1), LatLon(49.25, -123.09), LatLon(49.252, -123.09)))
+        val id = db.savePlace(drawn)
+        assertEquals(drawn.copy(id = id), db.places.first { it.id == id })
+    }
+
+    @Test
+    fun aJobKeepsWhetherItLeavesOutPrivatePlaces() {
+        val id = db.addLogjob(job("a"))
+        assertTrue(db.getLogjob(id)!!.skipPlaces) // the default
+        val kept = db.addLogjob(job("b").apply { skipPlaces = false })
+        assertFalse(db.getLogjob(kept)!!.skipPlaces)
+        val before = db.getLogjob(id)!!
+        db.updateLogjobAndSync(
+            before, "a", "tok", "https://cloud.example", "Pixel", false, 10, 3, 20,
+            false, false, false, 0, null, null, false, newSkipPlaces = false,
+        )
+        assertFalse(db.getLogjob(id)!!.skipPlaces)
+        // left out, the setting stays as it was
+        db.updateLogjobAndSync(db.getLogjob(id)!!, "renamed", "tok", "https://cloud.example", "Pixel", false, 10, 3, 20,
+            false, false, false, 0, null, null, false)
+        assertFalse(db.getLogjob(id)!!.skipPlaces)
+    }
+
+    @Test
+    fun aJobStartedBySmsIsForgottenOnceOffOrDeleted() {
+        val id = db.addLogjob(job("a"))
+        val other = db.addLogjob(job("b"))
+        SmsStartedJobs.add(context, id)
+        SmsStartedJobs.add(context, other)
+        db.toggleEnabled(db.getLogjob(id)!!, false) // on: still started by SMS
+        assertTrue(SmsStartedJobs.has(context, id))
+        db.toggleEnabled(db.getLogjob(id)!!, false) // off
+        assertFalse(SmsStartedJobs.has(context, id))
+        db.deleteLogjob(other)
+        assertFalse(SmsStartedJobs.has(context, other))
     }
 
     @Test

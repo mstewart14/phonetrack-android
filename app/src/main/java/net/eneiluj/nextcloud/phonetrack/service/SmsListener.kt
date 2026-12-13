@@ -104,7 +104,10 @@ class SmsListener : BroadcastReceiver() {
         val db = PhoneTrackSQLiteOpenHelper.getInstance(context)
         var toggled = 0
         for (job in db.logjobs) {
-            if ((jobName == null || jobName == job.title) && job.isEnabled != start) {
+            val named = jobName == null || jobName == job.title
+            // the phone may be lost: started by text, a job logs in private places too
+            if (named && start) SmsStartedJobs.add(context, job.id)
+            if (named && job.isEnabled != start) {
                 db.toggleEnabled(job, resetOnToggle)
                 tellLoggerService(context, job.id)
                 // update the job list, if it's showing
@@ -132,6 +135,8 @@ class SmsListener : BroadcastReceiver() {
         val job = DBLogjob(
             0, "sms", session.nextURL, session.token, "me", minTime, 0, 50,
             false, false, false, 0, false, true, 0, null, null, false,
+            // made by text, most likely for a lost phone: it logs everywhere
+            skipPlaces = false,
         )
         tellLoggerService(context, db.addLogjob(job))
         // update the job list, if it's showing

@@ -7,7 +7,6 @@ buildscript {
     repositories {
         google()
         mavenCentral()
-        maven { url = "https://jitpack.io" }
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:9.5.3'
@@ -25,6 +24,11 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        maven { url = "https://jitpack.io" }
+        // JitPack builds from GitHub tags, which can be moved: it serves only Nextcloud's
+        // Single Sign-On library, and nothing else is looked for there
+        exclusiveContent {
+            forRepository { maven { url = "https://jitpack.io" } }
+            filter { includeModule("com.github.nextcloud", "Android-SingleSignOn") }
+        }
     }
 }

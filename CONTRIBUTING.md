@@ -58,10 +58,11 @@ fork's security review.
 
 ### Checks
 
-- `./gradlew lintDevDebug` must pass. Existing warnings are recorded in
-  `app/lint-baseline.xml`; new ones fail the build. Don't add to the
-  baseline to get a change through — fix the warning or suppress it at the
-  line with a reason.
+- `./gradlew lintDevDebug` must pass. Existing issues are recorded in
+  `app/lint-baseline.xml`. A new error fails the build; a new warning is
+  listed in lint's output and report but doesn't stop the build, so check
+  for it. Don't add to the baseline to get a change through — fix
+  the warning or suppress it at the line with a reason.
 - `./gradlew testDevDebugUnitTest` must pass. Code that parses or builds
   data from outside the app (URLs, login data, shared text) gets a JVM unit
   test in `app/src/test`.

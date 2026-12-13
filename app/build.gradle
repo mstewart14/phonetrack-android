@@ -75,8 +75,8 @@ android {
     }
     flavorDimensions = ["default"]
     lint {
-        // Existing issues are recorded in lint-baseline.xml; anything new fails the
-        // build (see CONTRIBUTING.md, "Fork conventions").
+        // Existing issues are recorded in lint-baseline.xml; a new error fails the build,
+        // a new warning is only reported (see CONTRIBUTING.md, "Checks").
         baseline = file("lint-baseline.xml")
         abortOnError = true
         checkDependencies = true

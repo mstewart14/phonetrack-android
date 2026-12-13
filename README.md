@@ -41,7 +41,7 @@ The work was guided by these Android recommendations:
 
 How changes are checked:
 
-* **Automatically:** GitHub runs the unit tests (over 200, some using [Robolectric](https://robolectric.org)) and [Android lint](https://developer.android.com/studio/write/lint), where any new warning fails the build. It also checks the libraries for known vulnerabilities with [OSV-Scanner](https://google.github.io/osv-scanner/).
+* **Automatically:** GitHub runs the unit tests (over 200, some using [Robolectric](https://robolectric.org)) and [Android lint](https://developer.android.com/studio/write/lint), where any lint error fails the build. It also checks the libraries for known vulnerabilities with [OSV-Scanner](https://google.github.io/osv-scanner/).
 * **By hand:** on a Pixel 6a running Android 17. There are no automated tests of the screens, and other phones and Android versions are mostly untested.
 
 ## Features

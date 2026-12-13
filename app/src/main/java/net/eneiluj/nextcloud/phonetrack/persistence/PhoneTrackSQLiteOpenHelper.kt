@@ -228,7 +228,7 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
 
     /** Adds a place (id 0) or changes one; returns its id. */
     fun savePlace(place: PrivatePlace): Long {
-        val entity = PlaceEntity(place.id, place.name, place.lat, place.lon, place.radius)
+        val entity = PlaceEntity(place.id, place.name, place.lat, place.lon, place.radius, PrivatePlace.encode(place.outline))
         return if (place.id == 0L) database.places().insert(entity) else place.id.also { database.places().update(entity) }
     }
 
@@ -377,7 +377,7 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
             e.id, e.token.orEmpty(), e.name.orEmpty(), e.nextUrl.orEmpty(), e.publicToken, e.isFromShare, e.isPublic,
         )
 
-        private fun toModel(e: PlaceEntity) = PrivatePlace(e.id, e.name, e.lat, e.lon, e.radius)
+        private fun toModel(e: PlaceEntity) = PrivatePlace(e.id, e.name, e.lat, e.lon, e.radius, PrivatePlace.decode(e.outline))
 
         private fun toModel(e: LocationEntity) = DBLogjobLocation(
             e.id, e.logjobId, e.lat, e.lon, e.time, e.bearing, e.altitude, e.speed, e.accuracy, e.satellites,

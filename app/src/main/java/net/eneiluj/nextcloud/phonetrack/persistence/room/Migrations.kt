@@ -14,7 +14,7 @@ object Migrations {
 
     /** Every migration; [savePassword] stores a job's password (version 21) and says if it's safely saved. */
     fun all(savePassword: (jobId: Long, password: String) -> Boolean): Array<Migration> =
-        arrayOf(*beforeRoom, passwordsOut(savePassword), PRIVATE_PLACES)
+        arrayOf(*beforeRoom, passwordsOut(savePassword), PRIVATE_PLACES, PLACE_OUTLINES)
 
     private val beforeRoom: Array<Migration> = (1..19).map { from ->
         object : Migration(from, 20) {
@@ -33,6 +33,13 @@ object Migrations {
                 "CREATE TABLE IF NOT EXISTS `PLACES` (`ID` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
                     "`NAME` TEXT NOT NULL, `LAT` REAL NOT NULL, `LON` REAL NOT NULL, `RADIUS` INTEGER NOT NULL)"
             )
+        }
+    }
+
+    /** From 22 to 23: a place may be a drawn outline instead of a circle. */
+    private val PLACE_OUTLINES = object : Migration(22, 23) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `PLACES` ADD COLUMN `OUTLINE` TEXT")
         }
     }
 

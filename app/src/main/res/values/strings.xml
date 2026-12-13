@@ -523,6 +523,20 @@
     <string name="private_place_radius">Radius: %1$d m</string>
     <string name="private_place_metres">%1$d m</string>
     <string name="private_place_hint">Move the map to put the circle over the place. A position that could be inside, given its accuracy, is left out too.</string>
+    <string name="private_place_shape_circle">Circle</string>
+    <string name="private_place_shape_outline">Outline</string>
+    <string name="private_place_hint_outline">Tap the map to put corners around the place, at least 3; the last joins the first. Touch and hold a corner to drag it, or a + to add a corner there; tap a corner to select it. A position that could be inside, given its accuracy, is left out too.</string>
+    <string name="private_place_delete_corner">Delete corner</string>
+    <plurals name="private_place_corners">
+        <item quantity="one">%d corner</item>
+        <item quantity="other">%d corners</item>
+    </plurals>
+    <plurals name="private_place_outline_summary">
+        <item quantity="one">Outline, %d corner</item>
+        <item quantity="other">Outline, %d corners</item>
+    </plurals>
+    <string name="private_place_undo">Undo</string>
+    <string name="private_place_clear">Clear</string>
     <string name="private_place_my_position">Go to my position</string>
     <string name="private_place_no_position">Your position isn\'t known yet</string>
     <string name="private_place_save">Save</string>

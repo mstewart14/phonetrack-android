@@ -199,6 +199,20 @@ class MigrationTest {
         }
     }
 
+    @Test
+    fun version22PlacesStayCircles() {
+        helper.createDatabase(name, 22).use { db ->
+            db.execSQL("INSERT INTO PLACES (ID, NAME, LAT, LON, RADIUS) VALUES (1, 'home', 49.25, -123.1, 2000)")
+        }
+        helper.runMigrationsAndValidate(name, 23, true, *migrations).close()
+        val room = PhoneTrackDatabase.build(context, name)
+        try {
+            assertEquals(listOf(PlaceEntity(1, "home", 49.25, -123.1, 2000, null)), room.places().all())
+        } finally {
+            room.close()
+        }
+    }
+
     /** A database at [version] with the old helper's tables (and fill run on it). */
     private fun oldDatabase(version: Int, fill: (SQLiteDatabase) -> Unit) {
         context.deleteDatabase(name)

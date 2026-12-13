@@ -69,7 +69,7 @@ data class LocationEntity(
     @ColumnInfo(name = "BATTERY") val battery: Double?,
 )
 
-/** A private place: positions within [radius] metres of its centre are left out of the history. */
+/** A private place, a circle or a drawn outline: positions in it are left out of the history. */
 @Entity(tableName = "PLACES")
 data class PlaceEntity(
     @PrimaryKey(autoGenerate = true) @ColumnInfo(name = "ID") val id: Long = 0,
@@ -77,6 +77,8 @@ data class PlaceEntity(
     @ColumnInfo(name = "LAT") val lat: Double,
     @ColumnInfo(name = "LON") val lon: Double,
     @ColumnInfo(name = "RADIUS") val radius: Int,
+    /** The corners of a drawn outline, "lat,lon;…" (version 23); null for a circle. */
+    @ColumnInfo(name = "OUTLINE") val outline: String? = null,
 )
 
 /** A line of the app's own log (Settings → System log). */

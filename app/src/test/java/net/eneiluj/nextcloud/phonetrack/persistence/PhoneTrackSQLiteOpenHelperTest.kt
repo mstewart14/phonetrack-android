@@ -6,6 +6,7 @@ import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjobLocation
+import net.eneiluj.nextcloud.phonetrack.model.LatLon
 import net.eneiluj.nextcloud.phonetrack.model.PrivatePlace
 import net.eneiluj.nextcloud.phonetrack.persistence.room.PhoneTrackDatabase
 import net.eneiluj.nextcloud.phonetrack.service.SmsStartedJobs
@@ -201,6 +202,9 @@ class PhoneTrackSQLiteOpenHelperTest {
         assertEquals(PrivatePlace(home, "Zoo", 49.0, -123.0, 75), db.places.last())
         db.deletePlace(home)
         assertEquals(listOf("work"), db.places.map { it.name })
+        val drawn = PrivatePlace.ofOutline(0, "Riverbank", listOf(LatLon(49.25, -123.1), LatLon(49.25, -123.09), LatLon(49.252, -123.09)))
+        val id = db.savePlace(drawn)
+        assertEquals(drawn.copy(id = id), db.places.first { it.id == id })
     }
 
     @Test

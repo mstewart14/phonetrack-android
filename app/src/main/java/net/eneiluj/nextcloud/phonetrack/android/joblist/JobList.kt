@@ -48,8 +48,6 @@ data class JobRow(
     val pending: Int,
     /** Positions sent this run. */
     val sent: Int,
-    /** A PhoneTrack job, which the map can show. */
-    val onMap: Boolean,
 )
 
 fun subtitleOf(job: DBLogjob): String =

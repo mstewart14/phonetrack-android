@@ -111,6 +111,8 @@ interface JobListHost {
     fun newJob(kind: JobKind)
     fun newSession(name: String)
     fun openMap(sessionId: Long)
+    /** A map of one job's positions stored on this phone. */
+    fun openJobMap(jobId: Long)
     fun openAccount()
     fun openSettings()
     fun openAbout()
@@ -258,7 +260,7 @@ fun JobListScreen(
                             onToggle = { model.toggle(row.id) },
                             onDelete = { model.requestDelete(listOf(row.id)) },
                             onInfo = { model.showInfo(row.id) },
-                            onMap = { scope.launch { host.openMap(model.sessionOf(row.id)) } },
+                            onMap = { host.openJobMap(row.id) },
                             onGpx = { gpxAsk = row.id },
                         )
                     }
@@ -631,16 +633,14 @@ private fun JobMenu(row: JobRow, onInfo: () -> Unit, onMap: () -> Unit, onGpx: (
                     onInfo()
                 },
             )
-            if (row.onMap) {
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.display_map_menu_title)) },
-                    leadingIcon = { Icon(painterResource(R.drawable.ic_map_grey_24dp), contentDescription = null) },
-                    onClick = {
-                        open = false
-                        onMap()
-                    },
-                )
-            }
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.job_map_menu_title)) },
+                leadingIcon = { Icon(painterResource(R.drawable.ic_map_grey_24dp), contentDescription = null) },
+                onClick = {
+                    open = false
+                    onMap()
+                },
+            )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.export_gpx_menu_title)) },
                 leadingIcon = { Icon(painterResource(R.drawable.ic_save_grey_24dp), contentDescription = null) },

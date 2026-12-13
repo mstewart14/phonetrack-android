@@ -139,7 +139,6 @@
   <string name="drawer_connect_hint">Toca aquí para conectar</string>
   <string name="homescreen_map_shortcut_long_title">Mapa de %s</string>
   <string name="display_info_menu_title">Información de la tarea de registro</string>
-  <string name="display_map_menu_title">Mapa de sesiones de tareas de registro</string>
   <string name="export_gpx_menu_title">Exportar a GPX</string>
   <string name="syslog_saved_success">Registro de actividades exportado en %s</string>
   <string name="delete_logjob_menu_title">Borrar tarea de registro</string>

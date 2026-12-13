@@ -229,15 +229,17 @@ class TrackMap(private val context: Context, camera: Camera?) {
             .flatMap { device -> if (device.shown) device.line + device.last else listOf(device.last) }
             .distinctBy { it.lat to it.lon }
             .map { GeoPoint(it.lat, it.lon) }
+        // past the map source's own zoom levels there are no images to fetch: the map stays empty
+        val most = minOf(AUTO_ZOOM, view.tileProvider.tileSource.maximumZoomLevel.toDouble())
         when {
             points.isEmpty() -> Unit
             points.size == 1 -> {
-                if (view.zoomLevelDouble > 17.0) view.controller.animateTo(points[0])
-                else view.controller.animateTo(points[0], 17.0, 1000L)
+                if (view.zoomLevelDouble > most) view.controller.animateTo(points[0])
+                else view.controller.animateTo(points[0], most, 1000L)
             }
             // before the first layout the view has no size to fit the box into
             view.width == 0 -> view.post { zoomTo(devices, selected) }
-            else -> view.zoomToBoundingBox(BoundingBox.fromGeoPoints(points), true, 120)
+            else -> view.zoomToBoundingBox(BoundingBox.fromGeoPoints(points), true, 120, most, null)
         }
     }
 
@@ -534,6 +536,9 @@ class TrackMap(private val context: Context, camera: Camera?) {
         const val TAG = "TrackMap"
         const val ICON_SIZE = 70
         const val PLACE_ZOOM = 16.0
+
+        /** The closest the map zooms by itself; the user can zoom in further. */
+        const val AUTO_ZOOM = 17.0
         var mapsForgeReady = false
     }
 }

@@ -279,7 +279,7 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
                     prefs.string(key(R.string.pref_key_sms_allowed_numbers), "") // follow changes
                     val allowed = SmsSenders.allowedNumbers(context)
                     ActionRow(null, stringResource(R.string.settings_sms_allowed_title),
-                        if (allowed.isEmpty()) stringResource(R.string.settings_sms_allowed_none) else allowed.joinToString(", ")) {
+                        if (allowed.isEmpty()) stringResource(R.string.settings_sms_allowed_none) else allowed.joinToString(", ") { SmsSenders.label(context, it) }) {
                         dialog = DIALOG_SMS_ALLOWED
                     }
                 }

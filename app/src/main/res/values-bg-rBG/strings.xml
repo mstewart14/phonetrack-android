@@ -139,7 +139,6 @@
   <string name="drawer_connect_hint">Докоснете тук, за да се свържете</string>
   <string name="homescreen_map_shortcut_long_title">Карта за %s</string>
   <string name="display_info_menu_title">Logjob information</string>
-  <string name="display_map_menu_title">Map of logjob\'s session</string>
   <string name="export_gpx_menu_title">Export to GPX</string>
   <string name="syslog_saved_success">Activity log exported in %s</string>
   <string name="delete_logjob_menu_title">Delete logjob</string>

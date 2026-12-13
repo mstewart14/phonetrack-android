@@ -139,7 +139,6 @@
   <string name="drawer_connect_hint">Tryck för att ansluta</string>
   <string name="homescreen_map_shortcut_long_title">Karta för %s</string>
   <string name="display_info_menu_title">Information, loggning</string>
-  <string name="display_map_menu_title">Karta över loggnings session</string>
   <string name="export_gpx_menu_title">Exportera till GPX</string>
   <string name="syslog_saved_success">Activity log exported in %s</string>
   <string name="delete_logjob_menu_title">Ta bort loggjobb</string>

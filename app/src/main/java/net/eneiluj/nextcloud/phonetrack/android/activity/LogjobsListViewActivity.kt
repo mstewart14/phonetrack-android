@@ -281,6 +281,10 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
         prefs.edit { putLong(SettingsActivity.SETTINGS_LAST_SELECTED_SESSION_ID, sessionId) }
     }
 
+    override fun openJobMap(jobId: Long) {
+        startActivity(Intent(this, MapActivity::class.java).putExtra(MapActivity.PARAM_JOBID, jobId))
+    }
+
     override fun openAccount() {
         accountSettings.launch(Intent(this, SettingsActivity::class.java))
     }

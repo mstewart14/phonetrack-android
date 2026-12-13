@@ -29,12 +29,16 @@ import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
 import net.eneiluj.nextcloud.phonetrack.util.MapUtils
 
-/** A session's devices on a map, refreshed from the server while it's shown. */
+/**
+ * A session's devices on a map, refreshed from the server while it's shown; or, opened with
+ * [PARAM_JOBID], one job's positions stored on this phone, which can widen to its session.
+ */
 class MapActivity : AppCompatActivity(), MapHost {
 
     private val model: MapViewModel by viewModels()
     private lateinit var map: TrackMap
     private var sessionId = 0L
+    private var jobId = 0L
 
     private val importMap = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         // a new file becomes a layer: start over with it
@@ -51,11 +55,12 @@ class MapActivity : AppCompatActivity(), MapHost {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         sessionId = intent.getLongExtra(PARAM_SESSIONID, 0)
-        if (sessionId == 0L) {
+        jobId = intent.getLongExtra(PARAM_JOBID, 0)
+        if (sessionId == 0L && jobId == 0L) {
             notFound()
             return
         }
-        model.open(sessionId)
+        model.open(sessionId, jobId, intent.getBooleanExtra(PARAM_WHOLE_SESSION, false))
         map = TrackMap(this, model.camera)
         if (savedInstanceState == null) {
             val context = applicationContext
@@ -70,7 +75,8 @@ class MapActivity : AppCompatActivity(), MapHost {
     }
 
     private fun notFound() {
-        Toast.makeText(applicationContext, R.string.session_not_found, Toast.LENGTH_LONG).show()
+        val message = if (jobId != 0L) R.string.job_not_found else R.string.session_not_found
+        Toast.makeText(applicationContext, message, Toast.LENGTH_LONG).show()
         finish()
     }
 
@@ -105,14 +111,20 @@ class MapActivity : AppCompatActivity(), MapHost {
     override val pinToHomeScreen: (() -> Unit)?
         get() = if (ShortcutManagerCompat.isRequestPinShortcutSupported(this)) ::pinShortcut else null
 
-    /** A launcher shortcut that opens the job list with this map on top. */
+    /** A launcher shortcut that opens the job list with this map on top, showing what it shows now. */
     private fun pinShortcut() {
         val name = model.state.title
+        val whole = model.state.wholeSession
         val list = Intent(applicationContext, LogjobsListViewActivity::class.java).setAction(Intent.ACTION_VIEW)
-        val map = Intent(applicationContext, MapActivity::class.java)
-            .setAction(Intent.ACTION_VIEW)
-            .putExtra(PARAM_SESSIONID, sessionId)
-        val shortcut = ShortcutInfoCompat.Builder(this, "map$sessionId")
+        val map = Intent(applicationContext, MapActivity::class.java).setAction(Intent.ACTION_VIEW)
+        val id = if (jobId != 0L) {
+            map.putExtra(PARAM_JOBID, jobId).putExtra(PARAM_WHOLE_SESSION, whole)
+            if (whole) "mapjob${jobId}session" else "mapjob$jobId"
+        } else {
+            map.putExtra(PARAM_SESSIONID, sessionId)
+            "map$sessionId"
+        }
+        val shortcut = ShortcutInfoCompat.Builder(this, id)
             .setShortLabel(name)
             .setLongLabel(getString(R.string.homescreen_map_shortcut_long_title, name))
             .setIcon(IconCompat.createWithResource(this, R.drawable.ic_map_grey_24dp))
@@ -123,5 +135,7 @@ class MapActivity : AppCompatActivity(), MapHost {
 
     companion object {
         const val PARAM_SESSIONID = "net.eneiluj.nextcloud.phonetrack.mapSessionId"
+        const val PARAM_JOBID = "net.eneiluj.nextcloud.phonetrack.mapJobId"
+        const val PARAM_WHOLE_SESSION = "net.eneiluj.nextcloud.phonetrack.mapWholeSession"
     }
 }

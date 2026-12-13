@@ -48,6 +48,7 @@ class JobListScreenTest {
         override fun newJob(kind: JobKind) = Unit
         override fun newSession(name: String) = Unit
         override fun openMap(sessionId: Long) = Unit
+        override fun openJobMap(jobId: Long) = Unit
         override fun openAccount() = Unit
         override fun openSettings() = Unit
         override fun openAbout() = Unit

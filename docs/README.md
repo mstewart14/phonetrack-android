@@ -8,6 +8,7 @@ This guide is based on the [original documentation](https://gitlab.com/eneiluj/p
 * [Log jobs](#log-jobs)
 * [Configuring a log job](#Pre-configurations-for-types-of-travel)
 * [The map](#the-map)
+* [Private places](#private-places)
 * [Offline maps](#offline-maps)
 * [SMS commands](#sms-commands)
 * [Settings](#settings)
@@ -68,7 +69,7 @@ A *log job* says where to send positions, and how often. You can have several, a
 | Delete a job | Swipe it left. **Undo** appears for a few seconds |
 | Delete several | Long-press one, tap the others, then tap the bin |
 | See its distance and duration | Its ⋮ menu, **Logjob information** |
-| See it on the map | Its ⋮ menu, **Map of logjob's session** |
+| See it on the map | Its ⋮ menu, **Map of logjob** (see [The map](#the-map)) |
 | Send waiting positions now | Pull the list down |
 
 Under each job, a red number is how many positions are waiting to be sent. They're kept while there's no network. A green number is how many have been sent, if **Show number of synced points** is on in the settings. While a job is on, a target shows whether it has found your position.
@@ -83,6 +84,7 @@ Under each job, a red number is how many positions are waiting to be sent. They'
 | **Location timeout** | How long to look for a position before giving up, in seconds. It must be less than the minimum time; 0 is no limit |
 | **Keep GPS on between fixes** | More accurate, but uses more battery. For minimum times under a minute |
 | **Significant motion mode** | Waits until the phone moves before looking for a position. Experimental; not on every phone |
+| **Leave out private places** | Positions in your [private places](#private-places) are neither stored nor sent. On unless you turn it off |
 
 With significant motion mode on, two more choices appear:
 
@@ -115,7 +117,14 @@ These preconfigurations give you an idea of how you might manage a configuration
 
 <img src="images/map.jpg" width="240" alt="Two devices on the map"> -- <img src="images/map-drawer.png" width="240" alt="The map's menu">
 
-Open the menu ☰ and tap **Map**. Each device has a marker at its newest position and a line showing where it's been.
+There are two maps:
+
+* **A session's map:** open the menu ☰ and tap **Map**. It shows every device in the session, from the server.
+* **A log job's map:** in the list, open the job's ⋮ menu and tap **Map of logjob**. It shows only the positions this job has stored on the phone, so it works without a network and for custom jobs too.
+
+<img src="images/job-map.jpg" width="240" alt="A log job's map"> -- <img src="images/job-map-drawer.png" width="240" alt="A log job's map, its menu">
+
+Each device has a marker at its newest position and a line showing where it's been.
 
 The buttons, from the top (long-press one to see its name):
 
@@ -131,13 +140,47 @@ The buttons, from the top (long-press one to see its name):
 In the map's own menu ☰:
 
 * **Tap a device** to go to it, the **line icon** to hide or show it, or the **phone icon** to change its colour.
+* **Phone only:** show only the positions stored on this phone, without asking the server. On a job's map it's always on (greyed out), unless **Whole session** is on. The setting is remembered.
+* **Whole session** (a job's map, for a PhoneTrack job): show the rest of the job's session too, from the server. It's off each time the map opens.
 * **Set refresh frequency:** how often to look for new positions.
 * **Set time filter:** show only the last hours or days. It loads faster than showing everything.
-* **Pin map to home screen:** adds a shortcut to this map.
+* **Pin map to home screen:** adds a shortcut to this map, as it is when you pin it.
 
 With a long history, the map asks whether to keep loading after about 10,000 points, and stops at about 100,000. A note tells you which dates it's showing if some are left out.
 
 For **OpenCycleMap**, if you don't want the watermark, you can get a free key from [thunderforest.com](https://www.thunderforest.com/). Enter it in the map's ⋮ menu, **Thunderforest key**.
+
+## Private places
+
+Private places keep somewhere out of your history, such as home or work: while you're there, positions are neither stored nor sent. Your history shows you arriving nearby and leaving again, with nothing in between.
+
+<img src="images/places.png" width="240" alt="The list of private places"> <img src="images/place-circle.jpg" width="240" alt="A circle, off to one side of a house"> <img src="images/place-outline.jpg" width="240" alt="Drawing an outline">
+
+To add one, go to **Settings**, **Private places**, and tap **Add a place**. Give it a name, then choose its shape:
+
+* **Circle:** move the map until the circle covers the place, and set the radius with the slider (50 m to 2 km).
+* **Outline:** tap the map to put corners around the place; the last corner joins the first. Useful for places that aren't round, such as land along a river.
+
+| To | Do this |
+|---|---|
+| Move a corner | Touch and hold it, then drag |
+| Add a corner along a side | Touch and hold the **+** halfway along it, then drag |
+| Delete a corner | Tap it, then **Delete corner** |
+| Go back a step | **Undo** |
+| Go to where you are | The target button on the map |
+| Make more room for the map | Tap the **⌄** bar under the map, or swipe it down. The name and shape hide; the radius slider, or **Delete corner** and **Undo**, stay. Tap **⌃** or swipe up to get them back |
+
+<img src="images/place-outline-hidden.jpg" width="240" alt="The outline, with the name and shape hidden">
+
+Your other places show in grey. To change or delete a place, tap it in the list.
+
+Things to know:
+
+* **Positions near the edge count as inside** if, given their accuracy, they could be inside. A place may keep out a little more than you drew, never less.
+* **The centre doesn't have to be your door.** The gap in your history shows the shape of the place, so a circle centred on your house points straight at it. Put it off to one side, or draw an outline.
+* **Each log job** leaves private places out unless you turn off **Leave out private places** in its settings.
+* **If your phone is lost,** jobs started with the SMS `startlogjobs` command, or created with `createlogjob`, log everywhere, private places too, until they're stopped. The position the phone texts back never leaves anything out.
+* **Positions recorded before** you added a place, on the phone and on the server, stay as they are.
 
 ## Offline maps
 
@@ -155,14 +198,18 @@ You can text your phone to find it, make it ring, or control logging. This is of
 |---|---|
 | `phonetrack` | Replies with its position, and links to it on a map |
 | `phonetrack alarm 30` | Rings at full volume for 30 seconds (60 without a number, 600 at most). Send it again to stop |
-| `phonetrack startlogjobs` | Starts every job. Add a job's name to start only that one |
+| `phonetrack startlogjobs` | Starts every job. Add a job's name to start only that one. Jobs started this way log in [private places](#private-places) too, until they're stopped |
 | `phonetrack stoplogjobs` | Stops every job, or the one named |
-| `phonetrack createlogjob 60` | Starts a new job in your first session, logging every 60 seconds (10 without a number) |
+| `phonetrack createlogjob 60` | Starts a new job in your first session, logging every 60 seconds (10 without a number). It logs in private places too |
 | `phonetrack help` | Replies with this list |
 
 <img src="images/sms-commands.png" width="240" alt="The SMS commands, in the settings">
 
 **Who can send commands** decides which numbers are obeyed: your contacts and the numbers you allow (the usual choice), only the numbers you allow, or anyone. Texts from other numbers are ignored without a reply.
+
+<img src="images/allowed-numbers.png" width="240" alt="Allowed numbers, two of them picked from contacts">
+
+To add allowed numbers, open **Allowed numbers** and type a number, or tap **Pick from contacts**. On Android 17 you can pick several contacts at once, and PhoneTrack doesn't need access to all your contacts for it. If a contact has several numbers, you choose which. The contact's name is shown beside the number; names stay on this phone and aren't backed up.
 
 > **Choose carefully.** Anyone allowed who knows the keyword can find out where you are. Phone numbers can be faked, so change the keyword to something hard to guess, and avoid **Anyone**. Replies are ordinary texts and may cost money.
 
@@ -175,6 +222,7 @@ You can text your phone to find it, make it ring, or control logging. This is of
 | **Account** | The Nextcloud server you're connected to. You can also get there by opening the menu ☰ and tapping the account at the top |
 | **Manage certificates** | The self-signed certificates and unencrypted addresses you've allowed |
 | **Location providers** | GPS is the most accurate. Network uses Wi-Fi and phone towers |
+| **Private places** | Places kept out of your history. See [Private places](#private-places) |
 | **Auto start** | Starts logging when the phone starts, and after the app is updated |
 | **Low notification importance** | Makes the logging notification less noticeable |
 | **Positions kept per job** | How many sent positions stay on the phone. Your server keeps its own copy |

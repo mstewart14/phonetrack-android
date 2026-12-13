@@ -21,6 +21,7 @@ This app exists because of other people's work, shared freely:
 * **Security:** HTTPS unless you allow otherwise, control over who can send SMS commands, and personal details kept out of logs.
 * **Map:** Can load the whole history, not only the newest points.
 * **Battery and storage:** battery-light presets, and limits on saved positions and map images.
+* **Private places:** keep home, work or anywhere else out of your history.
 
 The [change log](CHANGELOG.md) has the details.
 
@@ -40,7 +41,7 @@ The work was guided by these Android recommendations:
 
 How changes are checked:
 
-* **Automatically:** GitHub runs the unit tests (about 200, some using [Robolectric](https://robolectric.org)) and [Android lint](https://developer.android.com/studio/write/lint), where any new warning fails the build. It also checks the libraries for known vulnerabilities with [OSV-Scanner](https://google.github.io/osv-scanner/).
+* **Automatically:** GitHub runs the unit tests (over 200, some using [Robolectric](https://robolectric.org)) and [Android lint](https://developer.android.com/studio/write/lint), where any new warning fails the build. It also checks the libraries for known vulnerabilities with [OSV-Scanner](https://google.github.io/osv-scanner/).
 * **By hand:** on a Pixel 6a running Android 17. There are no automated tests of the screens, and other phones and Android versions are mostly untested.
 
 ## Features
@@ -55,7 +56,8 @@ It can also:
 
 * log to PhoneTrack for Nextcloud, or to any server that accepts HTTP GET or POST requests
 * keep positions while there's no network, and send them later
-* show the devices of a Nextcloud PhoneTrack session on a map
+* show the devices of a Nextcloud PhoneTrack session on a map, or one log job's positions straight from the phone, even without a network
+* leave private places, such as home or work, out of the history
 * answer SMS commands: send the position, sound an alarm, start or stop log jobs, or create one
 * start with the phone
 * use a dark theme, and [many languages](https://crowdin.com/project/phonetrack) (text new in this version is in English only)

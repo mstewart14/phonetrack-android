@@ -6,6 +6,29 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## 0.3.0 – 2026-12-13
+Updating upgrades the app's data: going back to 0.2.0 means clearing the app's data first.
+
+### Added
+- private places: leave home, work or anywhere else out of the history (Settings → Private places).
+  A place is a circle, or an outline drawn on the map whose corners can be dragged, added and
+  deleted; the controls under the map slide away to make room. Positions that could be inside one, given their accuracy, are neither stored nor sent.
+  Each log job can keep them instead. Jobs started or created by SMS log everywhere, in case the
+  phone is lost
+- map: each log job has a map of its own, with only the positions stored on this phone (custom
+  jobs too); a Whole session switch adds the rest of its session
+- map: a Phone only switch on the session map shows only this phone's positions, without the
+  server
+- SMS allowed numbers: pick them from your contacts, several at once on Android 17, with their
+  names shown; names aren't backed up
+
+### Changed
+- the job menu's map item is now "Map of logjob" and opens that job's map
+- map: zooming to the devices stops where the map still has images (no more blank map)
+
+### Security
+- the build gets only Nextcloud's Single Sign-On library from JitPack
+
 ## 0.2.0 – 2026-12-11
 The first release of this fork. It installs as an app of its own, beside the original
 PhoneTrack; Android 8 or newer.

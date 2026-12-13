@@ -4,6 +4,15 @@ import android.content.Context
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.Box
 import net.eneiluj.nextcloud.phonetrack.model.Outlines
 import androidx.compose.runtime.mutableStateListOf
@@ -45,6 +54,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -235,7 +245,8 @@ private fun PlaceEditor(
         },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).imePadding()) {
-            Box(Modifier.weight(1f).fillMaxWidth()) {
+            // clipped: the map view draws past its edge otherwise, under the controls below
+            Box(Modifier.weight(1f).fillMaxWidth().clipToBounds()) {
                 AndroidView(factory = { map.view }, modifier = Modifier.fillMaxSize().testTag("place-map"))
                 if (!drawing) Crosshair(Modifier.align(Alignment.Center))
                 val unknown = stringResource(R.string.private_place_no_position)
@@ -246,37 +257,44 @@ private fun PlaceEditor(
                     Icon(painterResource(R.drawable.ic_crosshairs_gps_grey_24dp), contentDescription = stringResource(R.string.private_place_my_position))
                 }
             }
-            Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                val shapes = listOf(R.string.private_place_shape_circle, R.string.private_place_shape_outline)
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                    shapes.forEachIndexed { index, label ->
-                        SegmentedButton(
-                            selected = drawing == (index == 1),
-                            onClick = { drawing = index == 1 },
-                            shape = SegmentedButtonDefaults.itemShape(index, shapes.size),
-                            modifier = Modifier.testTag(if (index == 1) "shape-outline" else "shape-circle"),
-                        ) { Text(stringResource(label)) }
+            // slides down out of the map's way while drawing; the tools for the shape stay
+            var open by rememberSaveable { mutableStateOf(true) }
+            PanelHandle(open) { open = it }
+            Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp)) {
+                AnimatedVisibility(open, enter = expandVertically(), exit = shrinkVertically()) {
+                    Column {
+                        val shapes = listOf(R.string.private_place_shape_circle, R.string.private_place_shape_outline)
+                        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                            shapes.forEachIndexed { index, label ->
+                                SegmentedButton(
+                                    selected = drawing == (index == 1),
+                                    onClick = { drawing = index == 1 },
+                                    shape = SegmentedButtonDefaults.itemShape(index, shapes.size),
+                                    modifier = Modifier.testTag(if (index == 1) "shape-outline" else "shape-circle"),
+                                ) { Text(stringResource(label)) }
+                            }
+                        }
+                        Text(
+                            stringResource(if (drawing) R.string.private_place_hint_outline else R.string.private_place_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
+                        OutlinedTextField(
+                            value = name,
+                            onValueChange = { name = it },
+                            label = { Text(stringResource(R.string.private_place_name)) },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("place-name"),
+                        )
+                        if (drawing) Text(
+                            pluralStringResource(R.plurals.private_place_corners, corners.size, corners.size),
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(top = 8.dp),
+                        )
                     }
                 }
-                Text(
-                    stringResource(if (drawing) R.string.private_place_hint_outline else R.string.private_place_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text(stringResource(R.string.private_place_name)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("place-name"),
-                )
                 if (drawing) {
-                    Text(
-                        pluralStringResource(R.plurals.private_place_corners, corners.size, corners.size),
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.padding(top = 8.dp),
-                    )
                     FlowRow(Modifier.fillMaxWidth()) {
                         TextButton(
                             enabled = selected in corners.indices,
@@ -330,6 +348,39 @@ private fun PlaceEditor(
             text = { Text(stringResource(R.string.private_place_delete_message)) },
             confirmButton = { TextButton(onClick = { confirmDelete = false; onDelete() }) { Text(stringResource(R.string.menu_delete)) } },
             dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.simple_cancel)) } },
+        )
+    }
+}
+
+/**
+ * The bar along the top of the editor's controls: tap it, or swipe it down or up, to slide
+ * them out of the map's way and back.
+ */
+@Composable
+private fun PanelHandle(open: Boolean, onOpen: (Boolean) -> Unit) {
+    val label = stringResource(if (open) R.string.private_place_panel_hide else R.string.private_place_panel_show)
+    val threshold = with(LocalDensity.current) { 24.dp.toPx() }
+    var dragged by remember { mutableFloatStateOf(0f) }
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .draggable(
+                orientation = Orientation.Vertical,
+                state = rememberDraggableState { dragged += it },
+                onDragStarted = { dragged = 0f },
+                onDragStopped = {
+                    if (dragged > threshold) onOpen(false) else if (dragged < -threshold) onOpen(true)
+                },
+            )
+            .clickable(onClickLabel = label) { onOpen(!open) }
+            .semantics { contentDescription = label }
+            .testTag("place-panel")
+            .padding(vertical = 2.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            painterResource(if (open) R.drawable.ic_expand_more_grey_24dp else R.drawable.ic_expand_less_grey_24dp),
+            contentDescription = null,
         )
     }
 }

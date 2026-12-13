@@ -146,6 +146,7 @@ class SettingsScreenTest {
         compose.onNodeWithText("Add").performClick()
         compose.onNodeWithTag("allowed-number").performTextReplacement("604-555-0101")
         compose.onNodeWithText("Add").assertIsNotEnabled() // the same number
+        compose.onNodeWithTag("pick-contact").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Ok").performClick()
         assertEquals("+1 604 555 0101", prefs.getString(key(R.string.pref_key_sms_allowed_numbers), null))
 

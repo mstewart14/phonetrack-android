@@ -262,6 +262,11 @@
     <string name="settings_sms_allowed_add_label">Phone number</string>
     <string name="settings_sms_allowed_add">Add</string>
     <string name="settings_sms_allowed_remove">Remove %s</string>
+    <string name="settings_sms_allowed_pick">Pick from contacts</string>
+    <string name="settings_sms_allowed_no_picker">No app to pick a contact with</string>
+    <string name="settings_sms_allowed_pick_failed">Couldn\'t read the chosen numbers</string>
+    <string name="settings_sms_allowed_choose_title">Which numbers?</string>
+    <string name="settings_sms_allowed_choose_message">Untick the numbers that shouldn\'t be able to send commands.</string>
     <string name="settings_sms_help_title">SMS commands</string>
     <string name="settings_sms_help_summary">What you can text this phone. Long-press \"Listen to SMS\" for this too.</string>
     <string name="settings_sms_help_send">Send by SMS</string>

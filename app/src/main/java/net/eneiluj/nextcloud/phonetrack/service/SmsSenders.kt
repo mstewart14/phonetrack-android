@@ -20,6 +20,7 @@ import java.util.Locale
 object SmsSenders {
 
     private const val TAG = "SmsSenders"
+    private const val NAMES_FILE = "sms_sender_names"
 
     enum class Mode(val value: String) {
         ANYONE("anyone"),
@@ -45,9 +46,47 @@ object SmsSenders {
         prefs(context).getString(context.getString(R.string.pref_key_sms_allowed_numbers), null)
             ?.split('\n')?.map { it.trim() }?.filter { it.isNotEmpty() }.orEmpty()
 
-    fun setAllowedNumbers(context: Context, numbers: List<String>) = prefs(context).edit {
-        putString(context.getString(R.string.pref_key_sms_allowed_numbers), numbers.joinToString("\n"))
+    fun setAllowedNumbers(context: Context, numbers: List<String>) {
+        prefs(context).edit {
+            putString(context.getString(R.string.pref_key_sms_allowed_numbers), numbers.joinToString("\n"))
+        }
+        // a removed number's name goes with it
+        val names = names(context)
+        val gone = names.all.keys - numbers.toSet()
+        if (gone.isNotEmpty()) names.edit { gone.forEach(::remove) }
     }
+
+    /**
+     * Contact names of allowed numbers picked from the contacts, by number as listed. In a file
+     * of their own that backups leave out (res/xml/backup_rules.xml): a restored list shows
+     * only the numbers.
+     */
+    private fun names(context: Context): SharedPreferences =
+        context.applicationContext.getSharedPreferences(NAMES_FILE, Context.MODE_PRIVATE)
+
+    /** The contact's name [number] was picked with, if any. */
+    fun nameOf(context: Context, number: String): String? = names(context).getString(number, null)
+
+    /** Names [number] (as listed), or forgets its name (null or blank). */
+    fun setName(context: Context, number: String, name: String?) = names(context).edit {
+        val clean = name?.replace(Regex("\\s+"), " ")?.trim()
+        if (clean.isNullOrEmpty()) remove(number) else putString(number, clean)
+    }
+
+    /**
+     * Adds a number picked from the contacts, with its contact's name. Already listed (written
+     * the same or not), it isn't added again: it takes the name. Returns the number as listed.
+     */
+    fun addPicked(context: Context, number: String, name: String?): String {
+        val numbers = allowedNumbers(context)
+        val listed = numbers.firstOrNull { sameNumber(context, it, number) }
+            ?: number.trim().also { setAllowedNumbers(context, numbers + it) }
+        setName(context, listed, name)
+        return listed
+    }
+
+    /** How the settings show an allowed number: "name (number)", or the number. */
+    fun label(context: Context, number: String): String = nameOf(context, number)?.let { "$it ($number)" } ?: number
 
     fun canReadContacts(context: Context) =
         ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED

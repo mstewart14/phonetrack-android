@@ -139,7 +139,6 @@
   <string name="drawer_connect_hint">Naciśnij tutaj, aby połączyć się</string>
   <string name="homescreen_map_shortcut_long_title">Mapa dla %s</string>
   <string name="display_info_menu_title">Informacje o logowaniu</string>
-  <string name="display_map_menu_title">Mapa sesji</string>
   <string name="export_gpx_menu_title">Eksportuj do GPX</string>
   <string name="syslog_saved_success">Dziennik aktywności wyeksportowany do %s</string>
   <string name="delete_logjob_menu_title">Usuń zadanie rejestratora</string>

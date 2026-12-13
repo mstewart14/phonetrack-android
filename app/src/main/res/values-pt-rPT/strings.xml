@@ -139,7 +139,6 @@
   <string name="drawer_connect_hint">Toque aqui para ligar</string>
   <string name="homescreen_map_shortcut_long_title">Mapa para %s</string>
   <string name="display_info_menu_title">Informação</string>
-  <string name="display_map_menu_title">Mapa da sessão da tarefa</string>
   <string name="export_gpx_menu_title">Exportar para GPX</string>
   <string name="syslog_saved_success">Registo de atividade exportado para %s</string>
   <string name="delete_logjob_menu_title">Eliminar tarefa</string>

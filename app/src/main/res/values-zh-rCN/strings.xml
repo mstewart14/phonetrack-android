@@ -139,7 +139,6 @@
   <string name="drawer_connect_hint">点击此处以连接</string>
   <string name="homescreen_map_shortcut_long_title">%s 地图</string>
   <string name="display_info_menu_title">日志信息</string>
-  <string name="display_map_menu_title">日志作业会话地图</string>
   <string name="export_gpx_menu_title">导出到 GPX</string>
   <string name="syslog_saved_success">Activity log exported in %s</string>
   <string name="delete_logjob_menu_title">删除日志</string>

@@ -148,6 +148,9 @@ class MapData(windowStart: Long? = null) {
         return refetch
     }
 
+    /** Forgets everything, for a different view of the map. */
+    fun reset() = forget()
+
     private fun forget() {
         tracks.clear()
         newestLocal.clear()

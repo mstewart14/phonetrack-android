@@ -46,6 +46,8 @@ data class LogjobEntity(
     @ColumnInfo(name = "USESIGMOTION") val useSignificantMotion: Boolean,
     @ColumnInfo(name = "USESIGMOTIONMIXED") val useSignificantMotionMixed: Boolean,
     @ColumnInfo(name = "LOCTIMEOUT") val locationTimeout: Int,
+    /** Drops positions inside a private place (version 22; on for jobs that were there before). */
+    @ColumnInfo(name = "SKIPPLACES", defaultValue = "1") val skipPlaces: Boolean = true,
 )
 
 /** A position a log job recorded; SYNCED once sent, CURRENTRUN while it's shown in the job's stats. */
@@ -65,6 +67,16 @@ data class LocationEntity(
     @ColumnInfo(name = "SYNCED") val synced: Boolean,
     @ColumnInfo(name = "CURRENTRUN") val currentRun: Boolean,
     @ColumnInfo(name = "BATTERY") val battery: Double?,
+)
+
+/** A private place: positions within [radius] metres of its centre are left out of the history. */
+@Entity(tableName = "PLACES")
+data class PlaceEntity(
+    @PrimaryKey(autoGenerate = true) @ColumnInfo(name = "ID") val id: Long = 0,
+    @ColumnInfo(name = "NAME") val name: String,
+    @ColumnInfo(name = "LAT") val lat: Double,
+    @ColumnInfo(name = "LON") val lon: Double,
+    @ColumnInfo(name = "RADIUS") val radius: Int,
 )
 
 /** A line of the app's own log (Settings → System log). */

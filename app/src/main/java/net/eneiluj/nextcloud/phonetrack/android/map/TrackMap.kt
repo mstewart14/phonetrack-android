@@ -19,6 +19,7 @@ import androidx.core.graphics.toColorInt
 import androidx.preference.PreferenceManager
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.model.BasicLocation
+import net.eneiluj.nextcloud.phonetrack.model.PrivatePlace
 import net.eneiluj.nextcloud.phonetrack.util.MapUtils
 import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 import net.eneiluj.nextcloud.phonetrack.util.ThemeUtils
@@ -31,6 +32,9 @@ import org.osmdroid.tileprovider.tilesource.OnlineTileSourceBase
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.tileprovider.tilesource.XYTileSource
 import org.osmdroid.tileprovider.util.SimpleRegisterReceiver
+import org.osmdroid.events.MapListener
+import org.osmdroid.events.ScrollEvent
+import org.osmdroid.events.ZoomEvent
 import org.osmdroid.util.BoundingBox
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.util.MapTileIndex
@@ -38,6 +42,7 @@ import org.osmdroid.views.CustomZoomButtonsController
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.views.overlay.Marker
+import org.osmdroid.views.overlay.Polygon
 import org.osmdroid.views.overlay.Polyline
 import org.osmdroid.views.overlay.ScaleBarOverlay
 import org.osmdroid.views.overlay.gestures.RotationGestureOverlay
@@ -281,6 +286,70 @@ class TrackMap(private val context: Context, camera: Camera?) {
         return MapsForgeTileProvider(SimpleRegisterReceiver(context), source, null)
     }
 
+    // ---- private places (the place editor)
+
+    private val placeCircles = ArrayList<Polygon>()
+    private var centreCircle: Polygon? = null
+    private var centreRadius = 0
+
+    /** Draws [places] as grey circles, under the tracks. */
+    fun showPlaces(places: List<PrivatePlace>) {
+        view.overlays.removeAll(placeCircles.toSet())
+        placeCircles.clear()
+        for (place in places) {
+            val circle = circle(Color.GRAY).apply { points = Polygon.pointsAsCircle(GeoPoint(place.lat, place.lon), place.radius.toDouble()) }
+            placeCircles += circle
+            view.overlays.add(0, circle)
+        }
+        view.invalidate()
+    }
+
+    /**
+     * Keeps a circle of [radius] metres at the map's centre, in the app's colour, and calls
+     * [onMove] with the centre after the map moves.
+     */
+    fun followCentre(radius: Int, onMove: (GeoPoint) -> Unit) {
+        centreRadius = radius
+        val circle = centreCircle ?: circle(appColor).also { circle ->
+            centreCircle = circle
+            view.overlays.add(placeCircles.size, circle)
+            view.addMapListener(object : MapListener {
+                override fun onScroll(event: ScrollEvent?) = moved()
+                override fun onZoom(event: ZoomEvent?) = moved()
+                private fun moved(): Boolean {
+                    drawCentreCircle()
+                    onMove(GeoPoint(view.mapCenter.latitude, view.mapCenter.longitude))
+                    return false
+                }
+            })
+        }
+        drawCentreCircle(circle)
+    }
+
+    private fun drawCentreCircle(circle: Polygon? = centreCircle) {
+        circle ?: return
+        circle.points = Polygon.pointsAsCircle(GeoPoint(view.mapCenter.latitude, view.mapCenter.longitude), centreRadius.toDouble())
+        view.invalidate()
+    }
+
+    /** Moves the map to my position; false if it isn't known yet. */
+    fun centreOnMe(): Boolean {
+        val me = myLocation.myLocation ?: return false
+        view.controller.animateTo(me, maxOf(view.zoomLevelDouble, PLACE_ZOOM), 800L)
+        return true
+    }
+
+    /** Moves the map to my position once it's known (now, if it is). */
+    fun centreOnMeWhenKnown() {
+        if (!centreOnMe()) myLocation.runOnFirstFix { view.post { centreOnMe() } }
+    }
+
+    private fun circle(color: Int) = Polygon().apply {
+        outlinePaint.color = color
+        outlinePaint.strokeWidth = 4f
+        fillPaint.color = Color.argb(48, Color.red(color), Color.green(color), Color.blue(color))
+    }
+
     private fun colorOf(color: String?): Int =
         color?.let { runCatching { (if (it.startsWith("#")) it else "#$it").toColorInt() }.getOrNull() } ?: appColor
 
@@ -341,6 +410,7 @@ class TrackMap(private val context: Context, camera: Camera?) {
     private companion object {
         const val TAG = "TrackMap"
         const val ICON_SIZE = 70
+        const val PLACE_ZOOM = 16.0
         var mapsForgeReady = false
     }
 }

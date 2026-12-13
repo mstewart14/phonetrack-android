@@ -28,6 +28,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.settings.CertificatesScreen
+import net.eneiluj.nextcloud.phonetrack.android.settings.PrivatePlacesScreen
 import net.eneiluj.nextcloud.phonetrack.android.settings.SettingsHost
 import net.eneiluj.nextcloud.phonetrack.android.settings.SettingsPrefs
 import net.eneiluj.nextcloud.phonetrack.android.settings.SettingsScreen
@@ -60,12 +61,16 @@ class PreferencesActivity : AppCompatActivity(), SettingsHost {
         setContent {
             PhoneTrackTheme {
                 var certificates by rememberSaveable { mutableStateOf(false) }
+                var places by rememberSaveable { mutableStateOf(false) }
                 if (certificates) {
                     BackHandler { certificates = false }
                     CertificatesScreen(onBack = { certificates = false })
+                } else if (places) {
+                    BackHandler { places = false }
+                    PrivatePlacesScreen(onBack = { places = false })
                 } else {
                     BackHandler { goUp() }
-                    SettingsScreen(this, onBack = ::goUp, onOpenCertificates = { certificates = true })
+                    SettingsScreen(this, onBack = ::goUp, onOpenCertificates = { certificates = true }, onOpenPlaces = { places = true })
                 }
             }
         }

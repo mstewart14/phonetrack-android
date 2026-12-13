@@ -125,6 +125,12 @@ class JobFormTest {
         assertFalse(form.sigMotionInterval) // a zero minimum time means no interval
         assertFalse(form.differsFrom(job))
         assertTrue(form.copy(title = "Other").differsFrom(job))
+        // private places: left out unless the job keeps them
+        assertTrue(form.skipPlaces)
+        assertTrue(form.copy(skipPlaces = false).differsFrom(job))
+        assertFalse(form.copy(skipPlaces = false).saved().toLogjob().skipPlaces)
+        val keeps = JobForm.from(JobKind.PHONETRACK, job.apply { skipPlaces = false }, sigMotionSupported = true)
+        assertFalse(keeps.skipPlaces)
     }
 
     @Test

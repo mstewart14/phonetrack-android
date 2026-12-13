@@ -10,17 +10,18 @@ import net.eneiluj.nextcloud.phonetrack.util.JobPasswords
 /**
  * The app's database. Version 20 is the first with Room; versions 1 to 19 were managed by
  * hand-written SQLiteOpenHelper code and are upgraded by [Migrations]. Version 21
- * moved the jobs' passwords out, to [JobPasswords].
+ * moved the jobs' passwords out, to [JobPasswords]; 22 added private places.
  */
 @Database(
-    entities = [SessionEntity::class, LogjobEntity::class, LocationEntity::class, SyslogEntity::class],
-    version = 21,
+    entities = [SessionEntity::class, LogjobEntity::class, LocationEntity::class, SyslogEntity::class, PlaceEntity::class],
+    version = 22,
 )
 abstract class PhoneTrackDatabase : RoomDatabase() {
     abstract fun sessions(): SessionDao
     abstract fun logjobs(): LogjobDao
     abstract fun locations(): LocationDao
     abstract fun syslog(): SyslogDao
+    abstract fun places(): PlaceDao
 
     companion object {
         const val NAME = "NEXTCLOUD_PHONETRACK"

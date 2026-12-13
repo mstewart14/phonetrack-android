@@ -377,6 +377,10 @@ private fun JobFields(
             R.drawable.ic_av_timer_grey_24dp, stringResource(R.string.setting_significantmotion_timeout),
             stringResource(R.string.setting_significantmotion_timeout_summary), form.timeout, JobField.TIMEOUT in wrong,
         ) { v -> onChange { it.copy(timeout = v) } }
+        CheckRow(
+            R.drawable.ic_location_off_grey_24dp, R.string.setting_skip_places,
+            R.string.setting_skip_places_summary, form.skipPlaces,
+        ) { v -> onChange { it.copy(skipPlaces = v) } }
     }
 }
 

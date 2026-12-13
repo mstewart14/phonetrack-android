@@ -14,7 +14,7 @@ object Migrations {
 
     /** Every migration; [savePassword] stores a job's password (version 21) and says if it's safely saved. */
     fun all(savePassword: (jobId: Long, password: String) -> Boolean): Array<Migration> =
-        arrayOf(*beforeRoom, passwordsOut(savePassword))
+        arrayOf(*beforeRoom, passwordsOut(savePassword), PRIVATE_PLACES)
 
     private val beforeRoom: Array<Migration> = (1..19).map { from ->
         object : Migration(from, 20) {
@@ -24,6 +24,17 @@ object Migrations {
             }
         }
     }.toTypedArray()
+
+    /** From 21 to 22: private places, and each job leaves them out (on, as the default). */
+    private val PRIVATE_PLACES = object : Migration(21, 22) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `LOGJOBS` ADD COLUMN `SKIPPLACES` INTEGER NOT NULL DEFAULT 1")
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `PLACES` (`ID` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "`NAME` TEXT NOT NULL, `LAT` REAL NOT NULL, `LON` REAL NOT NULL, `RADIUS` INTEGER NOT NULL)"
+            )
+        }
+    }
 
     /**
      * From 20 to 21: each job's password goes to [savePassword] and the column goes. If one can't

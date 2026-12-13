@@ -45,6 +45,8 @@ data class JobForm(
     val sigMotionMixed: Boolean = false,
     val timeout: String = "59",
     val allowHttp: Boolean = false,
+    /** Leaves out positions in private places. */
+    val skipPlaces: Boolean = true,
 ) {
     val hasUrl get() = kind != JobKind.MAPS
 
@@ -123,6 +125,7 @@ data class JobForm(
             sigMotion = sigMotion,
             sigMotionMixed = sigMotionMixed,
             timeout = timeoutValue(),
+            skipPlaces = skipPlaces,
         )
     }
 
@@ -133,7 +136,8 @@ data class JobForm(
             job.post != s.post || job.json != s.json || job.login != s.login || job.password != s.password ||
             job.minTime != s.minTime || job.minDistance != s.minDistance || job.minAccuracy != s.minAccuracy ||
             job.keepGpsOnBetweenFixes != s.keepGpsOn || job.useSignificantMotion != s.sigMotion ||
-            job.useSignificantMotionMixed != s.sigMotionMixed || job.locationRequestTimeout != s.timeout
+            job.useSignificantMotionMixed != s.sigMotionMixed || job.locationRequestTimeout != s.timeout ||
+            job.skipPlaces != s.skipPlaces
     }
 
     // a timeout that isn't a number counted as 60 in the old editor
@@ -144,10 +148,11 @@ data class JobForm(
         val post: Boolean, val json: Boolean, val login: String?, val password: String?,
         val minTime: Int, val minDistance: Int, val minAccuracy: Int,
         val keepGpsOn: Boolean, val sigMotion: Boolean, val sigMotionMixed: Boolean, val timeout: Int,
+        val skipPlaces: Boolean = true,
     ) {
         fun toLogjob(id: Long = 0) = DBLogjob(
             id, title, url, token, deviceName, minTime, minDistance, minAccuracy, keepGpsOn,
-            sigMotion, sigMotionMixed, timeout, post, false, 0, login, password, json,
+            sigMotion, sigMotionMixed, timeout, post, false, 0, login, password, json, skipPlaces,
         )
     }
 
@@ -173,6 +178,7 @@ data class JobForm(
             sigMotionInterval = !sigMotionSupported || !job.useSignificantMotion || job.minTime > 0,
             sigMotionMixed = sigMotionSupported && job.useSignificantMotionMixed,
             timeout = job.locationRequestTimeout.toString(),
+            skipPlaces = job.skipPlaces,
         )
     }
 }

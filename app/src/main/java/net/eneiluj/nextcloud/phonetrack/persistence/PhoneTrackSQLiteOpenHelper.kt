@@ -7,17 +7,22 @@ import android.util.Log
 import androidx.annotation.VisibleForTesting
 import java.util.concurrent.Callable
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjob
 import net.eneiluj.nextcloud.phonetrack.model.DBLogjobLocation
 import net.eneiluj.nextcloud.phonetrack.model.DBSession
+import net.eneiluj.nextcloud.phonetrack.model.PrivatePlace
 import net.eneiluj.nextcloud.phonetrack.model.SyncError
 import net.eneiluj.nextcloud.phonetrack.persistence.room.LocationEntity
 import net.eneiluj.nextcloud.phonetrack.persistence.room.LogjobEntity
 import net.eneiluj.nextcloud.phonetrack.persistence.room.PhoneTrackDatabase
+import net.eneiluj.nextcloud.phonetrack.persistence.room.PlaceEntity
 import net.eneiluj.nextcloud.phonetrack.persistence.room.SessionEntity
 import net.eneiluj.nextcloud.phonetrack.persistence.room.SyslogEntity
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
+import net.eneiluj.nextcloud.phonetrack.service.SmsStartedJobs
 import net.eneiluj.nextcloud.phonetrack.util.CorrectingLocation
 import net.eneiluj.nextcloud.phonetrack.util.JobPasswords
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
@@ -81,6 +86,7 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
             useSignificantMotion = logjob.useSignificantMotion,
             useSignificantMotionMixed = logjob.useSignificantMotionMixed,
             locationTimeout = logjob.locationRequestTimeout,
+            skipPlaces = logjob.skipPlaces,
         ),
     ).also { JobPasswords.set(context, it, logjob.password) }
 
@@ -112,6 +118,8 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
             val now = System.currentTimeMillis() / 1000
             setLastActivationSystemTimestamp(logjob.id, now)
             setLastActivationGpsTimestamp(logjob.id, now)
+        } else {
+            SmsStartedJobs.remove(context, logjob.id)
         }
     }
 
@@ -124,7 +132,7 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
         oldLogjob: DBLogjob, newTitle: String?, newToken: String?, newUrl: String?, newDevicename: String?,
         newPost: Boolean, newMinTime: Int, newMinDistance: Int, newMinAccuracy: Int, newKeepGpsOn: Boolean,
         newUseSignificantMotion: Boolean, newUseSignificantMotionMixed: Boolean, newLocationTimeout: Int,
-        newLogin: String?, newPassword: String?, newJson: Boolean,
+        newLogin: String?, newPassword: String?, newJson: Boolean, newSkipPlaces: Boolean = oldLogjob.skipPlaces,
     ): DBLogjob {
         val job = if (newTitle == null) {
             oldLogjob
@@ -133,7 +141,7 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
                 oldLogjob.id, newTitle, newUrl.orEmpty(), newToken.orEmpty(), newDevicename.orEmpty(),
                 newMinTime, newMinDistance, newMinAccuracy, newKeepGpsOn,
                 newUseSignificantMotion, newUseSignificantMotionMixed, newLocationTimeout,
-                newPost, oldLogjob.isEnabled, oldLogjob.nbSync, newLogin, newPassword, newJson,
+                newPost, oldLogjob.isEnabled, oldLogjob.nbSync, newLogin, newPassword, newJson, newSkipPlaces,
             )
         }
         val current = database.logjobs().get(job.id) ?: return oldLogjob
@@ -153,6 +161,7 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
                 useSignificantMotion = job.useSignificantMotion,
                 useSignificantMotionMixed = job.useSignificantMotionMixed,
                 locationTimeout = job.locationRequestTimeout,
+                skipPlaces = job.skipPlaces,
             ),
         )
         if (rows == 0) return oldLogjob
@@ -167,6 +176,7 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
             database.logjobs().delete(id)
         }
         JobPasswords.set(context, id, null)
+        SmsStartedJobs.remove(context, id)
     }
 
     fun incNbSync(logjob: DBLogjob) {
@@ -205,8 +215,24 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
         e.id, e.title.orEmpty(), e.url.orEmpty(), e.token.orEmpty(), e.deviceName.orEmpty(),
         e.minTime, e.minDistance, e.minAccuracy, e.keepGpsOn,
         e.useSignificantMotion, e.useSignificantMotionMixed, e.locationTimeout,
-        e.post, e.enabled, e.nbSync, e.login, JobPasswords.get(context, e.id), e.json,
+        e.post, e.enabled, e.nbSync, e.login, JobPasswords.get(context, e.id), e.json, e.skipPlaces,
     )
+
+    // ---- private places
+
+    /** The private places, by name. */
+    val places: List<PrivatePlace> get() = database.places().all().map(::toModel)
+
+    /** The private places as they change, by name. */
+    fun watchPlaces(): Flow<List<PrivatePlace>> = database.places().watch().map { it.map(::toModel) }
+
+    /** Adds a place (id 0) or changes one; returns its id. */
+    fun savePlace(place: PrivatePlace): Long {
+        val entity = PlaceEntity(place.id, place.name, place.lat, place.lon, place.radius)
+        return if (place.id == 0L) database.places().insert(entity) else place.id.also { database.places().update(entity) }
+    }
+
+    fun deletePlace(id: Long) = database.places().delete(id)
 
     // ---- positions
 
@@ -350,6 +376,8 @@ class PhoneTrackSQLiteOpenHelper private constructor(context: Context, val datab
         private fun toModel(e: SessionEntity) = DBSession(
             e.id, e.token.orEmpty(), e.name.orEmpty(), e.nextUrl.orEmpty(), e.publicToken, e.isFromShare, e.isPublic,
         )
+
+        private fun toModel(e: PlaceEntity) = PrivatePlace(e.id, e.name, e.lat, e.lon, e.radius)
 
         private fun toModel(e: LocationEntity) = DBLogjobLocation(
             e.id, e.logjobId, e.lat, e.lon, e.time, e.bearing, e.altitude, e.speed, e.accuracy, e.satellites,

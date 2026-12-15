@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Changed
 - syncing from the job list sends all waiting points, also those waiting for a bunch
 
+### Fixed
+- a failed upload is retried every five minutes while tracking is on, not just once
+
 ## 0.3.0 – 2026-12-13
 Updating upgrades the app's data: going back to 0.2.0 means clearing the app's data first.
 

@@ -1,5 +1,6 @@
 package net.eneiluj.nextcloud.phonetrack.service
 
+import android.Manifest
 import android.app.Application
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
@@ -20,7 +21,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
 
@@ -63,12 +66,16 @@ class UploadWaitTest {
         val driver = WorkManagerTestInitHelper.getTestDriver(app)!!
         driver.setAllConstraintsMet(id)
         driver.setInitialDelayMet(id)
+        waitUntil("$name finishes") { workManager.getWorkInfoById(id).get()?.state?.isFinished != false }
+    }
+
+    private fun waitUntil(what: String, condition: () -> Boolean) {
         repeat(200) {
-            if (workManager.getWorkInfoById(id).get()?.state?.isFinished != false) return
+            if (condition()) return
             Thread.sleep(25)
             ShadowLooper.idleMainLooper()
         }
-        assertTrue("$name didn't finish", false)
+        assertTrue("timed out: $what", condition())
     }
 
     private fun upload() {
@@ -137,6 +144,36 @@ class UploadWaitTest {
         assertEquals(0, waiting().size)
     }
 
+    private fun markAllSent() = db.getLocationsToSyncOfLogjob(job).forEach { db.setLocationSynced(it.id) }
+
+    @Test
+    fun withoutPositionsNoWaitIsScheduled() {
+        upload()
+        assertEquals(0, works("upload-waiting-$job").size)
+        assertEquals(false, tried())
+    }
+
+    @Test
+    fun theWaitIsCancelledOnceNothingIsLeftToSend() {
+        addPosition(0)
+        upload()
+        assertEquals(1, waiting().size)
+        markAllSent()
+        upload()
+        assertEquals(0, waiting().size)
+        assertEquals(false, tried())
+    }
+
+    @Test
+    fun aWaitingRunWithNothingToSendDoesNotScheduleAnother() {
+        addPosition(0)
+        upload()
+        markAllSent()
+        run("upload-waiting-$job")
+        assertEquals(0, waiting().size)
+        assertEquals(false, tried())
+    }
+
     @Test
     fun syncingByHandSendsEverything() {
         addPosition(0)
@@ -153,5 +190,26 @@ class UploadWaitTest {
         run("upload-waiting-$job")
         assertEquals(WorkInfo.State.SUCCEEDED, workManager.getWorkInfoById(first).get()?.state ?: WorkInfo.State.SUCCEEDED)
         assertNotEquals(first, waiting().single().id)
+    }
+
+    @Test
+    fun aRetryThatFailsSchedulesAnother() {
+        shadowOf(app).grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+        // failed uploads are only retried while tracking is on
+        val service = Robolectric.buildService(LoggerService::class.java).create()
+        try {
+            waitUntil("tracking is on") { LoggerService.isRunning() }
+            addPosition(16)
+            upload()
+            repeat(3) {
+                val retry = works("upload-retry").single { it.state == WorkInfo.State.ENQUEUED }
+                assertEquals(5L, retry.initialDelayMillis / 60_000)
+                run("upload-retry")
+            }
+            assertEquals(1, works("upload-retry").count { !it.state.isFinished })
+        } finally {
+            service.destroy()
+            waitUntil("tracking is off") { !LoggerService.isRunning() }
+        }
     }
 }

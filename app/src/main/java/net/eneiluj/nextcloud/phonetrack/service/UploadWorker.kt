@@ -69,7 +69,11 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             // retry only if something failed and tracking is on
             if (anyError && LoggerService.isRunning()) {
                 log("an upload failed, retrying in 5 minutes")
-                enqueue(applicationContext, RETRY_WORK, request(0, everything).setInitialDelay(5, TimeUnit.MINUTES).build())
+                enqueue(
+                    applicationContext, RETRY_WORK, request(0, everything, retry = true).setInitialDelay(5, TimeUnit.MINUTES).build(),
+                    // this run still counts as the one scheduled, so keeping it would drop the next
+                    if (inputData.getBoolean(KEY_RETRY, false)) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.KEEP,
+                )
             }
             if (LoggerService.isRunning()) {
                 // the tracking notification shows how many positions are waiting
@@ -225,6 +229,7 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         private const val KEY_JOB_ID = "logjob_id"
         private const val KEY_EVERYTHING = "everything"
         private const val KEY_WAITING = "waiting"
+        private const val KEY_RETRY = "retry"
         private const val UPLOAD_WORK = "upload"
         private const val EVERYTHING_WORK = "upload-everything"
         private const val WAITING_WORK = "upload-waiting"
@@ -248,9 +253,11 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         @JvmStatic
         fun request(context: Context, jobId: Long) = enqueue(context, "$UPLOAD_WORK-$jobId", request(jobId).build())
 
-        private fun request(jobId: Long, everything: Boolean = false, waiting: Boolean = false) = OneTimeWorkRequestBuilder<UploadWorker>()
+        private fun request(
+            jobId: Long, everything: Boolean = false, waiting: Boolean = false, retry: Boolean = false,
+        ) = OneTimeWorkRequestBuilder<UploadWorker>()
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-            .setInputData(workDataOf(KEY_JOB_ID to jobId, KEY_EVERYTHING to everything, KEY_WAITING to waiting))
+            .setInputData(workDataOf(KEY_JOB_ID to jobId, KEY_EVERYTHING to everything, KEY_WAITING to waiting, KEY_RETRY to retry))
 
         /** A request already waiting covers this one; one that's running picks up new positions in its next pass. */
         private fun enqueue(

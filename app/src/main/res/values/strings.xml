@@ -288,6 +288,13 @@
     <string name="settings_theming_category">Theming</string>
     <string name="settings_group_sync_title">Send points by bunch of at least</string>
     <string name="settings_group_sync_long">Wait until there is at least N points to send them to the server. This will save a lot of network data usage but points will not always be sent in real time.</string>
+    <string name="settings_group_sync_max_wait_title">Wait for a bunch at most</string>
+    <string name="settings_group_sync_max_wait_long">After this many minutes, points are sent even if there aren\'t enough for a bunch. Android may delay this while the phone is idle. 0 waits for the bunch, however long it takes.</string>
+    <string name="settings_group_sync_max_wait_none">No limit</string>
+    <plurals name="settings_group_sync_max_wait_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
     <string name="settings_stored_positions_title">Positions kept per job</string>
     <string name="settings_stored_positions_summary">The newest %1$,d, and any not sent yet</string>
     <string name="settings_stored_positions_used">On this phone now: %1$,d (about %2$s)</string>
@@ -427,6 +434,7 @@
     <string name="pref_value_theme_light">Light</string>
     <string name="pref_value_theme_dark">Dark</string>
     <string name="pref_key_group_sync" translatable="false">groupSync</string>
+    <string name="pref_key_group_sync_max_wait" translatable="false">groupSyncMaxWait</string>
     <string name="pref_key_map_images" translatable="false">mapImagesLimitMb</string>
     <string name="pref_key_stored_positions" translatable="false">storedPositions</string>
     <string name="pref_key_osmdroid_path" translatable="false">osmdroidPath</string>

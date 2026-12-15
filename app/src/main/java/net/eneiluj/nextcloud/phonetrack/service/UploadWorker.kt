@@ -43,6 +43,9 @@ import org.json.JSONObject
  * soon as the phone is back online, even after a reboot. If a server fails while tracking is
  * on, another run is scheduled in five minutes. Runs never overlap: one waits for the other,
  * so no position is sent twice.
+ *
+ * With "send by bunch" on, a job's positions wait until there are enough of them or the oldest
+ * has waited as long as the settings allow; a run is scheduled for that moment.
  */
 class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
@@ -51,19 +54,22 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val jobId = inputData.getLong(KEY_JOB_ID, 0)
+        val everything = inputData.getBoolean(KEY_EVERYTHING, false)
         running.withLock {
             log("start, job ${if (jobId == 0L) "all" else jobId}")
             var anyError = false
+            val waits = mutableMapOf<Long, Long?>()
             // positions logged while a pass was sending are picked up by the next pass
             for (pass in 1..MAX_PASSES) {
-                val (sent, error) = uploadAll(jobId)
+                val (sent, error) = uploadAll(jobId, everything, waits)
                 anyError = error
                 if (sent == 0 || error) break
             }
+            for ((id, wait) in waits) scheduleWaiting(id, wait)
             // retry only if something failed and tracking is on
             if (anyError && LoggerService.isRunning()) {
                 log("an upload failed, retrying in 5 minutes")
-                enqueue(applicationContext, RETRY_WORK, request(0).setInitialDelay(5, TimeUnit.MINUTES).build())
+                enqueue(applicationContext, RETRY_WORK, request(0, everything).setInitialDelay(5, TimeUnit.MINUTES).build())
             }
             if (LoggerService.isRunning()) {
                 // the tracking notification shows how many positions are waiting
@@ -77,19 +83,34 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         Result.success()
     }
 
-    /** One pass over the jobs; returns how many positions were sent and whether any job failed. */
-    private fun uploadAll(jobId: Long): Pair<Int, Boolean> {
+    /**
+     * One pass over the jobs; returns how many positions were sent and whether any job failed.
+     * [waits] gets, per job, how many seconds its positions still have to wait, null if none do.
+     */
+    private fun uploadAll(jobId: Long, everything: Boolean, waits: MutableMap<Long, Long?>): Pair<Int, Boolean> {
         val logjobs = if (jobId == 0L) db.logjobs else listOfNotNull(db.getLogjob(jobId))
         if (logjobs.isNotEmpty()) {
             broadcast(BROADCAST_SYNC_STARTED) // starts the job list's loading animation
         }
         val prefs = PreferenceManager.getDefaultSharedPreferences(applicationContext)
         val groupSync = prefs.getString(applicationContext.getString(R.string.pref_key_group_sync), "0")?.toLongOrNull() ?: 0
+        val maxWait = prefs.getString(applicationContext.getString(R.string.pref_key_group_sync_max_wait), null)?.toLongOrNull()
+            ?: DEFAULT_MAX_WAIT_MINUTES
         var sent = 0
         var anyError = false
         for (logjob in logjobs) {
             val locations = db.getLocationsToSyncOfLogjob(logjob.id)
-            if (locations.isEmpty() || locations.size < groupSync) continue
+            waits[logjob.id] = null
+            if (locations.isEmpty()) continue
+            if (!everything && locations.size < groupSync) {
+                // without a maximum wait, only more positions get them sent
+                if (maxWait == 0L) continue
+                val wait = secondsToWait(locations.first().timestamp, maxWait, System.currentTimeMillis() / 1000)
+                if (wait > 0) {
+                    waits[logjob.id] = wait
+                    continue
+                }
+            }
             try {
                 sent += upload(logjob, locations)
                 db.resetLastSyncError(logjob.id)
@@ -103,6 +124,22 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
             }
         }
         return sent to anyError
+    }
+
+    /** Schedules the run that sends a job's waiting positions in [wait] seconds; null if none wait. */
+    private fun scheduleWaiting(jobId: Long, wait: Long?) {
+        val name = "$WAITING_WORK-$jobId"
+        // replacing or cancelling the work this run belongs to would stop this run
+        val own = inputData.getBoolean(KEY_WAITING, false) && inputData.getLong(KEY_JOB_ID, 0) == jobId
+        if (wait != null) {
+            log("job $jobId waits $wait seconds for more positions")
+            enqueue(
+                applicationContext, name, request(jobId, waiting = true).setInitialDelay(wait, TimeUnit.SECONDS).build(),
+                if (own) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE,
+            )
+        } else if (!own) {
+            WorkManager.getInstance(applicationContext).cancelUniqueWork(name)
+        }
     }
 
     private fun upload(logjob: DBLogjob, locations: List<DBLogjobLocation>): Int = when {
@@ -186,9 +223,16 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
 
         private const val TAG = "UploadWorker"
         private const val KEY_JOB_ID = "logjob_id"
+        private const val KEY_EVERYTHING = "everything"
+        private const val KEY_WAITING = "waiting"
         private const val UPLOAD_WORK = "upload"
+        private const val EVERYTHING_WORK = "upload-everything"
+        private const val WAITING_WORK = "upload-waiting"
         private const val RETRY_WORK = "upload-retry"
         private const val MAX_PASSES = 5
+
+        /** How long positions wait for a bunch to fill up, unless set otherwise; 0 is no limit. */
+        const val DEFAULT_MAX_WAIT_MINUTES = 15L
 
         /** Held while uploading, so runs never overlap. */
         private val running = Mutex()
@@ -197,17 +241,31 @@ class UploadWorker(context: Context, params: WorkerParameters) : CoroutineWorker
         @JvmStatic
         fun request(context: Context) = enqueue(context, UPLOAD_WORK, request(0).build())
 
+        /** The same, without waiting for bunches to fill up: the user asked for it. */
+        fun requestEverything(context: Context) = enqueue(context, EVERYTHING_WORK, request(0, everything = true).build())
+
         /** Sends one job's waiting positions once the phone is online. */
         @JvmStatic
         fun request(context: Context, jobId: Long) = enqueue(context, "$UPLOAD_WORK-$jobId", request(jobId).build())
 
-        private fun request(jobId: Long) = OneTimeWorkRequestBuilder<UploadWorker>()
+        private fun request(jobId: Long, everything: Boolean = false, waiting: Boolean = false) = OneTimeWorkRequestBuilder<UploadWorker>()
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-            .setInputData(workDataOf(KEY_JOB_ID to jobId))
+            .setInputData(workDataOf(KEY_JOB_ID to jobId, KEY_EVERYTHING to everything, KEY_WAITING to waiting))
 
         /** A request already waiting covers this one; one that's running picks up new positions in its next pass. */
-        private fun enqueue(context: Context, name: String, request: OneTimeWorkRequest) {
-            WorkManager.getInstance(context).enqueueUniqueWork(name, ExistingWorkPolicy.KEEP, request)
+        private fun enqueue(
+            context: Context, name: String, request: OneTimeWorkRequest, policy: ExistingWorkPolicy = ExistingWorkPolicy.KEEP,
+        ) {
+            WorkManager.getInstance(context).enqueueUniqueWork(name, policy, request)
+        }
+
+        /**
+         * How many seconds positions still wait, the oldest being from [oldest]; 0 once it has
+         * waited [maxWaitMinutes]. Never longer than that, even if the phone's clock was put back.
+         */
+        fun secondsToWait(oldest: Long, maxWaitMinutes: Long, now: Long): Long {
+            val maxWait = maxWaitMinutes * 60
+            return (maxWait - (now - oldest)).coerceIn(0, maxWait)
         }
 
         private fun log(message: String) {

@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Wait for a bunch at most (Settings, with "Send points by bunch of at least" on): points are sent
+  after this many minutes even if the bunch isn't full; 15 unless changed, 0 for no limit as before
+
+### Changed
+- syncing from the job list sends all waiting points, also those waiting for a bunch
+
 ## 0.3.0 – 2026-12-13
 Updating upgrades the app's data: going back to 0.2.0 means clearing the app's data first.
 

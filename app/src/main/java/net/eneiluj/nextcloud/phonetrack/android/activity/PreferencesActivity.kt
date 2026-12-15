@@ -35,6 +35,7 @@ import net.eneiluj.nextcloud.phonetrack.android.settings.SettingsScreen
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
+import net.eneiluj.nextcloud.phonetrack.service.UploadWorker
 import net.eneiluj.nextcloud.phonetrack.util.MapUtils
 import net.eneiluj.nextcloud.phonetrack.util.PhoneTrack
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
@@ -126,6 +127,8 @@ class PreferencesActivity : AppCompatActivity(), SettingsHost {
     }
 
     override fun colorChanged() = recreate()
+
+    override fun uploadRulesChanged() = UploadWorker.request(applicationContext)
 
     override fun freezeRulesChanged() {
         lifecycleScope.launch {

@@ -121,11 +121,14 @@ class SettingsScreenTest {
     }
 
     @Test
-    fun maxWaitShowsOnlyWhenSendingByBunch() {
+    fun maxWaitIsGreyedOutUnlessSendingByBunch() {
         show()
-        compose.onNodeWithText("Wait for a bunch at most").assertDoesNotExist()
+        val row = hasText("Wait for a bunch at most") and hasText("15 minutes")
+        compose.onNode(row).performScrollTo().assertIsDisplayed().assertIsNotEnabled()
+        prefs.edit().putString(key(R.string.pref_key_group_sync), "1").commit()
+        compose.onNode(row).assertIsNotEnabled()
         prefs.edit().putString(key(R.string.pref_key_group_sync), "10").commit()
-        compose.onNode(hasText("Wait for a bunch at most") and hasText("15 minutes")).performScrollTo().performClick()
+        compose.onNode(row).performScrollTo().performClick()
         compose.onNode(hasSetTextAction()).performTextReplacement("60")
         compose.onNodeWithText("Ok").performClick()
         assertEquals("60", prefs.getString(key(R.string.pref_key_group_sync_max_wait), null))

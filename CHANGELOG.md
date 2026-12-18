@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Added
+- with a log job on and Auto start off, PhoneTrack asks once whether to start logging when the phone
+  restarts; before, logging stopped at a restart with nothing to show it
+
 ## 0.4.0 – 2026-12-18
 
 ### Added

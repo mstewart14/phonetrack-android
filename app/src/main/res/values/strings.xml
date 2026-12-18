@@ -331,6 +331,8 @@
     <string name="background_location_permission_message">To allow PhoneTrack to run in the background, an additional permission must be granted. On the next setting screen please select: </string>
     <string name="location_permission_denied">Location permission denied</string>
     <string name="sessions_sync_success">Sessions synchronized</string>
+    <string name="autostart_ask_title">Start logging when the phone restarts?</string>
+    <string name="autostart_ask_message">Otherwise, after a restart or an app update nothing is logged until you open PhoneTrack, even if a log job is on.\n\nThis applies to all log jobs. You can change it later with Auto start in the settings.</string>
     <string name="pref_autostart_title">Auto start</string>
     <string name="pref_autostart_summary">Logging will start on system boot and after app updates</string>
     <string name="pref_shownbsynced_title">Show number of synced points</string>

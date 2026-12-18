@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.preference.PreferenceManager
@@ -38,6 +39,9 @@ import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+
+/** Set once the question about Auto start has been answered. */
+internal const val PREF_AUTOSTART_ASKED = "autostartAsked"
 
 /** The Nextcloud account as the drawer shows it. */
 data class AccountInfo(val label: String?, val avatar: ImageBitmap?)
@@ -97,6 +101,10 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
     var pendingDelete by mutableStateOf<PendingDelete?>(null)
         private set
 
+    /** Ask whether logging should start by itself after a restart; see [answerAutostart]. */
+    var askAutostart by mutableStateOf(false)
+        private set
+
     private val eventChannel = Channel<JobListEvent>(Channel.BUFFERED)
     val events = eventChannel.receiveAsFlow()
 
@@ -131,9 +139,25 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
             rows = state.rows
             counts = state.counts
             httpPaused = state.paused
+            askAutostart = state.counts.enabled > 0 && !autostart && !prefs.getBoolean(PREF_AUTOSTART_ASKED, false)
             if (info != null) info = state.info
             showSent = prefs.getBoolean(getApplication<Application>().getString(R.string.pref_key_shownbsynced), false)
             selected = selected.filterTo(mutableSetOf()) { id -> state.rows.any { it.id == id } }
+        }
+    }
+
+    private val autostartKey = app.getString(R.string.pref_key_autostart)
+    private val autostart get() = prefs.getBoolean(autostartKey, false)
+
+    /**
+     * A job that's on doesn't log after a restart unless Auto start is on, and nothing shows
+     * it. Asked once, when there's a job on; after that it's in the settings.
+     */
+    fun answerAutostart(yes: Boolean) {
+        askAutostart = false
+        prefs.edit {
+            putBoolean(PREF_AUTOSTART_ASKED, true)
+            if (yes) putBoolean(autostartKey, true)
         }
     }
 

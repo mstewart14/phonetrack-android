@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Failed to get location permission, an error SMS has been sent to %1$s</string>
   <string name="sms_failure_provider_sms">PhoneTrack failed to get position because GPS service is disabled</string>
   <string name="sms_failure_provider_notification">GPS service is disabled, an error SMS has been sent to %1$s</string>
-  <string name="map_choose_layer">选择地图提供者</string>
   <string name="drawer_connect_hint">点击此处以连接</string>
   <string name="homescreen_map_shortcut_long_title">%s 地图</string>
   <string name="display_info_menu_title">日志信息</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Location permission denied</string>
   <string name="sessions_sync_success">会话已同步</string>
   <string name="pref_autostart_title">自动启动</string>
-  <string name="pref_autostart_summary">在系统启动时自动启动记录</string>
   <string name="pref_shownbsynced_title">显示已同步的定位点数量</string>
   <string name="pref_shownbsynced_summary">同步 = 发送到服务器</string>
   <string name="share_dev_title">分享公共 PhoneTrack 链接</string>

@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Misslyckades med att hämta platsbehörighet, ett felmeddelande har skickats till %1$s</string>
   <string name="sms_failure_provider_sms">PhoneTrack kunde inte få position eftersom GPS-tjänsten är inaktiverad</string>
   <string name="sms_failure_provider_notification">GPS-tjänsten är inaktiverad, ett felmeddelande har skickats till %1$s</string>
-  <string name="map_choose_layer">Välj leverantör av en karta</string>
   <string name="drawer_connect_hint">Tryck för att ansluta</string>
   <string name="homescreen_map_shortcut_long_title">Karta för %s</string>
   <string name="display_info_menu_title">Information, loggning</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Plats tillstånd nekas</string>
   <string name="sessions_sync_success">Sessioner synkroniserade</string>
   <string name="pref_autostart_title">Starta automatiskt</string>
-  <string name="pref_autostart_summary">Loggning startar vid systemuppstart</string>
   <string name="pref_shownbsynced_title">Visa antal synkroniserade punkter</string>
   <string name="pref_shownbsynced_summary">synkroniserad = skickad till servern</string>
   <string name="share_dev_title">Dela public PhoneTrack URL</string>

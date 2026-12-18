@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Zlyhalo získanie oprávnení pozície, chybová SMS bola odoslaná %1$s</string>
   <string name="sms_failure_provider_sms">PhoneTrack nemohol získať polohu pretože služba GPS je vypnutá</string>
   <string name="sms_failure_provider_notification">GPS služba je vypnutá, chybová SMS bola odoslaná %1$s</string>
-  <string name="map_choose_layer">Zvoľte si poskytovateľa mapových dlaždíc</string>
   <string name="drawer_connect_hint">Na pripojenie kliknite sem</string>
   <string name="homescreen_map_shortcut_long_title">Mapa pre %s</string>
   <string name="display_info_menu_title">Informácie o úlohe záznamu</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Prístup pre získanie polohy bol zamietnutý</string>
   <string name="sessions_sync_success">Relácia bola synchronizovaná</string>
   <string name="pref_autostart_title">Automatické spustenie</string>
-  <string name="pref_autostart_summary">Záznam začne po štarte systému</string>
   <string name="pref_shownbsynced_title">Zobraziť počet synchronizovaných bodov</string>
   <string name="pref_shownbsynced_summary">synchronizované = odoslané na server</string>
   <string name="share_dev_title">Zdieľať verejnú PhoneTrack URL</string>

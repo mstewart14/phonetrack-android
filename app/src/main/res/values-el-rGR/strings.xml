@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Απέτυχε να λάβει άδεια τοποθεσίας, στάλθηκε SMS σφάλματος στο %1$s</string>
   <string name="sms_failure_provider_sms">Το PhoneTrack απέτυχε να λάβει τοποθεσία γιατί η υπηρεσία GPS είναι απενεργοποιημένη</string>
   <string name="sms_failure_provider_notification">Η υπηρεσία GPS είναι απενεργοποιημένη, στάλθηκε SMS σφάλματος στο %1$s</string>
-  <string name="map_choose_layer">Επιλογή υπηρεσίας παροχής πλακιδίων χάρτη</string>
   <string name="drawer_connect_hint">Πίεσε εδώ για να σύνδεση</string>
   <string name="homescreen_map_shortcut_long_title">Χάρτης για %s</string>
   <string name="display_info_menu_title">Πληροφορίες καταγραφής</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Η άδεια χρήσης τοποθεσίας απορρίφθηκε</string>
   <string name="sessions_sync_success">Οι συνεδρίες συγχρονίστηκαν</string>
   <string name="pref_autostart_title">Αυτόματη εκκίνηση</string>
-  <string name="pref_autostart_summary">Η καταγραφή θα ξεκινήσει κατά την εκκίνηση του συστήματος</string>
   <string name="pref_shownbsynced_title">Εμφάνιση αριθμού συγχρονισμένων σημείων</string>
   <string name="pref_shownbsynced_summary">συγχρονίστηκαν = στάλθηκαν στο διακομιστή</string>
   <string name="share_dev_title">Κοινοποίηση δημόσιας διεύθυνσης URL του PhoneTrack</string>

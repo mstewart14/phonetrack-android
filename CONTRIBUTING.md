@@ -67,6 +67,17 @@ fork's security review.
   data from outside the app (URLs, login data, shared text) gets a JVM unit
   test in `app/src/test`.
 
+### Translations
+
+The translations come from the original app; text new in this fork is in English only.
+A Crowdin project is planned: the setup is in `crowdin.yml` and
+`.github/workflows/crowdin.yml`, switched off until the project exists. To keep it ready:
+
+- Put new text in `app/src/main/res/values/strings.xml`, not in the code. Strings that
+  mustn't be translated (URLs, keys) get `translatable="false"`.
+- When you change what an English string means, or remove it, delete its copies in
+  `values-*/strings.xml` in the same pull request, so no outdated translation stays.
+
 ### Releases
 
 Set `versionName` and `versionCode` in `app/build.gradle` and give the version a

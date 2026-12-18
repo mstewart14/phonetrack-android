@@ -1,0 +1,60 @@
+name: Crowdin
+
+# Sends new English strings to Crowdin when they reach master, and once a week brings
+# finished translations back as a pull request (branch crowdin/translations).
+# Off until the repository variable CROWDIN_ENABLED is "true". To turn it on:
+#   - create a public Crowdin project (English source)
+#   - add the secrets CROWDIN_PROJECT_ID and CROWDIN_PERSONAL_TOKEN
+#   - Settings > Actions > General: allow crowdin/github-action@*, and let Actions create pull requests
+#   - set CROWDIN_ENABLED, then run this once by hand with "upload translations" ticked
+# A pull request opened by this workflow doesn't start CI (GitHub's rule for GITHUB_TOKEN):
+# close and reopen it to run the checks.
+
+on:
+  push:
+    branches: [master]
+    paths: [app/src/main/res/values/strings.xml]
+  schedule:
+    - cron: "17 6 * * 1" # Mondays
+  workflow_dispatch:
+    inputs:
+      upload_translations:
+        description: Also upload the translations in the repository (first setup only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crowdin
+
+jobs:
+  sync:
+    # forks have no Crowdin secrets
+    if: github.repository == 'mstewart14/phonetrack-android' && vars.CROWDIN_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: crowdin/github-action@c056ce8775da27bb0648edc1b2164349b2a25cc0 # v3.6.1
+        with:
+          config: crowdin.yml
+          upload_sources: true
+          upload_translations: ${{ inputs.upload_translations == true }}
+          download_translations: true
+          # untranslated strings stay out of values-*, so Android falls back to English
+          skip_untranslated_strings: true
+          localization_branch_name: crowdin/translations
+          commit_message: Update translations from Crowdin
+          create_pull_request: true
+          pull_request_title: Update translations from Crowdin
+          pull_request_body: Translations finished on Crowdin since the last update.
+          pull_request_base_branch_name: master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CROWDIN_PROJECT_ID: ${{ secrets.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}

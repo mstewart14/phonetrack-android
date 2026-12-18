@@ -9,6 +9,7 @@
 /projectFilesBackup/
 /app/.idea
 /crowdin*
+!/crowdin.yml
 
 # release signing (scripts/release.sh)
 keystore.properties

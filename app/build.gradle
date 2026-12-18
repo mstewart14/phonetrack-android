@@ -80,7 +80,7 @@ android {
         baseline = file("lint-baseline.xml")
         abortOnError = true
         checkDependencies = true
-        // translations aren't maintained in this fork. Untranslatable stays on: a locale copy
+        // translations are often incomplete: new text is in English only. Untranslatable stays on: a locale copy
         // of a translatable="false" string overrides it (old links on the About screen)
         disable 'MissingTranslation'
     }

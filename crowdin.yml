@@ -1,0 +1,11 @@
+# Crowdin settings, used by .github/workflows/crowdin.yml. The project id and token come from
+# GitHub secrets through the environment; never put them in this file.
+project_id_env: CROWDIN_PROJECT_ID
+api_token_env: CROWDIN_PERSONAL_TOKEN
+preserve_hierarchy: true
+
+files:
+  # English is the source; translators work in Crowdin. %android_code% gives folder names
+  # like values-fr-rFR, as the existing translations use.
+  - source: /app/src/main/res/values/strings.xml
+    translation: /app/src/main/res/values-%android_code%/strings.xml

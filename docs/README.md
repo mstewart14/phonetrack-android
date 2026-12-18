@@ -228,7 +228,8 @@ To add allowed numbers, open **Allowed numbers** and type a number, or tap **Pic
 | **Positions kept per job** | How many sent positions stay on the phone. Your server keeps its own copy |
 | **Use server color** | Uses your Nextcloud's colour in the app |
 | **Respect power saving / offline mode** | Pauses logging during battery saver or airplane mode |
-| **Send points by bunch of at least** | Waits for several positions before sending, to use less data |
+| **Send points by bunch of at least** | Waits for several positions before sending, to use less data and battery. Syncing from the job list sends them right away |
+| **Wait for a bunch at most** | Sends what's waiting after this many minutes (15 unless changed), even if the bunch isn't full; 0 is no limit. Greyed out unless sending by bunch |
 | **Battery optimization** | Should be off for PhoneTrack, or Android may delay logging |
 | **Space for viewed map images** | How much space cached map images can use; the oldest go first. Downloaded Mapsforge maps are kept until you remove them. |
 

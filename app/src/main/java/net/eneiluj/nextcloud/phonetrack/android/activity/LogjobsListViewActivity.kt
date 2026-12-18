@@ -309,7 +309,7 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
             val pending = withContext(Dispatchers.IO) { db.locationNotSyncedCount }
             if (pending > 0) {
                 // the spinner stops when the upload is done
-                UploadWorker.request(applicationContext)
+                UploadWorker.requestEverything(applicationContext)
                 toast(getString(R.string.uploading_started))
             } else {
                 refreshing = false

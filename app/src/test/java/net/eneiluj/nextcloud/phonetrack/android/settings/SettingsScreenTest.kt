@@ -62,6 +62,7 @@ class SettingsScreenTest {
         override fun themeChanged(dark: Boolean) { calls += "theme $dark" }
         override fun colorChanged() { calls += "color" }
         override fun freezeRulesChanged() { calls += "freeze" }
+        override fun uploadRulesChanged() { calls += "upload" }
     }
 
     private val host = FakeHost()
@@ -117,6 +118,25 @@ class SettingsScreenTest {
         compose.onNode(hasSetTextAction()).performTextReplacement("010")
         compose.onNodeWithText("Ok").performClick()
         assertEquals("10", prefs.getString(key(R.string.pref_key_group_sync), null))
+    }
+
+    @Test
+    fun maxWaitIsGreyedOutUnlessSendingByBunch() {
+        show()
+        val row = hasText("Wait for a bunch at most") and hasText("15 minutes")
+        compose.onNode(row).performScrollTo().assertIsDisplayed().assertIsNotEnabled()
+        prefs.edit().putString(key(R.string.pref_key_group_sync), "1").commit()
+        compose.onNode(row).assertIsNotEnabled()
+        prefs.edit().putString(key(R.string.pref_key_group_sync), "10").commit()
+        compose.onNode(row).performScrollTo().performClick()
+        compose.onNode(hasSetTextAction()).performTextReplacement("60")
+        compose.onNodeWithText("Ok").performClick()
+        assertEquals("60", prefs.getString(key(R.string.pref_key_group_sync_max_wait), null))
+        assertEquals(listOf("upload"), host.calls)
+        compose.onNodeWithText("60 minutes").performScrollTo().performClick()
+        compose.onNode(hasSetTextAction()).performTextReplacement("0")
+        compose.onNodeWithText("Ok").performClick()
+        compose.onNodeWithText("No limit").performScrollTo().assertIsDisplayed()
     }
 
     @Test

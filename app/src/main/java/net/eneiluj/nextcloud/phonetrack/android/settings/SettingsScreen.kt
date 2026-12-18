@@ -46,6 +46,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -54,6 +55,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -73,6 +75,7 @@ import net.eneiluj.nextcloud.phonetrack.android.ui.ColorPicker
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackScaffold
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.service.SmsSenders
+import net.eneiluj.nextcloud.phonetrack.service.UploadWorker
 import net.eneiluj.nextcloud.phonetrack.util.StoredPositions
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
 
@@ -91,6 +94,8 @@ interface SettingsHost {
     fun colorChanged()
     /** Respecting power saving or offline mode was switched: enabled jobs re-apply it. */
     fun freezeRulesChanged()
+    /** When positions are sent changed: those waiting follow the new rules. */
+    fun uploadRulesChanged()
 }
 
 /**
@@ -294,6 +299,12 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
                 R.string.settings_offline_mode_awareness_title, R.string.settings_offline_mode_awareness_subtitle) { host.freezeRulesChanged() }
             ActionRow(R.drawable.ic_group_work_grey_24dp, stringResource(R.string.settings_group_sync_title),
                 prefs.string(key(R.string.pref_key_group_sync), "0")) { dialog = DIALOG_GROUP_SYNC }
+            val maxWait = prefs.string(key(R.string.pref_key_group_sync_max_wait), UploadWorker.DEFAULT_MAX_WAIT_MINUTES.toString()).toIntOrNull() ?: 0
+            ActionRow(null, stringResource(R.string.settings_group_sync_max_wait_title),
+                if (maxWait == 0) stringResource(R.string.settings_group_sync_max_wait_none)
+                else pluralStringResource(R.plurals.settings_group_sync_max_wait_minutes, maxWait, maxWait),
+                // a bunch of one never waits
+                enabled = (prefs.string(key(R.string.pref_key_group_sync), "0").toLongOrNull() ?: 0) > 1) { dialog = DIALOG_GROUP_SYNC_MAX_WAIT }
             ActionRow(R.drawable.ic_power_plug_grey_24dp, stringResource(R.string.settings_battery_title),
                 stringResource(if (unrestricted) R.string.settings_battery_unrestricted else R.string.settings_battery_restricted),
                 onClick = host::changeBatteryOptimization)
@@ -403,6 +414,20 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
             close()
             // stored as text, as before; leading zeros dropped
             prefs.set(key(R.string.pref_key_group_sync), it.toLong().toString())
+            host.uploadRulesChanged()
+        }
+        DIALOG_GROUP_SYNC_MAX_WAIT -> TextDialog(
+            stringResource(R.string.settings_group_sync_max_wait_title),
+            stringResource(R.string.settings_group_sync_max_wait_long),
+            prefs.string(key(R.string.pref_key_group_sync_max_wait), UploadWorker.DEFAULT_MAX_WAIT_MINUTES.toString()),
+            error = stringResource(R.string.error_invalid_group_sync),
+            isValid = ::isValidGroupSync,
+            number = true,
+            onDismiss = close,
+        ) {
+            close()
+            prefs.set(key(R.string.pref_key_group_sync_max_wait), it.toLong().toString())
+            host.uploadRulesChanged()
         }
         DIALOG_COLOR -> ColorPicker(
             prefs.int(key(R.string.pref_key_color), defaultColor),
@@ -418,6 +443,7 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
 private const val DIALOG_PROVIDERS = "providers"
 private const val DIALOG_KEYWORD = "keyword"
 private const val DIALOG_GROUP_SYNC = "groupSync"
+private const val DIALOG_GROUP_SYNC_MAX_WAIT = "groupSyncMaxWait"
 private const val DIALOG_COLOR = "color"
 private const val DIALOG_MAP_IMAGES = "mapImages"
 private const val DIALOG_CLEAR_MAP_IMAGES = "clearMapImages"
@@ -464,8 +490,11 @@ private fun RowContent(icon: Int?, title: String, summary: String?, trailing: @C
 
 /** A row that opens something: another screen, a dialog or a file picker. */
 @Composable
-internal fun ActionRow(icon: Int?, title: String, summary: String? = null, trailing: @Composable () -> Unit = {}, onClick: () -> Unit) {
-    Box(Modifier.clickable(onClick = onClick)) { RowContent(icon, title, summary, trailing) }
+internal fun ActionRow(
+    icon: Int?, title: String, summary: String? = null, trailing: @Composable () -> Unit = {}, enabled: Boolean = true, onClick: () -> Unit,
+) {
+    // greyed out as Material does for disabled content
+    Box(Modifier.clickable(enabled = enabled, onClick = onClick).alpha(if (enabled) 1f else 0.38f)) { RowContent(icon, title, summary, trailing) }
 }
 
 /** An on/off row; the whole row toggles, and a long press does [onLongClick] if given. */

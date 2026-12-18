@@ -136,7 +136,6 @@
   <string name="sms_failure_permission_notification">Failed to get location permission, an error SMS has been sent to %1$s</string>
   <string name="sms_failure_provider_sms">PhoneTrack failed to get position because GPS service is disabled</string>
   <string name="sms_failure_provider_notification">GPS service is disabled, an error SMS has been sent to %1$s</string>
-  <string name="map_choose_layer">Choose a map tile provider</string>
   <string name="drawer_connect_hint">Tap here to connect</string>
   <string name="homescreen_map_shortcut_long_title">Map for %s</string>
   <string name="display_info_menu_title">Logjob information</string>
@@ -211,7 +210,6 @@
   <string name="location_permission_denied">Location permission denied</string>
   <string name="sessions_sync_success">Sessions synchronized</string>
   <string name="pref_autostart_title">Auto start</string>
-  <string name="pref_autostart_summary">Logging will start on system boot</string>
   <string name="pref_shownbsynced_title">Show number of synced points</string>
   <string name="pref_shownbsynced_summary">synced = sent to the server</string>
   <string name="share_dev_title">Share public PhoneTrack URL</string>

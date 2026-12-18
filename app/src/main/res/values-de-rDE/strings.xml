@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Abrufen der Standortberechtigung fehlgeschlagen. Der Fehler wurde als SMS an %1$s gesendet</string>
   <string name="sms_failure_provider_sms">Ermitteln der Position fehlgeschlagen, da der GPS-Dienst deaktiviert ist</string>
   <string name="sms_failure_provider_notification">Der GPS-Dienst ist deaktiviert. Der Fehler wurde als SMS an %1$s gesendet</string>
-  <string name="map_choose_layer">Map Tile Provider wählen</string>
   <string name="drawer_connect_hint">Antippen, um Verbindung herzustellen</string>
   <string name="homescreen_map_shortcut_long_title">Karte für %s</string>
   <string name="display_info_menu_title">Informationen des Protokollierungsauftrags</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Standortbestimmungsberechtigung abgelehnt</string>
   <string name="sessions_sync_success">Sitzungen synchronisiert</string>
   <string name="pref_autostart_title">Automatisch starten</string>
-  <string name="pref_autostart_summary">Protokollierung wird beim Systemstart gestartet</string>
   <string name="pref_shownbsynced_title">Anzahl der synchronisierten Datenpunkte anzeigen</string>
   <string name="pref_shownbsynced_summary">synchronisiert = an den Server gesendet</string>
   <string name="share_dev_title">Öffentliche PhoneTrack-URL freigeben</string>

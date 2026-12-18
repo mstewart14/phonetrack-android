@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Не вдалося отримати дозвіл на доступ до місцезнаходження, надіслано SMS про помилку на %1$s</string>
   <string name="sms_failure_provider_sms">Не вдалося отримати позицію, оскільки службу GPS вимкнено</string>
   <string name="sms_failure_provider_notification">Службу GPS вимкнено, надіслано SMS про помилку на %1$s</string>
-  <string name="map_choose_layer">Вибрати постачальника плиток мапи</string>
   <string name="drawer_connect_hint">Натисніть тут, щоб підключитися</string>
   <string name="homescreen_map_shortcut_long_title">Мапа для %s</string>
   <string name="display_info_menu_title">Інформація журналювання</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Немає дозволу на отримання місцерозташування</string>
   <string name="sessions_sync_success">Сеанси синхронізовано</string>
   <string name="pref_autostart_title">Автозапуск</string>
-  <string name="pref_autostart_summary">Журналювання почнеться при завантаженні системи</string>
   <string name="pref_shownbsynced_title">Показувати кількість синхронізованих точок</string>
   <string name="pref_shownbsynced_summary">синхронізовані = відправлені на сервер</string>
   <string name="share_dev_title">Поділитися публічною URL-адресою PhoneTrack</string>

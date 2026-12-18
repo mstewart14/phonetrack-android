@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Failed to get location permission, an error SMS has been sent to %1$s</string>
   <string name="sms_failure_provider_sms">PhoneTrack failed to get position because GPS service is disabled</string>
   <string name="sms_failure_provider_notification">GPS service is disabled, an error SMS has been sent to %1$s</string>
-  <string name="map_choose_layer">Triar un proveïdor de seccións de mapa</string>
   <string name="drawer_connect_hint">Clicka aquí per conectar</string>
   <string name="homescreen_map_shortcut_long_title">Mapa per %s</string>
   <string name="display_info_menu_title">Logjob information</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Denegat el permís de localització</string>
   <string name="sessions_sync_success">Sessions sincronitzades</string>
   <string name="pref_autostart_title">Auto start</string>
-  <string name="pref_autostart_summary">El registre s\'iniciarà mab el del sistema</string>
   <string name="pref_shownbsynced_title">Mostrar el nombre de punts sincronitzats</string>
   <string name="pref_shownbsynced_summary">synced = enviat al servidor</string>
   <string name="share_dev_title">Compartir l\'URL pública del PhoneTrack</string>

@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Failed to get location permission, an error SMS has been sent to %1$s</string>
   <string name="sms_failure_provider_sms">PhoneTrack failed to get position because GPS service is disabled</string>
   <string name="sms_failure_provider_notification">Услугата за GPS е изключена, изпратен е есемес с грешка до %1$s</string>
-  <string name="map_choose_layer">Изберете тип карта</string>
   <string name="drawer_connect_hint">Докоснете тук, за да се свържете</string>
   <string name="homescreen_map_shortcut_long_title">Карта за %s</string>
   <string name="display_info_menu_title">Logjob information</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Разрешение за местоположение бе отказано</string>
   <string name="sessions_sync_success">Сесията е синхронизирана</string>
   <string name="pref_autostart_title">Автоматично стартиране</string>
-  <string name="pref_autostart_summary">Логването юе стартира при старт на системата</string>
   <string name="pref_shownbsynced_title">Показване на броя синхронизирани точки</string>
   <string name="pref_shownbsynced_summary">синхронизирано = изпратен до сървъра</string>
   <string name="share_dev_title">Споделяне на публичен URL адрес от PhoneTrack</string>

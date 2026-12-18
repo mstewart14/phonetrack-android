@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Geen toegangsrecht tot locatie, foutmelding verstuurd per SMS naar %1$s</string>
   <string name="sms_failure_provider_sms">PhoneTrack kon geen positie verkrijgen omdat de GPS-service is uitgeschakeld</string>
   <string name="sms_failure_provider_notification">GPS-service is uitgeschakeld, een foutmelding is per SMS verstuurd naar %1$s</string>
-  <string name="map_choose_layer">Kies een kaart tegel provider</string>
   <string name="drawer_connect_hint">Tik hier om te verbinden</string>
   <string name="homescreen_map_shortcut_long_title">Kaart voor %s</string>
   <string name="display_info_menu_title">Logtaak informatie</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Toegang tot locatie geweigerd</string>
   <string name="sessions_sync_success">Sessies gesynchroniseerd</string>
   <string name="pref_autostart_title">Automatisch starten</string>
-  <string name="pref_autostart_summary">Logboekregistratie begint als systeem opstart</string>
   <string name="pref_shownbsynced_title">Aantal synchronisatiepunten tonen</string>
   <string name="pref_shownbsynced_summary">gesynchroniseerd = naar server verzonden</string>
   <string name="share_dev_title">Deel publieke PhoneTrack URL</string>

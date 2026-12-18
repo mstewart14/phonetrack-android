@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Не удалось получить разрешение на местоположение, SMS об ошибке было отправлено на %1$s</string>
   <string name="sms_failure_provider_sms">PhoneTrack не удалось определить местоположение, так как служба GPS отключена</string>
   <string name="sms_failure_provider_notification">Служба GPS отключена, SMS сообщение об ошибке отправлено на %1$s</string>
-  <string name="map_choose_layer">Выберите провайдера тайловых карт</string>
   <string name="drawer_connect_hint">Нажмите здесь для установки соединения</string>
   <string name="homescreen_map_shortcut_long_title">Карта для %s</string>
   <string name="display_info_menu_title">Информация о задании журнала</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Приложению запрещен доступ к геоданным</string>
   <string name="sessions_sync_success">Сессия синхронизирована</string>
   <string name="pref_autostart_title">Запуск при загрузке</string>
-  <string name="pref_autostart_summary">Журналирование начнется при старте системы</string>
   <string name="pref_shownbsynced_title">Показать количество синхронизированных точек</string>
   <string name="pref_shownbsynced_summary">синхронизировано = отправлено на сервер</string>
   <string name="share_dev_title">Поделиться публичной ссылкой PhoneTrack</string>

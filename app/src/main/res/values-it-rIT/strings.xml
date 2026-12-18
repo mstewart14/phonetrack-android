@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Impossibile ottenere il permesso di localizzazione, è stato inviato un SMS di errore a %1$s</string>
   <string name="sms_failure_provider_sms">PhoneTrack non è riuscito a ottenere la posizione perché il servizio GPS è disabilitato</string>
   <string name="sms_failure_provider_notification">Il servizio GPS è disattivato, è stato inviato un SMS di errore a %1$s</string>
-  <string name="map_choose_layer">Scegli un provider di mappe</string>
   <string name="drawer_connect_hint">Tocca qui per connetterti</string>
   <string name="homescreen_map_shortcut_long_title">Mappa per %s</string>
   <string name="display_info_menu_title">Informazioni su Logjob</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Autorizzazione di posizione negata</string>
   <string name="sessions_sync_success">Sessioni sincronizzate</string>
   <string name="pref_autostart_title">Avvio automatico</string>
-  <string name="pref_autostart_summary">La registrazione inizierà all\'avvio del sistema</string>
   <string name="pref_shownbsynced_title">Mostra il numero di punti sincronizzati</string>
   <string name="pref_shownbsynced_summary">sincronizzato = inviato al server</string>
   <string name="share_dev_title">Condividi URL PhoneTrack pubblico</string>

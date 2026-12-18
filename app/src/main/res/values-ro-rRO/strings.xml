@@ -135,7 +135,6 @@
   <string name="sms_failure_permission_notification">Obținerea permisiunii de locație a eșuat, un SMS de eroare a fost trimis la %1$s</string>
   <string name="sms_failure_provider_sms">PhoneTrack nu a reușit să obțină poziția deoarece serviciul GPS este dezactivat</string>
   <string name="sms_failure_provider_notification">Serviciul GPS este dezactivat, un SMS de eroare a fost trimis la %1$s</string>
-  <string name="map_choose_layer">Alege un furnizor de mapa</string>
   <string name="drawer_connect_hint">Apasa aici pentru a conecta</string>
   <string name="homescreen_map_shortcut_long_title">Harta pentru %s</string>
   <string name="display_info_menu_title">Informații jurnal</string>
@@ -210,7 +209,6 @@
   <string name="location_permission_denied">Permisiune de locație refuzată</string>
   <string name="sessions_sync_success">Sesiuni sincronizate</string>
   <string name="pref_autostart_title">Pornire automată</string>
-  <string name="pref_autostart_summary">Logarea va porni la pornirea sistemului</string>
   <string name="pref_shownbsynced_title">Arată numărul de puncte sincronizate</string>
   <string name="pref_shownbsynced_summary">sincronizat = trimis la server</string>
   <string name="share_dev_title">Distribuie URL-ul public PhoneTrack</string>

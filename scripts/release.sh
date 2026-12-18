@@ -35,7 +35,11 @@ case "${1:-}" in
 build)
     checks
     rm -rf "$out"
-    ./gradlew --console=plain lintDevDebug testDevDebugUnitTest assembleForkRelease
+    # one at a time, with the daemon stopped in between: together they need a lot of memory
+    for task in lintDevDebug testDevDebugUnitTest assembleForkRelease; do
+        ./gradlew --console=plain "$task"
+        ./gradlew --stop
+    done
     mkdir -p "$out"
     cp app/build/outputs/apk/fork/release/app-fork-release.apk "$apk"
     sdk=${ANDROID_HOME:-$HOME/Android/Sdk}

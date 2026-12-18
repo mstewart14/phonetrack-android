@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## [Unreleased]
+## 0.4.0 – 2026-12-18
 
 ### Added
 - Wait for a bunch at most (Settings, with "Send points by bunch of at least" on): points are sent
@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Changed
 - syncing from the job list sends all waiting points, also those waiting for a bunch
+- "Map source" and the Auto start description are in English in every language: the old translations
+  no longer matched
 
 ### Fixed
 - a failed upload is retried every five minutes while tracking is on, not just once

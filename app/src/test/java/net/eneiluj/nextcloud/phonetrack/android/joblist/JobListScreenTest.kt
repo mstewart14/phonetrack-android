@@ -135,7 +135,11 @@ class JobListScreenTest {
         compose.onNodeWithText("• the certificate you trusted for selfsigned.example").assertExists()
         compose.onNodeWithText("• unencrypted HTTP to plain.example:8080").assertExists()
         compose.onNodeWithText("Delete").performClick()
-        runUntil { db.getLogjob(selfSigned) == null && db.getLogjob(plain) == null }
+        // the jobs go first and the trust right after: wait for both
+        runUntil {
+            db.getLogjob(selfSigned) == null && db.getLogjob(plain) == null &&
+                pins.get("selfsigned.example") == null && !http.isAllowed("http://plain.example:8080/")
+        }
         assertNull(pins.get("selfsigned.example"))
         assertFalse(http.isAllowed("http://plain.example:8080/"))
 

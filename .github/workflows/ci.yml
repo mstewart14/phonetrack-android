@@ -26,12 +26,18 @@ jobs:
       - name: Lint (new issues fail, see app/lint-baseline.xml)
         run: ./gradlew --console=plain lintDevDebug
 
+      # The daemon is stopped between stages so each one starts with an empty heap
       - name: Unit tests
-        run: ./gradlew --console=plain testDevDebugUnitTest
+        run: |
+          ./gradlew --stop
+          ./gradlew --console=plain testDevDebugUnitTest
 
       - name: Build dev debug APK
-        # --stacktrace: packaging has failed now and then with no reason given (Dec 2026)
-        run: ./gradlew --console=plain --stacktrace assembleDevDebug
+        # --stacktrace: so a failure shows its cause (packaging ran out of heap now and then,
+        # Dec 2026; see org.gradle.jvmargs in gradle.properties)
+        run: |
+          ./gradlew --stop
+          ./gradlew --console=plain --stacktrace assembleDevDebug
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

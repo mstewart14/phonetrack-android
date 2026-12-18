@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- with GPS and network, a network position used because GPS found nothing in time now has to meet the
+  job's minimum accuracy and distance; before, positions kilometres off could be logged
+
 ## 0.4.0 – 2026-12-18
 
 ### Added

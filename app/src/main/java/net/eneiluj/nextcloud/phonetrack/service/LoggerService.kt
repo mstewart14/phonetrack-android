@@ -574,10 +574,15 @@ class LoggerService : Service() {
 
         abstract fun scheduleSampleAfterInterval(millisDelay: Long)
 
-        /** Accepts the cached network position if there is one, and stops searching. */
+        /** Keeps a network position for the time-out, in case GPS finds nothing, if it's accurate enough. */
+        protected fun cacheNetworkResult(loc: CorrectingLocation) {
+            if (isMinAccuracyOk(loc)) cachedNetworkResult = loc
+        }
+
+        /** Accepts the cached network position if there is one far enough from the last, and stops searching. */
         protected fun useCachedNetworkResult(acceptedLog: String, noneLog: String) {
             val cached = cachedNetworkResult
-            if (cached != null) {
+            if (cached != null && isMinDistanceOk(cached)) {
                 SystemLogger.d(TAG, acceptedLog)
                 lastLocation = cached
                 acceptAndSyncLocation(jobId, cached)
@@ -650,7 +655,7 @@ class LoggerService : Service() {
         override fun handleLocationChange(loc: CorrectingLocation) {
             if (!isFinal(loc)) {
                 SystemLogger.d(TAG, "Network location returned first, caching")
-                cachedNetworkResult = loc
+                cacheNetworkResult(loc)
                 return
             }
             SystemLogger.d(TAG, "[LogjobClassicWorker] Got GPS result (or network one result without using GPS provider), immediately accepting")
@@ -684,7 +689,7 @@ class LoggerService : Service() {
         override fun handleLocationChange(loc: CorrectingLocation) {
             if (!isFinal(loc)) {
                 SystemLogger.d(TAG, "Network location returned first, caching")
-                cachedNetworkResult = loc
+                cacheNetworkResult(loc)
                 return
             }
             SystemLogger.d(TAG, "[LogjobClassicGpsOnWorker::handleLocationChange] Got GPS result (or network one without using GPS provider), immediately accepting")
@@ -761,7 +766,7 @@ class LoggerService : Service() {
         override fun handleLocationChange(loc: CorrectingLocation) {
             if (!isFinal(loc)) {
                 SystemLogger.d(TAG, "Network location returned first, caching")
-                cachedNetworkResult = loc
+                cacheNetworkResult(loc)
                 return
             }
             SystemLogger.d(TAG, "[LogjobSignificantMotionWorker] Got location result, immediately accepting")

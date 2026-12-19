@@ -81,7 +81,7 @@ Under each job, a red number is how many positions are waiting to be sent. They'
 | **Minimum time** | Seconds between positions |
 | **Minimum distance** | Metres to move before logging again |
 | **Minimum accuracy** | Positions less accurate than this, in metres, are ignored |
-| **Location timeout** | How long to look for a position before giving up, in seconds. It must be less than the minimum time; 0 is no limit |
+| **Location timeout** | How long to look for a position before giving up, in seconds. It must be less than the minimum time; 0 is no limit. With **Network and GPS**, a network position is used if GPS finds nothing in time, as long as it meets the minimum distance and accuracy |
 | **Keep GPS on between fixes** | More accurate, but uses more battery. For minimum times under a minute |
 | **Significant motion mode** | Waits until the phone moves before looking for a position. Experimental; not on every phone |
 | **Leave out private places** | Positions in your [private places](#private-places) are neither stored nor sent. On unless you turn it off |

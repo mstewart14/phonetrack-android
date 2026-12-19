@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 - map: a marker's details, when left open, are those of its newest position; they were one behind
+- with GPS and network, a network position used because GPS found nothing in time now has to meet the
+  job's minimum accuracy and distance; before, positions kilometres off could be logged
 
 ## 0.4.0 – 2026-12-18
 

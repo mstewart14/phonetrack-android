@@ -201,7 +201,7 @@ You can text your phone to find it, make it ring, or control logging. This is of
 
 | Text | What the phone does |
 |---|---|
-| `phonetrack` | Replies with its position, and links to it on a map |
+| `phonetrack` | Replies with its position, and links to it on a map. If GPS is off or finds nothing within two minutes, it sends the last known position and says how old it is |
 | `phonetrack alarm 30` | Rings at full volume for 30 seconds (60 without a number, 600 at most). Send it again to stop |
 | `phonetrack startlogjobs` | Starts every job. Add a job's name to start only that one. Jobs started this way log in [private places](#private-places) too, until they're stopped |
 | `phonetrack stoplogjobs` | Stops every job, or the one named |

@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   a link to it or its coordinates
 - map: Settings, Details on the map, chooses what a marker's details show. To begin with it's the date
   and time, latitude and longitude, and altitude; speed, battery level and the rest can be added back
+- SMS commands: when GPS is off or finds nothing, the phone replies with its last known position and
+  how old it is, instead of only saying it failed
 
 ### Fixed
 - map: a marker's details, when left open, are those of its newest position; they were one behind

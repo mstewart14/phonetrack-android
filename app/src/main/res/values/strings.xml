@@ -184,6 +184,8 @@
     <string name="map_position_share_coordinates">Share coordinates</string>
     <string name="map_position_no_app">No app on this phone can open a position</string>
     <string name="sms_position_notification">Your position was sent by SMS to %s</string>
+    <string name="sms_last_position">Last known position, from %1$s (%2$s):</string>
+    <string name="sms_last_position_notification">Your last known position was sent by SMS to %s</string>
     <string name="sms_notif_info_dialog_title">Sms information</string>
     <string name="sms_notif_info_dialog_message1">This SMS has been sent to %s:</string>
     <string name="sms_notif_info_dialog_message2">Go to PhoneTrack settings to disable this feature.</string>

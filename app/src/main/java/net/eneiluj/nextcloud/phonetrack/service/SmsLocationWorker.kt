@@ -15,7 +15,9 @@ import android.os.BatteryManager
 import android.os.CancellationSignal
 import android.os.Build
 import android.provider.ContactsContract
+import android.text.format.DateUtils
 import android.util.Log
+import androidx.annotation.VisibleForTesting
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -32,6 +34,9 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.activity.LogjobsListViewActivity
+import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 import kotlin.coroutines.resume
 import kotlin.math.roundToLong
@@ -39,6 +44,7 @@ import kotlin.math.roundToLong
 /**
  * Answers a text asking where the phone is: gets a GPS position (within two minutes, accurate to
  * 50 m if it can) and texts it back with the battery level, then shows a notification saying so.
+ * If the GPS is off or finds nothing, it texts the last known position instead, saying how old it is.
  * One request per phone number at a time; another text while it runs is ignored.
  */
 class SmsLocationWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
@@ -56,20 +62,22 @@ class SmsLocationWorker(context: Context, params: WorkerParameters) : CoroutineW
                 context.getString(R.string.sms_failure_permission_sms),
                 context.getString(R.string.sms_failure_permission_notification, fromName),
             )
-            !locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) -> fail(
+            !locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) -> sendLastKnown(
+                locationManager,
                 context.getString(R.string.sms_failure_provider_sms),
                 context.getString(R.string.sms_failure_provider_notification, fromName),
             )
             else -> {
-                val location = withTimeoutOrNull(TIMEOUT_SECONDS * 1000L) { accurateLocation(locationManager) }
+                val location = withTimeoutOrNull(timeoutSeconds * 1000L) { accurateLocation(locationManager) }
                 if (location == null) {
-                    Log.d(TAG, "no position within $TIMEOUT_SECONDS s")
-                    fail(
-                        context.getString(R.string.sms_failure_timeout_sms, TIMEOUT_SECONDS),
-                        context.getString(R.string.sms_failure_timeout_notification, TIMEOUT_SECONDS, fromName),
+                    Log.d(TAG, "no position within $timeoutSeconds s")
+                    sendLastKnown(
+                        locationManager,
+                        context.getString(R.string.sms_failure_timeout_sms, timeoutSeconds),
+                        context.getString(R.string.sms_failure_timeout_notification, timeoutSeconds, fromName),
                     )
                 } else {
-                    sendPosition(location)
+                    sendPosition(location, context.getString(R.string.sms_position_notification, fromName))
                 }
             }
         }
@@ -101,12 +109,46 @@ class SmsLocationWorker(context: Context, params: WorkerParameters) : CoroutineW
         ) { cont.resume(it) }
     }
 
-    /** Three texts (details, geo: link, OpenStreetMap link) a second apart, then a notification. */
-    private suspend fun sendPosition(location: Location) {
+    /** Texts why there's no fresh position, with the last known one if there is any. */
+    private suspend fun sendLastKnown(locationManager: LocationManager, reason: String, failNotification: String) {
+        val context = applicationContext
+        val last = lastKnown(locationManager) ?: return fail(reason, failNotification)
+        val now = System.currentTimeMillis()
+        val time = SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.ROOT).format(Date(last.time))
+        val age = DateUtils.getRelativeTimeSpanString(last.time.coerceAtMost(now), now, DateUtils.MINUTE_IN_MILLIS)
+        sendPosition(
+            last,
+            context.getString(R.string.sms_last_position_notification, fromName),
+            intro = reason + "\n" + context.getString(R.string.sms_last_position, time, age) + "\n",
+        )
+    }
+
+    /** The newest position the system remembers or a log job has stored on this phone. */
+    @Suppress("MissingPermission") // checked in doWork
+    private fun lastKnown(locationManager: LocationManager): Location? {
+        val remembered = locationManager.allProviders.mapNotNull(locationManager::getLastKnownLocation)
+        val db = PhoneTrackSQLiteOpenHelper.getInstance(applicationContext)
+        val logged = db.logjobs.flatMap { db.getNewestLocationsOfLogjob(it.id, Long.MAX_VALUE, 1) }.map { stored ->
+            Location("logged").apply {
+                latitude = stored.lat
+                longitude = stored.lon
+                time = stored.timestamp * 1000
+                stored.altitude?.let { altitude = it }
+                stored.accuracy?.let { accuracy = it.toFloat() }
+                stored.speed?.let { speed = it.toFloat() }
+                stored.bearing?.let { bearing = it.toFloat() }
+            }
+        }
+        return (remembered + logged).maxByOrNull { it.time }
+    }
+
+    /** Three texts ([intro] and details, geo: link, OpenStreetMap link) a second apart, then a notification. */
+    private suspend fun sendPosition(location: Location, notification: String, intro: String = "") {
         val context = applicationContext
         val lat = String.format(Locale.ENGLISH, "%.7f", location.latitude)
         val lon = String.format(Locale.ENGLISH, "%.7f", location.longitude)
         val details = buildString {
+            append(intro)
             append("* ").append(context.getString(R.string.popup_battery_value, batteryLevel()))
             if (location.hasAltitude()) append("\n* ").append(context.getString(R.string.popup_altitude_value, location.altitude))
             if (location.hasAccuracy()) append("\n* ").append(context.getString(R.string.popup_accuracy_value, location.accuracy))
@@ -121,7 +163,7 @@ class SmsLocationWorker(context: Context, params: WorkerParameters) : CoroutineW
         text(geo)
         delay(1000)
         text(osm)
-        notifySent("$details\n$geo\n$osm", context.getString(R.string.sms_position_notification, fromName))
+        notifySent("$details\n$geo\n$osm", notification)
     }
 
     /** Texts why there's no position, with the battery level. */
@@ -195,9 +237,11 @@ class SmsLocationWorker(context: Context, params: WorkerParameters) : CoroutineW
     companion object {
         private const val TAG = "SmsLocationWorker"
         private const val KEY_FROM = "from"
-        private const val TIMEOUT_SECONDS = 120
         private const val CHANNEL_ID = 11111
         private var nextNotificationId = 1526756641
+
+        @VisibleForTesting
+        internal var timeoutSeconds = 120
 
         /** Answers a location request from this number, unless one from it is already being answered. */
         @JvmStatic

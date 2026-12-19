@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Added
+- map: tap a device's marker to open its position in another maps app, or to share
+  a link to it or its coordinates
+- map: Settings, Details on the map, chooses what a marker's details show. To begin with it's the date
+  and time, latitude and longitude, and altitude; speed, battery level and the rest can be added back
+
+### Fixed
+- map: a marker's details, when left open, are those of its newest position; they were one behind
+
 ## 0.4.0 – 2026-12-18
 
 ### Added

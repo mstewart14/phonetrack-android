@@ -25,6 +25,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -71,6 +72,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.map.MapImages
+import net.eneiluj.nextcloud.phonetrack.android.map.MarkerDetail
 import net.eneiluj.nextcloud.phonetrack.android.ui.ColorPicker
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackScaffold
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
@@ -310,6 +312,10 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
                 onClick = host::changeBatteryOptimization)
 
             Category(R.string.settings_map_category)
+            val details = MarkerDetail.parse(prefs.string(key(R.string.pref_key_marker_details), MarkerDetail.DEFAULT))
+            ActionRow(R.drawable.ic_info_outline_grey600_24dp, stringResource(R.string.settings_marker_details_title),
+                if (details.isEmpty()) stringResource(R.string.settings_marker_details_none)
+                else details.map { stringResource(it.label) }.joinToString(", ")) { dialog = DIALOG_MARKER_DETAILS }
             ActionRow(R.drawable.ic_folder_grey600_24dp, stringResource(R.string.settings_osmdroid_label), onClick = host::importMapFile)
             ActionRow(R.drawable.ic_delete_grey_24dp, stringResource(R.string.settings_osmdroid_delete_label), onClick = host::deleteMapFile)
 
@@ -369,6 +375,10 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
             prefs.set(key(R.string.pref_key_sms_senders), it)
             if (it == SmsSenders.Mode.CONTACTS.value && !canReadContacts) host.requestSmsPermissions()
         }
+        DIALOG_MARKER_DETAILS -> MarkerDetailsDialog(
+            MarkerDetail.parse(prefs.string(key(R.string.pref_key_marker_details), MarkerDetail.DEFAULT)),
+            onDismiss = close,
+        ) { prefs.set(key(R.string.pref_key_marker_details), MarkerDetail.write(it)) }
         DIALOG_MAP_IMAGES -> ChoiceDialog(
             stringResource(R.string.settings_map_images_title),
             MapImages.LIMITS_MB.map {
@@ -445,6 +455,7 @@ private const val DIALOG_KEYWORD = "keyword"
 private const val DIALOG_GROUP_SYNC = "groupSync"
 private const val DIALOG_GROUP_SYNC_MAX_WAIT = "groupSyncMaxWait"
 private const val DIALOG_COLOR = "color"
+private const val DIALOG_MARKER_DETAILS = "markerDetails"
 private const val DIALOG_MAP_IMAGES = "mapImages"
 private const val DIALOG_CLEAR_MAP_IMAGES = "clearMapImages"
 private const val DIALOG_STORED_POSITIONS = "storedPositions"
@@ -554,6 +565,36 @@ private fun ChoiceDialog(
         },
         confirmButton = {},
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.simple_cancel)) } },
+    )
+}
+
+/** A checkbox for each detail a marker's bubble can show; a change is saved right away. */
+@Composable
+private fun MarkerDetailsDialog(shown: List<MarkerDetail>, onDismiss: () -> Unit, onChange: (List<MarkerDetail>) -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_marker_details_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.settings_marker_details_message), Modifier.padding(bottom = 8.dp))
+                for (detail in MarkerDetail.entries) {
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .toggleable(value = detail in shown, role = Role.Checkbox) { on ->
+                                onChange(MarkerDetail.entries.filter { if (it == detail) on else it in shown })
+                            }
+                            .padding(vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Checkbox(checked = detail in shown, onCheckedChange = null)
+                        Spacer(Modifier.width(16.dp))
+                        Text(stringResource(detail.label), style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.simple_ok)) } },
     )
 }
 

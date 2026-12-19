@@ -126,6 +126,11 @@ There are two maps:
 
 Each device has a marker at its newest position and a line showing where it's been.
 
+**Tap a marker** for its details: when it was there, its latitude and longitude, and its altitude. To show more or less, see **Details on the map** in the settings. From there:
+
+* **Open in maps app** shows the position in another app on the phone, for directions say.
+* **Share** sends someone the position: a link to it on OpenStreetMap, which opens in any browser, or just its coordinates.
+
 The buttons, from the top (long-press one to see its name):
 
 | Button | What it does |
@@ -231,6 +236,7 @@ To add allowed numbers, open **Allowed numbers** and type a number, or tap **Pic
 | **Send points by bunch of at least** | Waits for several positions before sending, to use less data and battery. Syncing from the job list sends them right away |
 | **Wait for a bunch at most** | Sends what's waiting after this many minutes (15 unless changed), even if the bunch isn't full; 0 is no limit. Greyed out unless sending by bunch |
 | **Battery optimization** | Should be off for PhoneTrack, or Android may delay logging |
+| **Details on the map** | What a tap on a device's marker shows under its name: date and time, latitude and longitude, and altitude, unless changed. Accuracy, speed, bearing, satellites, battery level and user-agent can be added |
 | **Space for viewed map images** | How much space cached map images can use; the oldest go first. Downloaded Mapsforge maps are kept until you remove them. |
 
 ## Logging to your own server

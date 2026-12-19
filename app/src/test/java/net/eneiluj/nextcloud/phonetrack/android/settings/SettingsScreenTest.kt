@@ -23,6 +23,7 @@ import androidx.test.core.app.ApplicationProvider
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.activity.SyslogViewModel
 import net.eneiluj.nextcloud.phonetrack.android.map.MapImages
+import net.eneiluj.nextcloud.phonetrack.android.map.MarkerDetail
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
 import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses
 import net.eneiluj.nextcloud.phonetrack.net.TrustedCertificates
@@ -97,6 +98,24 @@ class SettingsScreenTest {
         compose.onNodeWithText("Use server color").performScrollTo().performClick()
         assertFalse(prefs.getBoolean(key(R.string.pref_key_use_server_color), true))
         compose.onNodeWithText("App main color").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun markerDetailsAreChosenOneByOne() {
+        fun shown() = MarkerDetail.parse(prefs.getString(key(R.string.pref_key_marker_details), null) ?: MarkerDetail.DEFAULT)
+        fun tap(name: String) = compose
+            .onNode(hasText(name) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox))
+            .performScrollTo().performClick()
+        show()
+        compose.onNodeWithText("Details on the map").performScrollTo().performClick()
+        assertEquals(listOf(MarkerDetail.TIME, MarkerDetail.COORDINATES, MarkerDetail.ALTITUDE), shown())
+        tap("Altitude")
+        tap("Battery level")
+        assertEquals(listOf(MarkerDetail.TIME, MarkerDetail.COORDINATES, MarkerDetail.BATTERY), shown())
+        shown().forEach { tap(key(it.label)) }
+        assertEquals(emptyList<MarkerDetail>(), shown())
+        compose.onNodeWithText("Ok").performClick()
+        compose.onNodeWithText("Only the device's name").performScrollTo().assertIsDisplayed()
     }
 
     @Test

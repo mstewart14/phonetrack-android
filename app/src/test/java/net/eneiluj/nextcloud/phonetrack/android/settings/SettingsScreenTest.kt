@@ -7,6 +7,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -169,6 +171,16 @@ class SettingsScreenTest {
         // a refused permission turns it off again, and the screen follows
         prefs.edit().putBoolean(key(R.string.pref_key_sms), false).commit()
         compose.onNodeWithText("SMS keyword").assertDoesNotExist()
+    }
+
+    @Test
+    fun alarmStopButtonIsOnUntilTurnedOff() {
+        show()
+        compose.onNodeWithText("Stop button for the alarm").assertDoesNotExist()
+        prefs.edit().putBoolean(key(R.string.pref_key_sms), true).commit()
+        compose.onNodeWithText("Stop button for the alarm").performScrollTo().assertIsOn().performClick()
+        assertFalse(prefs.getBoolean(key(R.string.pref_key_sms_alarm_stop), true))
+        compose.onNodeWithText("Stop button for the alarm").assertIsOff()
     }
 
     @Test

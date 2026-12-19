@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   and time, latitude and longitude, and altitude; speed, battery level and the rest can be added back
 - SMS commands: when GPS is off or finds nothing, the phone replies with its last known position and
   how old it is, instead of only saying it failed
+- SMS commands: while the alarm rings, a Stop button, which shows over the lock screen and needs no
+  unlocking; Settings, Stop button for the alarm, turns it off
 
 ### Fixed
 - map: a marker's details, when left open, are those of its newest position; they were one behind

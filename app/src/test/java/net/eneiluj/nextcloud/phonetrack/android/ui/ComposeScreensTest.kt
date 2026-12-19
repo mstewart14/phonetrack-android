@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import net.eneiluj.nextcloud.phonetrack.android.activity.AboutScreen
+import net.eneiluj.nextcloud.phonetrack.android.activity.SmsAlarmScreen
 import net.eneiluj.nextcloud.phonetrack.android.activity.SyslogScreen
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.colorScheme
@@ -43,6 +44,15 @@ class ComposeScreensTest {
         assertEquals(Color.Black, colorScheme(Color.Black, dark = false).primary)
         assertEquals(Color.Black, colorScheme(Color.White, dark = false).onPrimary)
         assertEquals(Color.White, colorScheme(Color(0xFF0082C9), dark = false).onPrimary)
+    }
+
+    @Test
+    fun theAlarmScreenHasAStopButton() {
+        var stopped = false
+        compose.setContent { PhoneTrackTheme { SmsAlarmScreen(onStop = { stopped = true }) } }
+        compose.onNodeWithText("Alarm started by SMS").assertIsDisplayed()
+        compose.onNodeWithText("Stop").performClick()
+        assertTrue(stopped)
     }
 
     @Test

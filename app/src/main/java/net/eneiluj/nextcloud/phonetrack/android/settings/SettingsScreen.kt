@@ -290,6 +290,8 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
                         dialog = DIALOG_SMS_ALLOWED
                     }
                 }
+                SwitchRow(prefs, key(R.string.pref_key_sms_alarm_stop), R.drawable.ic_notifications_grey_24dp,
+                    R.string.settings_sms_alarm_stop_title, R.string.settings_sms_alarm_stop_subtitle, default = true)
             }
             ActionRow(R.drawable.ic_info_outline_grey600_24dp, stringResource(R.string.settings_sms_help_title),
                 stringResource(R.string.settings_sms_help_summary)) { dialog = DIALOG_SMS_HELP }

@@ -193,6 +193,10 @@
     <string name="sms_osm_link">OSM link</string>
     <string name="sms_alarm_started">Alarm will ring for %d seconds</string>
     <string name="sms_alarm_stopped">Alarm has been stopped</string>
+    <string name="sms_alarm_channel">SMS alarm</string>
+    <string name="sms_alarm_notification">Alarm started by SMS</string>
+    <string name="sms_alarm_notification_hint">Tap to stop it</string>
+    <string name="sms_alarm_stop">Stop</string>
     <string name="sms_logjobs_started">%d logjobs have been started</string>
     <string name="sms_logjobs_stopped">%d logjobs have been stopped</string>
     <string name="sms_logjob_created">A logjob with %d seconds frequency has been created in session %s</string>
@@ -274,6 +278,8 @@
     <string name="settings_sms_allowed_pick_failed">Couldn\'t read the chosen numbers</string>
     <string name="settings_sms_allowed_choose_title">Which numbers?</string>
     <string name="settings_sms_allowed_choose_message">Untick the numbers that shouldn\'t be able to send commands.</string>
+    <string name="settings_sms_alarm_stop_title">Stop button for the alarm</string>
+    <string name="settings_sms_alarm_stop_subtitle">While the SMS alarm rings, show a Stop button, without unlocking the phone. When off, only another SMS stops it early.</string>
     <string name="settings_sms_help_title">SMS commands</string>
     <string name="settings_sms_help_summary">What you can text this phone. Long-press \"Listen to SMS\" for this too.</string>
     <string name="settings_sms_help_send">Send by SMS</string>
@@ -444,6 +450,7 @@
     <string name="pref_key_preset_hint_disabled" translatable="false">presetHintDisabled</string>
     <string name="pref_key_sms_keyword" translatable="false">SMSkeyword</string>
     <string name="pref_key_sms_senders" translatable="false">smsSenders</string>
+    <string name="pref_key_sms_alarm_stop" translatable="false">smsAlarmStop</string>
     <string name="pref_key_sms_allowed_numbers" translatable="false">smsAllowedNumbers</string>
     <string name="pref_key_use_server_color" translatable="false">useServerColor</string>
     <string name="pref_key_avatar" translatable="false">ncAvatar</string>

@@ -202,7 +202,7 @@ You can text your phone to find it, make it ring, or control logging. This is of
 | Text | What the phone does |
 |---|---|
 | `phonetrack` | Replies with its position, and links to it on a map. If GPS is off or finds nothing within two minutes, it sends the last known position and says how old it is |
-| `phonetrack alarm 30` | Rings at full volume for 30 seconds (60 without a number, 600 at most). Send it again to stop |
+| `phonetrack alarm 30` | Rings at full volume for 30 seconds (60 without a number, 600 at most). Send it again to stop, or tap **Stop** on the phone, which works without unlocking it |
 | `phonetrack startlogjobs` | Starts every job. Add a job's name to start only that one. Jobs started this way log in [private places](#private-places) too, until they're stopped |
 | `phonetrack stoplogjobs` | Stops every job, or the one named |
 | `phonetrack createlogjob 60` | Starts a new job in your first session, logging every 60 seconds (10 without a number). It logs in private places too |
@@ -215,6 +215,8 @@ You can text your phone to find it, make it ring, or control logging. This is of
 <img src="images/allowed-numbers.png" width="240" alt="Allowed numbers, two of them picked from contacts">
 
 To add allowed numbers, open **Allowed numbers** and type a number, or tap **Pick from contacts**. On Android 17 you can pick several contacts at once, and PhoneTrack doesn't need access to all your contacts for it. If a contact has several numbers, you choose which. The contact's name is shown beside the number; names stay on this phone and aren't backed up.
+
+**Stop button for the alarm** is on to begin with. Turn it off if you'd rather nobody holding the phone could silence it; then only another text stops the alarm early. When the phone is locked, the button fills the screen. If you only get a notification, allow PhoneTrack under **Full screen notifications** in Android's special app access settings; tapping the notification stops the alarm too.
 
 > **Choose carefully.** Anyone allowed who knows the keyword can find out where you are. Phone numbers can be faked, so change the keyword to something hard to guess, and avoid **Anyone**. Replies are ordinary texts and may cost money.
 

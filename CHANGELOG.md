@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## [Unreleased]
+## 0.5.0 – 2026-12-19
 
 ### Added
 - map: tap a device's marker to open its position in another maps app, or to share

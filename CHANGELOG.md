@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   how old it is, instead of only saying it failed
 - SMS commands: while the alarm rings, a Stop button, which shows over the lock screen and needs no
   unlocking; Settings, Stop button for the alarm, turns it off
+- with a log job on and Auto start off, PhoneTrack asks once whether to start logging when the phone
+  restarts; before, logging stopped at a restart with nothing to show it
 
 ### Fixed
 - map: a marker's details, when left open, are those of its newest position; they were one behind

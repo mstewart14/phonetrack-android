@@ -305,6 +305,18 @@ fun JobListScreen(
     model.pendingDelete?.let { pending ->
         ForgetTrustDialog(pending.forgettable, pending.ids.size, onAnswer = model::answerDelete)
     }
+    if (model.askAutostart) AutostartDialog(onAnswer = model::answerAutostart)
+}
+
+@Composable
+private fun AutostartDialog(onAnswer: (Boolean) -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onAnswer(false) },
+        title = { Text(stringResource(R.string.autostart_ask_title)) },
+        text = { Text(stringResource(R.string.autostart_ask_message)) },
+        confirmButton = { TextButton(onClick = { onAnswer(true) }) { Text(stringResource(R.string.simple_yes)) } },
+        dismissButton = { TextButton(onClick = { onAnswer(false) }) { Text(stringResource(R.string.simple_no)) } },
+    )
 }
 
 private enum class MenuAction { MAP, SETTINGS, ABOUT, ACCOUNT }

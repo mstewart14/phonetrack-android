@@ -9,6 +9,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
+import androidx.core.content.edit
+import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import net.eneiluj.nextcloud.phonetrack.android.jobedit.JobKind
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
@@ -23,6 +25,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -59,6 +62,18 @@ class JobListScreenTest {
 
     private val host = FakeHost()
     private val created = mutableListOf<Long>()
+
+    private val prefs = PreferenceManager.getDefaultSharedPreferences(app)
+    private val autostartTitle = "Start logging when the phone restarts?"
+
+    // the tests about the Auto start question turn it back on
+    @Before
+    fun dontAskAutostart() = prefs.edit {
+        remove("autostart")
+        putBoolean(PREF_AUTOSTART_ASKED, true)
+    }
+
+    private fun askAutostart() = prefs.edit { remove(PREF_AUTOSTART_ASKED) }
 
     // the database, pins and allowed addresses are kept across tests
     @After
@@ -163,6 +178,51 @@ class JobListScreenTest {
         compose.onNodeWithText("Delete").performClick()
         runUntil { db.getLogjob(selfSigned) == null }
         assertNotNull(pins.get("selfsigned.example"))
+    }
+
+    @Test
+    fun switchingAJobOnAsksAboutAutostartOnce() {
+        askAutostart()
+        val id = add("Joblist walks", "https://track.example/a")
+        val model = show()
+        compose.onNodeWithText(autostartTitle).assertDoesNotExist()
+
+        model.toggle(id)
+        runUntil { model.askAutostart }
+        compose.onNodeWithText(autostartTitle).assertExists()
+        compose.onNodeWithText("No").performClick()
+        compose.onNodeWithText(autostartTitle).assertDoesNotExist()
+        assertFalse(prefs.getBoolean("autostart", false))
+
+        // off and on again: not asked again
+        model.toggle(id)
+        runUntil { !model.rows!!.single { it.id == id }.enabled }
+        assertFalse(model.rows!!.single { it.id == id }.enabled)
+        model.toggle(id)
+        runUntil { model.rows!!.single { it.id == id }.enabled }
+        assertTrue(model.rows!!.single { it.id == id }.enabled)
+        assertFalse(model.askAutostart)
+    }
+
+    @Test
+    fun aJobAlreadyOnAsksAndYesTurnsAutostartOn() {
+        askAutostart()
+        add("Joblist walks", "https://track.example/a", enabled = true)
+        val model = show()
+        runUntil { model.askAutostart }
+        compose.onNodeWithText("Yes").performClick()
+        assertTrue(prefs.getBoolean("autostart", false))
+        assertFalse(model.askAutostart)
+    }
+
+    @Test
+    fun autostartOnIsNotAskedAbout() {
+        askAutostart()
+        prefs.edit { putBoolean("autostart", true) }
+        add("Joblist walks", "https://track.example/a", enabled = true)
+        val model = show()
+        assertEquals(1, model.counts.enabled)
+        compose.onNodeWithText(autostartTitle).assertDoesNotExist()
     }
 
     /** How many times the logging service was told about a changed job. */

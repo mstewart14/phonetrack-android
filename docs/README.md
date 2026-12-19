@@ -230,7 +230,7 @@ To add allowed numbers, open **Allowed numbers** and type a number, or tap **Pic
 | **Manage certificates** | The self-signed certificates and unencrypted addresses you've allowed |
 | **Location providers** | GPS is the most accurate. Network uses Wi-Fi and phone towers |
 | **Private places** | Places kept out of your history. See [Private places](#private-places) |
-| **Auto start** | Starts logging when the phone starts, and after the app is updated |
+| **Auto start** | Starts logging when the phone starts, and after the app is updated, for every log job that's on. PhoneTrack asks about it once, when you have a log job on |
 | **Low notification importance** | Makes the logging notification less noticeable |
 | **Positions kept per job** | How many sent positions stay on the phone. Your server keeps its own copy |
 | **Use server color** | Uses your Nextcloud's colour in the app |

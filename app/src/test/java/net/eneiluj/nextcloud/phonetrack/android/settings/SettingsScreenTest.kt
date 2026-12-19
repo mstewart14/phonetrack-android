@@ -7,6 +7,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -23,6 +25,7 @@ import androidx.test.core.app.ApplicationProvider
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.activity.SyslogViewModel
 import net.eneiluj.nextcloud.phonetrack.android.map.MapImages
+import net.eneiluj.nextcloud.phonetrack.android.map.MarkerDetail
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
 import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses
 import net.eneiluj.nextcloud.phonetrack.net.TrustedCertificates
@@ -100,6 +103,24 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun markerDetailsAreChosenOneByOne() {
+        fun shown() = MarkerDetail.parse(prefs.getString(key(R.string.pref_key_marker_details), null) ?: MarkerDetail.DEFAULT)
+        fun tap(name: String) = compose
+            .onNode(hasText(name) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Checkbox))
+            .performScrollTo().performClick()
+        show()
+        compose.onNodeWithText("Details on the map").performScrollTo().performClick()
+        assertEquals(listOf(MarkerDetail.TIME, MarkerDetail.COORDINATES, MarkerDetail.ALTITUDE), shown())
+        tap("Altitude")
+        tap("Battery level")
+        assertEquals(listOf(MarkerDetail.TIME, MarkerDetail.COORDINATES, MarkerDetail.BATTERY), shown())
+        shown().forEach { tap(key(it.label)) }
+        assertEquals(emptyList<MarkerDetail>(), shown())
+        compose.onNodeWithText("Ok").performClick()
+        compose.onNodeWithText("Only the device's name").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun choosingProvidersStoresAndTellsTheLogger() {
         show()
         compose.onNodeWithText("Location providers").performClick()
@@ -150,6 +171,16 @@ class SettingsScreenTest {
         // a refused permission turns it off again, and the screen follows
         prefs.edit().putBoolean(key(R.string.pref_key_sms), false).commit()
         compose.onNodeWithText("SMS keyword").assertDoesNotExist()
+    }
+
+    @Test
+    fun alarmStopButtonIsOnUntilTurnedOff() {
+        show()
+        compose.onNodeWithText("Stop button for the alarm").assertDoesNotExist()
+        prefs.edit().putBoolean(key(R.string.pref_key_sms), true).commit()
+        compose.onNodeWithText("Stop button for the alarm").performScrollTo().assertIsOn().performClick()
+        assertFalse(prefs.getBoolean(key(R.string.pref_key_sms_alarm_stop), true))
+        compose.onNodeWithText("Stop button for the alarm").assertIsOff()
     }
 
     @Test

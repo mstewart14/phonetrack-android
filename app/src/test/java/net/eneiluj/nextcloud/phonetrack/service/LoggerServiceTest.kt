@@ -7,6 +7,8 @@ import android.content.Intent
 import android.location.Location
 import android.location.LocationManager
 import android.os.SystemClock
+import androidx.core.content.edit
+import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.Configuration
 import androidx.work.testing.SynchronousExecutor
@@ -58,12 +60,14 @@ class LoggerServiceTest {
         waitUntil { !LoggerService.isRunning() }
         created.forEach(db::deleteLogjob)
         places.forEach(db::deletePlace)
+        prefs.edit { remove("locationProviders") }
     }
 
     private val places = mutableListOf<Long>()
+    private val prefs = PreferenceManager.getDefaultSharedPreferences(app)
 
-    private fun addJob(enabled: Boolean, skipPlaces: Boolean = true): Long =
-        db.addLogjob(DBLogjob(0, "Logger test", "https://track.example/l", "", "", 60, 0, 50, false, false, false, 30, false, enabled, 0, null, null, false, skipPlaces))
+    private fun addJob(enabled: Boolean, skipPlaces: Boolean = true, minDistance: Int = 0, minAccuracy: Int = 50): Long =
+        db.addLogjob(DBLogjob(0, "Logger test", "https://track.example/l", "", "", 60, minDistance, minAccuracy, false, false, false, 30, false, enabled, 0, null, null, false, skipPlaces))
             .also { created += it }
 
     private fun start(): LoggerService = Robolectric.buildService(LoggerService::class.java).create().startCommand(0, 1)
@@ -78,7 +82,9 @@ class LoggerServiceTest {
         assertTrue("timed out", condition())
     }
 
-    private fun gpsFix(lat: Double, accuracy: Float) = Location(LocationManager.GPS_PROVIDER).apply {
+    private fun gpsFix(lat: Double, accuracy: Float) = fix(LocationManager.GPS_PROVIDER, lat, accuracy)
+
+    private fun fix(provider: String, lat: Double, accuracy: Float) = Location(provider).apply {
         latitude = lat
         longitude = -123.1
         this.accuracy = accuracy
@@ -102,6 +108,71 @@ class LoggerServiceTest {
         val saved = db.getLocationsOfLogjob(job)
         assertEquals(1, saved.size)
         assertEquals(49.1, saved.single().lat, 1e-9)
+    }
+
+    /** GPS and network are both on, but only the network finds a position. */
+    private fun useGpsAndNetwork() {
+        prefs.edit { putString("locationProviders", "3") }
+        shadowOf(locations).setProviderEnabled(LocationManager.NETWORK_PROVIDER, true)
+    }
+
+    /** Network positions come in, then the 30 s time-out passes; again until [condition] holds. */
+    private fun networkFixesUntil(vararg fixes: Pair<Double, Float>, condition: () -> Boolean) = waitUntil {
+        for ((lat, accuracy) in fixes) {
+            shadowOf(locations).simulateLocation(fix(LocationManager.NETWORK_PROVIDER, lat, accuracy))
+            ShadowLooper.idleMainLooper(2, TimeUnit.SECONDS)
+        }
+        ShadowLooper.idleMainLooper(31, TimeUnit.SECONDS)
+        condition()
+    }
+
+    // jobs are handled in the order they're added: once the second has its position, the first
+    // has had its time-out too
+
+    @Test
+    fun anInaccurateNetworkPositionIsNotUsedAfterTheTimeout() {
+        useGpsAndNetwork()
+        val strict = addJob(enabled = true, minAccuracy = 100)
+        val loose = addJob(enabled = true, minAccuracy = 5000)
+        start()
+        waitUntil { LoggerService.isRunning() }
+
+        networkFixesUntil(49.1 to 3000f) { db.getLocationsOfLogjob(loose).isNotEmpty() }
+        assertTrue(db.getLocationsOfLogjob(strict).isEmpty())
+    }
+
+    @Test
+    fun aLaterInaccurateNetworkPositionDoesNotReplaceAGoodOne() {
+        useGpsAndNetwork()
+        val job = addJob(enabled = true, minAccuracy = 100)
+        start()
+        waitUntil { LoggerService.isRunning() }
+
+        networkFixesUntil(49.1 to 20f, 49.3 to 3000f) { db.getLocationsOfLogjob(job).isNotEmpty() }
+        assertEquals(49.1, db.getLocationsOfLogjob(job).first().lat, 1e-9)
+    }
+
+    @Test
+    fun aNetworkPositionTooCloseToTheLastIsNotUsedAfterTheTimeout() {
+        useGpsAndNetwork()
+        val far = addJob(enabled = true, minDistance = 1000)
+        val any = addJob(enabled = true)
+        start()
+        waitUntil { LoggerService.isRunning() }
+        networkFixesUntil(49.1 to 20f) { db.getLocationsOfLogjob(any).size == 1 }
+        assertEquals(1, db.getLocationsOfLogjob(far).size)
+
+        // the interval is over: both look again, 11 m away
+        for ((n, job) in listOf(far, any).withIndex()) {
+            service!!.withIntent(
+                Intent(app, LoggerService::class.java)
+                    .putExtra(LoggerService.GET_NEXT_POINT, true)
+                    .putExtra(LoggerService.JOB_ID, job)
+                    .putExtra(LoggerService.START_TIMEOUT, true),
+            ).startCommand(0, 2 + n)
+        }
+        networkFixesUntil(49.1001 to 20f) { db.getLocationsOfLogjob(any).size == 2 }
+        assertEquals(1, db.getLocationsOfLogjob(far).size)
     }
 
     @Test

@@ -53,9 +53,6 @@ import org.osmdroid.views.overlay.ScaleBarOverlay
 import org.osmdroid.views.overlay.gestures.RotationGestureOverlay
 import org.osmdroid.views.overlay.mylocation.GpsMyLocationProvider
 import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 /** The map layers to choose from, by the names saved in the settings. */
 object MapLayers {
@@ -141,8 +138,8 @@ class TrackMap(private val context: Context, camera: Camera?) {
     private val drawn = HashMap<String, List<BasicLocation>>()
     private val markers = HashMap<String, Marker>()
     private val pins = HashMap<String, PinDrawable>()
+    private val bubble by lazy { MarkerBubble(view) }
     private val appColor = ThemeUtils.primaryColor(context)
-    private val dateFormat = SimpleDateFormat("yyyy-MM-dd\nHH:mm:ss z", Locale.ROOT)
     private var layer: String? = null
     private var options: MapOptions? = null
 
@@ -180,6 +177,8 @@ class TrackMap(private val context: Context, camera: Camera?) {
         view.onResume()
         // onResume always turns my position on
         options?.let { applyMyPosition(it) }
+        // the details to show may have been changed in the settings
+        markers.values.forEach { marker -> (marker.relatedObject as? DeviceView)?.let { label(marker, it) } }
     }
 
     fun onPause() = view.onPause()
@@ -202,13 +201,12 @@ class TrackMap(private val context: Context, camera: Camera?) {
                 drawn[device.name] = device.line
             }
 
-            val marker = markers.getOrPut(device.name) { Marker(view) }
+            val marker = markers.getOrPut(device.name) { Marker(view).also { it.setInfoWindow(bubble) } }
             val pin = pins[device.name]
             if (pin == null || pin.tint != color || pin.accuracy != device.last.accuracy) {
                 pins[device.name] = PinDrawable(device.name.take(1), color, device.last.accuracy).also { marker.icon = it }
             }
-            marker.position = GeoPoint(device.last.lat, device.last.lon)
-            marker.title = describe(device.name, device.last)
+            label(marker, device)
         }
 
         // order: older devices under newer ones, the selected one on top
@@ -479,15 +477,12 @@ class TrackMap(private val context: Context, camera: Camera?) {
     private fun colorOf(color: String?): Int =
         color?.let { runCatching { (if (it.startsWith("#")) it else "#$it").toColorInt() }.getOrNull() } ?: appColor
 
-    private fun describe(name: String, last: BasicLocation): String = buildString {
-        append(name).append('\n').append(dateFormat.format(Date(last.timestamp * 1000)))
-        last.altitude?.let { append('\n').append(context.getString(R.string.popup_altitude_value, it)) }
-        last.accuracy?.let { append('\n').append(context.getString(R.string.popup_accuracy_value, it)) }
-        last.speed?.let { append('\n').append(context.getString(R.string.popup_speed_value, it * 3.6)) }
-        last.bearing?.let { append('\n').append(context.getString(R.string.popup_bearing_value, it)) }
-        last.satellites?.let { append('\n').append(context.getString(R.string.popup_satellites, it)) }
-        last.battery?.let { append('\n').append(context.getString(R.string.popup_battery_value, it)) }
-        last.userAgent?.let { append('\n').append(context.getString(R.string.popup_user_agent)).append(" : ").append(it) }
+    /** Fills in the marker's bubble, which may be open, for [device] at its newest position. */
+    private fun label(marker: Marker, device: DeviceView) {
+        marker.title = MarkerDetail.describe(context, device.name, device.last)
+        marker.relatedObject = device
+        // last: if the bubble is open, this fills it in again
+        marker.position = GeoPoint(device.last.lat, device.last.lon)
     }
 
     private fun icon(id: Int): Bitmap = BitmapFactory.decodeResource(context.resources, id).scale(ICON_SIZE, ICON_SIZE)

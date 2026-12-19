@@ -81,7 +81,7 @@ Under each job, a red number is how many positions are waiting to be sent. They'
 | **Minimum time** | Seconds between positions |
 | **Minimum distance** | Metres to move before logging again |
 | **Minimum accuracy** | Positions less accurate than this, in metres, are ignored |
-| **Location timeout** | How long to look for a position before giving up, in seconds. It must be less than the minimum time; 0 is no limit |
+| **Location timeout** | How long to look for a position before giving up, in seconds. It must be less than the minimum time; 0 is no limit. With **Network and GPS**, a network position is used if GPS finds nothing in time, as long as it meets the minimum distance and accuracy |
 | **Keep GPS on between fixes** | More accurate, but uses more battery. For minimum times under a minute |
 | **Significant motion mode** | Waits until the phone moves before looking for a position. Experimental; not on every phone |
 | **Leave out private places** | Positions in your [private places](#private-places) are neither stored nor sent. On unless you turn it off |
@@ -125,6 +125,11 @@ There are two maps:
 <img src="images/job-map.jpg" width="240" alt="A log job's map"> -- <img src="images/job-map-drawer.png" width="240" alt="A log job's map, its menu">
 
 Each device has a marker at its newest position and a line showing where it's been.
+
+**Tap a marker** for its details: when it was there, its latitude and longitude, and its altitude. To show more or less, see **Details on the map** in the settings. From there:
+
+* **Open in maps app** shows the position in another app on the phone, for directions say.
+* **Share** sends someone the position: a link to it on OpenStreetMap, which opens in any browser, or just its coordinates.
 
 The buttons, from the top (long-press one to see its name):
 
@@ -196,8 +201,8 @@ You can text your phone to find it, make it ring, or control logging. This is of
 
 | Text | What the phone does |
 |---|---|
-| `phonetrack` | Replies with its position, and links to it on a map |
-| `phonetrack alarm 30` | Rings at full volume for 30 seconds (60 without a number, 600 at most). Send it again to stop |
+| `phonetrack` | Replies with its position, and links to it on a map. If GPS is off or finds nothing within two minutes, it sends the last known position and says how old it is |
+| `phonetrack alarm 30` | Rings at full volume for 30 seconds (60 without a number, 600 at most). Send it again to stop, or tap **Stop** on the phone, which works without unlocking it |
 | `phonetrack startlogjobs` | Starts every job. Add a job's name to start only that one. Jobs started this way log in [private places](#private-places) too, until they're stopped |
 | `phonetrack stoplogjobs` | Stops every job, or the one named |
 | `phonetrack createlogjob 60` | Starts a new job in your first session, logging every 60 seconds (10 without a number). It logs in private places too |
@@ -211,6 +216,8 @@ You can text your phone to find it, make it ring, or control logging. This is of
 
 To add allowed numbers, open **Allowed numbers** and type a number, or tap **Pick from contacts**. On Android 17 you can pick several contacts at once, and PhoneTrack doesn't need access to all your contacts for it. If a contact has several numbers, you choose which. The contact's name is shown beside the number; names stay on this phone and aren't backed up.
 
+**Stop button for the alarm** is on to begin with. Turn it off if you'd rather nobody holding the phone could silence it; then only another text stops the alarm early. When the phone is locked, the button fills the screen. If you only get a notification, allow PhoneTrack under **Full screen notifications** in Android's special app access settings; tapping the notification stops the alarm too.
+
 > **Choose carefully.** Anyone allowed who knows the keyword can find out where you are. Phone numbers can be faked, so change the keyword to something hard to guess, and avoid **Anyone**. Replies are ordinary texts and may cost money.
 
 ## Settings
@@ -223,7 +230,7 @@ To add allowed numbers, open **Allowed numbers** and type a number, or tap **Pic
 | **Manage certificates** | The self-signed certificates and unencrypted addresses you've allowed |
 | **Location providers** | GPS is the most accurate. Network uses Wi-Fi and phone towers |
 | **Private places** | Places kept out of your history. See [Private places](#private-places) |
-| **Auto start** | Starts logging when the phone starts, and after the app is updated |
+| **Auto start** | Starts logging when the phone starts, and after the app is updated, for every log job that's on. PhoneTrack asks about it once, when you have a log job on |
 | **Low notification importance** | Makes the logging notification less noticeable |
 | **Positions kept per job** | How many sent positions stay on the phone. Your server keeps its own copy |
 | **Use server color** | Uses your Nextcloud's colour in the app |
@@ -231,6 +238,7 @@ To add allowed numbers, open **Allowed numbers** and type a number, or tap **Pic
 | **Send points by bunch of at least** | Waits for several positions before sending, to use less data and battery. Syncing from the job list sends them right away |
 | **Wait for a bunch at most** | Sends what's waiting after this many minutes (15 unless changed), even if the bunch isn't full; 0 is no limit. Greyed out unless sending by bunch |
 | **Battery optimization** | Should be off for PhoneTrack, or Android may delay logging |
+| **Details on the map** | What a tap on a device's marker shows under its name: date and time, latitude and longitude, and altitude, unless changed. Accuracy, speed, bearing, satellites, battery level and user-agent can be added |
 | **Space for viewed map images** | How much space cached map images can use; the oldest go first. Downloaded Mapsforge maps are kept until you remove them. |
 
 ## Logging to your own server

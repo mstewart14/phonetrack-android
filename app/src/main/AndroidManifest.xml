@@ -22,6 +22,8 @@
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- To show the SMS alarm's Stop button over the lock screen -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <!-- Needed if app targets API >= 21 -->
     <uses-feature android:name="android.hardware.location.gps" />
     <uses-feature android:name="android.hardware.location.network" />
@@ -150,6 +152,18 @@
             android:launchMode="standard"
             />
 
+        <!-- a task of its own, so that nothing else of the app shows over the lock screen -->
+        <activity
+            android:name="net.eneiluj.nextcloud.phonetrack.android.activity.SmsAlarmActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/AppTheme.NoActionBar"
+            android:turnScreenOn="true"
+            tools:targetApi="27" />
+
         <service
             android:name="net.eneiluj.nextcloud.phonetrack.android.quicksettings.NewLogjobTileService"
             android:icon="@drawable/ic_quicksettings_new"
@@ -190,6 +204,10 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </receiver>
+
+        <receiver
+            android:name="net.eneiluj.nextcloud.phonetrack.service.SmsAlarmStopReceiver"
+            android:exported="false" />
 
         <receiver
             android:name="net.eneiluj.nextcloud.phonetrack.service.SmsListener"

@@ -178,7 +178,14 @@
     <string name="sms_bearing_value">Bearing: %.2f deg</string>
     <string name="popup_speed_value">Speed: %.2f km/h</string>
     <string name="popup_user_agent">User-agent</string>
+    <string name="map_position_open">Open in maps app</string>
+    <string name="map_position_share">Share</string>
+    <string name="map_position_share_link">Share link</string>
+    <string name="map_position_share_coordinates">Share coordinates</string>
+    <string name="map_position_no_app">No app on this phone can open a position</string>
     <string name="sms_position_notification">Your position was sent by SMS to %s</string>
+    <string name="sms_last_position">Last known position, from %1$s (%2$s):</string>
+    <string name="sms_last_position_notification">Your last known position was sent by SMS to %s</string>
     <string name="sms_notif_info_dialog_title">Sms information</string>
     <string name="sms_notif_info_dialog_message1">This SMS has been sent to %s:</string>
     <string name="sms_notif_info_dialog_message2">Go to PhoneTrack settings to disable this feature.</string>
@@ -186,6 +193,10 @@
     <string name="sms_osm_link">OSM link</string>
     <string name="sms_alarm_started">Alarm will ring for %d seconds</string>
     <string name="sms_alarm_stopped">Alarm has been stopped</string>
+    <string name="sms_alarm_channel">SMS alarm</string>
+    <string name="sms_alarm_notification">Alarm started by SMS</string>
+    <string name="sms_alarm_notification_hint">Tap to stop it</string>
+    <string name="sms_alarm_stop">Stop</string>
     <string name="sms_logjobs_started">%d logjobs have been started</string>
     <string name="sms_logjobs_stopped">%d logjobs have been stopped</string>
     <string name="sms_logjob_created">A logjob with %d seconds frequency has been created in session %s</string>
@@ -267,11 +278,24 @@
     <string name="settings_sms_allowed_pick_failed">Couldn\'t read the chosen numbers</string>
     <string name="settings_sms_allowed_choose_title">Which numbers?</string>
     <string name="settings_sms_allowed_choose_message">Untick the numbers that shouldn\'t be able to send commands.</string>
+    <string name="settings_sms_alarm_stop_title">Stop button for the alarm</string>
+    <string name="settings_sms_alarm_stop_subtitle">While the SMS alarm rings, show a Stop button, without unlocking the phone. When off, only another SMS stops it early.</string>
     <string name="settings_sms_help_title">SMS commands</string>
     <string name="settings_sms_help_summary">What you can text this phone. Long-press \"Listen to SMS\" for this too.</string>
     <string name="settings_sms_help_send">Send by SMS</string>
     <string name="sms_help">PhoneTrack SMS commands:\n%1$s: reply with this phone\'s position\n%1$s alarm [seconds]: ring at full volume (60 s if no number, 600 at most); send again to stop\n%1$s startlogjobs [job name]: start all stopped jobs, or the one named\n%1$s stoplogjobs [job name]: stop all running jobs, or the one named\n%1$s createlogjob [seconds]: new job in the first session, logging every N seconds (10 if no number)\n%1$s help: this list</string>
     <string name="settings_map_category">Map</string>
+    <string name="settings_marker_details_title">Details on the map</string>
+    <string name="settings_marker_details_message">What to show under a device\'s name when you tap its marker:</string>
+    <string name="settings_marker_details_none">Only the device\'s name</string>
+    <string name="marker_detail_time">Date and time</string>
+    <string name="marker_detail_coordinates">Latitude and longitude</string>
+    <string name="marker_detail_altitude">Altitude</string>
+    <string name="marker_detail_accuracy">Accuracy</string>
+    <string name="marker_detail_speed">Speed</string>
+    <string name="marker_detail_bearing">Bearing</string>
+    <string name="marker_detail_satellites">Satellites</string>
+    <string name="marker_detail_battery">Battery level</string>
     <string name="settings_debug_category">Debugging</string>
     <string name="settings_osmdroid_label">Import Mapsforge offline map tiles file</string>
     <string name="settings_osmdroid_delete_label">Delete Mapsforge offline map tiles file</string>
@@ -331,6 +355,8 @@
     <string name="background_location_permission_message">To allow PhoneTrack to run in the background, an additional permission must be granted. On the next setting screen please select: </string>
     <string name="location_permission_denied">Location permission denied</string>
     <string name="sessions_sync_success">Sessions synchronized</string>
+    <string name="autostart_ask_title">Start logging when the phone restarts?</string>
+    <string name="autostart_ask_message">Otherwise, after a restart or an app update nothing is logged until you open PhoneTrack, even if a log job is on.\n\nThis applies to all log jobs. You can change it later with Auto start in the settings.</string>
     <string name="pref_autostart_title">Auto start</string>
     <string name="pref_autostart_summary">Logging will start on system boot and after app updates</string>
     <string name="pref_shownbsynced_title">Show number of synced points</string>
@@ -426,6 +452,7 @@
     <string name="pref_key_preset_hint_disabled" translatable="false">presetHintDisabled</string>
     <string name="pref_key_sms_keyword" translatable="false">SMSkeyword</string>
     <string name="pref_key_sms_senders" translatable="false">smsSenders</string>
+    <string name="pref_key_sms_alarm_stop" translatable="false">smsAlarmStop</string>
     <string name="pref_key_sms_allowed_numbers" translatable="false">smsAllowedNumbers</string>
     <string name="pref_key_use_server_color" translatable="false">useServerColor</string>
     <string name="pref_key_avatar" translatable="false">ncAvatar</string>
@@ -435,6 +462,7 @@
     <string name="pref_value_theme_dark">Dark</string>
     <string name="pref_key_group_sync" translatable="false">groupSync</string>
     <string name="pref_key_group_sync_max_wait" translatable="false">groupSyncMaxWait</string>
+    <string name="pref_key_marker_details" translatable="false">markerDetails</string>
     <string name="pref_key_map_images" translatable="false">mapImagesLimitMb</string>
     <string name="pref_key_stored_positions" translatable="false">storedPositions</string>
     <string name="pref_key_osmdroid_path" translatable="false">osmdroidPath</string>

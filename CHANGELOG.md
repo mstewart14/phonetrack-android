@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## 0.5.0 – 2026-12-19
+
+### Added
+- map: tap a device's marker to open its position in another maps app, or to share
+  a link to it or its coordinates
+- map: Settings, Details on the map, chooses what a marker's details show. To begin with it's the date
+  and time, latitude and longitude, and altitude; speed, battery level and the rest can be added back
+- SMS commands: when GPS is off or finds nothing, the phone replies with its last known position and
+  how old it is, instead of only saying it failed
+- SMS commands: while the alarm rings, a Stop button, which shows over the lock screen and needs no
+  unlocking; Settings, Stop button for the alarm, turns it off
+- with a log job on and Auto start off, PhoneTrack asks once whether to start logging when the phone
+  restarts; before, logging stopped at a restart with nothing to show it
+
+### Fixed
+- map: a marker's details, when left open, are those of its newest position; they were one behind
+- with GPS and network, a network position used because GPS found nothing in time now has to meet the
+  job's minimum accuracy and distance; before, positions kilometres off could be logged
+
 ## 0.4.0 – 2026-12-18
 
 ### Added

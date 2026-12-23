@@ -12,7 +12,6 @@
   <string name="action_syslog">Activity logs</string>
   <string name="setting_title">名称</string>
   <string name="setting_title_long">记录作业标题 (仅在应用中可见)</string>
-  <string name="mandatory">（必填项）</string>
   <string name="setting_devicename">设备名称</string>
   <string name="setting_devicename_long">设备名称或保留令牌</string>
   <string name="setting_token">会话令牌</string>
@@ -73,7 +72,6 @@
   <string name="setting_keepgps_title">Keep GPS on between fixes</string>
   <string name="setting_keepgps_summary">开启后将能获得更准确的位置，但会对电池寿命产生更大的影响，在最短间隔时间小于60秒时使用它。</string>
   <string name="setting_significantmotion_enabled">Significant motion mode</string>
-  <string name="setting_significantmotion_title">Get position only after significant motion</string>
   <string name="setting_significantmotion_summary">Experimental: Wait for significant motion before getting next position. Saves a lot of battery in some cases. Incompatible with some other options.</string>
   <string name="setting_significantmotion_min_time_applied">Apply minimum time</string>
   <string name="setting_significantmotion_min_time_applied_summary">Don\'t record a position every time motion is detected, wait \"minimum time\" between two points. This saves battery.</string>
@@ -83,7 +81,6 @@
   <string name="setting_significantmotion_timeout_summary">Time to wait for a single location fix (seconds). Saves battery in areas without good coverage. If using both GPS and network this also determines after how long the lower quality network position will be used. Set to zero to disable timeout. Must be inferior than min time.</string>
   <string name="logjob_title_log_to">Log to %s</string>
   <string name="default_nextcloud_url">https://yournextcloud.org</string>
-  <string name="default_device_name">myDeviceName</string>
   <string name="default_session_token">supertoken</string>
   <string name="logjob_info_dialog_title">关于 %s</string>
   <string name="logjob_info_nbsync">%d 个位置点已发送</string>
@@ -141,7 +138,6 @@
   <string name="export_gpx_menu_title">导出到 GPX</string>
   <string name="syslog_saved_success">Activity log exported in %s</string>
   <string name="delete_logjob_menu_title">删除日志</string>
-  <string name="action_sorting_method">Sorting method</string>
   <string name="is_running">正在运行(%s 待定, %s 已发送)</string>
   <string name="settings_server_settings">账户</string>
   <string name="settings_url">Server address</string>
@@ -165,10 +161,6 @@
   <string name="providers_gps">GPS</string>
   <string name="providers_network">网络</string>
   <string name="providers_gps_network">网络+GPS</string>
-  <string name="providers_passive">被动模式</string>
-  <string name="providers_passive_gps">被动模式 和 GPS</string>
-  <string name="providers_passive_network">被动模式和网络</string>
-  <string name="providers_passive_gps_network">被动模式和GPS和网络</string>
   <string name="settings_color_title">应用主颜色</string>
   <string name="settings_color_summary">动作栏、地图按钮等的颜色</string>
   <string name="settings_colorpicker_title">选择颜色</string>
@@ -207,7 +199,6 @@
   <string name="background_location_permission_title">Background location permission</string>
   <string name="background_location_permission_message">To allow PhoneTrack to run in the background, an additional permission must be granted. On the next setting screen please select: </string>
   <string name="location_permission_denied">Location permission denied</string>
-  <string name="sessions_sync_success">会话已同步</string>
   <string name="pref_autostart_title">自动启动</string>
   <string name="pref_shownbsynced_title">显示已同步的定位点数量</string>
   <string name="pref_shownbsynced_summary">同步 = 发送到服务器</string>
@@ -230,13 +221,6 @@
   <string name="error_username_password_invalid">wrong username or password</string>
   <string name="error_invalid_pt_url">Invalid PhoneTrack logging link</string>
   <string name="error_invalid_url">Invalid link</string>
-  <string name="error_invalid_token">Invalid token</string>
-  <string name="error_invalid_title">Invalid title</string>
-  <string name="error_invalid_devname">Invalid device name</string>
-  <string name="error_invalid_mintime">无效的最小时间</string>
-  <string name="error_invalid_mindistance">无效的最小距离</string>
-  <string name="error_invalid_minaccuracy">无效的最小精度</string>
-  <string name="error_invalid_timeout">无效的超时时间</string>
   <string name="error_invalid_sms_keyword">短信关键字无效</string>
   <string name="error_invalid_group_sync">号码无效</string>
   <string name="about_version_title">版本</string>

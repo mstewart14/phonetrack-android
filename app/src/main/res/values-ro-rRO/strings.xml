@@ -12,7 +12,6 @@
   <string name="action_syslog">Jurnalul de activitate</string>
   <string name="setting_title">Titlu</string>
   <string name="setting_title_long">Titlu sarcini log-uri (vizibil doar in aplicatie)</string>
-  <string name="mandatory">(obligatoriu)</string>
   <string name="setting_devicename">Nume aparat</string>
   <string name="setting_devicename_long">Nume dispozitiv sau token de rezervare</string>
   <string name="setting_token">Session token</string>
@@ -73,7 +72,6 @@
   <string name="setting_keepgps_title">Păstrează GPS-ul activat între fixări</string>
   <string name="setting_keepgps_summary">Acest lucru va obține poziții mai precise, dar va afecta mai mult durata de viață a bateriei. Folosiți-l când timpul minim este sub 60 de secunde.</string>
   <string name="setting_significantmotion_enabled">Mod mișcare semnificativă</string>
-  <string name="setting_significantmotion_title">Obțineți poziția numai după o mișcare semnificativă</string>
   <string name="setting_significantmotion_summary">Experimental: Așteptați o mișcare semnificativă înainte de a ajunge la următoarea poziție. Economisește baterie semnificativ în unele cazuri. Incompatibil cu alte opțiuni.</string>
   <string name="setting_significantmotion_min_time_applied">Aplică timp minim</string>
   <string name="setting_significantmotion_min_time_applied_summary">Nu înregistra o poziție de fiecare dată când este detectată mișcare, așteptați \"timp minim\" între două puncte. Aceasta economisește baterie.</string>
@@ -83,7 +81,6 @@
   <string name="setting_significantmotion_timeout_summary">Timpul de așteptare pentru o singură fixare a locației (secunde). Economisește bateria în zonele fără acoperire bună. Dacă se utilizează atât GPS-ul cât și rețeaua, acest interval de timp determină de asemenea, după cât timp va fi utilizată poziția rețelei de calitate inferioară. Setați la zero pentru a dezactiva timpul de expirare. Trebuie să fie mai mic decât timpul minim.</string>
   <string name="logjob_title_log_to">Logare la %s</string>
   <string name="default_nextcloud_url">https://nextcloudpersonal.org</string>
-  <string name="default_device_name">NumeleDispozitivuluiMeu</string>
   <string name="default_session_token">supertoken</string>
   <string name="logjob_info_dialog_title">Despre %s</string>
   <string name="logjob_info_nbsync">%d locații trimise</string>
@@ -141,7 +138,6 @@
   <string name="export_gpx_menu_title">Exportați în GPX</string>
   <string name="syslog_saved_success">Jurnal activitate exportat în %s</string>
   <string name="delete_logjob_menu_title">Ştergeţi jurnalul</string>
-  <string name="action_sorting_method">Metodă de sortare</string>
   <string name="is_running">in_functiune ( %s in_asteptare. %s trimis)</string>
   <string name="settings_server_settings">Cont utilizator</string>
   <string name="settings_url">Adresă server</string>
@@ -165,10 +161,6 @@
   <string name="providers_gps">GPS</string>
   <string name="providers_network">Rețea</string>
   <string name="providers_gps_network">Rețea și GPS</string>
-  <string name="providers_passive">Pasiv</string>
-  <string name="providers_passive_gps">Pasiv și GPS</string>
-  <string name="providers_passive_network">Pasiv și rețea</string>
-  <string name="providers_passive_gps_network">Pasiv, GPS și rețea</string>
   <string name="settings_color_title">Culoarea principală a aplicației</string>
   <string name="settings_color_summary">Culoare pentru barele de acțiune, butoane de hartă etc...</string>
   <string name="settings_colorpicker_title">Alegeți culoarea</string>
@@ -207,7 +199,6 @@
   <string name="background_location_permission_title">Permisiune locație fundal</string>
   <string name="background_location_permission_message">Pentru a permite PhoneTrack să ruleze în fundal, trebuie acordată o permisiune suplimentară. Pe următorul ecran de setare vă rugăm să selectați: </string>
   <string name="location_permission_denied">Permisiune de locație refuzată</string>
-  <string name="sessions_sync_success">Sesiuni sincronizate</string>
   <string name="pref_autostart_title">Pornire automată</string>
   <string name="pref_shownbsynced_title">Arată numărul de puncte sincronizate</string>
   <string name="pref_shownbsynced_summary">sincronizat = trimis la server</string>
@@ -230,13 +221,6 @@
   <string name="error_username_password_invalid">numele de utilizator sau parola greșite</string>
   <string name="error_invalid_pt_url">Link invalid pentru log-area PhoneTrack</string>
   <string name="error_invalid_url">Link incorect</string>
-  <string name="error_invalid_token">Token invalid</string>
-  <string name="error_invalid_title">Titlu invalid</string>
-  <string name="error_invalid_devname">Nume dispozitiv invalid</string>
-  <string name="error_invalid_mintime">Timp minim invalid</string>
-  <string name="error_invalid_mindistance">Distanță minimă invalidă</string>
-  <string name="error_invalid_minaccuracy">Precizie minimă invalidă</string>
-  <string name="error_invalid_timeout">Perioada timeout invalida</string>
   <string name="error_invalid_sms_keyword">Cuvânt cheie SMS nevalid</string>
   <string name="error_invalid_group_sync">Număr invalid</string>
   <string name="about_version_title">Versiune</string>

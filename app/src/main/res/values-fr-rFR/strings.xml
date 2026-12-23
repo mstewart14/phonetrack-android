@@ -12,7 +12,6 @@
   <string name="action_syslog">Journaux d\'activité</string>
   <string name="setting_title">Titre</string>
   <string name="setting_title_long">Nom du job log (uniquement visible dans l\'application)</string>
-  <string name="mandatory">(obligatoire)</string>
   <string name="setting_devicename">Nom de l\'appareil</string>
   <string name="setting_devicename_long">Nom d\'appareil ou token de réservation</string>
   <string name="setting_token">Token de session</string>
@@ -73,7 +72,6 @@
   <string name="setting_keepgps_title">Garder le GPS allumé entre les localisations</string>
   <string name="setting_keepgps_summary">Cela va améliorer la précision des positions mais va consommer plus de batterie. À utiliser quand le temps minimum est en dessous de 60 secondes.</string>
   <string name="setting_significantmotion_enabled">Mode mouvement significatif</string>
-  <string name="setting_significantmotion_title">Obtenir une position seulement après un mouvement significatif</string>
   <string name="setting_significantmotion_summary">Expérimental : Attendre un mouvement significatif avant d\'obtenir la prochaine position. Économise beaucoup de batterie dans certains cas. Incompatible avec d\'autres options.</string>
   <string name="setting_significantmotion_min_time_applied">Utiliser le temps minimum</string>
   <string name="setting_significantmotion_min_time_applied_summary">Ne pas enregistrer de position chaque fois que le mouvement est détecté, attendre le \"temps minimum\" entre deux points. Économise de la batterie.</string>
@@ -83,7 +81,6 @@
   <string name="setting_significantmotion_timeout_summary">Temps d\'attente maximum pour obtenir une position (secondes). Économise de la batterie dans les zones où la réception est mauvaise. Si vous utilisez le GPS et le réseau, cela détermine aussi après combien de temps la position réseau (de qualité inférieure) sera utilisée. Une valeur de zéro désactive le délai. Doit être inférieur au temps minimum.</string>
   <string name="logjob_title_log_to">Loguer dans %s</string>
   <string name="default_nextcloud_url">https://votre-nextcloud.org</string>
-  <string name="default_device_name">monAppareil</string>
   <string name="default_session_token">supertoken</string>
   <string name="logjob_info_dialog_title">À propos de %s</string>
   <string name="logjob_info_nbsync">%d positions envoyées</string>
@@ -141,7 +138,6 @@
   <string name="export_gpx_menu_title">Exporter en GPX</string>
   <string name="syslog_saved_success">Journal d\'activité exporté dans %s</string>
   <string name="delete_logjob_menu_title">Supprimer le logjob</string>
-  <string name="action_sorting_method">Méthode de tri</string>
   <string name="is_running">en marche (%s en attente, %s envoyés)</string>
   <string name="settings_server_settings">Compte</string>
   <string name="settings_url">Adresse du serveur</string>
@@ -165,10 +161,6 @@
   <string name="providers_gps">GPS</string>
   <string name="providers_network">Réseau</string>
   <string name="providers_gps_network">Réseau et GPS</string>
-  <string name="providers_passive">Passif</string>
-  <string name="providers_passive_gps">Passif et GPS</string>
-  <string name="providers_passive_network">Passif et Réseau</string>
-  <string name="providers_passive_gps_network">Passif et GPS et Réseau</string>
   <string name="settings_color_title">Couleur principale de l\'appli</string>
   <string name="settings_color_summary">Couleur pour les barres d\'action, les boutons de la carte etc...</string>
   <string name="settings_colorpicker_title">Choisissez une couleur</string>
@@ -207,7 +199,6 @@
   <string name="background_location_permission_title">Accès à l\'emplacement en arrière-plan</string>
   <string name="background_location_permission_message">Pour permettre à PhoneTrack de s\'exécuter en arrière-plan, une autorisation supplémentaire doit être accordée. Sur l\'écran de réglage suivant, veuillez sélectionner : </string>
   <string name="location_permission_denied">Permission de localisation refusée</string>
-  <string name="sessions_sync_success">Sessions synchronisées</string>
   <string name="pref_autostart_title">Démarrage auto</string>
   <string name="pref_shownbsynced_title">Montrer le nombre de points synchronisés</string>
   <string name="pref_shownbsynced_summary">synchronisés = envoyés au serveur</string>
@@ -230,13 +221,6 @@
   <string name="error_username_password_invalid">mauvais nom d\'utilisateur ou mot de passe</string>
   <string name="error_invalid_pt_url">Lien de logging PhoneTrack invalide</string>
   <string name="error_invalid_url">Lien invalide</string>
-  <string name="error_invalid_token">Token invalide</string>
-  <string name="error_invalid_title">Titre invalide</string>
-  <string name="error_invalid_devname">Nom d\'appareil invalide</string>
-  <string name="error_invalid_mintime">Temps minimum invalide</string>
-  <string name="error_invalid_mindistance">Distance minimum invalide</string>
-  <string name="error_invalid_minaccuracy">Précision minimum invalide</string>
-  <string name="error_invalid_timeout">Délai max invalide</string>
   <string name="error_invalid_sms_keyword">Mot-clé invalide</string>
   <string name="error_invalid_group_sync">Nombre invalide</string>
   <string name="about_version_title">Version</string>

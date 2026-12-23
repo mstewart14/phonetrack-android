@@ -12,7 +12,6 @@
   <string name="action_syslog">Activiteiten log</string>
   <string name="setting_title">Naam</string>
   <string name="setting_title_long">Log job titel (alleen zichtbaar in de app)</string>
-  <string name="mandatory">(verplicht)</string>
   <string name="setting_devicename">Apparaatnaam</string>
   <string name="setting_devicename_long">Toestelnaam of reservering token</string>
   <string name="setting_token">Sessie token</string>
@@ -73,7 +72,6 @@
   <string name="setting_keepgps_title">GPS ingeschakeld houden tussen fixes</string>
   <string name="setting_keepgps_summary">Dit zal nauwkeuriger posities geven, maar zal meer effect hebben op het batterijverbruik. Gebruik het wanneer de minimale tijd onder de 60 seconden is.</string>
   <string name="setting_significantmotion_enabled">Bewegingsmodus aanzienlijk</string>
-  <string name="setting_significantmotion_title">Bepaal positie alleen na een significante beweging</string>
   <string name="setting_significantmotion_summary">Experimenteel: Wacht op een significante beweging voor het verkrijgen van de volgende positie. Spaart de batterij in een aantal gevallen. Niet compatibel met sommige andere opties.</string>
   <string name="setting_significantmotion_min_time_applied">Pas minimum tijd toe</string>
   <string name="setting_significantmotion_min_time_applied_summary">Niet elke keer dat beweging wordt waargenomen een positie opnemen, maar een \"minimum tijd\" wachten tussen twee punten. Dit spaart de batterij.</string>
@@ -83,7 +81,6 @@
   <string name="setting_significantmotion_timeout_summary">Wachttijd voor een enkele locatiebepaling (seconden). Bespaart batterij in gebieden zonder goede dekking. Bij gebruik van zowel GPS als netwerk bepaalt dit ook na hoeveel tijd de netwerkpositie van lagere kwaliteit zal worden gebruikt. Stel in op nul om de time-out uit te schakelen. Moet korter zijn dan de minimale tijd.</string>
   <string name="logjob_title_log_to">Log naar %s</string>
   <string name="default_nextcloud_url">https://yournextcloud.org</string>
-  <string name="default_device_name">mijnToestelNaam</string>
   <string name="default_session_token">supertoken</string>
   <string name="logjob_info_dialog_title">Over %s</string>
   <string name="logjob_info_nbsync">%d posities verzonden</string>
@@ -141,7 +138,6 @@
   <string name="export_gpx_menu_title">Exporteren naar GPX</string>
   <string name="syslog_saved_success">Activiteiten log geëxporteerd in %s</string>
   <string name="delete_logjob_menu_title">Logtaak verwijderen</string>
-  <string name="action_sorting_method">Sorteermethode</string>
   <string name="is_running">draaiend (%s in behandeling, %s verzonden)</string>
   <string name="settings_server_settings">Account</string>
   <string name="settings_url">Serveradres</string>
@@ -165,10 +161,6 @@
   <string name="providers_gps">GPS</string>
   <string name="providers_network">Netwerk</string>
   <string name="providers_gps_network">Netwerk en GPS</string>
-  <string name="providers_passive">Passief</string>
-  <string name="providers_passive_gps">Passief en GPS</string>
-  <string name="providers_passive_network">Passief en netwerk</string>
-  <string name="providers_passive_gps_network">Passief, GPS en netwerk</string>
   <string name="settings_color_title">Hoofdkleur applicatie</string>
   <string name="settings_color_summary">Kleur voor actie bars, knoppen van de kaart etc...</string>
   <string name="settings_colorpicker_title">Kies een kleur</string>
@@ -207,7 +199,6 @@
   <string name="background_location_permission_title">Toegang tot locatie op de achtergrond</string>
   <string name="background_location_permission_message">Als PhoneTrack op de achtergrond moet werken, is een extra toegangsrecht vereist. Kies in het volgende instellingenscherm: </string>
   <string name="location_permission_denied">Toegang tot locatie geweigerd</string>
-  <string name="sessions_sync_success">Sessies gesynchroniseerd</string>
   <string name="pref_autostart_title">Automatisch starten</string>
   <string name="pref_shownbsynced_title">Aantal synchronisatiepunten tonen</string>
   <string name="pref_shownbsynced_summary">gesynchroniseerd = naar server verzonden</string>
@@ -230,13 +221,6 @@
   <string name="error_username_password_invalid">verkeerde gebruikersnaam of wachtwoord</string>
   <string name="error_invalid_pt_url">Ongeldige PhoneTrack logging link</string>
   <string name="error_invalid_url">Ongeldige link</string>
-  <string name="error_invalid_token">Ongeldig token</string>
-  <string name="error_invalid_title">Ongeldige titel</string>
-  <string name="error_invalid_devname">Ongeldige toestelnaam</string>
-  <string name="error_invalid_mintime">Ongeldige minimumtijd</string>
-  <string name="error_invalid_mindistance">Ongeldige minimumafstand</string>
-  <string name="error_invalid_minaccuracy">Ongeldige minimale nauwkeurigheid</string>
-  <string name="error_invalid_timeout">Ongeldige timeout</string>
   <string name="error_invalid_sms_keyword">Ongeldig SMS-trefwoord</string>
   <string name="error_invalid_group_sync">Ongeldig getal</string>
   <string name="about_version_title">Versie</string>

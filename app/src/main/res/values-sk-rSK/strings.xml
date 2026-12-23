@@ -12,7 +12,6 @@
   <string name="action_syslog">Záznamy aktivity</string>
   <string name="setting_title">Názov</string>
   <string name="setting_title_long">Názov sledovania (viditeľný len v aplikácii)</string>
-  <string name="mandatory">(povinné)</string>
   <string name="setting_devicename">Názov zariadenia</string>
   <string name="setting_devicename_long">Názov zariadenia alebo rezervačný token</string>
   <string name="setting_token">Token sedenia</string>
@@ -73,7 +72,6 @@
   <string name="setting_keepgps_title">Nechať GPS zapnuté medzi fixami</string>
   <string name="setting_keepgps_summary">Presnejšia poloha bodov, ale viac náročnejšie na životnosť batérie. Použite, keď Minimálny čas je pod 60sek.</string>
   <string name="setting_significantmotion_enabled">Mód väčšieho pohybu</string>
-  <string name="setting_significantmotion_title">Získavať polohu len pri väčšom pohybe</string>
   <string name="setting_significantmotion_summary">Experiment: Čakať na väčší pohyb pred získaním ďalšej polohy. V niektorých prípadoch veľmi šetri batériu.</string>
   <string name="setting_significantmotion_min_time_applied">Použiť min. čas</string>
   <string name="setting_significantmotion_min_time_applied_summary">Neukladať polohu každý krát, keď je zistený pohyb, čakať \"min. čas\" medzi dvoma bodmi. Toto šetrí batériu.</string>
@@ -83,7 +81,6 @@
   <string name="setting_significantmotion_timeout_summary">Čakanie na získanie polohy (fix) sekúnd. Šetrí batériu na miestach bez dobrého pokrytia. Ak používate spolu GPS a sieť, toto nastavenie tiež určuje po akom dlhom čase bude použitá menej presná poloha zo siete. Nastavte na nulu pre vypnutie časového limitu. Hodnota musí byť menšia ako minimálny čas.</string>
   <string name="logjob_title_log_to">Zaznamenávať do %s</string>
   <string name="default_nextcloud_url">https://yournextcloud.org</string>
-  <string name="default_device_name">názovMôjhoZariadenia</string>
   <string name="default_session_token">supertoken</string>
   <string name="logjob_info_dialog_title">O programe %s</string>
   <string name="logjob_info_nbsync">%d odoslaných polôh</string>
@@ -141,7 +138,6 @@
   <string name="export_gpx_menu_title">Exportovať do GPX</string>
   <string name="syslog_saved_success">Záznam aktivity bol exportovaný do %s</string>
   <string name="delete_logjob_menu_title">Vymazať úlohu záznamu</string>
-  <string name="action_sorting_method">Metóda triedenia</string>
   <string name="is_running">spustené (%s čakajúce, %s odoslané)</string>
   <string name="settings_server_settings">Účet</string>
   <string name="settings_url">Adresa servera</string>
@@ -165,10 +161,6 @@
   <string name="providers_gps">GPS</string>
   <string name="providers_network">Sieť</string>
   <string name="providers_gps_network">Sieť a GPS</string>
-  <string name="providers_passive">Pasívny</string>
-  <string name="providers_passive_gps">Pasívny a GPS</string>
-  <string name="providers_passive_network">Pasívny a sieť</string>
-  <string name="providers_passive_gps_network">Pasívny a GPS a Sieť</string>
   <string name="settings_color_title">Hlavná farba aplikácie</string>
   <string name="settings_color_summary">Farba pre lištu akcií, tlačidlá v mape atď...</string>
   <string name="settings_colorpicker_title">Vybrať farbu</string>
@@ -207,7 +199,6 @@
   <string name="background_location_permission_title">Oprávnenia na polohu bežiacu na pozadí</string>
   <string name="background_location_permission_message">Na umožnenie behu PhoneTrack na pozadí musí byť povolené dodatočné oprávnenie. Na ďalšej obrazovke s nastaveniami vyberte: </string>
   <string name="location_permission_denied">Prístup pre získanie polohy bol zamietnutý</string>
-  <string name="sessions_sync_success">Relácia bola synchronizovaná</string>
   <string name="pref_autostart_title">Automatické spustenie</string>
   <string name="pref_shownbsynced_title">Zobraziť počet synchronizovaných bodov</string>
   <string name="pref_shownbsynced_summary">synchronizované = odoslané na server</string>
@@ -230,13 +221,6 @@
   <string name="error_username_password_invalid">nesprávne užívateľské meno alebo heslo</string>
   <string name="error_invalid_pt_url">Neplatný prihlasovací odkaz na PhoneTrack</string>
   <string name="error_invalid_url">Neplatný odkaz</string>
-  <string name="error_invalid_token">Neplatný token</string>
-  <string name="error_invalid_title">Neplatný názov</string>
-  <string name="error_invalid_devname">Neplatný názov zariadenia</string>
-  <string name="error_invalid_mintime">Neplatný minimálny čas</string>
-  <string name="error_invalid_mindistance">Neplatná minimálna vzdialenosť</string>
-  <string name="error_invalid_minaccuracy">Neplatná minimálna presnosť</string>
-  <string name="error_invalid_timeout">Neplatný časový limit</string>
   <string name="error_invalid_sms_keyword">Neplatná SMS fráza</string>
   <string name="error_invalid_group_sync">Nesprávne číslo</string>
   <string name="about_version_title">Verzia</string>

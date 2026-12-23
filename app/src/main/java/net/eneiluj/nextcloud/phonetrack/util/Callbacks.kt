@@ -2,11 +2,9 @@ package net.eneiluj.nextcloud.phonetrack.util
 
 import net.eneiluj.nextcloud.phonetrack.model.BasicLocation
 
-/** Told when a sync with the server is done, or that it will run later. */
+/** Told when a sync with the server is done. */
 interface ICallback {
     fun onFinish()
-
-    fun onScheduled()
 }
 
 /** Gets a session's positions per device and each device's colour; [message] is the error, if any. */

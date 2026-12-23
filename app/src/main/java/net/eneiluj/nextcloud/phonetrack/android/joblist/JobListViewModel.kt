@@ -31,6 +31,7 @@ import net.eneiluj.nextcloud.phonetrack.net.AllowedHttpAddresses
 import net.eneiluj.nextcloud.phonetrack.net.TrustedCertificates
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.persistence.SessionServerSyncHelper
+import net.eneiluj.nextcloud.phonetrack.service.BatterySaver
 import net.eneiluj.nextcloud.phonetrack.service.LoggerService
 import net.eneiluj.nextcloud.phonetrack.util.Gpx
 import net.eneiluj.nextcloud.phonetrack.util.GpxRange
@@ -89,6 +90,10 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
     var httpPaused by mutableStateOf<HttpPaused?>(null)
         private set
 
+    /** What Battery Saver does now to the jobs that are on; null if nothing. */
+    var batterySaver by mutableStateOf<BatterySaver.Effect?>(null)
+        private set
+
     var account by mutableStateOf(AccountInfo(null, null))
         private set
 
@@ -133,12 +138,14 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
                     shown.map(::row),
                     JobCounts.of(all),
                     paused(all),
+                    BatterySaver.effect(getApplication(), all.filter { it.isEnabled }.map { it.id }),
                     infoId?.let(::infoOf),
                 )
             }
             rows = state.rows
             counts = state.counts
             httpPaused = state.paused
+            batterySaver = state.batterySaver
             askAutostart = state.counts.enabled > 0 && !autostart && !prefs.getBoolean(PREF_AUTOSTART_ASKED, false)
             if (info != null) info = state.info
             showSent = prefs.getBoolean(getApplication<Application>().getString(R.string.pref_key_shownbsynced), false)
@@ -161,7 +168,9 @@ class JobListViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private class Loaded(val rows: List<JobRow>, val counts: JobCounts, val paused: HttpPaused?, val info: JobInfo?)
+    private class Loaded(
+        val rows: List<JobRow>, val counts: JobCounts, val paused: HttpPaused?, val batterySaver: BatterySaver.Effect?, val info: JobInfo?,
+    )
 
     private fun row(job: DBLogjob) = JobRow(
         id = job.id,

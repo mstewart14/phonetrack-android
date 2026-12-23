@@ -213,25 +213,21 @@ class LoggerService : Service() {
         for (job in db.logjobs) if (job.isEnabled) handleLogjobUpdated(job.id)
     }
 
-    /** Location permission granted, and not held back by power saving or airplane mode. */
+    /** The settings hold the job back: Battery Saver (not for a job started by SMS) or airplane mode. */
+    private fun heldBack(jobId: Long): Boolean {
+        val respectAirplane = PreferenceManager.getDefaultSharedPreferences(this)
+            .getBoolean(getString(R.string.pref_key_offline_mode_awareness), false)
+        return BatterySaver.holdsBack(this, jobId) || (respectAirplane && SupportUtil.isAirplaneModeOn(this))
+    }
+
     private fun canAccessLocation(): Boolean {
-        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val powerSave = (getSystemService(POWER_SERVICE) as? PowerManager)?.isPowerSaveMode == true
-        val airplane = SupportUtil.isAirplaneModeOn(this)
-        if (DEBUG) {
-            SystemLogger.d(TAG, "POWERSAVE mode: $powerSave")
-            SystemLogger.d(TAG, "AIRPLANE mode: $airplane")
-        }
-        val respectPowerSave = prefs.getBoolean(getString(R.string.pref_key_power_saving_awareness), false)
-        val respectAirplane = prefs.getBoolean(getString(R.string.pref_key_offline_mode_awareness), false)
         val needed = buildList {
             add(Manifest.permission.ACCESS_FINE_LOCATION)
             add(Manifest.permission.ACCESS_COARSE_LOCATION)
             // only exists from Android 10
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) add(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
         }
-        val granted = needed.all { ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED }
-        return (!respectPowerSave || !powerSave) && (!respectAirplane || !airplane) && granted
+        return needed.all { ContextCompat.checkSelfPermission(this, it) == PackageManager.PERMISSION_GRANTED }
     }
 
     private fun providerExists(provider: String) = provider in locManager.allProviders
@@ -303,6 +299,11 @@ class LoggerService : Service() {
         val worker = workers[jobId]
         if (job == null || gps == null || network == null || worker == null) {
             SystemLogger.d(TAG, "requestLocationUpdates ERROR for job $jobId. Unexpected null value.")
+            return false
+        }
+        if (heldBack(jobId)) {
+            // the receivers ask again when Battery Saver or airplane mode changes
+            SystemLogger.d(TAG, "job $jobId held back by Battery Saver or airplane mode")
             return false
         }
         if (!canAccessLocation()) {
@@ -425,11 +426,7 @@ class LoggerService : Service() {
     private val powerSaverReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             SystemLogger.d(TAG, "[POWER LISTENER] power saving state changed")
-            if (running && PreferenceManager.getDefaultSharedPreferences(context)
-                    .getBoolean(getString(R.string.pref_key_power_saving_awareness), false)
-            ) {
-                updateAllActiveLogjobs()
-            }
+            if (running && BatterySaver.stopsLogging(context)) updateAllActiveLogjobs()
         }
     }
 

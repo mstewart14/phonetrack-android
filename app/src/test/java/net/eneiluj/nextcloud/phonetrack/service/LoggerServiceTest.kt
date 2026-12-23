@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.location.Location
 import android.location.LocationManager
+import android.os.PowerManager
 import android.os.SystemClock
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
@@ -60,7 +61,11 @@ class LoggerServiceTest {
         waitUntil { !LoggerService.isRunning() }
         created.forEach(db::deleteLogjob)
         places.forEach(db::deletePlace)
-        prefs.edit { remove("locationProviders") }
+        prefs.edit {
+            remove("locationProviders")
+            remove("powerSavingAware")
+        }
+        shadowOf(app.getSystemService(Context.POWER_SERVICE) as PowerManager).setIsPowerSaveMode(false)
     }
 
     private val places = mutableListOf<Long>()
@@ -190,6 +195,47 @@ class LoggerServiceTest {
         waitUntil { db.getLocationsOfLogjob(keeps).isNotEmpty() && db.getLocationsOfLogjob(bySms).isNotEmpty() }
         Thread.sleep(200)
         assertTrue(db.getLocationsOfLogjob(leavesOut).isEmpty())
+    }
+
+    private fun batterySaver(on: Boolean) {
+        val power = app.getSystemService(Context.POWER_SERVICE) as PowerManager
+        shadowOf(power).setIsPowerSaveMode(on)
+        app.sendBroadcast(Intent(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED))
+        ShadowLooper.idleMainLooper()
+    }
+
+    @Test
+    fun batterySaverStopsJobsWhenSetToExceptThoseStartedBySms() {
+        prefs.edit { putBoolean("powerSavingAware", true) }
+        batterySaver(true)
+        val held = addJob(enabled = true)
+        val bySms = addJob(enabled = true).also { SmsStartedJobs.add(app, it) }
+        start()
+        waitUntil { LoggerService.isRunning() }
+
+        shadowOf(locations).simulateLocation(gpsFix(49.1, accuracy = 5f))
+        waitUntil { db.getLocationsOfLogjob(bySms).isNotEmpty() }
+        Thread.sleep(200)
+        assertTrue(db.getLocationsOfLogjob(held).isEmpty())
+        // held back on purpose: the permission isn't missing
+        assertTrue(shadowOf(app).broadcastIntents.none { it.action == LoggerService.BROADCAST_LOCATION_PERMISSION_DENIED })
+
+        batterySaver(false)
+        waitUntil {
+            shadowOf(locations).simulateLocation(gpsFix(49.2, accuracy = 5f))
+            ShadowLooper.idleMainLooper(2, TimeUnit.SECONDS)
+            db.getLocationsOfLogjob(held).isNotEmpty()
+        }
+    }
+
+    @Test
+    fun batterySaverChangesNothingUnlessSetTo() {
+        batterySaver(true)
+        val job = addJob(enabled = true)
+        start()
+        waitUntil { LoggerService.isRunning() }
+        shadowOf(locations).simulateLocation(gpsFix(49.1, accuracy = 5f))
+        waitUntil { db.getLocationsOfLogjob(job).isNotEmpty() }
     }
 
     @Test

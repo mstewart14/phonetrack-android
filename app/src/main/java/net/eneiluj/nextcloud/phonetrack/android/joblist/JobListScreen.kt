@@ -103,6 +103,7 @@ import kotlinx.coroutines.launch
 import net.eneiluj.nextcloud.phonetrack.R
 import net.eneiluj.nextcloud.phonetrack.android.jobedit.JobKind
 import net.eneiluj.nextcloud.phonetrack.model.DBSession
+import net.eneiluj.nextcloud.phonetrack.service.BatterySaver
 import net.eneiluj.nextcloud.phonetrack.util.GpxRange
 
 /** What the job list asks of its activity. */
@@ -246,6 +247,9 @@ fun JobListScreen(
                                 if (id == null) host.openAccount() else host.openJob(id, job?.kind ?: JobKind.CUSTOM)
                             }
                         }
+                    }
+                    model.batterySaver?.let { effect ->
+                        item(key = "battery-saver") { BatterySaverBanner(effect, onSettings = host::openSettings) }
                     }
                     items(model.rows.orEmpty(), key = { it.id }) { row ->
                         JobRowItem(
@@ -496,6 +500,27 @@ private fun HttpPausedBanner(paused: HttpPaused, onClick: () -> Unit) {
             modifier = Modifier.padding(16.dp),
             style = MaterialTheme.typography.bodyMedium,
         )
+    }
+}
+
+/** Explains gaps in a track; when it's the setting that stops logging, a tap opens the settings. */
+@Composable
+private fun BatterySaverBanner(effect: BatterySaver.Effect, onSettings: () -> Unit) {
+    val text = when (effect) {
+        BatterySaver.Effect.STOPPED -> R.string.battery_saver_stopped
+        BatterySaver.Effect.NO_GPS_SCREEN_OFF -> R.string.battery_saver_no_gps
+        BatterySaver.Effect.NO_LOCATION_SCREEN_OFF -> R.string.battery_saver_no_location
+        BatterySaver.Effect.FEWER_SCREEN_OFF -> R.string.battery_saver_fewer
+        BatterySaver.Effect.FOREGROUND_ONLY -> R.string.battery_saver_foreground
+    }
+    Surface(
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (effect == BatterySaver.Effect.STOPPED) Modifier.clickable(onClick = onSettings) else Modifier),
+    ) {
+        Text(stringResource(text), modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium)
     }
 }
 

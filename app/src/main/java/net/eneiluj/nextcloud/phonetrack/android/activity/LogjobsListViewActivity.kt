@@ -10,6 +10,7 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
 import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.compose.setContent
@@ -321,6 +322,8 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
 
     private val broadcasts = IntentFilter().apply {
         listOf(
+            // the list says what Battery Saver does to logging
+            PowerManager.ACTION_POWER_SAVE_MODE_CHANGED,
             SmsListener.BROADCAST_LOGJOB_LIST_UPDATED,
             LoggerService.BROADCAST_LOCATION_STARTED,
             LoggerService.BROADCAST_LOCATION_STOPPED,
@@ -343,7 +346,8 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             when (intent.action) {
-                SmsListener.BROADCAST_LOGJOB_LIST_UPDATED, LoggerService.BROADCAST_LOCATION_UPDATED -> model.refresh()
+                PowerManager.ACTION_POWER_SAVE_MODE_CHANGED, SmsListener.BROADCAST_LOGJOB_LIST_UPDATED,
+                LoggerService.BROADCAST_LOCATION_UPDATED -> model.refresh()
                 UploadWorker.BROADCAST_SYNC_DONE -> {
                     // without a job: the whole upload is done
                     if (intent.getLongExtra(LoggerService.BROADCAST_EXTRA_PARAM, 0) == 0L) refreshing = false

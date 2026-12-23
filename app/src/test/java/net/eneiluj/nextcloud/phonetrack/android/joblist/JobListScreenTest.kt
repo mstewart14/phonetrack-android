@@ -225,6 +225,25 @@ class JobListScreenTest {
         compose.onNodeWithText(autostartTitle).assertDoesNotExist()
     }
 
+    @Test
+    fun saysWhenBatterySaverStopsLogging() {
+        val power = org.robolectric.Shadows.shadowOf(app.getSystemService(android.content.Context.POWER_SERVICE) as android.os.PowerManager)
+        val text = "Battery Saver is on, so logging is stopped"
+        prefs.edit { putBoolean("powerSavingAware", true) }
+        try {
+            add("Joblist saver", "https://track.example/b", enabled = true)
+            val model = show()
+            compose.onNodeWithText(text, substring = true).assertDoesNotExist()
+            power.setIsPowerSaveMode(true)
+            model.refresh()
+            runUntil { model.batterySaver != null }
+            compose.onNodeWithText(text, substring = true).assertExists()
+        } finally {
+            power.setIsPowerSaveMode(false)
+            prefs.edit { remove("powerSavingAware") }
+        }
+    }
+
     /** How many times the logging service was told about a changed job. */
     private fun serviceUpdates(): Int {
         var n = 0

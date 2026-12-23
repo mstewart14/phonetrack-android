@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+
+### Added
+- the job list says when the phone's Battery Saver stops logging or limits positions, so gaps in a
+  track are explained
+
+### Fixed
+- jobs started by SMS (a lost phone) keep logging when Battery Saver is on and the setting "Respect
+  power saving mode state" would stop them; startlogjobs also wakes jobs that setting had stopped
+- startlogjobs and stoplogjobs reply when no job has the name sent, and startlogjobs says how many
+  jobs were already on; before, the reply was "0 logjobs" either way
+- the Brazilian Portuguese replies to startlogjobs and stoplogjobs include the number of jobs
+- logging stopped by Battery Saver or airplane mode, as set, no longer says the location permission
+  is missing
+
 ## 0.5.0 – 2026-12-19
 
 ### Added

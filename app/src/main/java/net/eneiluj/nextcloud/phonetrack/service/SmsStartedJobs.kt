@@ -5,8 +5,9 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 
 /**
- * The jobs started (or found running) by an SMS "startlogjobs": while the phone may be lost they
- * log everywhere, private places too, until they're turned off. Kept out of backups (a restored
+ * The jobs started (or found running) by an SMS "startlogjobs", or made by "createlogjob": while
+ * the phone may be lost they log everywhere, private places too, and whatever the Battery Saver
+ * setting says, until they're turned off. Kept out of backups (a restored
  * job should leave its places out again).
  */
 object SmsStartedJobs {

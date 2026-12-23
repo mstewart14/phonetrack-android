@@ -195,6 +195,8 @@
     <string name="sms_alarm_notification_hint">Tap to stop it</string>
     <string name="sms_alarm_stop">Stop</string>
     <string name="sms_logjobs_started">%d logjobs have been started</string>
+    <string name="sms_logjobs_started_already_on">Log jobs started: %1$d. Already on: %2$d</string>
+    <string name="sms_logjob_not_found">No log job is called \"%1$s\"</string>
     <string name="sms_logjobs_stopped">%d logjobs have been stopped</string>
     <string name="sms_logjob_created">A logjob with %d seconds frequency has been created in session %s</string>
     <string name="sms_logjob_creation_impossible">Impossible to create a logjob, no session found</string>
@@ -503,6 +505,11 @@
     <string name="trusted_certs_row">SHA-256 %1$s…, trusted %2$s</string>
     <string name="trusted_certs_close">Close</string>
     <string name="test_connection_title">Test connection</string>
+    <string name="battery_saver_stopped">Battery Saver is on, so logging is stopped, as chosen in the settings. Jobs started by SMS keep logging. Tap to change it.</string>
+    <string name="battery_saver_no_gps">Battery Saver is on: this phone turns GPS off while the screen is off, so tracks may have gaps.</string>
+    <string name="battery_saver_no_location">Battery Saver is on: this phone gives apps no positions while the screen is off, so tracks will have gaps.</string>
+    <string name="battery_saver_fewer">Battery Saver is on: this phone limits positions while the screen is off, so tracks may have gaps.</string>
+    <string name="battery_saver_foreground">Battery Saver is on: this phone limits positions for apps in the background. Logging should carry on, but tracks may have gaps.</string>
     <plurals name="http_paused_banner">
         <item quantity="one">Sending is paused for %1$s: its address uses unencrypted HTTP. Tap to change it to https:// or allow HTTP.</item>
         <item quantity="other">Sending is paused for %2$d addresses that use unencrypted HTTP. Tap to fix the first one, %1$s.</item>

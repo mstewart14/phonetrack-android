@@ -203,9 +203,9 @@ You can text your phone to find it, make it ring, or control logging. This is of
 |---|---|
 | `phonetrack` | Replies with its position, and links to it on a map. If GPS is off or finds nothing within two minutes, it sends the last known position and says how old it is |
 | `phonetrack alarm 30` | Rings at full volume for 30 seconds (60 without a number, 600 at most). Send it again to stop, or tap **Stop** on the phone, which works without unlocking it |
-| `phonetrack startlogjobs` | Starts every job. Add a job's name to start only that one. Jobs started this way log in [private places](#private-places) too, until they're stopped |
+| `phonetrack startlogjobs` | Starts every job. Add a job's name to start only that one. Jobs started this way log in [private places](#private-places) and during battery saver too, until they're stopped |
 | `phonetrack stoplogjobs` | Stops every job, or the one named |
-| `phonetrack createlogjob 60` | Starts a new job in your first session, logging every 60 seconds (10 without a number). It logs in private places too |
+| `phonetrack createlogjob 60` | Starts a new job in your first session, logging every 60 seconds (10 without a number). It logs in private places and during battery saver too |
 | `phonetrack help` | Replies with this list |
 
 <img src="images/sms-commands.png" width="240" alt="The SMS commands, in the settings">
@@ -234,7 +234,7 @@ To add allowed numbers, open **Allowed numbers** and type a number, or tap **Pic
 | **Low notification importance** | Makes the logging notification less noticeable |
 | **Positions kept per job** | How many sent positions stay on the phone. Your server keeps its own copy |
 | **Use server color** | Uses your Nextcloud's colour in the app |
-| **Respect power saving / offline mode** | Pauses logging during battery saver or airplane mode |
+| **Respect power saving / offline mode** | Pauses logging during battery saver or airplane mode. Jobs started by SMS log during battery saver all the same. The job list says when battery saver stops logging or limits positions |
 | **Send points by bunch of at least** | Waits for several positions before sending, to use less data and battery. Syncing from the job list sends them right away |
 | **Wait for a bunch at most** | Sends what's waiting after this many minutes (15 unless changed), even if the bunch isn't full; 0 is no limit. Greyed out unless sending by bunch |
 | **Battery optimization** | Should be off for PhoneTrack, or Android may delay logging |

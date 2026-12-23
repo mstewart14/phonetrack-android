@@ -123,8 +123,8 @@
   <string name="sms_osm_link">OSM link</string>
   <string name="sms_alarm_started">O alarme tocará por %d segundos</string>
   <string name="sms_alarm_stopped">O Alarme foi pausado</string>
-  <string name="sms_logjobs_started">Registros de trabalhos foram iniciados </string>
-  <string name="sms_logjobs_stopped">Registros de trabalhos foram pausados</string>
+  <string name="sms_logjobs_started">Registros de trabalhos iniciados: %d</string>
+  <string name="sms_logjobs_stopped">Registros de trabalhos pausados: %d</string>
   <string name="sms_logjob_created">Um registro do trabalho com %d segundos de frequência foi criado na sessão %s</string>
   <string name="sms_logjob_creation_impossible">Impossible to create a logjob, no session found</string>
   <string name="sms_failure_timeout_sms">PhoneTrack failed to get position after %d seconds</string>

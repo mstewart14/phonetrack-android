@@ -98,13 +98,16 @@ class SmsListener : BroadcastReceiver() {
     }
 
     /** Turns the jobs called [jobName] (all of them if null) on or off. */
-    private fun startOrStopLogjobs(context: Context, start: Boolean, from: String, jobName: String?) {
+    internal fun startOrStopLogjobs(context: Context, start: Boolean, from: String, jobName: String?) {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
         val resetOnToggle = prefs.getBoolean(context.getString(R.string.pref_key_reset_stats), false)
         val db = PhoneTrackSQLiteOpenHelper.getInstance(context)
         var toggled = 0
+        var alreadyOn = 0
+        var found = false
         for (job in db.logjobs) {
             val named = jobName == null || jobName == job.title
+            if (named) found = true
             // the phone may be lost: started by text, a job logs in private places too
             if (named && start) SmsStartedJobs.add(context, job.id)
             if (named && job.isEnabled != start) {
@@ -117,14 +120,23 @@ class SmsListener : BroadcastReceiver() {
                         .setPackage(context.packageName),
                 )
                 toggled++
+            } else if (named && start) {
+                // already on, but Battery Saver may have been holding it back until now
+                tellLoggerService(context, job.id)
+                alreadyOn++
             }
         }
-        val reply = if (start) R.string.sms_logjobs_started else R.string.sms_logjobs_stopped
-        reply(context, from, context.getString(reply, toggled))
+        val reply = when {
+            jobName != null && !found -> context.getString(R.string.sms_logjob_not_found, jobName)
+            alreadyOn > 0 -> context.getString(R.string.sms_logjobs_started_already_on, toggled, alreadyOn)
+            start -> context.getString(R.string.sms_logjobs_started, toggled)
+            else -> context.getString(R.string.sms_logjobs_stopped, toggled)
+        }
+        reply(context, from, reply)
     }
 
     /** Creates a job logging to the first session, every [minTime] seconds. */
-    private fun createLogjob(context: Context, from: String, minTime: Int) {
+    internal fun createLogjob(context: Context, from: String, minTime: Int) {
         Log.d(TAG, "creating a log job")
         val db = PhoneTrackSQLiteOpenHelper.getInstance(context)
         val session = db.sessions.firstOrNull()
@@ -138,7 +150,9 @@ class SmsListener : BroadcastReceiver() {
             // made by text, most likely for a lost phone: it logs everywhere
             skipPlaces = false,
         )
-        tellLoggerService(context, db.addLogjob(job))
+        val id = db.addLogjob(job)
+        SmsStartedJobs.add(context, id)
+        tellLoggerService(context, id)
         // update the job list, if it's showing
         context.sendBroadcast(Intent(BROADCAST_LOGJOB_LIST_UPDATED).setPackage(context.packageName))
         reply(context, from, context.getString(R.string.sms_logjob_created, minTime, session.name))

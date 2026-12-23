@@ -12,7 +12,6 @@
   <string name="action_syslog">Záznamy aktivit</string>
   <string name="setting_title">Nadpis</string>
   <string name="setting_title_long">Název úlohy zaznamenávání (viditelné pouze v aplikaci)</string>
-  <string name="mandatory">(povinné)</string>
   <string name="setting_devicename">Název zařízení</string>
   <string name="setting_devicename_long">Název zařízení nebo rezervační token</string>
   <string name="setting_token">Token relace</string>
@@ -73,7 +72,6 @@
   <string name="setting_keepgps_title">Ponechat mezi odečty polohy GPS přijímač zapnutý</string>
   <string name="setting_keepgps_summary">Tím získáte přesnější pozice, ale bude mít větší vliv na výdrž zařízení na akumulátor. Používejte, pokud je minimální čas kratší než 60 sekund.</string>
   <string name="setting_significantmotion_enabled">Režim významného pohybu</string>
-  <string name="setting_significantmotion_title">Získat pozici pouze po významném pohybu</string>
   <string name="setting_significantmotion_summary">Experimentální: Počkat na významný pohyb před získáním další pozice. V některých případech ušetří mnoho energie z akumulátoru. Nekompatibilní s některými ostatními předvolbami.</string>
   <string name="setting_significantmotion_min_time_applied">Použít minimální čas</string>
   <string name="setting_significantmotion_min_time_applied_summary">Nezaznamenávat polohu pokaždé, když je zjištěn pohyb v čase, počkat na „minimální čas“ mezi dvěma body. To šetří energii z akumulátoru.</string>
@@ -83,7 +81,6 @@
   <string name="setting_significantmotion_timeout_summary">Čas po který čekat na určení jedné pozice (sekundy). Ušetří energii z akumulátoru v oblastech bez dobrého pokrytí. Pokud používáte GPS i síť, určuje to také po jak dlouho bude použita méně přesná pozice ze sítě. Pokud nechcete časový limit, nastavte na nulu. Je třeba, aby bylo nižší než min. doba.</string>
   <string name="logjob_title_log_to">Zaznamenávat do %s</string>
   <string name="default_nextcloud_url">https://vasnextcloud.example.com</string>
-  <string name="default_device_name">nazevMehoZarizeni</string>
   <string name="default_session_token">supertoken</string>
   <string name="logjob_info_dialog_title">O aplikaci %s</string>
   <string name="logjob_info_nbsync">odesláno %d pozic</string>
@@ -141,7 +138,6 @@
   <string name="export_gpx_menu_title">Exportovat do GPX</string>
   <string name="syslog_saved_success">Záznam aktivity exportován do %s</string>
   <string name="delete_logjob_menu_title">Smazat úlohu zaznamenávání</string>
-  <string name="action_sorting_method">Způsob řazení</string>
   <string name="is_running">spuštěné (%s čeká, %s odesláno)</string>
   <string name="settings_server_settings">Účet</string>
   <string name="settings_url">Adresa serveru</string>
@@ -165,10 +161,6 @@
   <string name="providers_gps">GPS</string>
   <string name="providers_network">Síť</string>
   <string name="providers_gps_network">Síť a GPS</string>
-  <string name="providers_passive">Pasivní</string>
-  <string name="providers_passive_gps">Pasivní a GPS</string>
-  <string name="providers_passive_network">Pasivní a síť</string>
-  <string name="providers_passive_gps_network">Pasivní, GPS a síť</string>
   <string name="settings_color_title">Hlavní barva aplikace</string>
   <string name="settings_color_summary">Barva lišt s akcemi, mapová tlačítka, atd…</string>
   <string name="settings_colorpicker_title">Vyberte barvu</string>
@@ -207,7 +199,6 @@
   <string name="background_location_permission_title">Oprávnění k průběžnému získávání údajů o poloze</string>
   <string name="background_location_permission_message">Aby PhoneTrack mohlo být spuštěné na pozadí je třeba, aby bylo uděleno další oprávnění. Na následující obrazovce nastavení prosím vyberte: </string>
   <string name="location_permission_denied">Oprávnění k poloze bylo odepřeno</string>
-  <string name="sessions_sync_success">Relace synchronizovány</string>
   <string name="pref_autostart_title">Automatické spuštění</string>
   <string name="pref_shownbsynced_title">Zobrazit počet sesynchronizovaných bodů</string>
   <string name="pref_shownbsynced_summary">synchronizováno = odesláno na server</string>
@@ -230,13 +221,6 @@
   <string name="error_username_password_invalid">nesprávné uživatelské jméno nebo heslo</string>
   <string name="error_invalid_pt_url">Neplatný odkaz pro zaznamenávání PhoneTrack</string>
   <string name="error_invalid_url">Neplatný odkaz</string>
-  <string name="error_invalid_token">Neplatný token</string>
-  <string name="error_invalid_title">Neplatný název</string>
-  <string name="error_invalid_devname">Neplatný název zařízení</string>
-  <string name="error_invalid_mintime">Neplatný minimální čas</string>
-  <string name="error_invalid_mindistance">Neplatná minimální vzdálenost</string>
-  <string name="error_invalid_minaccuracy">Neplatná minimální přesnost</string>
-  <string name="error_invalid_timeout">Neplatný časový limit</string>
   <string name="error_invalid_sms_keyword">Neplatné SMS klíčové slovo</string>
   <string name="error_invalid_group_sync">Neplatné číslo</string>
   <string name="about_version_title">Verze</string>

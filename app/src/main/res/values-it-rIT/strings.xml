@@ -12,7 +12,6 @@
   <string name="action_syslog">Registro attività</string>
   <string name="setting_title">Titolo</string>
   <string name="setting_title_long">Registra titolo lavoro (visibile solo nell\'app)</string>
-  <string name="mandatory">(obbligatorio)</string>
   <string name="setting_devicename">Nome del dispositivo</string>
   <string name="setting_devicename_long">Nome del dispositivo o token di prenotazione</string>
   <string name="setting_token">Token di sessione</string>
@@ -73,7 +72,6 @@
   <string name="setting_keepgps_title">Tieni il GPS acceso tra le correzioni</string>
   <string name="setting_keepgps_summary">Questo otterrà posizioni più accurate ma avrà effetto sulla durata della batteria. Usala quando il tempo minimo è inferiore a 60 secondi.</string>
   <string name="setting_significantmotion_enabled">Modalità movimento significativo</string>
-  <string name="setting_significantmotion_title">Ottieni posizione solo dopo uno spostamento significativo</string>
   <string name="setting_significantmotion_summary">Sperimentale: Aspetta un movimento significativo prima di ottenere la prossima posizione. Risparmia molta batteria in alcuni casi. Incompatibile con altre opzioni.</string>
   <string name="setting_significantmotion_min_time_applied">Applica tempo minimo</string>
   <string name="setting_significantmotion_min_time_applied_summary">Non registrare una posizione ogni volta che viene rilevato un movimento, attendere \"tempo minimo\" tra due punti. Questo risparmia batteria.</string>
@@ -83,7 +81,6 @@
   <string name="setting_significantmotion_timeout_summary">Tempo di attesa per un singolo aggiustamento posizione (secondi). Risparmia batteria in aree senza una buona copertura. Se si utilizza sia GPS che rete, questo determina anche dopo il tempo che verrà utilizzato la posizione di rete di bassa qualità. Imposta a zero per disabilitare il timeout. Deve essere inferiore al tempo minimo.</string>
   <string name="logjob_title_log_to">Accedi a %s</string>
   <string name="default_nextcloud_url">https://yournextcloud.org</string>
-  <string name="default_device_name">mioDispositivoNome</string>
   <string name="default_session_token">supertoken</string>
   <string name="logjob_info_dialog_title">Circa %s</string>
   <string name="logjob_info_nbsync">%d posizioni inviate</string>
@@ -141,7 +138,6 @@
   <string name="export_gpx_menu_title">Esporta in GPX</string>
   <string name="syslog_saved_success">Registro attività esportato in %s</string>
   <string name="delete_logjob_menu_title">Elimina logjob</string>
-  <string name="action_sorting_method">Metodo di ordinamento</string>
   <string name="is_running">in esecuzione (%s in sospeso, %s inviato)</string>
   <string name="settings_server_settings">Account</string>
   <string name="settings_url">Indirizzo Server</string>
@@ -165,10 +161,6 @@
   <string name="providers_gps">GPS</string>
   <string name="providers_network">Rete</string>
   <string name="providers_gps_network">Rete e GPS</string>
-  <string name="providers_passive">Passivo</string>
-  <string name="providers_passive_gps">Passivo e GPS</string>
-  <string name="providers_passive_network">Passivo e rete</string>
-  <string name="providers_passive_gps_network">Passive e GPS e Rete</string>
   <string name="settings_color_title">Colore principale app</string>
   <string name="settings_color_summary">Colore per barre d\'azione, pulsanti mappa ecc...</string>
   <string name="settings_colorpicker_title">Scegli colore</string>
@@ -207,7 +199,6 @@
   <string name="background_location_permission_title">Permessi posizione in background</string>
   <string name="background_location_permission_message">Per consentire l\'esecuzione di PhoneTrack in background, è necessario concedere un\'autorizzazione aggiuntiva. Nella schermata di impostazione successiva selezionare: </string>
   <string name="location_permission_denied">Autorizzazione di posizione negata</string>
-  <string name="sessions_sync_success">Sessioni sincronizzate</string>
   <string name="pref_autostart_title">Avvio automatico</string>
   <string name="pref_shownbsynced_title">Mostra il numero di punti sincronizzati</string>
   <string name="pref_shownbsynced_summary">sincronizzato = inviato al server</string>
@@ -230,13 +221,6 @@
   <string name="error_username_password_invalid">username o password sbagliati</string>
   <string name="error_invalid_pt_url">URL di registrazione PhoneTrack non valido</string>
   <string name="error_invalid_url">Link non valido</string>
-  <string name="error_invalid_token">Token non valido</string>
-  <string name="error_invalid_title">Titolo non valido</string>
-  <string name="error_invalid_devname">Nome dispositivo non valido</string>
-  <string name="error_invalid_mintime">Tempo minimo non valido</string>
-  <string name="error_invalid_mindistance">Distanza minima non valida</string>
-  <string name="error_invalid_minaccuracy">Accuratezza minima non valida</string>
-  <string name="error_invalid_timeout">Timeout non valido</string>
   <string name="error_invalid_sms_keyword">Parola chiave SMS non valida</string>
   <string name="error_invalid_group_sync">Numero non valido</string>
   <string name="about_version_title">Versione</string>

@@ -12,7 +12,6 @@
   <string name="action_syslog">Aktivitätsprotokolle</string>
   <string name="setting_title">Titel</string>
   <string name="setting_title_long">Titel des Protokollierungsauftrags (nur in der App sichtbar)</string>
-  <string name="mandatory">(erforderlich)</string>
   <string name="setting_devicename">Gerätename</string>
   <string name="setting_devicename_long">Gerätename oder Reservierungstoken</string>
   <string name="setting_token">Sitzungstoken</string>
@@ -73,7 +72,6 @@
   <string name="setting_keepgps_title">GPS zwischen den Positionsbestimmungen eingeschaltet lassen</string>
   <string name="setting_keepgps_summary">Dies führt zu genaueren Positionsangaben, beeinflusst aber die Akkulaufzeit. Empfohlene Verwendung bei einer Mindestdauer unter 60 Sekunden.</string>
   <string name="setting_significantmotion_enabled">Modus bei deutlicher Bewegung</string>
-  <string name="setting_significantmotion_title">Position erst nach deutlicher Bewegung ermitteln</string>
   <string name="setting_significantmotion_summary">Experimentell: Warten auf eine deutliche Bewegung, bevor die nächste Position ermittelt wird. Spart in einigen Fällen viel Batterie. Nicht kompatibel mit einigen anderen Optionen.</string>
   <string name="setting_significantmotion_min_time_applied">Mindestzeit übernehmen</string>
   <string name="setting_significantmotion_min_time_applied_summary">Nicht bei jeder erkannten Bewegung die Position bestimmen, sondern eine „Mindestzeit” zwischen zwei Positionsbestimmungen warten. Dies schont die Batterie.</string>
@@ -83,7 +81,6 @@
   <string name="setting_significantmotion_timeout_summary">Zeit (in Sekunden), um auf eine einzelne Standortbestimmung zu warten. Spart Batterie in Bereichen mit schlechter Abdeckung. Wenn sowohl GPS als auch Netzwerk verwendet werden, bestimmt dies auch, nach welcher Zeit die qualitativ schlechtere Netzwerkposition verwendet wird. Auf Null setzen, um die Zeitüberschreitung zu deaktivieren. Muss geringer sein als die Mindestzeit.</string>
   <string name="logjob_title_log_to">In %s protokollieren</string>
   <string name="default_nextcloud_url">https://yournextcloud.org</string>
-  <string name="default_device_name">Mein Gerätename</string>
   <string name="default_session_token">Supertoken</string>
   <string name="logjob_info_dialog_title">Über %s</string>
   <string name="logjob_info_nbsync">%d Standorte gesendet</string>
@@ -141,7 +138,6 @@
   <string name="export_gpx_menu_title">Als GPX exportieren</string>
   <string name="syslog_saved_success">Aktivitätsprotokoll exportiert nach %s</string>
   <string name="delete_logjob_menu_title">Protokollierungsauftrag löschen</string>
-  <string name="action_sorting_method">Sortiermethode</string>
   <string name="is_running">wird ausgeführt (%s ausstehend, %s gesendet)</string>
   <string name="settings_server_settings">Konto</string>
   <string name="settings_url">Serveradresse</string>
@@ -165,10 +161,6 @@
   <string name="providers_gps">GPS</string>
   <string name="providers_network">Netzwerk</string>
   <string name="providers_gps_network">Netzwerk und GPS</string>
-  <string name="providers_passive">Passiv</string>
-  <string name="providers_passive_gps">Passiv und GPS</string>
-  <string name="providers_passive_network">Passiv und Netzwerk</string>
-  <string name="providers_passive_gps_network">Passiv, GPS und Netzwerk</string>
   <string name="settings_color_title">Hauptfarbe der App</string>
   <string name="settings_color_summary">Farbe für Aktionsleisten, Kartenschaltflächen usw. …</string>
   <string name="settings_colorpicker_title">Farbe wählen</string>
@@ -207,7 +199,6 @@
   <string name="background_location_permission_title">Standortbestimmung im Hintergrund erlauben</string>
   <string name="background_location_permission_message">Um PhoneTrack im Hintergrund aktiviert zu lassen, muss eine zusätzliche Berechtigung erteilt werden. Auf dem nächsten Einstellungsbildschirm wählen Sie bitte: </string>
   <string name="location_permission_denied">Standortbestimmungsberechtigung abgelehnt</string>
-  <string name="sessions_sync_success">Sitzungen synchronisiert</string>
   <string name="pref_autostart_title">Automatisch starten</string>
   <string name="pref_shownbsynced_title">Anzahl der synchronisierten Datenpunkte anzeigen</string>
   <string name="pref_shownbsynced_summary">synchronisiert = an den Server gesendet</string>
@@ -230,13 +221,6 @@
   <string name="error_username_password_invalid">Benutzername oder Passwort ungültig</string>
   <string name="error_invalid_pt_url">Ungültige PhoneTrack-Protokollierungslink</string>
   <string name="error_invalid_url">Ungültiger Link</string>
-  <string name="error_invalid_token">Ungültige Sicherheitskette</string>
-  <string name="error_invalid_title">Ungültiger Titel</string>
-  <string name="error_invalid_devname">Ungültiger Gerätename</string>
-  <string name="error_invalid_mintime">Ungültige Mindestzeit</string>
-  <string name="error_invalid_mindistance">Ungültiger Mindestentfernung</string>
-  <string name="error_invalid_minaccuracy">Ungültige Mindestgenauigkeit</string>
-  <string name="error_invalid_timeout">Zeitüberschreitung ungültig</string>
   <string name="error_invalid_sms_keyword">Ungültiges SMS-Schlüsselwort</string>
   <string name="error_invalid_group_sync">Ungültige Rufnummer</string>
   <string name="about_version_title">Version</string>

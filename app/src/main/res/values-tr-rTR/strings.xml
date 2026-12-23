@@ -12,7 +12,6 @@
   <string name="action_syslog">Aktivite kayıtları</string>
   <string name="setting_title">Title</string>
   <string name="setting_title_long">Log job title (only visible in the app)</string>
-  <string name="mandatory">(mandatory)</string>
   <string name="setting_devicename">Aygıt adı</string>
   <string name="setting_devicename_long">Device name or reservation token</string>
   <string name="setting_token">Session token</string>
@@ -73,7 +72,6 @@
   <string name="setting_keepgps_title">Keep GPS on between fixes</string>
   <string name="setting_keepgps_summary">This will get more accurate positions but will have more effect on battery life. Use it when minimum time is under 60 seconds.</string>
   <string name="setting_significantmotion_enabled">Significant motion mode</string>
-  <string name="setting_significantmotion_title">Get position only after significant motion</string>
   <string name="setting_significantmotion_summary">Experimental: Wait for significant motion before getting next position. Saves a lot of battery in some cases. Incompatible with some other options.</string>
   <string name="setting_significantmotion_min_time_applied">Apply minimum time</string>
   <string name="setting_significantmotion_min_time_applied_summary">Don\'t record a position every time motion is detected, wait \"minimum time\" between two points. This saves battery.</string>
@@ -83,7 +81,6 @@
   <string name="setting_significantmotion_timeout_summary">Time to wait for a single location fix (seconds). Saves battery in areas without good coverage. If using both GPS and network this also determines after how long the lower quality network position will be used. Set to zero to disable timeout. Must be inferior than min time.</string>
   <string name="logjob_title_log_to">Log to %s</string>
   <string name="default_nextcloud_url">https://yournextcloud.org</string>
-  <string name="default_device_name">myDeviceName</string>
   <string name="default_session_token">supertoken</string>
   <string name="logjob_info_dialog_title">About %s</string>
   <string name="logjob_info_nbsync">%d locations sent</string>
@@ -141,7 +138,6 @@
   <string name="export_gpx_menu_title">Export to GPX</string>
   <string name="syslog_saved_success">Activity log exported in %s</string>
   <string name="delete_logjob_menu_title">Delete logjob</string>
-  <string name="action_sorting_method">Sorting method</string>
   <string name="is_running">running (%s pending, %s sent)</string>
   <string name="settings_server_settings">Account</string>
   <string name="settings_url">Server address</string>
@@ -165,10 +161,6 @@
   <string name="providers_gps">GPS</string>
   <string name="providers_network">Network</string>
   <string name="providers_gps_network">Network and GPS</string>
-  <string name="providers_passive">Passive</string>
-  <string name="providers_passive_gps">Passive and GPS</string>
-  <string name="providers_passive_network">Passive and Network</string>
-  <string name="providers_passive_gps_network">Passive and GPS and Network</string>
   <string name="settings_color_title">App main color</string>
   <string name="settings_color_summary">Color for action bars, map buttons etc...</string>
   <string name="settings_colorpicker_title">Choose color</string>
@@ -207,7 +199,6 @@
   <string name="background_location_permission_title">Background location permission</string>
   <string name="background_location_permission_message">To allow PhoneTrack to run in the background, an additional permission must be granted. On the next setting screen please select: </string>
   <string name="location_permission_denied">Location permission denied</string>
-  <string name="sessions_sync_success">Sessions synchronized</string>
   <string name="pref_autostart_title">Auto start</string>
   <string name="pref_shownbsynced_title">Show number of synced points</string>
   <string name="pref_shownbsynced_summary">synced = sent to the server</string>
@@ -230,13 +221,6 @@
   <string name="error_username_password_invalid">wrong username or password</string>
   <string name="error_invalid_pt_url">Invalid PhoneTrack logging link</string>
   <string name="error_invalid_url">Invalid link</string>
-  <string name="error_invalid_token">Geçersiz jeton</string>
-  <string name="error_invalid_title">Geçersiz başlık</string>
-  <string name="error_invalid_devname">Geçersiz cihaz adı</string>
-  <string name="error_invalid_mintime">Geçersiz asgari süre</string>
-  <string name="error_invalid_mindistance">Geçersiz asgari mesafe</string>
-  <string name="error_invalid_minaccuracy">Geçersiz asgari doğruluk</string>
-  <string name="error_invalid_timeout">Invalid timeout</string>
   <string name="error_invalid_sms_keyword">Invalid SMS keyword</string>
   <string name="error_invalid_group_sync">Invalid number</string>
   <string name="about_version_title">Version</string>

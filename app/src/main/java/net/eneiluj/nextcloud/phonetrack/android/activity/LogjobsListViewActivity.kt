@@ -80,7 +80,6 @@ class LogjobsListViewActivity : AppCompatActivity(), JobListHost {
 
     private val syncDone = object : ICallback {
         override fun onFinish() = runOnUiThread { model.refresh() }
-        override fun onScheduled() = Unit
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

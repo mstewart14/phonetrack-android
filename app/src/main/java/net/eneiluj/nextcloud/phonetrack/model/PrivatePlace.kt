@@ -46,8 +46,6 @@ data class PrivatePlace(
 
     companion object {
         const val DEFAULT_RADIUS = 150
-        const val MIN_RADIUS = 50
-        const val MAX_RADIUS = 2000
 
         private const val EARTH_RADIUS = 6_371_008.8
 

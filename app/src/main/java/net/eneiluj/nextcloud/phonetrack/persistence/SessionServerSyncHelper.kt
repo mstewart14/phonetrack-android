@@ -48,7 +48,6 @@ class SessionServerSyncHelper private constructor(private val dbHelper: PhoneTra
     // main thread only
     private var syncActive = false
     private var syncScheduled = false
-    private var callbacksPush = mutableListOf<ICallback>()
     private var callbacksPull = mutableListOf<ICallback>()
 
     init {
@@ -103,11 +102,6 @@ class SessionServerSyncHelper private constructor(private val dbHelper: PhoneTra
         CertificateProblems.report(appContext, e, url)
     }
 
-    /** [callback] is told once the next sync, even one only pushing local changes, is done (once). */
-    fun addCallbackPush(callback: ICallback) {
-        callbacksPush.add(callback)
-    }
-
     /** [callback] is told once the next full sync is done (once). */
     fun addCallbackPull(callback: ICallback) {
         callbacksPull.add(callback)
@@ -123,8 +117,7 @@ class SessionServerSyncHelper private constructor(private val dbHelper: PhoneTra
         Log.d(TAG, "Sync requested (${if (onlyLocalChanges) "onlyLocalChanges" else "full"}; sync ${if (syncActive) "" else "NOT "}active) ...")
         if (isSyncPossible && (!syncActive || onlyLocalChanges)) {
             Log.d(TAG, "... starting now")
-            val callbacks = callbacksPush
-            callbacksPush = mutableListOf()
+            val callbacks = mutableListOf<ICallback>()
             if (!onlyLocalChanges) {
                 callbacks += callbacksPull
                 callbacksPull = mutableListOf()
@@ -144,7 +137,6 @@ class SessionServerSyncHelper private constructor(private val dbHelper: PhoneTra
             } else {
                 Log.d(TAG, "... do nothing")
             }
-            callbacksPush.forEach { it.onScheduled() }
         }
     }
 

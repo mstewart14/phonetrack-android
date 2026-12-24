@@ -1,0 +1,159 @@
+diff --git a/app/src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.kt b/app/src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.kt
+index 2be95d51..fbf81d97 100644
+--- a/app/src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.kt
++++ b/app/src/main/java/net/eneiluj/nextcloud/phonetrack/service/LoggerService.kt
+@@ -516,6 +516,19 @@ class LoggerService : Service() {
+         protected val useInterval = intervalMillis > 0
+         protected val locationTimeout = job.locationRequestTimeout
+         protected var lastAcquisitionStart = System.currentTimeMillis() / 1000
++        private val jumpFilter = JumpFilter()
++
++        /** A position the phone can't have reached. Only give it accurate enough ones: it compares each with the last. */
++        protected fun isJump(loc: CorrectingLocation): Boolean {
++            val limits = JumpLimits.limits(this@LoggerService) ?: return false
++            val fix = JumpFilter.Fix(
++                loc.latitude, loc.longitude,
++                accuracy = if (loc.hasAccuracy()) loc.accuracy.toDouble() else 0.0,
++                seconds = loc.elapsedRealtimeNanos / 1e9,
++                speed = if (loc.hasSpeed()) loc.speed.toDouble() else null,
++            )
++            return jumpFilter.isJump(fix, limits).also { if (it) SystemLogger.d(TAG, "job $jobId: position is an impossible jump from the last, left out") }
++        }
+ 
+         protected fun isMinDistanceOk(loc: CorrectingLocation): Boolean {
+             val last = lastLocation
+@@ -579,7 +592,7 @@ class LoggerService : Service() {
+         /** Accepts the cached network position if there is one far enough from the last, and stops searching. */
+         protected fun useCachedNetworkResult(acceptedLog: String, noneLog: String) {
+             val cached = cachedNetworkResult
+-            if (cached != null && isMinDistanceOk(cached)) {
++            if (cached != null && !isJump(cached) && isMinDistanceOk(cached)) {
+                 SystemLogger.d(TAG, acceptedLog)
+                 lastLocation = cached
+                 acceptAndSyncLocation(jobId, cached)
+@@ -656,7 +669,7 @@ class LoggerService : Service() {
+                 return
+             }
+             SystemLogger.d(TAG, "[LogjobClassicWorker] Got GPS result (or network one result without using GPS provider), immediately accepting")
+-            val ok = isMinDistanceOk(loc) and isMinAccuracyOk(loc)
++            val ok = isMinAccuracyOk(loc) && !isJump(loc) && isMinDistanceOk(loc)
+             if (ok) {
+                 cachedNetworkResult = null
+                 lastLocation = loc
+@@ -672,7 +685,7 @@ class LoggerService : Service() {
+                     scheduleSampleAfterInterval(secondsToWait() * 1000)
+                 }
+             } else {
+-                SystemLogger.d(TAG, "[LogjobClassicWorker::handleLocationChange] Not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), we skip this location")
++                SystemLogger.d(TAG, "[LogjobClassicWorker::handleLocationChange] Not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), or a JUMP, we skip this location")
+             }
+         }
+     }
+@@ -692,17 +705,18 @@ class LoggerService : Service() {
+             SystemLogger.d(TAG, "[LogjobClassicGpsOnWorker::handleLocationChange] Got GPS result (or network one without using GPS provider), immediately accepting")
+             val distanceOk = isMinDistanceOk(loc)
+             val accuracyOk = isMinAccuracyOk(loc)
++            val jump = accuracyOk && isJump(loc)
+             val sinceLast = loc.elapsedRealtimeNanos / 1_000_000_000 - lastUpdateRealtime / 1000
+             SystemLogger.d(TAG, "is $sinceLast >= ${job.minTime}?")
+             val timeOk = sinceLast >= job.minTime
+             SystemLogger.d(TAG, "isMinTimeOk? $timeOk")
+-            if (distanceOk && accuracyOk && timeOk) {
++            if (distanceOk && accuracyOk && !jump && timeOk) {
+                 cachedNetworkResult = null
+                 lastLocation = loc
+                 acceptAndSyncLocation(jobId, loc)
+                 lastUpdateRealtime = loc.elapsedRealtimeNanos / 1_000_000
+             } else {
+-                SystemLogger.d(TAG, "Not enough DISTANCE ($distanceOk min ${job.minDistance}) or ACCURACY ($accuracyOk min ${job.minAccuracy}) or TIME ($timeOk $sinceLast/${job.minTime}), we skip this location")
++                SystemLogger.d(TAG, "Not enough DISTANCE ($distanceOk min ${job.minDistance}) or ACCURACY ($accuracyOk min ${job.minAccuracy}) or a JUMP ($jump) or TIME ($timeOk $sinceLast/${job.minTime}), we skip this location")
+             }
+             // the location request keeps running: nothing to schedule
+         }
+@@ -767,7 +781,7 @@ class LoggerService : Service() {
+                 return
+             }
+             SystemLogger.d(TAG, "[LogjobSignificantMotionWorker] Got location result, immediately accepting")
+-            val ok = isMinDistanceOk(loc) and isMinAccuracyOk(loc)
++            val ok = isMinAccuracyOk(loc) && !isJump(loc) && isMinDistanceOk(loc)
+             if (ok) {
+                 cachedNetworkResult = null
+                 lastLocation = loc
+@@ -776,7 +790,7 @@ class LoggerService : Service() {
+                 cancelTimeout()
+                 if (useGps || useNet) removeUpdates()
+             } else {
+-                SystemLogger.d(TAG, "Not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), we skip this location")
++                SystemLogger.d(TAG, "Not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), or a JUMP, we skip this location")
+             }
+             motionDetected = false
+             watchForMotion()
+diff --git a/app/src/test/java/net/eneiluj/nextcloud/phonetrack/service/LoggerServiceTest.kt b/app/src/test/java/net/eneiluj/nextcloud/phonetrack/service/LoggerServiceTest.kt
+index 238955cc..84b4e674 100644
+--- a/app/src/test/java/net/eneiluj/nextcloud/phonetrack/service/LoggerServiceTest.kt
++++ b/app/src/test/java/net/eneiluj/nextcloud/phonetrack/service/LoggerServiceTest.kt
+@@ -64,6 +64,8 @@ class LoggerServiceTest {
+         prefs.edit {
+             remove("locationProviders")
+             remove("powerSavingAware")
++            remove("jumpFilter")
++            remove("jumpMaxSpeedKmh")
+         }
+         shadowOf(app.getSystemService(Context.POWER_SERVICE) as PowerManager).setIsPowerSaveMode(false)
+     }
+@@ -197,6 +199,55 @@ class LoggerServiceTest {
+         assertTrue(db.getLocationsOfLogjob(leavesOut).isEmpty())
+     }
+ 
++    /** The job's interval is over: it looks for its next position. */
++    private fun nextPoint(job: Long, startId: Int) {
++        service!!.withIntent(
++            Intent(app, LoggerService::class.java)
++                .putExtra(LoggerService.GET_NEXT_POINT, true)
++                .putExtra(LoggerService.JOB_ID, job)
++                .putExtra(LoggerService.START_TIMEOUT, true),
++        ).startCommand(0, startId)
++        waitUntil { shadowOf(locations).getLocationRequests(LocationManager.GPS_PROVIDER).isNotEmpty() }
++    }
++
++    /** The job has a position at 49.1; then GPS says 49.6, 55 km off, and 2 s later 49.1001. */
++    private fun positionsAroundAJump(): List<Double> {
++        val job = addJob(enabled = true)
++        start()
++        waitUntil { LoggerService.isRunning() }
++        shadowOf(locations).simulateLocation(gpsFix(49.1, accuracy = 5f))
++        waitUntil { db.getLocationsOfLogjob(job).size == 1 && shadowOf(locations).getLocationRequests(LocationManager.GPS_PROVIDER).isEmpty() }
++
++        ShadowLooper.idleMainLooper(10, TimeUnit.SECONDS)
++        nextPoint(job, 2)
++        shadowOf(locations).simulateLocation(gpsFix(49.6, accuracy = 5f))
++        Thread.sleep(200)
++        ShadowLooper.idleMainLooper(2, TimeUnit.SECONDS)
++        shadowOf(locations).simulateLocation(gpsFix(49.1001, accuracy = 5f))
++        waitUntil { db.getLocationsOfLogjob(job).size == 2 }
++        return db.getLocationsOfLogjob(job).map { it.lat }.sorted()
++    }
++
++    @Test
++    fun aJumpIsLeftOutAndTheSearchGoesOn() {
++        assertEquals(listOf(49.1, 49.1001), positionsAroundAJump())
++    }
++
++    @Test
++    fun aJumpIsKeptWithTheFilterOff() {
++        prefs.edit { putBoolean("jumpFilter", false) }
++        assertEquals(listOf(49.1, 49.6), positionsAroundAJump())
++    }
++
++    @Test
++    fun theLimitsComeFromTheSettings() {
++        assertEquals(JumpFilter.Limits(70.0, 4.0), JumpLimits.limits(app))
++        prefs.edit { putString("jumpMaxSpeedKmh", "900") }
++        assertEquals(JumpFilter.Limits(250.0, 4.0), JumpLimits.limits(app))
++        prefs.edit { putBoolean("jumpFilter", false) }
++        assertEquals(null, JumpLimits.limits(app))
++    }
++
+     private fun batterySaver(on: Boolean) {
+         val power = app.getSystemService(Context.POWER_SERVICE) as PowerManager
+         shadowOf(power).setIsPowerSaveMode(on)

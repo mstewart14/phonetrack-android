@@ -67,6 +67,7 @@ import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackScaffold
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackTheme
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.persistence.room.SyslogEntity
+import net.eneiluj.nextcloud.phonetrack.service.JumpLimits
 import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
 
 /** The Activity log: what the logger and sync have been doing, when turned on. */
@@ -122,6 +123,7 @@ class SyslogViewModel(app: Application) : AndroidViewModel(app) {
                 .append(prefs.getBoolean(context.getString(R.string.pref_key_power_saving_awareness), false)).append('\n')
             append("Respect airplane mode state: ")
                 .append(prefs.getBoolean(context.getString(R.string.pref_key_offline_mode_awareness), false)).append('\n')
+            append("Leave out impossible jumps: ").append(JumpLimits.limits(context) ?: "off").append('\n')
             append('\n')
             for (job in helper.logjobs) {
                 append(job.toPrivateString()).append("\n\n")

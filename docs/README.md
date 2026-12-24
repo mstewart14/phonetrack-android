@@ -230,6 +230,9 @@ To add allowed numbers, open **Allowed numbers** and type a number, or tap **Pic
 | **Manage certificates** | The self-signed certificates and unencrypted addresses you've allowed |
 | **Location providers** | GPS is the most accurate. Network uses Wi-Fi and phone towers |
 | **Private places** | Places kept out of your history. See [Private places](#private-places) |
+| **Leave out impossible jumps** | Skips a position if the phone can't have got there in the time since the last one, as when GPS or Wi-Fi is badly off for a moment. If three in a row disagree with the last one, the third is kept. On unless you turn it off |
+| **Highest speed** | The fastest believable move: 252 km/h (70 m/s) unless changed. Raise it for high-speed trains or flights |
+| **Highest acceleration** | The hardest believable speeding up: 4 m/s² unless changed |
 | **Auto start** | Starts logging when the phone starts, and after the app is updated, for every log job that's on. PhoneTrack asks about it once, when you have a log job on |
 | **Low notification importance** | Makes the logging notification less noticeable |
 | **Positions kept per job** | How many sent positions stay on the phone. Your server keeps its own copy |

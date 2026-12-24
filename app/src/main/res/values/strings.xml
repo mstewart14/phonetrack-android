@@ -313,6 +313,15 @@
         <item quantity="one">%1$d minute</item>
         <item quantity="other">%1$d minutes</item>
     </plurals>
+    <string name="settings_jump_filter_title">Leave out impossible jumps</string>
+    <string name="settings_jump_filter_summary">Skips positions the phone can\'t have reached in the time</string>
+    <string name="settings_jump_max_speed_title">Highest speed</string>
+    <string name="settings_jump_max_speed_value">%1$d km/h</string>
+    <string name="settings_jump_max_speed_long">In km/h. A position that would take a higher speed to reach is left out. Raise it for high-speed trains or flights. Unless changed: %1$d.</string>
+    <string name="settings_jump_max_acceleration_title">Highest acceleration</string>
+    <string name="settings_jump_max_acceleration_value">%1$d m/s²</string>
+    <string name="settings_jump_max_acceleration_long">In m/s². A position that would take speeding up harder than this is left out. A quick car manages about 4, a sports motorcycle up to 10. Unless changed: %1$d.</string>
+    <string name="settings_jump_range_error">A number from %1$d to %2$d</string>
     <string name="settings_stored_positions_title">Positions kept per job</string>
     <string name="settings_stored_positions_summary">The newest %1$,d, and any not sent yet</string>
     <string name="settings_stored_positions_used">On this phone now: %1$,d (about %2$s)</string>
@@ -450,6 +459,9 @@
     <string name="pref_key_group_sync_max_wait" translatable="false">groupSyncMaxWait</string>
     <string name="pref_key_marker_details" translatable="false">markerDetails</string>
     <string name="pref_key_map_images" translatable="false">mapImagesLimitMb</string>
+    <string name="pref_key_jump_filter" translatable="false">jumpFilter</string>
+    <string name="pref_key_jump_max_speed" translatable="false">jumpMaxSpeedKmh</string>
+    <string name="pref_key_jump_max_acceleration" translatable="false">jumpMaxAcceleration</string>
     <string name="pref_key_stored_positions" translatable="false">storedPositions</string>
     <string name="pref_key_syslog_enabled" translatable="false">syslogEnabled</string>
     <string name="pref_key_providers" translatable="false">locationProviders</string>

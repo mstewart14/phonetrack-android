@@ -53,6 +53,7 @@ import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
 import net.eneiluj.nextcloud.phonetrack.util.CorrectingLocation
 import net.eneiluj.nextcloud.phonetrack.util.SupportUtil
 import net.eneiluj.nextcloud.phonetrack.util.SystemLogger
+import kotlin.math.max
 import kotlin.math.roundToLong
 
 /**
@@ -63,6 +64,11 @@ import kotlin.math.roundToLong
  * receivers, significant-motion triggers and time-outs. The main thread only starts and stops
  * the service and posts work to [handler], so the job state needs no locking and the database
  * is never read on the main thread.
+ *
+ * GPS and the network are asked for positions once, for all jobs together: they're on while any
+ * job looks for one, and each position goes to every job that's looking, which keeps it or not
+ * by its own settings. [LookSchedule] decides when each job looks; one alarm wakes the service
+ * for the next.
  */
 class LoggerService : Service() {
 
@@ -76,9 +82,15 @@ class LoggerService : Service() {
 
     // logging thread only
     private val jobs = HashMap<Long, DBLogjob>()
-    private val gpsListeners = HashMap<Long, JobLocationListener>()
-    private val networkListeners = HashMap<Long, JobLocationListener>()
-    private val workers = HashMap<Long, LogjobWorker>()
+    /** In the order the jobs were added. */
+    private val workers = LinkedHashMap<Long, LogjobWorker>()
+    private val schedule = LookSchedule()
+    /** The providers being asked for positions. */
+    private val providersOn = HashSet<String>()
+    private val nextLook by lazy {
+        val intent = Intent(this, LoggerService::class.java).putExtra(GET_NEXT_POINT, true)
+        PendingIntent.getService(this, 0, intent, PendingIntent.FLAG_IMMUTABLE)
+    }
     private var useGps = true
     private var useNet = true
     /** Commands that arrive while [start] sets everything up are already covered by it. */
@@ -119,7 +131,8 @@ class LoggerService : Service() {
         }
         for (job in enabled) addJob(job)
         updatePreferences(null)
-        for (job in enabled) requestLocationUpdates(job.id, startTimeout = true, firstRequestAfterAccepted = true)
+        for (job in enabled) workers[job.id]?.let { look(it) }
+        update()
         updateNotificationContent()
         running = true
         sendBroadcast(BROADCAST_LOCATION_STARTED)
@@ -170,26 +183,16 @@ class LoggerService : Service() {
             providersUpdated -> {
                 if (DEBUG) SystemLogger.d(TAG, "onStartCommand: updated providers")
                 updatePreferences(intent.getStringExtra(PreferencesActivity.UPDATED_PROVIDERS_VALUE))
-                for (jobId in jobs.keys.toList()) restartUpdates(jobId)
+                for (worker in workers.values) {
+                    worker.stop()
+                    look(worker)
+                }
+                update()
             }
             updateNotification -> updateNotificationContent()
             getNextPoint -> {
-                val jobId = intent.getLongExtra(JOB_ID, 0)
-                val worker = workers[jobId]
-                if (jobId in jobs && worker != null) {
-                    if (worker.shouldGetPositionAfterInterval()) {
-                        SystemLogger.d(TAG, "[command] request location update for $jobId")
-                        requestLocationUpdates(
-                            jobId,
-                            startTimeout = intent.getBooleanExtra(START_TIMEOUT, false),
-                            firstRequestAfterAccepted = intent.getBooleanExtra(FIRST_REQ_AFTER_ACCEPTED, false),
-                        )
-                    } else {
-                        // significant motion: no motion seen, only schedule the next look
-                        SystemLogger.d(TAG, "[command] only schedule for $jobId")
-                        worker.scheduleSampleAfterInterval(intent.getLongExtra(SCHEDULE_INTERVAL, 0))
-                    }
-                }
+                for ((worker, from) in schedule.ready(workers.values, SystemClock.elapsedRealtime())) look(worker, from)
+                update()
             }
             else -> if (DEBUG) SystemLogger.d(TAG, "onStartCommand: start without parameter")
         }
@@ -198,15 +201,14 @@ class LoggerService : Service() {
 
     /** The user changed a job: restart its updates, or stop the service when none is left. */
     private fun handleLogjobUpdated(jobId: Long) {
-        val wasThere = jobId in jobs
         updateLogjob(jobId)
-        if (jobId in jobs) {
-            if (running) {
-                if (wasThere) restartUpdates(jobId) else requestLocationUpdates(jobId, startTimeout = true, firstRequestAfterAccepted = true)
-            }
+        val worker = workers[jobId]
+        if (worker != null) {
+            if (running) lookNow(worker)
         } else if (jobs.isEmpty()) {
             stopSelf()
         }
+        update()
     }
 
     private fun updateAllActiveLogjobs() {
@@ -243,8 +245,6 @@ class LoggerService : Service() {
 
     private fun addJob(job: DBLogjob) {
         jobs[job.id] = job
-        gpsListeners[job.id] = JobLocationListener(job.id)
-        networkListeners[job.id] = JobLocationListener(job.id)
         workers[job.id] = newWorker(job)
     }
 
@@ -257,85 +257,87 @@ class LoggerService : Service() {
     /** A job was added, changed, disabled or deleted: brings the state in line with the database. */
     private fun updateLogjob(jobId: Long) {
         val job = db.getLogjob(jobId)
+        workers[jobId]?.stop()
         if (job != null && job.isEnabled) {
-            if (jobId in gpsListeners) {
-                workers[jobId]?.stop()
-                jobs[jobId] = job
-                workers[jobId] = newWorker(job)
-            } else {
-                addJob(job)
-            }
-        } else if (jobId in gpsListeners) {
-            stopJob(jobId)
-            gpsListeners.remove(jobId)
-            networkListeners.remove(jobId)
+            addJob(job)
+        } else {
             jobs.remove(jobId)
             workers.remove(jobId)
         }
     }
 
-    /** Restarts a job's location requests; false if no provider could be used. */
-    private fun restartUpdates(jobId: Long): Boolean {
-        if (DEBUG) SystemLogger.d(TAG, "location updates restart for job: $jobId")
-        stopJob(jobId)
-        return requestLocationUpdates(jobId, startTimeout = true, firstRequestAfterAccepted = true)
+    /** Has a job look between beats, along with those that are nearly due. */
+    private fun lookNow(worker: LogjobWorker) {
+        val now = SystemClock.elapsedRealtime()
+        val others = schedule.nearlyDue(workers.values - worker, now)
+        look(worker, now)
+        for ((other, from) in others) look(other, from)
     }
 
-    private fun stopJob(jobId: Long) {
-        SystemLogger.d(TAG, "stop job $jobId => locManager.removeUpdates()")
-        gpsListeners[jobId]?.let(locManager::removeUpdates)
-        networkListeners[jobId]?.let(locManager::removeUpdates)
-        // its pending time-out, next-point alarm and motion sensor (also for a deleted job)
-        workers[jobId]?.stop()
-    }
-
-    /** Asks the enabled providers for positions for a job; true if at least one is on. */
-    @Suppress("MissingPermission") // checked by canAccessLocation()
-    private fun requestLocationUpdates(jobId: Long, startTimeout: Boolean, firstRequestAfterAccepted: Boolean): Boolean {
-        SystemLogger.d(TAG, "requestLocationUpdates job $jobId")
-        val job = jobs[jobId]
-        val gps = gpsListeners[jobId]
-        val network = networkListeners[jobId]
-        val worker = workers[jobId]
-        if (job == null || gps == null || network == null || worker == null) {
-            SystemLogger.d(TAG, "requestLocationUpdates ERROR for job $jobId. Unexpected null value.")
-            return false
-        }
+    /** Has a job look for a position; its next interval counts [from] this time. Call [update] after. */
+    private fun look(worker: LogjobWorker, from: Long = SystemClock.elapsedRealtime()) {
+        val jobId = worker.job.id
+        SystemLogger.d(TAG, "look for a position for job $jobId")
         if (heldBack(jobId)) {
             // the receivers ask again when Battery Saver or airplane mode changes
             SystemLogger.d(TAG, "job $jobId held back by Battery Saver or airplane mode")
-            return false
+            worker.stopLooking()
+            return
         }
         if (!canAccessLocation()) {
             sendBroadcast(BROADCAST_LOCATION_PERMISSION_DENIED)
             if (DEBUG) SystemLogger.d(TAG, "Location permission denied")
-            return false
+            worker.stopLooking()
+            return
         }
-        // a new search, not an attempt to improve the accuracy of the current one
-        if (firstRequestAfterAccepted) worker.updateLastAcquisitionStart()
-        var any = false
-        if (useNet) {
-            locManager.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 1000, 0f, network, thread.looper)
-            if (locManager.isProviderEnabled(LocationManager.NETWORK_PROVIDER)) {
-                any = true
-                if (DEBUG) SystemLogger.d(TAG, "requestLocationUpdates using network provider, min time ${job.minTime}")
-            }
-        }
-        if (useGps) {
-            locManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0f, gps, thread.looper)
-            if (locManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-                any = true
-                if (DEBUG) SystemLogger.d(TAG, "requestLocationUpdates using gps provider, min time ${job.minTime}")
-            }
-        }
+        val any = wantedProviders().any(locManager::isProviderEnabled)
         if (!any) {
             sendBroadcast(BROADCAST_LOCATION_DISABLED)
             if (DEBUG) SystemLogger.d(TAG, "No available location updates")
-        } else if (startTimeout) {
-            if (DEBUG) SystemLogger.d(TAG, "requestLocationUpdates startResultTimeout()")
-            worker.startResultTimeout()
         }
-        return any
+        // without a provider it waits for one to be turned on, however long that takes
+        worker.startLooking(from, withTimeout = any)
+    }
+
+    private fun wantedProviders() = buildList {
+        if (useNet) add(LocationManager.NETWORK_PROVIDER)
+        if (useGps) add(LocationManager.GPS_PROVIDER)
+    }
+
+    /** After any change: the providers are on while a job looks, and the alarm rings for the next look. */
+    @Suppress("MissingPermission") // no job looks without it, see look()
+    private fun update() {
+        val wanted = if (workers.values.any { it.lookingSince != null }) wantedProviders() else emptyList()
+        for (provider in listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)) {
+            val listener = if (provider == LocationManager.GPS_PROVIDER) gpsListener else networkListener
+            if (provider in wanted && providersOn.add(provider)) {
+                SystemLogger.d(TAG, "$provider on")
+                locManager.requestLocationUpdates(provider, 1000, 0f, listener, thread.looper)
+            } else if (provider !in wanted && providersOn.remove(provider)) {
+                SystemLogger.d(TAG, "$provider off")
+                locManager.removeUpdates(listener)
+            }
+        }
+        setAlarm(schedule.nextWake(workers.values, SystemClock.elapsedRealtime()))
+    }
+
+    private fun setAlarm(at: Long?) {
+        alarmManager.cancel(nextLook)
+        if (at == null) return
+        SystemLogger.d(TAG, "next look in ${(at - SystemClock.elapsedRealtime()) / 1000.0} s")
+        if (SupportUtil.isDozing(this)) {
+            // only invoked once per 15 minutes in doze mode
+            SystemLogger.d(TAG, "Device is dozing, using infrequent alarm")
+            // exact alarms need "Alarms & reminders" from Android 12 (off by default from 14);
+            // without it the inexact one still fires while dozing, a little later
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()) {
+                alarmManager.setExactAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, at, nextLook)
+            } else {
+                alarmManager.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, at, nextLook)
+            }
+        } else {
+            alarmManager.set(AlarmManager.ELAPSED_REALTIME_WAKEUP, at, nextLook)
+        }
     }
 
     override fun onDestroy() {
@@ -351,7 +353,12 @@ class LoggerService : Service() {
         }
         if (::handler.isInitialized) {
             // the jobs' state lives on the logging thread: stop them there, then end it
-            handler.post { for (jobId in gpsListeners.keys.toList()) stopJob(jobId) }
+            handler.post {
+                workers.values.forEach { it.stop() }
+                workers.clear()
+                jobs.clear()
+                update()
+            }
             thread.quitSafely()
         }
         if (wasRunning) sendBroadcast(BROADCAST_LOCATION_STOPPED)
@@ -452,11 +459,19 @@ class LoggerService : Service() {
         return (level.toDouble() / scale * 100.0 * 100.0).roundToLong() / 100.0
     }
 
-    /** Hands a job's positions to its worker; one for GPS and one for the network provider. */
-    private inner class JobLocationListener(private val jobId: Long) : LocationListener {
+    private val gpsListener = JobsLocationListener()
+    private val networkListener = JobsLocationListener()
+
+    /** Hands each position to every job that's looking; one for GPS and one for the network provider. */
+    private inner class JobsLocationListener : LocationListener {
         override fun onLocationChanged(location: Location) {
-            if (DEBUG) SystemLogger.d(TAG, "location changed [${location.provider}]: $jobId/${jobs[jobId]?.title}, bat : $battery")
-            workers[jobId]?.handleLocationChange(CorrectingLocation(location))
+            // one that was on its way when the last job stopped looking
+            val looking = workers.values.filter { it.lookingSince != null }
+            if (looking.isEmpty()) return
+            if (DEBUG) SystemLogger.d(TAG, "location changed [${location.provider}]: jobs ${looking.map { it.job.id }}, bat : $battery")
+            val loc = CorrectingLocation(location)
+            for (worker in looking) worker.handleLocationChange(loc)
+            update()
         }
 
         override fun onProviderDisabled(provider: String) {
@@ -503,19 +518,21 @@ class LoggerService : Service() {
     }
 
     /** How one job gets its positions: on an interval, with GPS kept on, or on significant motion. */
-    private abstract inner class LogjobWorker(protected val job: DBLogjob) {
+    private abstract inner class LogjobWorker(val job: DBLogjob) : LookSchedule.Job {
         protected val jobId = job.id
-        protected val gps: LocationListener? = gpsListeners[jobId]
-        protected val network: LocationListener? = networkListeners[jobId]
         protected var lastLocation: CorrectingLocation? = null
         protected var lastUpdateRealtime = 0L
-        protected var timeout: Runnable? = null
-        protected var nextPointIntent: PendingIntent? = null
-        protected var cachedNetworkResult: CorrectingLocation? = null
-        protected val intervalMillis = job.minTime * 1000L
+        private var timeout: Runnable? = null
+        private var cachedNetworkResult: CorrectingLocation? = null
+        /** What the interval counts from: the start of the last search, or when that was due. */
+        private var intervalFrom = 0L
+        override val intervalMillis = job.minTime * 1000L
         protected val useInterval = intervalMillis > 0
-        protected val locationTimeout = job.locationRequestTimeout
-        protected var lastAcquisitionStart = System.currentTimeMillis() / 1000
+        override val looksAlways = false
+        final override var due: Long? = null
+            protected set
+        final override var lookingSince: Long? = null
+            private set
 
         protected fun isMinDistanceOk(loc: CorrectingLocation): Boolean {
             val last = lastLocation
@@ -531,189 +548,129 @@ class LoggerService : Service() {
             return (loc.accuracy <= job.minAccuracy).also { SystemLogger.d(TAG, "isMinAccuracyOk? $it") }
         }
 
-        /** Remembers when this search for a position began. */
-        fun updateLastAcquisitionStart() {
-            lastAcquisitionStart = System.currentTimeMillis() / 1000
-        }
-
-        open fun stop() {
-            cancelTimeout()
-            nextPointIntent?.let(alarmManager::cancel)
-        }
-
-        protected fun cancelTimeout() {
-            timeout?.let(handler::removeCallbacks)
-            timeout = null
-        }
-
-        protected fun removeUpdates() {
-            gps?.let(locManager::removeUpdates)
-            network?.let(locManager::removeUpdates)
-        }
-
-        fun startResultTimeout() {
-            cachedNetworkResult = null
-            val onTimeout = timeoutAction() ?: return
-            if (locationTimeout > 0) {
-                cancelTimeout()
-                timeout = Runnable(onTimeout).also { handler.postDelayed(it, locationTimeout * 1000L) }
-                SystemLogger.d(TAG, "Waiting $locationTimeout seconds for timeout")
+        fun startLooking(from: Long, withTimeout: Boolean) {
+            stopLooking()
+            lookingSince = SystemClock.elapsedRealtime()
+            intervalFrom = from
+            if (withTimeout && !looksAlways && job.locationRequestTimeout > 0) {
+                SystemLogger.d(TAG, "Waiting ${job.locationRequestTimeout} seconds for timeout")
+                timeout = Runnable(::onTimeout).also { handler.postDelayed(it, job.locationRequestTimeout * 1000L) }
             }
         }
 
-        /** By default a job gets a position once its interval is over. */
-        open fun shouldGetPositionAfterInterval() = true
+        /** Stops the current search, and forgets when the next is due. */
+        fun stopLooking() {
+            timeout?.let(handler::removeCallbacks)
+            timeout = null
+            cachedNetworkResult = null
+            lookingSince = null
+            due = null
+        }
 
-        /** What to do when no good position came in time; null for no time-out. */
-        protected abstract fun timeoutAction(): (() -> Unit)?
+        open fun stop() = stopLooking()
 
         abstract fun handleLocationChange(loc: CorrectingLocation)
 
-        abstract fun scheduleSampleAfterInterval(millisDelay: Long)
+        /** The search is over, and the next may begin at [next] (null without an interval). */
+        protected abstract fun onSearchOver(next: Long?)
 
-        /** Keeps a network position for the time-out, in case GPS finds nothing, if it's accurate enough. */
-        protected fun cacheNetworkResult(loc: CorrectingLocation) {
-            if (isMinAccuracyOk(loc)) cachedNetworkResult = loc
+        /** Accepts the position and ends the search. */
+        protected fun acceptAndStopLooking(loc: CorrectingLocation) {
+            accept(loc)
+            stopLooking()
+            onSearchOver(if (useInterval) max(intervalFrom + intervalMillis, SystemClock.elapsedRealtime()) else null)
         }
 
-        /** Accepts the cached network position if there is one far enough from the last, and stops searching. */
-        protected fun useCachedNetworkResult(acceptedLog: String, noneLog: String) {
+        protected fun accept(loc: CorrectingLocation) {
+            lastLocation = loc
+            lastUpdateRealtime = loc.elapsedRealtimeNanos / 1_000_000
+            acceptAndSyncLocation(jobId, loc)
+        }
+
+        /** No good position came in time: uses the network's, if there is one far enough from the last. */
+        private fun onTimeout() {
             val cached = cachedNetworkResult
             if (cached != null && isMinDistanceOk(cached)) {
-                SystemLogger.d(TAG, acceptedLog)
+                SystemLogger.d(TAG, "job $jobId: reached the time-out, using the network position")
                 lastLocation = cached
                 acceptAndSyncLocation(jobId, cached)
             } else {
-                SystemLogger.d(TAG, noneLog)
+                SystemLogger.d(TAG, "job $jobId: reached the time-out without a position")
             }
-            removeUpdates()
-            cachedNetworkResult = null
+            stopLooking()
+            val now = SystemClock.elapsedRealtime()
+            val next = intervalFrom + intervalMillis
+            // the phone slept through the time-out: rest for what it would have left of the interval
+            val rest = (intervalMillis - job.locationRequestTimeout * 1000L).coerceAtLeast(0)
+            onSearchOver(if (!useInterval) null else if (next >= now) next else now + rest)
+            update()
         }
 
-        /** The time left of the interval after this search, in seconds (at least 0). */
-        protected fun secondsToWait(): Long {
-            val spent = System.currentTimeMillis() / 1000 - lastAcquisitionStart
-            return (job.minTime - spent).coerceAtLeast(0).also {
-                SystemLogger.d(TAG, "As we spent ${spent}s to search position, with interval=${job.minTime}, we now wait $it seconds before getting a new one")
-            }
-        }
-
-        protected fun scheduleNextPoint(millisDelay: Long, withInterval: Boolean) {
-            nextPointIntent?.let(alarmManager::cancel)
-            val intent = Intent(this@LoggerService, LoggerService::class.java)
-                .putExtra(GET_NEXT_POINT, true)
-                .putExtra(JOB_ID, jobId)
-                .putExtra(START_TIMEOUT, true)
-                .putExtra(FIRST_REQ_AFTER_ACCEPTED, true)
-            if (withInterval) intent.putExtra(SCHEDULE_INTERVAL, intervalMillis)
-            val pending = PendingIntent.getService(this@LoggerService, jobId.toInt(), intent, PendingIntent.FLAG_IMMUTABLE)
-            nextPointIntent = pending
-            alarmManager.cancel(pending)
-            val at = SystemClock.elapsedRealtime() + millisDelay
-            if (SupportUtil.isDozing(this@LoggerService)) {
-                // only invoked once per 15 minutes in doze mode
-                SystemLogger.d(TAG, "Device is dozing, using infrequent alarm")
-                // exact alarms need "Alarms & reminders" from Android 12 (off by default from 14);
-                // without it the inexact one still fires while dozing, a little later
-                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()) {
-                    alarmManager.setExactAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, at, pending)
-                } else {
-                    alarmManager.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, at, pending)
-                }
-            } else {
-                alarmManager.set(AlarmManager.ELAPSED_REALTIME_WAKEUP, at, pending)
-            }
+        /** Keeps a network position for the time-out, in case GPS finds nothing, if it's accurate enough. */
+        private fun cacheNetworkResult(loc: CorrectingLocation) {
+            if (isMinAccuracyOk(loc)) cachedNetworkResult = loc
         }
 
         /** A GPS position, or a network one when GPS isn't used, is judged; network ones wait. */
-        protected fun isFinal(loc: CorrectingLocation) = loc.provider == LocationManager.GPS_PROVIDER || !useGps
+        private fun isFinal(loc: CorrectingLocation) = loc.provider == LocationManager.GPS_PROVIDER || !useGps
+
+        /** Whether to judge the position now; a network one is kept for the time-out instead. */
+        protected fun judgeNow(loc: CorrectingLocation): Boolean {
+            if (isFinal(loc)) return true
+            SystemLogger.d(TAG, "Network location returned first, caching")
+            cacheNetworkResult(loc)
+            return false
+        }
     }
 
-    /** Asks for a position after each interval and stops searching once it has a good one. */
+    /** Looks for a position after each interval and stops once it has a good one. */
     private inner class ClassicWorker(job: DBLogjob) : LogjobWorker(job) {
-        override fun timeoutAction(): () -> Unit = {
-            SystemLogger.d(TAG, "[LogjobClassicWorker] Location request timeout hit")
-            useCachedNetworkResult(
-                "Reached timeout for location request, using network cached location",
-                "Reached timeout for location request, NO network location",
-            )
-            if (useInterval) {
-                val wait = (intervalMillis - locationTimeout * 1000L).coerceAtLeast(0)
-                SystemLogger.d(TAG, "Schedule next sample in ${wait / 1000} seconds [timeout reached]")
-                scheduleSampleAfterInterval(wait)
-            }
-        }
+        override val setsBeat = true
 
-        override fun scheduleSampleAfterInterval(millisDelay: Long) {
-            SystemLogger.d(TAG, "Schedule location request in ${millisDelay / 1000.0} seconds")
-            scheduleNextPoint(millisDelay, withInterval = false)
+        override fun onSearchOver(next: Long?) {
+            due = next
         }
 
         override fun handleLocationChange(loc: CorrectingLocation) {
-            if (!isFinal(loc)) {
-                SystemLogger.d(TAG, "Network location returned first, caching")
-                cacheNetworkResult(loc)
-                return
-            }
-            SystemLogger.d(TAG, "[LogjobClassicWorker] Got GPS result (or network one result without using GPS provider), immediately accepting")
-            val ok = isMinDistanceOk(loc) and isMinAccuracyOk(loc)
-            if (ok) {
-                cachedNetworkResult = null
-                lastLocation = loc
-                acceptAndSyncLocation(jobId, loc)
-                lastUpdateRealtime = loc.elapsedRealtimeNanos / 1_000_000
-                cancelTimeout()
-                if (useGps || useNet) {
-                    removeUpdates()
-                    SystemLogger.d(TAG, "[LogjobClassicWorker::handleLocationChange] remove updates because got position")
-                }
-                if (useInterval) {
-                    SystemLogger.d(TAG, "Schedule next location request because we accepted a position")
-                    scheduleSampleAfterInterval(secondsToWait() * 1000)
-                }
+            if (!judgeNow(loc)) return
+            if (isMinDistanceOk(loc) and isMinAccuracyOk(loc)) {
+                acceptAndStopLooking(loc)
             } else {
-                SystemLogger.d(TAG, "[LogjobClassicWorker::handleLocationChange] Not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), we skip this location")
+                SystemLogger.d(TAG, "job $jobId: not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), we skip this location")
             }
         }
     }
 
-    /** Keeps the providers on and keeps a position once the interval has passed since the last. */
+    /** Looks all the time and keeps a position once the interval has passed since the last. */
     private inner class ClassicGpsOnWorker(job: DBLogjob) : LogjobWorker(job) {
-        override fun timeoutAction(): (() -> Unit)? = null
+        override val setsBeat = false
+        override val looksAlways = true
 
-        override fun scheduleSampleAfterInterval(millisDelay: Long) = Unit
+        override fun onSearchOver(next: Long?) = Unit
 
         override fun handleLocationChange(loc: CorrectingLocation) {
-            if (!isFinal(loc)) {
-                SystemLogger.d(TAG, "Network location returned first, caching")
-                cacheNetworkResult(loc)
-                return
-            }
-            SystemLogger.d(TAG, "[LogjobClassicGpsOnWorker::handleLocationChange] Got GPS result (or network one without using GPS provider), immediately accepting")
+            if (!judgeNow(loc)) return
             val distanceOk = isMinDistanceOk(loc)
             val accuracyOk = isMinAccuracyOk(loc)
             val sinceLast = loc.elapsedRealtimeNanos / 1_000_000_000 - lastUpdateRealtime / 1000
-            SystemLogger.d(TAG, "is $sinceLast >= ${job.minTime}?")
             val timeOk = sinceLast >= job.minTime
-            SystemLogger.d(TAG, "isMinTimeOk? $timeOk")
             if (distanceOk && accuracyOk && timeOk) {
-                cachedNetworkResult = null
-                lastLocation = loc
-                acceptAndSyncLocation(jobId, loc)
-                lastUpdateRealtime = loc.elapsedRealtimeNanos / 1_000_000
+                accept(loc)
             } else {
-                SystemLogger.d(TAG, "Not enough DISTANCE ($distanceOk min ${job.minDistance}) or ACCURACY ($accuracyOk min ${job.minAccuracy}) or TIME ($timeOk $sinceLast/${job.minTime}), we skip this location")
+                SystemLogger.d(TAG, "job $jobId: not enough DISTANCE ($distanceOk min ${job.minDistance}) or ACCURACY ($accuracyOk min ${job.minAccuracy}) or TIME ($timeOk $sinceLast/${job.minTime}), we skip this location")
             }
-            // the location request keeps running: nothing to schedule
         }
     }
 
-    /** Asks for a position when the phone moves (and, in mixed mode, after each interval too). */
+    /** Looks for a position when the phone moves (and, in mixed mode, after each interval too). */
     private inner class SignificantMotionWorker(job: DBLogjob) : LogjobWorker(job) {
         private val sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
         private val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_SIGNIFICANT_MOTION)
         private val useMixedMode = job.useSignificantMotionMixed
-        private var motionDetected = false
+        /** When the interval is over: motion before then waits for it. */
+        private var intervalOver = 0L
+
+        override val setsBeat = useMixedMode
 
         // the sensor calls back on the main thread: the work goes to the logging thread
         private val trigger = object : TriggerEventListener() {
@@ -728,90 +685,37 @@ class LoggerService : Service() {
 
         override fun stop() {
             super.stop()
-            SystemLogger.e(TAG, "stop sigmotion sensor")
             sensor?.let { sensorManager.cancelTriggerSensor(trigger, it) }
         }
 
-        override fun shouldGetPositionAfterInterval(): Boolean {
-            // the interval is over: get a position if the phone moved, or always in mixed mode
-            val should = motionDetected || useMixedMode
-            SystemLogger.d(TAG, "[SigMotion] Interval is finished, should we get a location after having waited? => $should (motion detected: $motionDetected ; mixed mode: $useMixedMode)")
-            return should
-        }
-
-        override fun timeoutAction(): () -> Unit = {
-            SystemLogger.d(TAG, "[LogjobSignificantMotionWorker] Location request timeout hit")
-            useCachedNetworkResult(
-                "Reached timeout before GPS sample, using network sample",
-                "Reached timeout before GPS sample, NO network sample",
-            )
-            motionDetected = false
-            watchForMotion()
-            if (useInterval) {
-                val wait = (intervalMillis - locationTimeout * 1000L).coerceAtLeast(0)
-                SystemLogger.d(TAG, "Schedule next location request in ${wait / 1000}s")
-                scheduleSampleAfterInterval(wait)
-            }
-        }
-
-        override fun scheduleSampleAfterInterval(millisDelay: Long) {
-            SystemLogger.d(TAG, "Scheduling next location request in ${millisDelay / 1000.0}s")
-            scheduleNextPoint(millisDelay, withInterval = true)
+        override fun onSearchOver(next: Long?) {
+            intervalOver = next ?: 0
+            if (useMixedMode) due = next
             watchForMotion()
         }
 
         override fun handleLocationChange(loc: CorrectingLocation) {
-            if (!isFinal(loc)) {
-                SystemLogger.d(TAG, "Network location returned first, caching")
-                cacheNetworkResult(loc)
-                return
-            }
-            SystemLogger.d(TAG, "[LogjobSignificantMotionWorker] Got location result, immediately accepting")
-            val ok = isMinDistanceOk(loc) and isMinAccuracyOk(loc)
-            if (ok) {
-                cachedNetworkResult = null
-                lastLocation = loc
-                acceptAndSyncLocation(jobId, loc)
-                lastUpdateRealtime = loc.elapsedRealtimeNanos / 1_000_000
-                cancelTimeout()
-                if (useGps || useNet) removeUpdates()
+            if (!judgeNow(loc)) return
+            if (isMinDistanceOk(loc) and isMinAccuracyOk(loc)) {
+                acceptAndStopLooking(loc)
             } else {
-                SystemLogger.d(TAG, "Not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), we skip this location")
+                // the search goes on
+                SystemLogger.d(TAG, "job $jobId: not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), we skip this location")
             }
-            motionDetected = false
-            watchForMotion()
-            // a rejected position leaves the request running; this is called again with the next
-            if (ok && useInterval) scheduleSampleAfterInterval(secondsToWait() * 1000)
         }
 
         private fun onMotion() {
             SystemLogger.d(TAG, "Significant motion seen, logjob $jobId")
-            motionDetected = true
-            val sinceLast = SystemClock.elapsedRealtime() - lastUpdateRealtime
-            if (!useInterval || !useMixedMode) {
-                // without an interval, or once it's over: sample now, unless a search is already on
-                if (!useInterval || sinceLast > intervalMillis) {
-                    var request = !useInterval
-                    // an alarm waiting for the next interval means no search is running
-                    nextPointIntent?.takeIf { useInterval }?.let {
-                        alarmManager.cancel(it)
-                        nextPointIntent = null
-                        SystemLogger.d(TAG, "Triggering immediate location request after significant motion due to ${sinceLast / 1000.0} seconds since last point")
-                        request = true
-                    }
-                    if (request) requestLocationUpdates(jobId, startTimeout = true, firstRequestAfterAccepted = true)
-                }
-            } else {
-                // mixed mode: take a position now; the interval restarts from it
-                SystemLogger.d(TAG, "Triggering immediate sample after significant motion because we're in MIXED mode")
-                nextPointIntent?.let {
-                    SystemLogger.d(TAG, "stop interval schedule runnable because MIXED mode")
-                    alarmManager.cancel(it)
-                    nextPointIntent = null
-                }
-                requestLocationUpdates(jobId, startTimeout = true, firstRequestAfterAccepted = true)
+            val now = SystemClock.elapsedRealtime()
+            when {
+                // already on it
+                lookingSince != null -> Unit
+                // in mixed mode the interval restarts from here
+                !useInterval || useMixedMode || now >= intervalOver || now - lastUpdateRealtime > intervalMillis -> lookNow(this)
+                else -> due = intervalOver
             }
             watchForMotion()
+            update()
         }
     }
 
@@ -848,9 +752,5 @@ class LoggerService : Service() {
         const val UPDATE_NOTIFICATION = "net.eneiluj.nextcloud.phonetrack.UPDATE_NOTIFICATION"
 
         const val GET_NEXT_POINT = "getnextpoint"
-        const val FIRST_REQ_AFTER_ACCEPTED = "firstafteraccepted"
-        const val START_TIMEOUT = "starttimeout"
-        const val JOB_ID = "jobid"
-        const val SCHEDULE_INTERVAL = "scheduleinterval"
     }
 }

@@ -667,10 +667,11 @@ class LoggerService : Service() {
         private val sensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
         private val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_SIGNIFICANT_MOTION)
         private val useMixedMode = job.useSignificantMotionMixed
-        /** When the interval is over: motion before then waits for it. */
+        /** When the interval is over, also after a time-out: motion before then waits for it. */
         private var intervalOver = 0L
 
-        override val setsBeat = useMixedMode
+        // once it has seen motion it's known when it looks next
+        override val setsBeat get() = useMixedMode || due != null
 
         // the sensor calls back on the main thread: the work goes to the logging thread
         private val trigger = object : TriggerEventListener() {
@@ -711,7 +712,7 @@ class LoggerService : Service() {
                 // already on it
                 lookingSince != null -> Unit
                 // in mixed mode the interval restarts from here
-                !useInterval || useMixedMode || now >= intervalOver || now - lastUpdateRealtime > intervalMillis -> lookNow(this)
+                !useInterval || useMixedMode || now >= intervalOver -> lookNow(this)
                 else -> due = intervalOver
             }
             watchForMotion()

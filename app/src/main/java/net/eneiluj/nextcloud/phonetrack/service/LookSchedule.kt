@@ -7,7 +7,7 @@ import kotlin.math.min
  * Decides when jobs look for a position, so that several jobs turn GPS on about as often as the
  * fastest of them would alone.
  *
- * The fastest job that looks on an interval sets the beat, and keeps its exact interval. Slower
+ * The fastest job that knows when it looks next sets the beat, and keeps its exact interval. Slower
  * jobs look on the beat nearest to when they're due (the later one if two are as near), so at
  * most half the fastest job's interval early or late. They stay due on their own schedule, so
  * that doesn't add up.
@@ -22,7 +22,7 @@ class LookSchedule {
         val due: Long?
         /** When its current search began; null when it isn't looking. */
         val lookingSince: Long?
-        /** Looks after each interval whatever happens: false when it waits for motion. */
+        /** It's certain to look when its interval is over: false while it waits for motion. */
         val setsBeat: Boolean
         /** Looks all the time: GPS is on, so the others can look exactly when they're due. */
         val looksAlways: Boolean
@@ -46,8 +46,16 @@ class LookSchedule {
         return (candidates.find { it === leader } ?: candidates.minByOrNull { it.beat()!! }).also { leader = it }
     }
 
-    /** The jobs that don't wait for the leader's beat: they look when they're due. */
-    private fun Job.onItsOwn(leader: Job?) = leader == null || (this !== leader && intervalMillis < leader.intervalMillis)
+    /**
+     * The jobs that don't wait for the leader's beat, but look when they're due: faster ones, and
+     * those due well before it. A leader that waited for motion has no beat in between.
+     */
+    private fun Job.onItsOwn(leader: Job?): Boolean {
+        if (leader == null) return true
+        if (this === leader) return false
+        val due = due ?: return false
+        return intervalMillis < leader.intervalMillis || due + leader.intervalMillis / 2 < leader.beat()!!
+    }
 
     /** When to call [ready] next; null when no job waits for a time. */
     fun nextWake(jobs: Collection<Job>, now: Long): Long? {

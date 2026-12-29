@@ -167,10 +167,11 @@ class LoggerServiceTest {
         networkFixesUntil(49.1 to 20f) { db.getLocationsOfLogjob(any).size == 1 }
         assertEquals(1, db.getLocationsOfLogjob(far).size)
 
-        // the interval is over: both look again, 11 m away
-        ShadowLooper.idleMainLooper(60, TimeUnit.SECONDS)
-        service!!.withIntent(Intent(app, LoggerService::class.java).putExtra(LoggerService.GET_NEXT_POINT, true)).startCommand(0, 2)
-        networkFixesUntil(49.1001 to 20f) { db.getLocationsOfLogjob(any).size == 2 }
+        // both look again once the interval is over, 11 m away; asked until then, as an alarm would
+        networkFixesUntil(49.1001 to 20f) {
+            service!!.withIntent(Intent(app, LoggerService::class.java).putExtra(LoggerService.GET_NEXT_POINT, true)).startCommand(0, 2)
+            db.getLocationsOfLogjob(any).size == 2
+        }
         assertEquals(1, db.getLocationsOfLogjob(far).size)
     }
 

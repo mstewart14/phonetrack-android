@@ -352,6 +352,16 @@ class LoggerScheduleTest {
     }
 
     @Test
+    fun aMotionJobThatTimesOutWaitsOutItsInterval() {
+        val job = addJob(interval = 60, timeout = 20, motion = true)
+        gps = { if (it in 90..150) null else Seen() }
+        motionAt = setOf(100, 125)
+        runTo(250)
+        assertEquals(listOf(0, 160), kept[job])
+        assertEquals(listOf(0) + (100..119) + 160, gpsOn)
+    }
+
+    @Test
     fun aMotionJobWithoutAnIntervalLooksAtEachMotion() {
         val job = addJob(interval = 0, motion = true)
         motionAt = setOf(5, 7, 100)
@@ -447,6 +457,32 @@ class LoggerScheduleTest {
         // nearly due at 195: it takes that position too, and stays on its schedule
         assertEquals(listOf(0, 100, 195, 300), kept[other])
         assertEquals(listOf(0, 50, 100, 195, 300), gpsOn)
+    }
+
+    @Test
+    fun onceItHasSeenMotionAMotionJobSetsTheBeat() {
+        val often = addJob(interval = 30, timeout = 20, motion = true)
+        runTo(11)
+        val seldom = addJob(interval = 90, timeout = 20, motion = true)
+        jobChanged(seldom)
+        motionAt = (5..300 step 10).toSet()
+        runTo(290)
+        assertEquals((0..270 step 30).toList(), kept[often])
+        // due at 102, 192 and 282
+        assertEquals(listOf(12, 90, 180, 270), kept[seldom])
+        assertEquals(((0..270 step 30) + 12).sorted(), gpsOn)
+    }
+
+    @Test
+    fun aSlowerJobDoesNotWaitForAMotionJobsLookThatIsFarOff() {
+        val often = addJob(interval = 30, timeout = 20, motion = true)
+        runTo(11)
+        val seldom = addJob(interval = 90, timeout = 20, motion = true)
+        jobChanged(seldom)
+        motionAt = setOf(15, 90, 93)
+        runTo(150)
+        assertEquals(listOf(0, 30, 90, 120), kept[often])
+        assertEquals(listOf(12, 102), kept[seldom])
     }
 
     @Test

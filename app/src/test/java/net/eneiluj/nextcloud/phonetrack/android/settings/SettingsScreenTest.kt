@@ -142,6 +142,23 @@ class SettingsScreenTest {
     }
 
     @Test
+    fun jumpLimitsCanBeChangedOrTurnedOff() {
+        show()
+        compose.onNode(hasText("Highest acceleration") and hasText("4 m/s²")).performScrollTo().assertIsDisplayed()
+        compose.onNode(hasText("Highest speed") and hasText("252 km/h")).performScrollTo().performClick()
+        compose.onNode(hasSetTextAction()).performTextReplacement("5")
+        compose.onNodeWithText("Ok").assertIsNotEnabled()
+        compose.onNode(hasSetTextAction()).performTextReplacement("0900")
+        compose.onNodeWithText("Ok").performClick()
+        assertEquals("900", prefs.getString(key(R.string.pref_key_jump_max_speed), null))
+        val row = hasText("Highest speed") and hasText("900 km/h")
+        compose.onNode(row).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Leave out impossible jumps").performScrollTo().performClick()
+        assertFalse(prefs.getBoolean(key(R.string.pref_key_jump_filter), true))
+        compose.onNode(row).assertIsNotEnabled()
+    }
+
+    @Test
     fun maxWaitIsGreyedOutUnlessSendingByBunch() {
         show()
         val row = hasText("Wait for a bunch at most") and hasText("15 minutes")

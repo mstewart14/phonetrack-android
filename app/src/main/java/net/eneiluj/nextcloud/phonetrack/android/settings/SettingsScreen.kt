@@ -76,6 +76,7 @@ import net.eneiluj.nextcloud.phonetrack.android.map.MarkerDetail
 import net.eneiluj.nextcloud.phonetrack.android.ui.ColorPicker
 import net.eneiluj.nextcloud.phonetrack.android.ui.compose.PhoneTrackScaffold
 import net.eneiluj.nextcloud.phonetrack.persistence.PhoneTrackSQLiteOpenHelper
+import net.eneiluj.nextcloud.phonetrack.service.JumpLimits
 import net.eneiluj.nextcloud.phonetrack.service.SmsSenders
 import net.eneiluj.nextcloud.phonetrack.service.UploadWorker
 import net.eneiluj.nextcloud.phonetrack.util.StoredPositions
@@ -228,6 +229,17 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
                 if (places.isEmpty()) stringResource(R.string.private_places_none) else places.joinToString(", ") { it.name },
                 onClick = onOpenPlaces,
             )
+            SwitchRow(prefs, key(R.string.pref_key_jump_filter), R.drawable.ic_directions_grey_24dp,
+                R.string.settings_jump_filter_title, R.string.settings_jump_filter_summary, default = true)
+            val checkJumps = prefs.bool(key(R.string.pref_key_jump_filter), true)
+            val maxKmh = JumpLimits.parse(prefs.string(key(R.string.pref_key_jump_max_speed), ""), JumpLimits.KMH_RANGE) ?: JumpLimits.DEFAULT_MAX_KMH
+            ActionRow(null, stringResource(R.string.settings_jump_max_speed_title), stringResource(R.string.settings_jump_max_speed_value, maxKmh),
+                enabled = checkJumps) { dialog = DIALOG_JUMP_MAX_SPEED }
+            val maxAcceleration = JumpLimits.parse(prefs.string(key(R.string.pref_key_jump_max_acceleration), ""), JumpLimits.ACCELERATION_RANGE)
+                ?: JumpLimits.DEFAULT_MAX_ACCELERATION
+            ActionRow(null, stringResource(R.string.settings_jump_max_acceleration_title),
+                stringResource(R.string.settings_jump_max_acceleration_value, maxAcceleration),
+                enabled = checkJumps) { dialog = DIALOG_JUMP_MAX_ACCELERATION }
             SwitchRow(prefs, key(R.string.pref_key_autostart), R.drawable.ic_power_grey_24dp, R.string.pref_autostart_title, R.string.pref_autostart_summary)
             SwitchRow(prefs, key(R.string.pref_key_shownbsynced), R.drawable.ic_filter_3_grey_24dp, R.string.pref_shownbsynced_title, R.string.pref_shownbsynced_summary)
             SwitchRow(prefs, key(R.string.pref_key_notification_importance), R.drawable.ic_notifications_grey_24dp,
@@ -414,6 +426,30 @@ fun SettingsScreen(host: SettingsHost, onBack: () -> Unit, onOpenCertificates: (
             prefs.set(key(R.string.pref_key_stored_positions), it.toInt().toString())
             limitChanged++
         }
+        DIALOG_JUMP_MAX_SPEED -> TextDialog(
+            stringResource(R.string.settings_jump_max_speed_title),
+            stringResource(R.string.settings_jump_max_speed_long, JumpLimits.DEFAULT_MAX_KMH),
+            prefs.string(key(R.string.pref_key_jump_max_speed), JumpLimits.DEFAULT_MAX_KMH.toString()),
+            error = stringResource(R.string.settings_jump_range_error, JumpLimits.KMH_RANGE.first, JumpLimits.KMH_RANGE.last),
+            isValid = { JumpLimits.parse(it, JumpLimits.KMH_RANGE) != null },
+            number = true,
+            onDismiss = close,
+        ) {
+            close()
+            prefs.set(key(R.string.pref_key_jump_max_speed), it.toInt().toString())
+        }
+        DIALOG_JUMP_MAX_ACCELERATION -> TextDialog(
+            stringResource(R.string.settings_jump_max_acceleration_title),
+            stringResource(R.string.settings_jump_max_acceleration_long, JumpLimits.DEFAULT_MAX_ACCELERATION),
+            prefs.string(key(R.string.pref_key_jump_max_acceleration), JumpLimits.DEFAULT_MAX_ACCELERATION.toString()),
+            error = stringResource(R.string.settings_jump_range_error, JumpLimits.ACCELERATION_RANGE.first, JumpLimits.ACCELERATION_RANGE.last),
+            isValid = { JumpLimits.parse(it, JumpLimits.ACCELERATION_RANGE) != null },
+            number = true,
+            onDismiss = close,
+        ) {
+            close()
+            prefs.set(key(R.string.pref_key_jump_max_acceleration), it.toInt().toString())
+        }
         DIALOG_GROUP_SYNC -> TextDialog(
             stringResource(R.string.settings_group_sync_title),
             stringResource(R.string.settings_group_sync_long),
@@ -457,6 +493,8 @@ private const val DIALOG_KEYWORD = "keyword"
 private const val DIALOG_GROUP_SYNC = "groupSync"
 private const val DIALOG_GROUP_SYNC_MAX_WAIT = "groupSyncMaxWait"
 private const val DIALOG_COLOR = "color"
+private const val DIALOG_JUMP_MAX_SPEED = "jumpMaxSpeed"
+private const val DIALOG_JUMP_MAX_ACCELERATION = "jumpMaxAcceleration"
 private const val DIALOG_MARKER_DETAILS = "markerDetails"
 private const val DIALOG_MAP_IMAGES = "mapImages"
 private const val DIALOG_CLEAR_MAP_IMAGES = "clearMapImages"

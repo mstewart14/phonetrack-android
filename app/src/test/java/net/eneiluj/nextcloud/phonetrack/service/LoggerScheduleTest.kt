@@ -111,7 +111,10 @@ class LoggerScheduleTest {
         }
         jobs.forEach(db::deleteLogjob)
         places.forEach(db::deletePlace)
-        prefs.edit { remove("locationProviders") }
+        prefs.edit {
+            remove("locationProviders")
+            remove("jumpFilter")
+        }
         shadowOf(app.getSystemService(Context.POWER_SERVICE) as PowerManager).setIsDeviceIdleMode(false)
     }
 
@@ -258,8 +261,9 @@ class LoggerScheduleTest {
 
     @Test
     fun aPositionTooCloseToTheLastIsSkippedUntilTheTimeout() {
-        val job = addJob(interval = 60, timeout = 30, distance = 100)
-        gps = { Seen(lat = if (it < 125) 49.1 else 49.2) }
+        val job = addJob(interval = 60, timeout = 30, distance = 20)
+        // 22 m
+        gps = { Seen(lat = if (it < 125) 49.1 else 49.1002) }
         runTo(130)
         assertEquals(listOf(0, 125), kept[job])
         assertEquals(listOf(0) + (60..89) + (120..125), gpsOn)
@@ -269,10 +273,62 @@ class LoggerScheduleTest {
     fun aPositionInAPrivatePlaceIsNotKeptButTheIntervalPassesAsUsual() {
         places += db.savePlace(PrivatePlace(0, "Home", 49.1, -123.1, 150))
         val job = addJob(interval = 60)
-        gps = { Seen(lat = if (it < 100) 49.1 else 49.2) }
+        gps = { Seen(lat = if (it < 100) 49.1 else 49.12) }
         runTo(130)
         assertEquals(listOf(120), kept[job])
         assertEquals(listOf(0, 60, 120), gpsOn)
+    }
+
+    // impossible jumps
+
+    @Test
+    fun aJumpIsLeftOutForEveryJobAndTheSearchGoesOn() {
+        val jobs = listOf(addJob(interval = 60), addJob(interval = 60))
+        gps = { Seen(lat = if (it == 60) 49.6 else 49.1) }
+        runTo(130)
+        for (job in jobs) {
+            assertEquals(listOf(0, 61, 120), kept[job])
+            assertTrue(db.getLocationsOfLogjob(job).all { it.lat == 49.1 })
+        }
+        assertEquals(listOf(0, 60, 61, 120), gpsOn)
+    }
+
+    @Test
+    fun aJumpIsKeptWithTheFilterOff() {
+        prefs.edit { putBoolean("jumpFilter", false) }
+        val job = addJob(interval = 60)
+        gps = { Seen(lat = if (it == 60) 49.6 else 49.1) }
+        runTo(130)
+        assertEquals(listOf(0, 60, 120), kept[job])
+    }
+
+    @Test
+    fun aPositionThatIsNotAccurateEnoughIsNotWhatTheNextIsComparedWith() {
+        val job = addJob(interval = 60, accuracy = 20)
+        gps = { if (it == 60) Seen(lat = 49.6, accuracy = 500f) else Seen() }
+        runTo(70)
+        assertEquals(listOf(0, 61), kept[job])
+    }
+
+    @Test
+    fun aJobsMinimumDistanceDoesNotHidePositionsFromTheFilter() {
+        // 33 km: believable in the ten minutes since the last one kept, not since the last one seen
+        val job = addJob(interval = 60, distance = 20_000)
+        gps = { Seen(lat = if (it == 600) 49.4 else 49.1) }
+        runTo(610)
+        assertEquals(listOf(0), kept[job])
+    }
+
+    @Test
+    fun aNetworkPositionIsCheckedAtTheTimeoutOnceForAllJobs() {
+        prefs.edit { putString("locationProviders", "3") }
+        shadowOf(locations).setProviderEnabled(LocationManager.NETWORK_PROVIDER, true)
+        val jobs = listOf(addJob(interval = 60, timeout = 30), addJob(interval = 60, timeout = 30))
+        gps = { if (it == 0) Seen() else null }
+        network = { if (it > 0) Seen(lat = 49.6, accuracy = 30f) else null }
+        runTo(215)
+        // left out at 90 and 150; the third in a row is taken
+        for (job in jobs) assertEquals(listOf(0, 210), kept[job])
     }
 
     // the network
@@ -282,11 +338,11 @@ class LoggerScheduleTest {
         prefs.edit { putString("locationProviders", "3") }
         shadowOf(locations).setProviderEnabled(LocationManager.NETWORK_PROVIDER, true)
         val job = addJob(interval = 60, timeout = 30)
-        network = { Seen(lat = 49.3, accuracy = 30f) }
+        network = { Seen(lat = 49.101, accuracy = 30f) }
         gps = { if (it >= 65) Seen() else null }
         runTo(80)
         assertEquals(listOf(30, 65), kept[job])
-        assertEquals(setOf(49.3, 49.1), db.getLocationsOfLogjob(job).map { it.lat }.toSet())
+        assertEquals(setOf(49.101, 49.1), db.getLocationsOfLogjob(job).map { it.lat }.toSet())
         assertEquals((0..29) + (60..65), gpsOn)
     }
 

@@ -81,6 +81,32 @@ class JumpFilterTest {
     }
 
     @Test
+    fun aFlightIsNoJumpWhenGpsMeasuredItsSpeed() {
+        // 120 m/s is over the limit, but GPS measured it as well
+        assertFalse(jump(0.0, 0.0, speed = 118.0))
+        assertFalse(jump(120 * 100.0, 100.0, speed = 121.0))
+        // coming down: about 100 m/s on the way, 80 at the end
+        assertFalse(jump(120 * 100 + 100 * 100.0, 200.0, speed = 80.0))
+        // too far for either speed
+        assertTrue(jump(120 * 100 + 100 * 100 + 130 * 100.0, 300.0, speed = 80.0))
+    }
+
+    @Test
+    fun withoutAMeasuredSpeedTheLimitStands() {
+        assertFalse(jump(0.0, 0.0))
+        assertTrue(jump(120 * 100.0, 100.0))
+        // a speed worked out from positions doesn't raise it
+        assertFalse(jump(69 * 200.0, 200.0))
+        assertTrue(jump(69 * 200 + 80 * 100.0, 300.0))
+    }
+
+    @Test
+    fun aJumpWithAnOrdinarySpeedIsStillAJump() {
+        assertFalse(jump(0.0, 0.0, speed = 28.0))
+        assertTrue(jump(3000.0, 30.0, speed = 28.0))
+    }
+
+    @Test
     fun hardBrakingIsNoJump() {
         assertFalse(jump(0.0, 0.0, speed = 40.0))
         assertFalse(jump(30.0, 1.0, speed = 20.0))

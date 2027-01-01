@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 - the job list says when the phone's Battery Saver stops logging or limits positions, so gaps in a
   track are explained
+- positions the phone can't have reached are left out: those needing more than 252 km/h (70 m/s) or
+  an acceleration over 4 m/s². Moves as fast as GPS measured, as on a flight, are kept. Settings,
+  Logging changes both limits, or turns it off
+
+### Changed
+- log jobs share their positions: GPS comes on about as often as for the fastest job alone, and slower
+  jobs keep the same positions. A slower job's position may be early or late by up to half the
+  fastest job's minimum time
+- jobs that wait for significant motion no longer wake the phone after each interval to see if it
+  moved, and wait out their interval after a search that finds nothing
 
 ### Fixed
 - jobs started by SMS (a lost phone) keep logging when Battery Saver is on and the setting "Respect

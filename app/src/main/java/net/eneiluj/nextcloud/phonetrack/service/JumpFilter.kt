@@ -8,6 +8,9 @@ import kotlin.math.max
  * passed, or needing an acceleration no vehicle has. After two jumps in a row, a third position
  * that still disagrees is taken: the previous one was the bad one.
  *
+ * GPS measures speed apart from position. If it measured about the speed of the move, as on a
+ * flight, the move was real and the highest speed doesn't count.
+ *
  * The rules follow TrackFilter in PhoneTrack Go (GPL-3.0), https://github.com/amarok-dx/phonetrack-go
  */
 class JumpFilter {
@@ -21,6 +24,8 @@ class JumpFilter {
     private var previous: Fix? = null
     /** The speed at [previous] in m/s, null when it isn't known. */
     private var previousSpeed: Double? = null
+    /** The speed GPS measured at [previous] in m/s, null if it didn't. */
+    private var previousMeasured: Double? = null
     private var jumps = 0
 
     /** Whether [fix] should be left out. If not, the next one is compared with it. */
@@ -34,7 +39,8 @@ class JumpFilter {
         val moved = distance - max(MIN_MOVE, from.accuracy + fix.accuracy)
         val speed = moved / elapsed
         val before = previousSpeed
-        val jump = speed > limits.maxSpeed ||
+        val measured = max(fix.speed ?: 0.0, previousMeasured ?: 0.0)
+        val jump = speed > max(limits.maxSpeed, measured * MEASURED_MARGIN) ||
             (speed > ACCELERATION_FROM && before != null && (speed - before) / elapsed > limits.maxAcceleration)
         if (jump && ++jumps < TAKEN_AFTER) return true
         // the way here says nothing about the speed if the previous position was wrong
@@ -44,6 +50,7 @@ class JumpFilter {
     private fun take(fix: Fix, speed: Double?): Boolean {
         previous = fix
         previousSpeed = speed
+        previousMeasured = fix.speed
         jumps = 0
         return false
     }
@@ -55,5 +62,7 @@ class JumpFilter {
         private const val MIN_MOVE = 15.0
         /** Accelerations only count above this speed, in m/s. */
         private const val ACCELERATION_FROM = 15.0
+        /** How much faster than GPS measured at either end the move between may have been. */
+        private const val MEASURED_MARGIN = 1.25
     }
 }

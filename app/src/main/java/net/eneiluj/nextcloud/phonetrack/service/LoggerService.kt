@@ -67,8 +67,8 @@ import kotlin.math.roundToLong
  *
  * GPS and the network are asked for positions once, for all jobs together: they're on while any
  * job looks for one, and each position goes to every job that's looking, which keeps it or not
- * by its own settings. [LookSchedule] decides when each job looks; one alarm wakes the service
- * for the next.
+ * by its own settings. Impossible jumps are left out for all of them ([JumpFilter]).
+ * [LookSchedule] decides when each job looks; one alarm wakes the service for the next.
  */
 class LoggerService : Service() {
 
@@ -82,9 +82,11 @@ class LoggerService : Service() {
 
     // logging thread only
     private val jobs = HashMap<Long, DBLogjob>()
-    /** In the order the jobs were added. */
     private val workers = LinkedHashMap<Long, LogjobWorker>()
     private val schedule = LookSchedule()
+    private val jumpFilter = JumpFilter()
+    /** The position [jumpFilter] judged last, and whether it was a jump: each is judged once for all jobs. */
+    private var judged: Pair<CorrectingLocation, Boolean>? = null
     /** The providers being asked for positions. */
     private val providersOn = HashSet<String>()
     private val nextLook by lazy {
@@ -495,6 +497,25 @@ class LoggerService : Service() {
         override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) = Unit
     }
 
+    /**
+     * A position the phone can't have reached. Only for ones accurate enough for a job, as the
+     * next is compared with it.
+     */
+    private fun isJump(loc: CorrectingLocation): Boolean {
+        judged?.let { (last, jump) -> if (last === loc) return jump }
+        val limits = JumpLimits.limits(this) ?: return false
+        val fix = JumpFilter.Fix(
+            loc.latitude, loc.longitude,
+            accuracy = if (loc.hasAccuracy()) loc.accuracy.toDouble() else 0.0,
+            seconds = loc.elapsedRealtimeNanos / 1e9,
+            speed = if (loc.hasSpeed()) loc.speed.toDouble() else null,
+        )
+        val jump = jumpFilter.isJump(fix, limits)
+        if (jump) SystemLogger.d(TAG, "position is an impossible jump from the last, left out")
+        judged = loc to jump
+        return jump
+    }
+
     private fun acceptAndSyncLocation(jobId: Long, loc: CorrectingLocation) {
         if (inPrivatePlace(jobId, loc)) return
         db.addLocation(jobId, loc, battery)
@@ -590,7 +611,7 @@ class LoggerService : Service() {
         /** No good position came in time: uses the network's, if there is one far enough from the last. */
         private fun onTimeout() {
             val cached = cachedNetworkResult
-            if (cached != null && isMinDistanceOk(cached)) {
+            if (cached != null && !isJump(cached) && isMinDistanceOk(cached)) {
                 SystemLogger.d(TAG, "job $jobId: reached the time-out, using the network position")
                 lastLocation = cached
                 acceptAndSyncLocation(jobId, cached)
@@ -633,10 +654,10 @@ class LoggerService : Service() {
 
         override fun handleLocationChange(loc: CorrectingLocation) {
             if (!judgeNow(loc)) return
-            if (isMinDistanceOk(loc) and isMinAccuracyOk(loc)) {
+            if (isMinAccuracyOk(loc) && !isJump(loc) && isMinDistanceOk(loc)) {
                 acceptAndStopLooking(loc)
             } else {
-                SystemLogger.d(TAG, "job $jobId: not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), we skip this location")
+                SystemLogger.d(TAG, "job $jobId: not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), or a JUMP, we skip this location")
             }
         }
     }
@@ -652,12 +673,13 @@ class LoggerService : Service() {
             if (!judgeNow(loc)) return
             val distanceOk = isMinDistanceOk(loc)
             val accuracyOk = isMinAccuracyOk(loc)
+            val jump = accuracyOk && isJump(loc)
             val sinceLast = loc.elapsedRealtimeNanos / 1_000_000_000 - lastUpdateRealtime / 1000
             val timeOk = sinceLast >= job.minTime
-            if (distanceOk && accuracyOk && timeOk) {
+            if (distanceOk && accuracyOk && !jump && timeOk) {
                 accept(loc)
             } else {
-                SystemLogger.d(TAG, "job $jobId: not enough DISTANCE ($distanceOk min ${job.minDistance}) or ACCURACY ($accuracyOk min ${job.minAccuracy}) or TIME ($timeOk $sinceLast/${job.minTime}), we skip this location")
+                SystemLogger.d(TAG, "job $jobId: not enough DISTANCE ($distanceOk min ${job.minDistance}) or ACCURACY ($accuracyOk min ${job.minAccuracy}) or a JUMP ($jump) or TIME ($timeOk $sinceLast/${job.minTime}), we skip this location")
             }
         }
     }
@@ -697,11 +719,11 @@ class LoggerService : Service() {
 
         override fun handleLocationChange(loc: CorrectingLocation) {
             if (!judgeNow(loc)) return
-            if (isMinDistanceOk(loc) and isMinAccuracyOk(loc)) {
+            if (isMinAccuracyOk(loc) && !isJump(loc) && isMinDistanceOk(loc)) {
                 acceptAndStopLooking(loc)
             } else {
                 // the search goes on
-                SystemLogger.d(TAG, "job $jobId: not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), we skip this location")
+                SystemLogger.d(TAG, "job $jobId: not enough DISTANCE (min ${job.minDistance}) or ACCURACY (min ${job.minAccuracy}), or a JUMP, we skip this location")
             }
         }
 

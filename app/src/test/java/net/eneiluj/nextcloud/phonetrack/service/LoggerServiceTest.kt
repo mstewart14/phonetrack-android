@@ -64,6 +64,8 @@ class LoggerServiceTest {
         prefs.edit {
             remove("locationProviders")
             remove("powerSavingAware")
+            remove("jumpFilter")
+            remove("jumpMaxSpeedKmh")
         }
         shadowOf(app.getSystemService(Context.POWER_SERVICE) as PowerManager).setIsPowerSaveMode(false)
     }
@@ -131,14 +133,14 @@ class LoggerServiceTest {
         condition()
     }
 
-    // jobs are handled in the order they're added: once the second has its position, the first
-    // has had its time-out too
+    // the job added last is handled first: once the first has its position, the last has had its
+    // time-out too
 
     @Test
     fun anInaccurateNetworkPositionIsNotUsedAfterTheTimeout() {
         useGpsAndNetwork()
-        val strict = addJob(enabled = true, minAccuracy = 100)
         val loose = addJob(enabled = true, minAccuracy = 5000)
+        val strict = addJob(enabled = true, minAccuracy = 100)
         start()
         waitUntil { LoggerService.isRunning() }
 
@@ -160,8 +162,8 @@ class LoggerServiceTest {
     @Test
     fun aNetworkPositionTooCloseToTheLastIsNotUsedAfterTheTimeout() {
         useGpsAndNetwork()
-        val far = addJob(enabled = true, minDistance = 1000)
         val any = addJob(enabled = true)
+        val far = addJob(enabled = true, minDistance = 1000)
         start()
         waitUntil { LoggerService.isRunning() }
         networkFixesUntil(49.1 to 20f) { db.getLocationsOfLogjob(any).size == 1 }
@@ -190,6 +192,15 @@ class LoggerServiceTest {
         waitUntil { db.getLocationsOfLogjob(keeps).isNotEmpty() && db.getLocationsOfLogjob(bySms).isNotEmpty() }
         Thread.sleep(200)
         assertTrue(db.getLocationsOfLogjob(leavesOut).isEmpty())
+    }
+
+    @Test
+    fun theJumpLimitsComeFromTheSettings() {
+        assertEquals(JumpFilter.Limits(70.0, 4.0), JumpLimits.limits(app))
+        prefs.edit { putString("jumpMaxSpeedKmh", "900") }
+        assertEquals(JumpFilter.Limits(250.0, 4.0), JumpLimits.limits(app))
+        prefs.edit { putBoolean("jumpFilter", false) }
+        assertEquals(null, JumpLimits.limits(app))
     }
 
     private fun batterySaver(on: Boolean) {

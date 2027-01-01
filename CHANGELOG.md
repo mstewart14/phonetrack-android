@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
-## Unreleased
+## 0.6.0 – 2027-01-01
 
 ### Added
 - the job list says when the phone's Battery Saver stops logging or limits positions, so gaps in a

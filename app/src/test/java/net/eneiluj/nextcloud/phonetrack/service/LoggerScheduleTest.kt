@@ -10,7 +10,6 @@ import android.hardware.SensorManager
 import android.hardware.TriggerEventListener
 import android.location.Location
 import android.location.LocationManager
-import android.os.Handler
 import android.os.PowerManager
 import android.os.SystemClock
 import androidx.core.content.edit
@@ -105,7 +104,7 @@ class LoggerScheduleTest {
     @After
     fun cleanUp() {
         service?.let {
-            val thread = loggingThread()?.thread
+            val thread = loggingLooper(service)?.thread
             it.destroy()
             thread?.join(5000)
         }
@@ -130,18 +129,7 @@ class LoggerScheduleTest {
         ),
     ).also { jobs += it }
 
-    /** Waits until the logging and main threads have nothing left to do at this time. */
-    private fun settle() {
-        repeat(3) {
-            loggingThread()?.let { shadowOf(it).idle() }
-            ShadowLooper.idleMainLooper()
-        }
-    }
-
-    private fun loggingThread() = service?.get()?.let { logger ->
-        val handler = LoggerService::class.java.getDeclaredField("handler").apply { isAccessible = true }.get(logger) as Handler
-        handler.looper.takeIf { it.thread.isAlive }
-    }
+    private fun settle() = settle(service)
 
     private fun gpsIsOn() = shadowOf(locations).getLocationRequests(LocationManager.GPS_PROVIDER).isNotEmpty()
     private fun networkIsOn() = shadowOf(locations).getLocationRequests(LocationManager.NETWORK_PROVIDER).isNotEmpty()

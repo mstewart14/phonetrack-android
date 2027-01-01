@@ -33,7 +33,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
 import java.util.concurrent.TimeUnit
 
-/** The service does its work on its logging thread; these wait for it. */
+/** The service does its work on its logging thread; these let it finish before going on. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class LoggerServiceTest {
@@ -57,8 +57,13 @@ class LoggerServiceTest {
 
     @After
     fun cleanUp() {
-        service?.destroy()
-        waitUntil { !LoggerService.isRunning() }
+        // the logging thread quits once the service is destroyed: wait for it, don't settle it
+        service?.let {
+            val thread = loggingLooper(it)?.thread
+            it.destroy()
+            thread?.join(5000)
+        }
+        assertFalse("still running", LoggerService.isRunning())
         created.forEach(db::deleteLogjob)
         places.forEach(db::deletePlace)
         prefs.edit {
@@ -82,9 +87,8 @@ class LoggerServiceTest {
 
     private fun waitUntil(condition: () -> Boolean) {
         repeat(100) {
+            settle(service)
             if (condition()) return
-            Thread.sleep(50)
-            ShadowLooper.idleMainLooper()
         }
         assertTrue("timed out", condition())
     }
@@ -111,7 +115,6 @@ class LoggerServiceTest {
         shadowOf(locations).simulateLocation(gpsFix(49.1, accuracy = 5f))
 
         waitUntil { db.getLocationsOfLogjob(job).isNotEmpty() }
-        Thread.sleep(200)
         val saved = db.getLocationsOfLogjob(job)
         assertEquals(1, saved.size)
         assertEquals(49.1, saved.single().lat, 1e-9)
@@ -127,14 +130,17 @@ class LoggerServiceTest {
     private fun networkFixesUntil(vararg fixes: Pair<Double, Float>, condition: () -> Boolean) = waitUntil {
         for ((lat, accuracy) in fixes) {
             shadowOf(locations).simulateLocation(fix(LocationManager.NETWORK_PROVIDER, lat, accuracy))
+            settle(service)
             ShadowLooper.idleMainLooper(2, TimeUnit.SECONDS)
         }
+        settle(service)
         ShadowLooper.idleMainLooper(31, TimeUnit.SECONDS)
+        settle(service)
         condition()
     }
 
-    // the job added last is handled first: once the first has its position, the last has had its
-    // time-out too
+    // networkFixesUntil settles the logging thread after each step, so when one job has its
+    // position, every job has had its time-out, whatever order the service handles them in
 
     @Test
     fun anInaccurateNetworkPositionIsNotUsedAfterTheTimeout() {
@@ -190,7 +196,7 @@ class LoggerServiceTest {
         shadowOf(locations).simulateLocation(gpsFix(49.1, accuracy = 5f))
 
         waitUntil { db.getLocationsOfLogjob(keeps).isNotEmpty() && db.getLocationsOfLogjob(bySms).isNotEmpty() }
-        Thread.sleep(200)
+        settle(service)
         assertTrue(db.getLocationsOfLogjob(leavesOut).isEmpty())
     }
 
@@ -221,7 +227,7 @@ class LoggerServiceTest {
 
         shadowOf(locations).simulateLocation(gpsFix(49.1, accuracy = 5f))
         waitUntil { db.getLocationsOfLogjob(bySms).isNotEmpty() }
-        Thread.sleep(200)
+        settle(service)
         assertTrue(db.getLocationsOfLogjob(held).isEmpty())
         // held back on purpose: the permission isn't missing
         assertTrue(shadowOf(app).broadcastIntents.none { it.action == LoggerService.BROADCAST_LOCATION_PERMISSION_DENIED })
